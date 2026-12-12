@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
+import { IconPlay, IconPlus, IconCheck } from '../components/icons.jsx';
 import { getFeaturedCourse, getRows, getTrending, courseLessons } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 
@@ -10,6 +11,17 @@ const ACCENTS = {
   'Trending now': ['Trending', 'now', 'accent-y'],
   'Start Here': ['Start', 'here', 'accent-v'],
 };
+
+// Category chips (Netflix-mobile pattern) scroll to their catalog row.
+const CHIPS = [
+  ['Courses', 'row-start-here'],
+  ['Regions', 'row-regions'],
+  ['Grapes', 'row-grapes'],
+  ['Skills', 'row-skills'],
+  ['For Pros', 'row-for-professionals'],
+];
+
+const rowId = (name) => `row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 function RowTitle({ name, sub }) {
   const accent = ACCENTS[name];
@@ -27,11 +39,15 @@ function RowTitle({ name, sub }) {
   );
 }
 
+function scrollToRow(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 export default function Home() {
   const [featured, setFeatured] = useState(null);
   const [rows, setRows] = useState([]);
   const [trending, setTrending] = useState([]);
-  const { completed } = useProgress();
+  const { completed, myList, toggleMyList } = useProgress();
 
   useEffect(() => {
     getFeaturedCourse().then(setFeatured);
@@ -44,31 +60,49 @@ export default function Home() {
     const pct = coursePercent(c, completed);
     return pct > 0 && pct < 100;
   });
+  const saved = featured ? myList.has(featured.id) : false;
 
   return (
     <main>
+      <div className="chips" role="navigation" aria-label="Categories">
+        {CHIPS.map(([label, id]) => (
+          <button key={id} type="button" className="chip-btn" onClick={() => scrollToRow(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+
       {featured && (
         <section className="billboard">
           <img className="hero" src={featured.artwork} alt="" />
           <div className="shade" />
+          <span className="poster-mark" aria-hidden="true">Vine45</span>
           <div className="content">
-            <div className="kicker">#1 IN WINE COURSES TODAY</div>
             <h1 className="two-tone">
               <span className="a">{featured.titleParts[0]}</span>{' '}
               <span className="b">{featured.titleParts[1]}</span>
             </h1>
-            <div className="meta">
+            <div className="kicker">
+              <span className="top-badge">TOP<br />5</span>
+              #1 in Wine Courses Today
+            </div>
+            <div className="meta" style={{ marginTop: 8 }}>
               <span className="match">98% Match</span> · {featured.level} ·{' '}
               {courseLessons(featured).length} Lessons
             </div>
             <p className="synopsis">{featured.synopsis}</p>
             <div className="actions">
               <Link to={`/course/${featured.id}`} className="btn btn-primary">
-                Start learning
+                <IconPlay /> Start Learning
               </Link>
-              <Link to={`/course/${featured.id}`} className="btn btn-violet">
-                More Info
-              </Link>
+              <button
+                type="button"
+                className="btn btn-translucent"
+                onClick={() => toggleMyList(featured.id)}
+                aria-pressed={saved}
+              >
+                {saved ? <IconCheck /> : <IconPlus />} My List
+              </button>
             </div>
           </div>
         </section>
@@ -79,7 +113,7 @@ export default function Home() {
           <RowTitle name="Continue learning" />
           <div className="row-scroll">
             {inProgress.map((c) => (
-              <CourseCard key={c.id} course={c} showProgress />
+              <CourseCard key={c.id} course={c} showProgress wide />
             ))}
           </div>
         </section>
@@ -100,7 +134,7 @@ export default function Home() {
       )}
 
       {rows.map((row) => (
-        <section className="row-section" key={row.name}>
+        <section className="row-section" key={row.name} id={rowId(row.name)}>
           <RowTitle name={row.name} />
           <div className="row-scroll">
             {row.courses.map((c) => (
