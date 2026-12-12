@@ -4,6 +4,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const KEY = 'vine45-progress-v1';
+const LIST_KEY = 'vine45-mylist-v1';
 
 // Demo seed so the shell shows Continue learning / checks on first run.
 // Remove (or gate behind a flag) before real users.
@@ -31,6 +32,15 @@ function load() {
 
 export function ProgressProvider({ children }) {
   const [completed, setCompleted] = useState(load);
+  const [myList, setMyList] = useState(() => {
+    try {
+      const raw = localStorage.getItem(LIST_KEY);
+      if (raw) return new Set(JSON.parse(raw));
+    } catch {
+      /* storage unavailable */
+    }
+    return new Set();
+  });
 
   useEffect(() => {
     try {
@@ -39,6 +49,22 @@ export function ProgressProvider({ children }) {
       /* storage unavailable */
     }
   }, [completed]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LIST_KEY, JSON.stringify([...myList]));
+    } catch {
+      /* storage unavailable */
+    }
+  }, [myList]);
+
+  const toggleMyList = (courseId) =>
+    setMyList((prev) => {
+      const next = new Set(prev);
+      if (next.has(courseId)) next.delete(courseId);
+      else next.add(courseId);
+      return next;
+    });
 
   const toggle = (lessonId) =>
     setCompleted((prev) => {
@@ -52,7 +78,7 @@ export function ProgressProvider({ children }) {
     setCompleted((prev) => (prev.has(lessonId) ? prev : new Set(prev).add(lessonId)));
 
   return (
-    <ProgressContext.Provider value={{ completed, toggle, markComplete }}>
+    <ProgressContext.Provider value={{ completed, toggle, markComplete, myList, toggleMyList }}>
       {children}
     </ProgressContext.Provider>
   );
