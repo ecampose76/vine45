@@ -119,8 +119,9 @@ export default function CoursePage() {
   return (
     <main>
       <div className="course-header">
+        <Link to="/courses" className="back-link">‹ All courses</Link>
         <div className="breadcrumb">
-          <Link to="/">Courses</Link> / {course.row} / {course.title}
+          {course.row} / {course.title}
         </div>
         <h1 className="course-title">
           <span className="a">{course.titleParts[0]}</span>{' '}
@@ -141,6 +142,9 @@ export default function CoursePage() {
 
       <div className="course-body">
         <aside className="curriculum">
+          <div className="curriculum-heading">
+            Course <span className="accent-v">curriculum</span>
+          </div>
           {course.modules.map((mod, mi) => (
             <div key={mod.id}>
               <div className="module-label">
