@@ -1,0 +1,46 @@
+import { useEffect, useState } from 'react';
+import CourseCard from '../components/CourseCard.jsx';
+import { IconSearch } from '../components/icons.jsx';
+import { searchCourses } from '../data/service.js';
+
+export default function Search() {
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState([]);
+
+  useEffect(() => {
+    let live = true;
+    searchCourses(query).then((r) => {
+      if (live) setResults(r);
+    });
+    return () => {
+      live = false;
+    };
+  }, [query]);
+
+  return (
+    <main className="page">
+      <div className="search-box">
+        <IconSearch />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search grapes, regions, topics…"
+          aria-label="Search courses"
+          autoFocus
+        />
+      </div>
+      {results.length > 0 ? (
+        <div className="poster-grid">
+          {results.map((c) => (
+            <CourseCard key={c.id} course={c} />
+          ))}
+        </div>
+      ) : (
+        <p className="empty-note">
+          No courses match “{query}” yet. Try a grape, a region, or “basics”.
+        </p>
+      )}
+    </main>
+  );
+}
