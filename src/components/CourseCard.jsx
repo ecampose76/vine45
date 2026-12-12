@@ -10,12 +10,12 @@ export function TierBadge({ tier }) {
   );
 }
 
-export default function CourseCard({ course, showProgress = false }) {
+export default function CourseCard({ course, showProgress = false, wide = false }) {
   const { completed } = useProgress();
   const pct = coursePercent(course, completed);
   const lessons = courseLessons(course).length;
   return (
-    <Link to={`/course/${course.id}`} className="card">
+    <Link to={`/course/${course.id}`} className={`card${wide ? ' wide' : ''}`}>
       <div className="thumb">
         <img src={course.artwork} alt="" loading="lazy" />
         <TierBadge tier={course.tier} />
