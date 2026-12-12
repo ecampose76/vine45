@@ -1,19 +1,43 @@
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../state/auth.js';
+import { IconSearch, IconBell } from './icons.jsx';
+
+// Mobile-first top bar (Netflix pattern): wordmark + page label left,
+// search / notifications / avatar right. Text links appear on desktop,
+// where the floating tab bar is hidden.
+const LABELS = [
+  [/^\/$/, 'Home'],
+  [/^\/courses/, 'Courses'],
+  [/^\/search/, 'Search'],
+  [/^\/my/, 'My Vine45'],
+  [/^\/course\//, 'Course'],
+];
 
 export default function Nav() {
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  const label = LABELS.find(([re]) => re.test(pathname))?.[1] ?? 'Home';
+
   return (
-    <header className="nav">
-      <Link to="/" className="wordmark">Vine45</Link>
-      <NavLink to="/" end className={({ isActive }) => `link${isActive ? ' active' : ''}`}>Home</NavLink>
-      <NavLink to="/" className="link hide-sm">Courses</NavLink>
-      <NavLink to="/" className="link hide-sm">Regions</NavLink>
-      <NavLink to="/" className="link hide-sm">Tasting Labs</NavLink>
-      <NavLink to="/" className="link">My List</NavLink>
+    <header className="topbar">
+      <Link to="/" className="wordmark" aria-label="Vine45 home">Vine45</Link>
+      <span className="page-label">{label}</span>
+      <nav className="desk-links" aria-label="Primary">
+        <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>Home</NavLink>
+        <NavLink to="/courses" className={({ isActive }) => (isActive ? 'active' : '')}>Courses</NavLink>
+        <NavLink to="/search" className={({ isActive }) => (isActive ? 'active' : '')}>Search</NavLink>
+        <NavLink to="/my" className={({ isActive }) => (isActive ? 'active' : '')}>My Vine45</NavLink>
+      </nav>
       <span className="spacer" />
-      <span aria-hidden="true" style={{ opacity: 0.9 }}>⌕</span>
-      <span className="avatar" title={user.name}>{user.initial}</span>
+      <Link to="/search" className="icon-btn" aria-label="Search courses">
+        <IconSearch />
+      </Link>
+      <button type="button" className="icon-btn" aria-label="Notifications">
+        <IconBell />
+      </button>
+      <Link to="/my" className="avatar" title={user.name} aria-label="My Vine45">
+        {user.initial}
+      </Link>
     </header>
   );
 }
