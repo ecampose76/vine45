@@ -24,6 +24,19 @@ export async function getCourse(courseId) {
   return courses.find((c) => c.id === courseId) ?? null;
 }
 
+export async function getAllCourses() {
+  return courses;
+}
+
+// Instant catalog search by title, category, level, or synopsis.
+export async function searchCourses(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return courses;
+  return courses.filter((c) =>
+    [c.title, c.row, c.level, c.synopsis].join(' ').toLowerCase().includes(q),
+  );
+}
+
 export function courseLessons(course) {
   return course.modules.flatMap((m) => m.lessons);
 }
