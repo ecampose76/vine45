@@ -7,10 +7,23 @@ import { IconSearch, IconBell } from './icons.jsx';
 // where the floating tab bar is hidden.
 const LABELS = [
   [/^\/$/, 'Home'],
+  [/^\/welcome/, 'Welcome'],
+  [/^\/signin/, 'Sign in'],
+  [/^\/signup/, 'Sign up'],
+  [/^\/onboarding/, 'Getting started'],
   [/^\/courses/, 'Courses'],
   [/^\/search/, 'Search'],
   [/^\/my/, 'My Vine45'],
+  [/^\/course\/[^/]+\/detail/, 'Course'],
   [/^\/course\//, 'Course'],
+  [/^\/premium/, 'Premium'],
+  [/^\/checkout/, 'Checkout'],
+  [/^\/certificate/, 'Certificate'],
+  [/^\/settings/, 'Settings'],
+  [/^\/help/, 'Help'],
+  [/^\/about/, 'About'],
+  [/^\/terms/, 'Terms'],
+  [/^\/privacy/, 'Privacy'],
 ];
 
 export default function Nav() {
