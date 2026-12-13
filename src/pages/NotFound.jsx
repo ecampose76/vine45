@@ -16,9 +16,9 @@ export default function NotFound() {
       <p className="meta auth-sub">The page you’re looking for isn’t in the cellar.</p>
       <div className="detail-cta">
         <Link to="/" className="btn btn-primary">
-          <IconPlay /> Back home
+          <IconPlay /> Take me home
         </Link>
-        <Link to="/courses" className="btn btn-translucent">Browse courses</Link>
+        <Link to="/courses" className="btn btn-translucent">See the courses</Link>
       </div>
     </main>
   );
