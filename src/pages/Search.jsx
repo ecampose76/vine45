@@ -25,7 +25,7 @@ export default function Search() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search grapes, regions, topics…"
+          placeholder="Try “Bordeaux”, “pairing”, “basics”…"
           aria-label="Search courses"
           autoFocus
         />
@@ -47,7 +47,7 @@ export default function Search() {
         </div>
       ) : (
         <p className="empty-note">
-          No courses match “{query}” yet. Try a grape, a region, or “basics”.
+          Nothing for “{query}” — yet. Try a grape, a region, or start with the basics.
         </p>
       )}
     </main>
