@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import CourseCard from '../components/CourseCard.jsx';
+import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import { IconPlay, IconPlus, IconCheck } from '../components/icons.jsx';
-import { getFeaturedCourse, getRows, getTrending, courseLessons } from '../data/service.js';
+import { getFeaturedCourse, getRows, getTrending } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 
 // Two-tone row titles in brand style.
@@ -85,12 +85,10 @@ export default function Home() {
             <div className="kicker">
               <span className="top-badge">TOP<br />5</span>
               #1 in Wine Courses Today
+              <span className="kicker-tier">
+                · <TierNote tier={featured.tier} />
+              </span>
             </div>
-            <div className="meta" style={{ marginTop: 8 }}>
-              <span className="match">98% Match</span> · {featured.level} ·{' '}
-              {courseLessons(featured).length} Lessons
-            </div>
-            <p className="synopsis">{featured.synopsis}</p>
             <div className="actions">
               <Link to={`/course/${featured.id}`} className="btn btn-primary">
                 <IconPlay /> Start Learning
@@ -113,7 +111,7 @@ export default function Home() {
           <RowTitle name="Continue learning" />
           <div className="row-scroll">
             {inProgress.map((c) => (
-              <CourseCard key={c.id} course={c} showProgress wide />
+              <CourseCard key={c.id} course={c} showProgress />
             ))}
           </div>
         </section>
@@ -121,7 +119,7 @@ export default function Home() {
 
       {trending.length > 0 && (
         <section className="row-section">
-          <RowTitle name="Trending now" sub="Top 5 this week" />
+          <RowTitle name="Trending now" />
           <div className="row-scroll">
             {trending.map((c, i) => (
               <Link key={c.id} to={`/course/${c.id}`} className="top5-item" title={c.title}>
