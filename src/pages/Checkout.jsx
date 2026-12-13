@@ -9,7 +9,7 @@ export default function Checkout() {
     <main className="page auth-page">
       <Link to="/premium" className="back-link">‹ Premium</Link>
       <h1 className="page-title">
-        <span className="a">Go</span> <span className="b">Premium</span>
+        <span className="a">Unlock</span> <span className="b">everything</span>
       </h1>
       <p className="meta auth-sub">Demo checkout — no card is charged.</p>
 
@@ -19,7 +19,7 @@ export default function Checkout() {
           <span>{PREMIUM_PRICE}/month</span>
         </div>
         <div className="order-row muted-row">
-          <span>Every premium course + certificates</span>
+          <span>Every course, every certificate</span>
           <span>Cancel anytime</span>
         </div>
         <div className="order-row order-total">
@@ -56,7 +56,7 @@ export default function Checkout() {
       </form>
 
       <p className="meta auth-fine">
-        Placeholder checkout. Real payments arrive with Stripe; nothing here collects or stores card details.
+        This checkout is a placeholder — no card is collected or charged here. Real payments arrive with Stripe.
         See <Link to="/terms" className="text-link">Terms</Link>.
       </p>
     </main>
