@@ -8,21 +8,21 @@ const STEPS = [
   {
     key: 'level',
     title: ['Where are', 'you starting?'],
-    sub: 'We’ll order your catalog to match.',
+    sub: 'No wrong answer — this just sets your starting line.',
     multi: false,
     options: ['Complete beginner', 'I know the basics', 'Confident taster', 'Industry professional'],
   },
   {
     key: 'interests',
     title: ['What pulls', 'you in?'],
-    sub: 'Pick as many as you like.',
+    sub: 'Follow your curiosity. You can change course anytime.',
     multi: true,
     options: ['Regions', 'Grapes', 'Food pairing', 'Tasting skills', 'Service & selling', 'How it’s made'],
   },
   {
     key: 'goal',
     title: ['What’s the', 'goal?'],
-    sub: 'One is plenty.',
+    sub: 'We’ll point you at the courses that get you there.',
     multi: false,
     options: ['Order with confidence', 'Build a cellar', 'Pass an exam', 'Grow at work', 'Pure curiosity'],
   },
@@ -89,7 +89,7 @@ export default function Onboarding() {
 
       <div className="onboard-actions">
         <button type="button" className="btn btn-primary" disabled={!canContinue} onClick={next}>
-          {step < STEPS.length - 1 ? 'Continue' : 'Start learning'}
+          {step < STEPS.length - 1 ? 'Continue' : 'See my courses'}
         </button>
         {step > 0 && (
           <button type="button" className="btn btn-ghost" onClick={() => setStep(step - 1)}>
