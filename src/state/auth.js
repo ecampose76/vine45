@@ -4,6 +4,6 @@
 export function useAuth() {
   return {
     user: { name: 'Elias', initial: 'E' },
-    isPremium: false, // freemium: premium courses show badges, not locks, in the shell
+    isPremium: false, // freemium: premium courses show a quiet tier note, not locks, in the shell
   };
 }
