@@ -43,7 +43,7 @@ export default function MyVine45() {
           </div>
           <div className="row-scroll">
             {inProgress.map((c) => (
-              <CourseCard key={c.id} course={c} showProgress wide />
+              <CourseCard key={c.id} course={c} showProgress />
             ))}
           </div>
         </section>
