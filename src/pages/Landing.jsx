@@ -8,9 +8,9 @@ import { FAQS, PREMIUM_PRICE } from '../data/content.js';
 // Logged-out front door (/welcome). Home stays the default route until
 // Elias decides otherwise; this is linked from the footer and My Vine45.
 const STEPS = [
-  { Icon: IconBook, title: 'Read & watch', text: 'Short lessons, reading-first, video where it helps.' },
-  { Icon: IconCheck, title: 'Check yourself', text: 'A quick quiz closes every module.' },
-  { Icon: IconAward, title: 'Earn the certificate', text: 'Finish a course, keep the proof.' },
+  { Icon: IconBook, title: 'Learn in minutes', text: 'Short, sharp lessons that fit a coffee break — and actually stick.' },
+  { Icon: IconCheck, title: 'Prove it to yourself', text: 'Quick checks after each module, so the knowledge is yours, not just familiar.' },
+  { Icon: IconAward, title: 'Walk away certified', text: 'Finish a course, keep the proof — for your résumé or just your pride.' },
 ];
 
 export default function Landing() {
@@ -36,13 +36,13 @@ export default function Landing() {
             <span className="a">Wine Education,</span>{' '}
             <span className="b">Simplified.</span>
           </h1>
-          <div className="kicker">Mini courses for wine lovers &amp; professionals</div>
+          <div className="kicker">Stop guessing at the wine list.</div>
           <div className="actions">
             <Link to="/signup" className="btn btn-primary">
-              <IconPlay /> Start free
+              <IconPlay /> Start learning free
             </Link>
             <Link to="/courses" className="btn btn-translucent">
-              Browse courses
+              See the courses
             </Link>
           </div>
         </div>
@@ -61,7 +61,7 @@ export default function Landing() {
 
       <section className="page">
         <h2 className="section-title">
-          How it <span className="accent-y">works</span>
+          Why it <span className="accent-y">works</span>
         </h2>
         <div className="step-grid">
           {STEPS.map(({ Icon, title, text }) => (
@@ -80,9 +80,9 @@ export default function Landing() {
             <div className="step-title">
               V45 <span className="accent-y">Premium</span>
             </div>
-            <p>Every course in the catalog, one quiet price — {PREMIUM_PRICE}/month. The free course stays free.</p>
+            <p>Every course. One price. No more staring at a wine list hoping. {PREMIUM_PRICE}/month — and the free course stays free.</p>
           </div>
-          <Link to="/premium" className="btn btn-ghost">See Premium</Link>
+          <Link to="/premium" className="btn btn-ghost">Unlock everything</Link>
         </div>
       </section>
 
@@ -107,7 +107,7 @@ export default function Landing() {
           ))}
         </div>
         <p className="meta" style={{ marginTop: 12 }}>
-          More in <Link to="/help" className="text-link">Help &amp; FAQ</Link>
+          Still curious? <Link to="/help" className="text-link">Help &amp; FAQ</Link> has the rest.
         </p>
       </section>
     </main>
