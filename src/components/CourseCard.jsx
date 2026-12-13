@@ -1,34 +1,37 @@
 import { Link } from 'react-router-dom';
-import { courseLessons } from '../data/service.js';
+import { IconLock } from './icons.jsx';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 
-export function TierBadge({ tier }) {
+// Quiet tier indicator under the title (Prime Video style): poster stays
+// clean, no bright PREMIUM/FREE pills on artwork.
+export function TierNote({ tier }) {
   return tier === 'free' ? (
-    <span className="badge badge-free">FREE</span>
+    <span className="tier-note tier-free">Free</span>
   ) : (
-    <span className="badge badge-premium">PREMIUM</span>
+    <span className="tier-note">
+      <IconLock /> Premium
+    </span>
   );
 }
 
-export default function CourseCard({ course, showProgress = false, wide = false }) {
+// One portrait card everywhere: poster + title + one muted meta line.
+export default function CourseCard({ course, showProgress = false }) {
   const { completed } = useProgress();
   const pct = coursePercent(course, completed);
-  const lessons = courseLessons(course).length;
   return (
-    <Link to={`/course/${course.id}`} className={`card${wide ? ' wide' : ''}`}>
+    <Link to={`/course/${course.id}`} className="card">
       <div className="thumb">
         <img src={course.artwork} alt="" loading="lazy" />
-        <TierBadge tier={course.tier} />
+        {showProgress && (
+          <div className="progress-track" aria-label={`${pct}% complete`}>
+            <div className="progress-fill" style={{ width: `${pct}%` }} />
+          </div>
+        )}
       </div>
-      {showProgress && (
-        <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${pct}%` }} />
-        </div>
-      )}
       <div className="card-title">{course.title}</div>
       <div className="card-meta">
-        {course.level} · {lessons} lessons
-        {showProgress ? ` · ${pct}% complete` : ''}
+        <TierNote tier={course.tier} />
+        {showProgress ? <span>· {pct}% complete</span> : null}
       </div>
     </Link>
   );
