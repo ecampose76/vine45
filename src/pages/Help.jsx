@@ -1,0 +1,36 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { IconChevronDown } from '../components/icons.jsx';
+import { FAQS } from '../data/content.js';
+
+export default function Help() {
+  const [open, setOpen] = useState(0);
+  return (
+    <main className="page">
+      <h1 className="page-title">
+        <span className="a">Help</span> <span className="b">&amp; FAQ</span>
+      </h1>
+      <p className="meta auth-sub">Quick answers. Still stuck? Email support@vine45.co.</p>
+      <div className="faq-list">
+        {FAQS.map((f, i) => (
+          <div className="faq-item" key={f.q}>
+            <button
+              type="button"
+              className="faq-q"
+              aria-expanded={open === i}
+              onClick={() => setOpen(open === i ? null : i)}
+            >
+              <span>{f.q}</span>
+              <span className={`faq-chev${open === i ? ' open' : ''}`}><IconChevronDown /></span>
+            </button>
+            {open === i && <p className="faq-a">{f.a}</p>}
+          </div>
+        ))}
+      </div>
+      <p className="meta" style={{ marginTop: 16 }}>
+        Account and billing live in <Link to="/settings" className="text-link">Settings</Link>.{' '}
+        Premium details are on the <Link to="/premium" className="text-link">Premium page</Link>.
+      </p>
+    </main>
+  );
+}
