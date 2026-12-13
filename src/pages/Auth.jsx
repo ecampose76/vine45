@@ -34,13 +34,13 @@ function AuthForm({ mode }) {
     <main className="page auth-page">
       <h1 className="page-title">
         {isSignup ? (
-          <><span className="a">Create</span> <span className="b">account</span></>
+          <><span className="a">Join</span> <span className="b">Vine45</span></>
         ) : (
           <><span className="a">Welcome</span> <span className="b">back</span></>
         )}
       </h1>
       <p className="meta auth-sub">
-        {isSignup ? 'Free to start. The Basics of Wine is on us.' : 'Pick up right where you left off.'}
+        {isSignup ? 'Free to start — The Basics of Wine is on us, no card needed.' : 'Pick up right where you left off.'}
       </p>
 
       <form className="form" onSubmit={submit} noValidate>
@@ -54,7 +54,7 @@ function AuthForm({ mode }) {
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
             />
-            {touched && !nameOk && <span className="field-error">Tell us your name.</span>}
+            {touched && !nameOk && <span className="field-error">We need a name for your certificate.</span>}
           </label>
         )}
         <label className="field">
@@ -93,7 +93,7 @@ function AuthForm({ mode }) {
         {error && <p className="form-error" role="alert">{error}</p>}
 
         <button type="submit" className="btn btn-primary form-submit">
-          {isSignup ? 'Create account' : 'Sign in'}
+          {isSignup ? 'Start learning free' : 'Sign in'}
         </button>
       </form>
 
@@ -105,7 +105,7 @@ function AuthForm({ mode }) {
         )}
       </p>
       <p className="meta auth-switch">
-        <Link to="/" className="text-link">Continue as guest</Link>
+        <Link to="/" className="text-link">Just browsing? Continue as guest</Link>
       </p>
       {isSignup && (
         <p className="meta auth-fine">
