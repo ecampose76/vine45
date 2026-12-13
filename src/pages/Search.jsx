@@ -25,14 +25,14 @@ export default function Search() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Try “Bordeaux”, “pairing”, “basics”…"
+          placeholder="Try “Cabernet”, “pairing”, “selling”…"
           aria-label="Search courses"
           autoFocus
         />
       </div>
       {!query && (
         <div className="search-chips" aria-label="Popular searches">
-          {['Basics', 'Bordeaux', 'Pairing', 'Champagne', 'Professional'].map((term) => (
+          {['Basics', 'Cabernet', 'Bordeaux', 'Pairing', 'Selling'].map((term) => (
             <button key={term} type="button" className="chip-btn" onClick={() => setQuery(term)}>
               {term}
             </button>
