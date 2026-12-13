@@ -66,7 +66,7 @@ export default function MyVine45() {
         ) : (
           <div className="page" style={{ paddingTop: 0 }}>
             <p className="empty-note">
-              Nothing saved yet. Tap “+ My List” on a course to keep it here.
+              Your next obsession goes here. Save a course with “+ My List” and it’ll wait for you.
             </p>
           </div>
         )}
@@ -113,7 +113,7 @@ export default function MyVine45() {
             </Link>
             <Link to="/welcome" className="menu-row">
               <span className="menu-icon"><IconSparkle /></span>
-              <span className="menu-label">About Vine45</span>
+              <span className="menu-label">Why Vine45</span>
               <span className="menu-chev">›</span>
             </Link>
           </div>
