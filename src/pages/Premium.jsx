@@ -1,0 +1,96 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { IconCheck, IconChevronDown } from '../components/icons.jsx';
+import { FAQS, PREMIUM_PRICE } from '../data/content.js';
+import { useAuth } from '../state/auth.js';
+
+// Premium page + paywall destination. Quiet by design: free stays good,
+// Premium is simply more. Price is a placeholder from the old vine45.co.
+const COMPARE = [
+  ['The Basics of Wine course', true, true],
+  ['Every premium course', false, true],
+  ['Regions, grapes & pairing', false, true],
+  ['For Professionals courses', false, true],
+  ['Certificates', 'Free course', 'Every course'],
+  ['New courses as they land', false, true],
+];
+
+function Cell({ value }) {
+  if (value === true) return <span className="compare-check"><IconCheck /></span>;
+  if (value === false) return <span className="compare-dash">—</span>;
+  return <span className="compare-text">{value}</span>;
+}
+
+export default function Premium() {
+  const { isPremium } = useAuth();
+  const [openFaq, setOpenFaq] = useState(null);
+  const faqs = FAQS.filter((f) => /Premium|cancel|certificate/i.test(f.q));
+
+  return (
+    <main className="page">
+      <h1 className="page-title">
+        <span className="a">V45</span> <span className="b">Premium</span>
+      </h1>
+      <p className="meta auth-sub">Every course. One quiet price.</p>
+
+      <div className="price-card">
+        <div className="price-line">
+          <span className="price">{PREMIUM_PRICE}</span>
+          <span className="meta">/month · placeholder price</span>
+        </div>
+        <ul className="outcome-list">
+          <li><span className="outcome-check"><IconCheck /></span>All premium courses, unlocked</li>
+          <li><span className="outcome-check"><IconCheck /></span>Certificates for every course you finish</li>
+          <li><span className="outcome-check"><IconCheck /></span>Cancel anytime in Settings</li>
+        </ul>
+        {isPremium ? (
+          <p className="meta">You’re on Premium. Manage it in <Link to="/settings" className="text-link">Settings</Link>.</p>
+        ) : (
+          <Link to="/checkout" className="btn btn-primary form-submit">Go Premium</Link>
+        )}
+        <p className="meta auth-fine">Free plan keeps The Basics of Wine, forever. No card needed to start.</p>
+      </div>
+
+      <h2 className="section-title">
+        Free vs <span className="accent-y">Premium</span>
+      </h2>
+      <div className="compare" role="table" aria-label="Free versus Premium">
+        <div className="compare-row compare-head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">Free</span>
+          <span role="columnheader" className="compare-premium">Premium</span>
+        </div>
+        {COMPARE.map(([label, free, premium]) => (
+          <div className="compare-row" role="row" key={label}>
+            <span role="cell">{label}</span>
+            <span role="cell"><Cell value={free} /></span>
+            <span role="cell"><Cell value={premium} /></span>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="section-title">
+        Questions, <span className="accent-v">answered</span>
+      </h2>
+      <div className="faq-list">
+        {faqs.map((f, i) => (
+          <div className="faq-item" key={f.q}>
+            <button
+              type="button"
+              className="faq-q"
+              aria-expanded={openFaq === i}
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}
+            >
+              <span>{f.q}</span>
+              <span className={`faq-chev${openFaq === i ? ' open' : ''}`}><IconChevronDown /></span>
+            </button>
+            {openFaq === i && <p className="faq-a">{f.a}</p>}
+          </div>
+        ))}
+      </div>
+      <p className="meta" style={{ marginTop: 12 }}>
+        More in <Link to="/help" className="text-link">Help &amp; FAQ</Link>
+      </p>
+    </main>
+  );
+}
