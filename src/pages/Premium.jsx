@@ -8,11 +8,11 @@ import { useAuth } from '../state/auth.js';
 // Premium is simply more. Price is a placeholder from the old vine45.co.
 const COMPARE = [
   ['The Basics of Wine course', true, true],
-  ['Every premium course', false, true],
-  ['Regions, grapes & pairing', false, true],
-  ['For Professionals courses', false, true],
+  ['The full premium catalog', false, true],
+  ['Bordeaux, Burgundy, grapes & pairing', false, true],
+  ['Sell and serve like a pro', false, true],
   ['Certificates', 'Free course', 'Every course'],
-  ['New courses as they land', false, true],
+  ['New courses, the day they land', false, true],
 ];
 
 function Cell({ value }) {
@@ -31,7 +31,7 @@ export default function Premium() {
       <h1 className="page-title">
         <span className="a">V45</span> <span className="b">Premium</span>
       </h1>
-      <p className="meta auth-sub">Every course. One quiet price.</p>
+      <p className="meta auth-sub">Every course. One price. No more staring at a wine list hoping.</p>
 
       <div className="price-card">
         <div className="price-line">
@@ -39,16 +39,16 @@ export default function Premium() {
           <span className="meta">/month · placeholder price</span>
         </div>
         <ul className="outcome-list">
-          <li><span className="outcome-check"><IconCheck /></span>All premium courses, unlocked</li>
-          <li><span className="outcome-check"><IconCheck /></span>Certificates for every course you finish</li>
-          <li><span className="outcome-check"><IconCheck /></span>Cancel anytime in Settings</li>
+          <li><span className="outcome-check"><IconCheck /></span>Every premium course — regions, grapes, pairing, service</li>
+          <li><span className="outcome-check"><IconCheck /></span>A certificate for every course you finish, proof you did the work</li>
+          <li><span className="outcome-check"><IconCheck /></span>Cancel anytime — no calls, no guilt trips</li>
         </ul>
         {isPremium ? (
-          <p className="meta">You’re on Premium. Manage it in <Link to="/settings" className="text-link">Settings</Link>.</p>
+          <p className="meta">You’re in. Every course is open — enjoy. Manage your plan in <Link to="/settings" className="text-link">Settings</Link>.</p>
         ) : (
-          <Link to="/checkout" className="btn btn-primary form-submit">Go Premium</Link>
+          <Link to="/checkout" className="btn btn-primary form-submit">Unlock every course</Link>
         )}
-        <p className="meta auth-fine">Free plan keeps The Basics of Wine, forever. No card needed to start.</p>
+        <p className="meta auth-fine">Not ready? The Basics of Wine is free forever. Start there — Premium will wait.</p>
       </div>
 
       <h2 className="section-title">
@@ -89,7 +89,7 @@ export default function Premium() {
         ))}
       </div>
       <p className="meta" style={{ marginTop: 12 }}>
-        More in <Link to="/help" className="text-link">Help &amp; FAQ</Link>
+        Still curious? <Link to="/help" className="text-link">Help &amp; FAQ</Link> has the rest.
       </p>
     </main>
   );
