@@ -73,7 +73,7 @@ export default function Settings() {
             </div>
           </div>
           <Link to="/premium" className="btn btn-ghost btn-small">
-            {isPremium ? 'Manage' : 'See Premium'}
+            {isPremium ? 'Manage' : 'Go Premium'}
           </Link>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function Settings() {
         />
         <Toggle
           label="New courses"
-          sub="When a course lands in the catalog"
+          sub="First taste of every new course"
           value={prefs.newCourses}
           onChange={(v) => setPrefs({ ...prefs, newCourses: v })}
         />
