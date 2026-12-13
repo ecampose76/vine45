@@ -2,7 +2,7 @@
 // catalog. When Supabase lands, reimplement these against Supabase queries
 // (courses / modules / lessons / quizzes tables, content behind RLS) and no
 // component changes. All functions are async-shaped for that reason.
-import { courses, rowOrder, trendingIds } from './catalog.js';
+import { courses, rowOrder, startHereIds, trendingIds } from './catalog.js';
 
 export async function getFeaturedCourse() {
   return courses.find((c) => c.featured) ?? courses[0];
@@ -12,6 +12,12 @@ export async function getRows() {
   return rowOrder
     .map((name) => ({ name, courses: courses.filter((c) => c.row === name) }))
     .filter((r) => r.courses.length > 0);
+}
+
+export async function getStartHere() {
+  return startHereIds
+    .map((id) => courses.find((c) => c.id === id))
+    .filter(Boolean);
 }
 
 export async function getTrending() {
@@ -26,6 +32,16 @@ export async function getCourse(courseId) {
 
 export async function getAllCourses() {
   return courses;
+}
+
+// "More like this": same category first, then adjacent categories in
+// library order, so the nonlinear library always offers a next series.
+export async function getRelated(course, limit = 6) {
+  const same = courses.filter((c) => c.row === course.row && c.id !== course.id);
+  const idx = rowOrder.indexOf(course.row);
+  const adjacentRows = [rowOrder[idx + 1], rowOrder[idx - 1], rowOrder[idx + 2], rowOrder[idx - 2]].filter(Boolean);
+  const adjacent = adjacentRows.flatMap((name) => courses.filter((c) => c.row === name));
+  return [...same, ...adjacent].slice(0, limit);
 }
 
 // Instant catalog search by title, category, level, or synopsis.
