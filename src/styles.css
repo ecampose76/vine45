@@ -12,7 +12,9 @@
   --line: rgba(255, 255, 255, 0.14);
   --pad: 14px;
   --topbar-h: 56px;
-  font-family: 'Optimistic AI VF', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 
 * { box-sizing: border-box; }
@@ -32,6 +34,10 @@ body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; color: inherit; }
 img { -webkit-user-drag: none; user-select: none; }
+/* Display voice: Inter Tight for headlines, Inter for everything read */
+.wordmark, .page-label, .poster-mark, .two-tone, .page-title, .row-title,
+.course-title, .lesson-title, .curriculum-heading, .top5-num,
+.profile-head .name, .quiz-score { font-family: var(--font-display); }
 
 /* ---------- Top bar ---------- */
 .topbar {
