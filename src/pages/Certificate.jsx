@@ -36,9 +36,9 @@ export default function Certificate() {
     <main>
       <div className="page">
         <h1 className="page-title">
-          <span className="a">Course</span> <span className="b">complete</span>
+          <span className="a">You</span> <span className="b">did it.</span>
         </h1>
-        <p className="meta auth-sub">Nicely done, {user.name}. Here’s your certificate.</p>
+        <p className="meta auth-sub">Nicely done, {user.name}. That knowledge is yours now — here’s the proof.</p>
 
         <div className="certificate">
           <span className="cert-mark">Vine45</span>
@@ -54,7 +54,7 @@ export default function Certificate() {
           <button type="button" className="btn btn-primary"><IconShare /> Share</button>
           <button type="button" className="btn btn-translucent"><IconDownload /> Download</button>
         </div>
-        <p className="meta auth-fine">Demo certificate — share and download wire up when certificates generate server-side.</p>
+        <p className="meta auth-fine">Demo certificate for now — sharing and downloads arrive soon.</p>
       </div>
 
       <section className="row-section">
