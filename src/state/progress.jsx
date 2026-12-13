@@ -13,9 +13,9 @@ const DEMO_SEED = [
   'basics-of-wine-l2',
   'basics-of-wine-l3',
   'basics-of-wine-l4',
-  'bordeaux-left-bank-l1',
-  'bordeaux-left-bank-l2',
-  'wine-traits-l1',
+  'cabernet-sauvignon-l1',
+  'cabernet-sauvignon-l2',
+  'selling-on-the-floor-l1',
 ];
 
 const ProgressContext = createContext(null);
