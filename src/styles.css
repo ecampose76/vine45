@@ -391,6 +391,7 @@ img { -webkit-user-drag: none; user-select: none; }
 
 /* Landing */
 .landing-hero { height: min(70svh, 620px); }
+.landing-audience { margin: 8px auto 0; max-width: 420px; line-height: 1.45; }
 .step-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .step-card {
   background: rgba(255,255,255,.05); border: 1px solid var(--line);
