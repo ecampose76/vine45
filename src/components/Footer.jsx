@@ -1,0 +1,64 @@
+import { Link, useLocation } from 'react-router-dom';
+
+// Full site footer. Compact on mobile (above tab-bar clearance), columns on
+// desktop. Hidden on focused flows (auth, onboarding, checkout).
+const HIDDEN = ['/signin', '/signup', '/onboarding', '/checkout'];
+
+const COLUMNS = [
+  {
+    title: 'Courses',
+    links: [
+      ['All courses', '/courses'],
+      ['Start free', '/course/basics-of-wine/detail'],
+      ['Premium', '/premium'],
+      ['Search', '/search'],
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['About Vine45', '/about'],
+      ['Welcome', '/welcome'],
+      ['My Vine45', '/my'],
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      ['Help & FAQ', '/help'],
+      ['Settings', '/settings'],
+      ['Sign in', '/signin'],
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      ['Terms', '/terms'],
+      ['Privacy', '/privacy'],
+    ],
+  },
+];
+
+export default function Footer() {
+  const { pathname } = useLocation();
+  if (HIDDEN.some((p) => pathname.startsWith(p))) return null;
+  return (
+    <footer className="footer">
+      <div className="footer-brand">
+        <div className="wordmark">Vine45</div>
+        <p>Wine Education, Simplified.<br />Bridging the gap between curiosity and mastery.</p>
+      </div>
+      <nav className="footer-cols" aria-label="Footer">
+        {COLUMNS.map((col) => (
+          <div className="footer-col" key={col.title}>
+            <div className="footer-col-title">{col.title}</div>
+            {col.links.map(([label, to]) => (
+              <Link key={to + label} to={to}>{label}</Link>
+            ))}
+          </div>
+        ))}
+      </nav>
+      <p className="footer-legal">© {new Date().getFullYear()} Vine45. Please drink responsibly.</p>
+    </footer>
+  );
+}
