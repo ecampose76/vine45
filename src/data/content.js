@@ -11,7 +11,7 @@ export const FAQS = [
   },
   {
     q: 'What does Premium include?',
-    a: 'Everything: Bordeaux to Burgundy, grapes, pairing, and the professional courses on selling and serving. Plus a certificate for every course you finish. And the free course stays free, Premium or not.',
+    a: 'Everything: every series in the library — grapes, regions, pairing, service, and selling. Plus a certificate for every series you finish. And the free series stays free, Premium or not.',
   },
   {
     q: 'Can I cancel Premium anytime?',
@@ -23,7 +23,7 @@ export const FAQS = [
   },
   {
     q: 'I work in restaurants. Is this for me?',
-    a: 'Especially. The For Professionals courses teach you to sell wine without pressure and serve it flawlessly — written for working front-of-house staff, by people who’ve done the job.',
+    a: 'Especially. Vine45 is built professionals-first — servers, bartenders, sommeliers, and wine reps — with every series ending in how to sell and serve it. Wine lovers are just as welcome; the free series is the place to start.',
   },
 ];
 
