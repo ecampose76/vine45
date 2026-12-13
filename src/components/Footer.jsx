@@ -18,7 +18,7 @@ const COLUMNS = [
     title: 'Company',
     links: [
       ['About Vine45', '/about'],
-      ['Welcome', '/welcome'],
+      ['Why Vine45', '/welcome'],
       ['My Vine45', '/my'],
     ],
   },
