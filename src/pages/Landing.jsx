@@ -22,7 +22,7 @@ export default function Landing() {
   }, []);
 
   const featured = courses.filter((c) =>
-    ['basics-of-wine', 'bordeaux-left-bank', 'grape-varieties', 'food-wine-pairing'].includes(c.id),
+    ['basics-of-wine', 'cabernet-sauvignon', 'selling-on-the-floor', 'pairing-principles'].includes(c.id),
   );
 
   return (
@@ -37,6 +37,9 @@ export default function Landing() {
             <span className="b">Simplified.</span>
           </h1>
           <div className="kicker">Stop guessing at the wine list.</div>
+          <p className="meta landing-audience">
+            Built for servers, bartenders, sommeliers, and wine reps — and anyone who simply loves wine.
+          </p>
           <div className="actions">
             <Link to="/signup" className="btn btn-primary">
               <IconPlay /> Start learning free
