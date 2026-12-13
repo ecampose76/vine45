@@ -24,9 +24,11 @@ export default function About() {
           way, and how to choose the next bottle like you mean it.
         </p>
         <p>
-          New to wine? Start free and learn to taste, read a label, and order without the knot
-          in your stomach. Work the floor? Learn to sell and serve wine in a way guests
-          remember — and come back for.
+          Built professionals-first — for servers, bartenders, sommeliers, and wine reps who
+          sell wine for a living, with every series ending at the table: how to sell and serve
+          what you just learned. And if you simply love wine, you’re equally at home here.
+          Start free and learn to taste, read a label, and order without the knot in your
+          stomach.
         </p>
         <p>
           Placeholder — the founder’s note lands here. The short version: Vine45 is built by
