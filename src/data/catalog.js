@@ -11,14 +11,52 @@ const PLACEHOLDER_BODY = [
   'Every Vine45 lesson earns its place: plain language, key takeaways, and video only where seeing it beats reading it.',
 ];
 
+// Placeholder lesson structure: real headings/labels, placeholder prose.
+// Real content replaces these fields lesson by lesson when drafting is
+// commissioned; the player renders whatever structure a lesson carries.
+const PLACEHOLDER_SECTIONS = [
+  {
+    heading: 'The short version',
+    paragraphs: [
+      'Placeholder opening — the one idea this lesson teaches, in plain language, before any detail. Short enough to remember at the table.',
+      'Placeholder depth — the why behind it, with an example a guest would actually understand.',
+    ],
+  },
+  {
+    heading: 'Why it matters at the table',
+    paragraphs: [
+      'Placeholder application — how this turns into a better recommendation, a better pour, or a better conversation with the guest in front of you.',
+    ],
+  },
+];
+
+const PLACEHOLDER_CALLOUT = {
+  label: 'Worth knowing',
+  text: 'Placeholder pull-quote — the one line from this lesson worth repeating to a guest.',
+};
+
+const PLACEHOLDER_TASTE_THIS =
+  'Placeholder: a two-minute thing to try with a real glass will live here — pour, compare, notice.';
+
+const PLACEHOLDER_TAKEAWAYS = [
+  'Placeholder takeaway one — the headline idea.',
+  'Placeholder takeaway two — what to say at the table.',
+  'Placeholder takeaway three — what to watch for in the glass.',
+];
+
 function lesson(courseId, n, title, type = 'read', extra = {}) {
   return {
     id: `${courseId}-l${n}`,
     title,
     type, // 'read' | 'quiz' | 'video'
-    minutes: type === 'quiz' ? 4 : 6,
+    // Placeholder durations, 4–8 min: short lessons that respect a shift.
+    minutes: type === 'quiz' ? 4 : type === 'video' ? 5 + (n % 3) : 5 + (n % 4),
     body: PLACEHOLDER_BODY,
-    takeaways: 'Placeholder takeaways — the three things to remember will live here.',
+    sections: PLACEHOLDER_SECTIONS,
+    callout: PLACEHOLDER_CALLOUT,
+    tasteThis: PLACEHOLDER_TASTE_THIS,
+    takeaways: PLACEHOLDER_TAKEAWAYS,
+    capstone: false, // series builder flags the final "Sell it" lesson
     ...extra,
   };
 }
@@ -26,6 +64,10 @@ function lesson(courseId, n, title, type = 'read', extra = {}) {
 function moduleQuiz(courseId, n, label) {
   return lesson(courseId, n, label, 'quiz', {
     body: [],
+    sections: [],
+    callout: null,
+    tasteThis: null,
+    takeaways: [],
     quiz: [
       {
         q: 'Placeholder question one?',
@@ -53,6 +95,7 @@ function moduleQuiz(courseId, n, label) {
 // a title starting with "QUIZ:" becomes a placeholder quiz lesson. Every
 // series ends with its "Sell it" capstone as the final lesson.
 function series({ modules, videos = {}, ...rest }) {
+  const total = modules.reduce((sum, [, titles]) => sum + titles.length, 0);
   let n = 0;
   return {
     ...rest,
@@ -62,7 +105,12 @@ function series({ modules, videos = {}, ...rest }) {
       lessons: titles.map((t) => {
         n += 1;
         if (t.startsWith('QUIZ:')) return moduleQuiz(rest.id, n, t.slice(5));
-        return lesson(rest.id, n, t, 'read', videos[t] ? { video: videos[t] } : {});
+        // Final lesson of every series is the "Sell it" capstone; a lesson
+        // with an embedded video carries the VIDEO type/chip.
+        return lesson(rest.id, n, t, videos[t] ? 'video' : 'read', {
+          ...(videos[t] ? { video: videos[t] } : {}),
+          capstone: n === total,
+        });
       }),
     })),
   };
