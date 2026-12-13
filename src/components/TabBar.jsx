@@ -12,6 +12,10 @@ const TABS = [
 
 export default function TabBar() {
   const { pathname } = useLocation();
+  // Focused flows (auth, onboarding, checkout) keep the screen clean.
+  if (['/signin', '/signup', '/onboarding', '/checkout'].some((p) => pathname.startsWith(p))) {
+    return null;
+  }
   // Course pages count as Courses for the active state.
   const activePath = pathname.startsWith('/course/') ? '/courses' : pathname;
 
