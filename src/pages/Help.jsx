@@ -10,7 +10,7 @@ export default function Help() {
       <h1 className="page-title">
         <span className="a">Help</span> <span className="b">&amp; FAQ</span>
       </h1>
-      <p className="meta auth-sub">Quick answers. Still stuck? Email support@vine45.co.</p>
+      <p className="meta auth-sub">Quick answers, no runaround. Still stuck? A human reads support@vine45.co.</p>
       <div className="faq-list">
         {FAQS.map((f, i) => (
           <div className="faq-item" key={f.q}>
@@ -28,8 +28,8 @@ export default function Help() {
         ))}
       </div>
       <p className="meta" style={{ marginTop: 16 }}>
-        Account and billing live in <Link to="/settings" className="text-link">Settings</Link>.{' '}
-        Premium details are on the <Link to="/premium" className="text-link">Premium page</Link>.
+        Managing your account? <Link to="/settings" className="text-link">Settings</Link> has it.{' '}
+        Curious about Premium? <Link to="/premium" className="text-link">Start there</Link>.
       </p>
     </main>
   );
