@@ -59,7 +59,7 @@ function QuizBlock({ lesson, onPass }) {
       ) : (
         <div className="quiz-score">
           You scored <span className="accent">{score} / {questions.length}</span>
-          {score === questions.length ? ' — lesson complete.' : ' — review and try again.'}
+          {score === questions.length ? ' — nailed it. Lesson complete.' : ' — close. One more look and you’ve got it.'}
           {score < questions.length && (
             <button
               className="btn btn-ghost"
@@ -69,7 +69,7 @@ function QuizBlock({ lesson, onPass }) {
                 setChecked(false);
               }}
             >
-              Retry
+              Try again
             </button>
           )}
         </div>
@@ -102,9 +102,9 @@ export default function CoursePage() {
   if (notFound) {
     return (
       <main className="course-header">
-        <h1 className="course-title">Course not found</h1>
+        <h1 className="course-title">That course isn’t in the cellar</h1>
         <p className="synopsis">
-          <Link to="/" style={{ color: 'var(--periwinkle)' }}>← Back to catalog</Link>
+          <Link to="/" style={{ color: 'var(--periwinkle)' }}>← Back home</Link>
         </p>
       </main>
     );
@@ -143,7 +143,7 @@ export default function CoursePage() {
       <div className="course-body">
         <aside className="curriculum">
           <div className="curriculum-heading">
-            Course <span className="accent-v">curriculum</span>
+            Inside the <span className="accent-v">course</span>
           </div>
           {course.modules.map((mod, mi) => (
             <div key={mod.id}>
@@ -220,7 +220,7 @@ export default function CoursePage() {
             )}
             {!next && pct === 100 && (
               <Link to={`/certificate/${course.id}`} className="btn btn-primary">
-                Course complete — view certificate
+                Claim your certificate
               </Link>
             )}
           </div>
