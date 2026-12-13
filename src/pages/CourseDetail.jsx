@@ -11,20 +11,20 @@ import NotFound from './NotFound.jsx';
 // Card taps land here; Start goes to learning — or to /premium when a free
 // user starts a premium course (quiet paywall, no shame copy).
 const OUTCOMES = {
-  'basics-of-wine': ['Taste wine with a simple framework', 'Read any label with confidence', 'Serve and store wine properly'],
-  'wine-traits': ['Name the five traits in any glass', 'Predict how a wine will feel', 'Talk about structure like a pro'],
-  'grape-varieties': ['Recognize the major grapes blind', 'Know where each grape shines', 'Order beyond your usual'],
-  'winemaking-journey': ['Follow grape to bottle', 'See how choices shape flavor', 'Spot quality signals'],
-  'food-wine-pairing': ['Pair by principle, not memorized rules', 'Handle tricky foods with ease', 'Build a pairing for any menu'],
-  'bordeaux-left-bank': ['Read the 1855 classification', 'Know the great Left Bank communes', 'Understand Cabernet blends'],
-  burgundy: ['Decode village to Grand Cru', 'Understand terroir, practically', 'Buy Burgundy without fear'],
-  tuscany: ['Tell Chianti from Brunello', 'Know the Super Tuscan story', 'Pair Sangiovese at the table'],
-  napa: ['Know Napa’s key districts', 'Understand ripe Cabernet style', 'Spot value in an expensive valley'],
-  champagne: ['Explain the traditional method', 'Read dosage and ageing clues', 'Serve bubbles like a sommelier'],
-  'selling-wine': ['Start better wine conversations', 'Recommend with confidence', 'Handle price without flinching'],
-  'tableside-service': ['Present and decant flawlessly', 'Choose glassware that sells', 'Recover from faults gracefully'],
+  'basics-of-wine': ['Taste with confidence, not guesswork', 'Read any label and know what you’re buying', 'Serve wine at its best, every time'],
+  'wine-traits': ['Name what you’re tasting — acid, tannin, body', 'Predict how a wine will feel before you sip', 'Talk structure like a sommelier'],
+  'grape-varieties': ['Recognize the major grapes in the glass', 'Know which grape to reach for, and when', 'Order beyond your usual, on purpose'],
+  'winemaking-journey': ['See why your wine tastes the way it does', 'Spot quality before you pay for it', 'Understand every choice from vine to bottle'],
+  'food-wine-pairing': ['Pair by principle, not memorized rules', 'Never fear spicy, sweet, or tricky food again', 'Build a match for any menu in minutes'],
+  'bordeaux-left-bank': ['Walk the Left Bank like you know it', 'Read the 1855 ranking without the headache', 'Buy Bordeaux without overpaying'],
+  burgundy: ['Decode village to Grand Cru with ease', 'Understand terroir you can actually taste', 'Buy Burgundy without fear'],
+  tuscany: ['Tell Chianti from Brunello at a glance', 'Know when Sangiovese is worth the splurge', 'Pair it at the table like a local'],
+  napa: ['Know which Napa bottles earn their price', 'Taste the valley, district by district', 'Spot value in an expensive valley'],
+  champagne: ['Know why Champagne costs what it costs', 'Read a label and pick your style', 'Serve bubbles like a sommelier'],
+  'selling-wine': ['Start wine conversations guests enjoy', 'Recommend with confidence, not pressure', 'Sell the bottle, not the discount'],
+  'tableside-service': ['Present and decant flawlessly, every table', 'Service that makes guests order again', 'Recover from faults without missing a beat'],
 };
-const FALLBACK_OUTCOMES = ['Build real, usable wine knowledge', 'Learn in short focused lessons', 'Earn a certificate on completion'];
+const FALLBACK_OUTCOMES = ['Knowledge you’ll actually use at the table', 'Short lessons that respect your time', 'A certificate when you finish'];
 
 const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'VIDEO' };
 
@@ -50,7 +50,8 @@ export default function CourseDetail() {
   const saved = myList.has(course.id);
   const locked = course.tier === 'premium' && !isPremium;
   const startTo = locked ? '/premium' : `/course/${course.id}`;
-  const startLabel = pct > 0 && pct < 100 ? 'Continue learning' : pct === 100 ? 'Review course' : 'Start learning';
+  const startLabel =
+    pct > 0 && pct < 100 ? 'Continue learning' : pct === 100 ? 'Review course' : locked ? 'Unlock with Premium' : course.tier === 'free' ? 'Start free' : 'Start learning';
 
   return (
     <main>
@@ -90,7 +91,7 @@ export default function CourseDetail() {
           </div>
           {locked && (
             <p className="meta detail-lock-note">
-              Included with <Link to="/premium" className="text-link">V45 Premium</Link>. The free course is always open.
+              This one’s part of <Link to="/premium" className="text-link">Premium</Link> — every course, one price. The free course is always open, no card needed.
             </p>
           )}
         </div>
@@ -99,7 +100,7 @@ export default function CourseDetail() {
       <section className="page">
         <p className="detail-synopsis">{course.synopsis}</p>
         <h2 className="section-title">
-          What you’ll <span className="accent-v">learn</span>
+          What you’ll <span className="accent-v">walk away with</span>
         </h2>
         <ul className="outcome-list">
           {(OUTCOMES[course.id] ?? FALLBACK_OUTCOMES).map((o) => (
@@ -110,7 +111,7 @@ export default function CourseDetail() {
 
       <section className="page" style={{ paddingTop: 0 }}>
         <h2 className="section-title">
-          Course <span className="accent-y">curriculum</span>
+          Inside the <span className="accent-y">course</span>
         </h2>
         {course.modules.map((mod, mi) => (
           <div key={mod.id}>
@@ -144,8 +145,8 @@ export default function CourseDetail() {
         <div className="instructor-card">
           <span className="avatar">V</span>
           <div>
-            <div className="step-title">Taught by Vine45</div>
-            <p>Placeholder instructor bio. Courses are built by working sommeliers and hospitality trainers, in plain language.</p>
+            <div className="step-title">Learn from people who pour for a living</div>
+            <p>Working sommeliers and hospitality trainers, teaching in plain language — the way they’d explain it across the bar. (Placeholder bio.)</p>
           </div>
         </div>
         <div className="detail-cta">
