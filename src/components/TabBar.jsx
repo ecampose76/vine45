@@ -13,9 +13,12 @@ const TABS = [
 export default function TabBar() {
   const { pathname } = useLocation();
   // Focused flows (auth, onboarding, checkout) keep the screen clean.
+  // The lesson player replaces the tab bar with its own action bar
+  // (Prev / Mark complete / Next) — one thumb zone, one job.
   if (['/signin', '/signup', '/onboarding', '/checkout'].some((p) => pathname.startsWith(p))) {
     return null;
   }
+  if (/^\/course\/[^/]+(\/lesson\/[^/]+)?$/.test(pathname)) return null;
   // Course pages count as Courses for the active state.
   const activePath = pathname.startsWith('/course/') ? '/courses' : pathname;
 
