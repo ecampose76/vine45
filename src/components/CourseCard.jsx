@@ -15,11 +15,13 @@ export function TierNote({ tier }) {
 }
 
 // One portrait card everywhere: poster + title + one muted meta line.
-export default function CourseCard({ course, showProgress = false }) {
+// Taps land on the course detail (sell/overview) page; Continue learning
+// cards pass `to` to go straight back into the lesson.
+export default function CourseCard({ course, showProgress = false, to }) {
   const { completed } = useProgress();
   const pct = coursePercent(course, completed);
   return (
-    <Link to={`/course/${course.id}`} className="card">
+    <Link to={to ?? `/course/${course.id}/detail`} className="card">
       <div className="thumb">
         <img src={course.artwork} alt="" loading="lazy" />
         {showProgress && (
