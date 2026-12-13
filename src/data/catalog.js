@@ -5,8 +5,8 @@
 // directly; they go through src/data/service.js.
 
 const PLACEHOLDER_BODY = [
-  'Placeholder lesson content. The full reading for this lesson will be drafted, reviewed, and published through the Vine45 content pipeline.',
-  'Each lesson is reading-first: a short, focused read, key takeaways, and — where it earns its place — an embedded video or tasting exercise. A quiz closes every module.',
+  'This lesson is still being written. When it lands, it’ll be a short, focused read — the kind you finish with a coffee and remember at the table.',
+  'Every Vine45 lesson earns its place: plain language, key takeaways, and video only where seeing it beats reading it.',
 ];
 
 function lesson(courseId, n, title, type = 'read', extra = {}) {
@@ -16,7 +16,7 @@ function lesson(courseId, n, title, type = 'read', extra = {}) {
     type, // 'read' | 'quiz' | 'video'
     minutes: type === 'quiz' ? 4 : 6,
     body: PLACEHOLDER_BODY,
-    takeaways: 'Placeholder takeaways for this lesson.',
+    takeaways: 'Placeholder takeaways — the three things to remember will live here.',
     ...extra,
   };
 }
@@ -57,7 +57,7 @@ export const courses = [
     tier: 'free',
     artwork: 'assets/pour.jpg',
     synopsis:
-      'Start here. What wine is, how to taste it, how to read a label, and how to serve it with confidence.',
+      'Never freeze at a wine list again. Taste with confidence, read any label, and serve wine at its best — free, start to finish.',
     modules: [
       {
         id: 'basics-m1',
@@ -115,7 +115,7 @@ export const courses = [
     tier: 'premium',
     artwork: 'assets/decant.jpg',
     synopsis:
-      'Acid, tannin, body, alcohol, sweetness — the five traits that explain every glass you will ever drink.',
+      'Five traits explain every glass you’ll ever drink. Learn to name them, and wine stops being a mystery.',
     modules: [
       {
         id: 'traits-m1',
@@ -147,7 +147,7 @@ export const courses = [
     tier: 'premium',
     artwork: 'assets/tuscany.jpg',
     synopsis:
-      'The major grapes, family by family — where they grow, how they taste, and the stories behind them.',
+      'Meet the grapes behind the bottles you love — so you can order beyond your usual, on purpose.',
     modules: [
       {
         id: 'grapes-m1',
@@ -196,7 +196,7 @@ export const courses = [
     tier: 'premium',
     artwork: 'assets/barrels.jpg',
     synopsis:
-      'From the vineyard year to the bottle: harvest, fermentation, ageing, and every decision in between.',
+      'Why does your wine taste like that? Follow the choices from vineyard to bottle and spot quality before you pay.',
     modules: [
       {
         id: 'making-m1',
@@ -228,7 +228,7 @@ export const courses = [
     tier: 'premium',
     artwork: 'assets/napa.jpg',
     synopsis:
-      'Pairing principles that actually work, the classic matches, and what to do with tricky foods.',
+      'Stop memorizing matches. Learn the principles, and you’ll pair any dish with confidence — even the tricky ones.',
     modules: [
       {
         id: 'pairing-m1',
@@ -259,7 +259,7 @@ export const courses = [
     tier: 'premium',
     artwork: 'assets/hero-bordeaux.jpg',
     synopsis:
-      'Gravel soils, Cabernet blends, and a 170-year-old ranking that still runs the wine world. The Left Bank, explained glass by glass.',
+      'The ranking that still runs the wine world, decoded. Walk the Left Bank, know the great names, buy without overpaying.',
     featured: true,
     modules: [
       {
@@ -271,7 +271,7 @@ export const courses = [
           lesson('bordeaux-left-bank', 3, 'Cabernet Is King', 'read', {
             body: [
               'On the Left Bank, Cabernet Sauvignon is not an ingredient — it is the architecture. Gravel soils drain fast and hold heat, ripening a grape that struggles anywhere cooler. Merlot softens, Cabernet Franc perfumes, Petit Verdot seasons. But the structure, the tannin, the decades-long ageing curve: that is Cabernet.',
-              'Placeholder continuation. The full reading will be drafted and reviewed through the content pipeline.',
+              'Placeholder — the full lesson continues from here, château by château.',
             ],
             takeaways:
               'Cabernet = structure and ageing. Merlot = softness. Franc = perfume. Gravel is why it works here and not across the river.',
@@ -340,7 +340,7 @@ export const courses = [
     level: 'Intermediate',
     tier: 'premium',
     artwork: 'assets/burgundy.jpg',
-    synopsis: 'One grape, a thousand vineyards. How Burgundy\u2019s hierarchy actually works.',
+    synopsis: 'One grape, a thousand vineyards, prices that make no sense — until now. Burgundy, finally clear.',
     modules: [
       {
         id: 'burgundy-m1',
@@ -361,7 +361,7 @@ export const courses = [
     level: 'Intermediate',
     tier: 'premium',
     artwork: 'assets/tuscany.jpg',
-    synopsis: 'Chianti, Brunello, and the Super Tuscans — one grape, three personalities.',
+    synopsis: 'Chianti, Brunello, Super Tuscans: one grape, three personalities. Know which bottle your dinner deserves.',
     modules: [
       {
         id: 'tuscany-m1',
@@ -382,7 +382,7 @@ export const courses = [
     level: 'Intermediate',
     tier: 'premium',
     artwork: 'assets/napa.jpg',
-    synopsis: 'How a small valley became Cabernet\u2019s second capital.',
+    synopsis: 'How a small valley became Cabernet’s second capital — and which bottles actually earn their price.',
     modules: [
       {
         id: 'napa-m1',
@@ -403,7 +403,7 @@ export const courses = [
     level: 'All levels',
     tier: 'premium',
     artwork: 'assets/champagne2.jpg',
-    synopsis: 'Second fermentation, lees ageing, dosage — how Champagne gets its bubbles and its price.',
+    synopsis: 'Why Champagne costs what it costs, and how to pick the bottle that’s worth it.',
     modules: [
       {
         id: 'champagne-m1',
@@ -425,7 +425,7 @@ export const courses = [
     tier: 'premium',
     artwork: 'assets/pour.jpg',
     synopsis:
-      'Reading the guest, describing without listing, handling price objections, and earning the second bottle.',
+      'Sell the bottle, not the discount. Read the guest, recommend with confidence, earn the second bottle.',
     modules: [
       {
         id: 'selling-m1',
@@ -448,7 +448,7 @@ export const courses = [
     level: 'Professional',
     tier: 'premium',
     artwork: 'assets/decant.jpg',
-    synopsis: 'Presentation, decanting, glassware, and fault handling — service that sells the next bottle.',
+    synopsis: 'Service guests remember — and reorder from. Present, decant, and recover from faults without missing a beat.',
     modules: [
       {
         id: 'service-m1',
