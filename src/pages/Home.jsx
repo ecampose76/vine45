@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import { IconPlay, IconPlus, IconCheck } from '../components/icons.jsx';
-import { getFeaturedCourse, getRows, getTrending } from '../data/service.js';
+import { getFeaturedCourse, getRows, getStartHere, getTrending } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 
 // Two-tone row titles in brand style.
@@ -12,13 +12,18 @@ const ACCENTS = {
   'Start Here': ['Start', 'here', 'accent-v'],
 };
 
-// Category chips (Netflix-mobile pattern) scroll to their catalog row.
+// Category chips (Netflix-mobile pattern) scroll to their library row.
+// The 9 categories from CONCEPT.md, in library order.
 const CHIPS = [
-  ['Courses', 'row-start-here'],
-  ['Regions', 'row-regions'],
-  ['Grapes', 'row-grapes'],
-  ['Skills', 'row-skills'],
-  ['For Pros', 'row-for-professionals'],
+  'Grape Varieties',
+  'Wine Regions',
+  'Winemaking',
+  'Wine Styles',
+  'Wine & Food Pairing',
+  'Wine Service',
+  'Wine Sales Techniques',
+  'Wine Tasting & Evaluation',
+  'Hospitality & Guest Experience',
 ];
 
 const rowId = (name) => `row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -46,12 +51,14 @@ function scrollToRow(id) {
 export default function Home() {
   const [featured, setFeatured] = useState(null);
   const [rows, setRows] = useState([]);
+  const [startHere, setStartHere] = useState([]);
   const [trending, setTrending] = useState([]);
   const { completed, myList, toggleMyList } = useProgress();
 
   useEffect(() => {
     getFeaturedCourse().then(setFeatured);
     getRows().then(setRows);
+    getStartHere().then(setStartHere);
     getTrending().then(setTrending);
   }, []);
 
@@ -65,8 +72,13 @@ export default function Home() {
   return (
     <main>
       <div className="chips" role="navigation" aria-label="Categories">
-        {CHIPS.map(([label, id]) => (
-          <button key={id} type="button" className="chip-btn" onClick={() => scrollToRow(id)}>
+        {CHIPS.map((label) => (
+          <button
+            key={label}
+            type="button"
+            className="chip-btn"
+            onClick={() => scrollToRow(rowId(label))}
+          >
             {label}
           </button>
         ))}
@@ -112,6 +124,17 @@ export default function Home() {
           <div className="row-scroll">
             {inProgress.map((c) => (
               <CourseCard key={c.id} course={c} showProgress to={`/course/${c.id}`} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {startHere.length > 0 && (
+        <section className="row-section">
+          <RowTitle name="Start Here" sub="free first series" />
+          <div className="row-scroll">
+            {startHere.map((c) => (
+              <CourseCard key={c.id} course={c} />
             ))}
           </div>
         </section>
