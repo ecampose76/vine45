@@ -7,12 +7,12 @@ import { useAuth } from '../state/auth.js';
 // Premium page + paywall destination. Quiet by design: free stays good,
 // Premium is simply more. Price is a placeholder from the old vine45.co.
 const COMPARE = [
-  ['The Basics of Wine course', true, true],
-  ['The full premium catalog', false, true],
-  ['Bordeaux, Burgundy, grapes & pairing', false, true],
+  ['The Basics of Wine series', true, true],
+  ['The full premium library', false, true],
+  ['Grapes, regions, pairing & service', false, true],
   ['Sell and serve like a pro', false, true],
-  ['Certificates', 'Free course', 'Every course'],
-  ['New courses, the day they land', false, true],
+  ['Certificates', 'Free series', 'Every series'],
+  ['New series, the day they land', false, true],
 ];
 
 function Cell({ value }) {
@@ -31,7 +31,7 @@ export default function Premium() {
       <h1 className="page-title">
         <span className="a">V45</span> <span className="b">Premium</span>
       </h1>
-      <p className="meta auth-sub">Every course. One price. No more staring at a wine list hoping.</p>
+      <p className="meta auth-sub">Every series. One price. No more staring at a wine list hoping.</p>
 
       <div className="price-card">
         <div className="price-line">
@@ -39,14 +39,14 @@ export default function Premium() {
           <span className="meta">/month · placeholder price</span>
         </div>
         <ul className="outcome-list">
-          <li><span className="outcome-check"><IconCheck /></span>Every premium course — regions, grapes, pairing, service</li>
-          <li><span className="outcome-check"><IconCheck /></span>A certificate for every course you finish, proof you did the work</li>
+          <li><span className="outcome-check"><IconCheck /></span>Every premium series — grapes, regions, pairing, service, selling</li>
+          <li><span className="outcome-check"><IconCheck /></span>A certificate for every series you finish, proof you did the work</li>
           <li><span className="outcome-check"><IconCheck /></span>Cancel anytime — no calls, no guilt trips</li>
         </ul>
         {isPremium ? (
-          <p className="meta">You’re in. Every course is open — enjoy. Manage your plan in <Link to="/settings" className="text-link">Settings</Link>.</p>
+          <p className="meta">You’re in. Every series is open — enjoy. Manage your plan in <Link to="/settings" className="text-link">Settings</Link>.</p>
         ) : (
-          <Link to="/checkout" className="btn btn-primary form-submit">Unlock every course</Link>
+          <Link to="/checkout" className="btn btn-primary form-submit">Unlock every series</Link>
         )}
         <p className="meta auth-fine">Not ready? The Basics of Wine is free forever. Start there — Premium will wait.</p>
       </div>
