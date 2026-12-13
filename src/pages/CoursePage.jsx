@@ -219,9 +219,9 @@ export default function CoursePage() {
               </Link>
             )}
             {!next && pct === 100 && (
-              <span className="btn btn-primary" style={{ cursor: 'default' }}>
-                Course complete — certificate earned
-              </span>
+              <Link to={`/certificate/${course.id}`} className="btn btn-primary">
+                Course complete — view certificate
+              </Link>
             )}
           </div>
         </section>
