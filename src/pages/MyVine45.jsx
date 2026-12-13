@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
+import { IconAward, IconGear, IconHelp, IconSparkle } from '../components/icons.jsx';
 import { getAllCourses } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
@@ -43,7 +45,7 @@ export default function MyVine45() {
           </div>
           <div className="row-scroll">
             {inProgress.map((c) => (
-              <CourseCard key={c.id} course={c} showProgress />
+              <CourseCard key={c.id} course={c} showProgress to={`/course/${c.id}`} />
             ))}
           </div>
         </section>
@@ -68,6 +70,54 @@ export default function MyVine45() {
             </p>
           </div>
         )}
+      </section>
+
+      {finished.length > 0 && (
+        <section className="row-section">
+          <div className="row-title">
+            Your <span className="accent-y">certificates</span>
+          </div>
+          <div className="page" style={{ paddingTop: 0 }}>
+            <div className="menu-list">
+              {finished.map((c) => (
+                <Link key={c.id} to={`/certificate/${c.id}`} className="menu-row">
+                  <span className="menu-icon"><IconAward /></span>
+                  <span className="menu-label">{c.title}</span>
+                  <span className="menu-chev">›</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="row-section">
+        <div className="page" style={{ paddingTop: 8 }}>
+          <div className="menu-list">
+            {!isPremium && (
+              <Link to="/premium" className="menu-row">
+                <span className="menu-icon"><IconSparkle /></span>
+                <span className="menu-label">V45 Premium</span>
+                <span className="menu-chev">›</span>
+              </Link>
+            )}
+            <Link to="/settings" className="menu-row">
+              <span className="menu-icon"><IconGear /></span>
+              <span className="menu-label">Settings</span>
+              <span className="menu-chev">›</span>
+            </Link>
+            <Link to="/help" className="menu-row">
+              <span className="menu-icon"><IconHelp /></span>
+              <span className="menu-label">Help &amp; FAQ</span>
+              <span className="menu-chev">›</span>
+            </Link>
+            <Link to="/welcome" className="menu-row">
+              <span className="menu-icon"><IconSparkle /></span>
+              <span className="menu-label">About Vine45</span>
+              <span className="menu-chev">›</span>
+            </Link>
+          </div>
+        </div>
       </section>
     </main>
   );
