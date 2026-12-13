@@ -81,3 +81,13 @@ export function IconCheck() {
     </svg>
   );
 }
+
+// Quiet paywall indicator (Prime Video style): small padlock, muted.
+export function IconLock() {
+  return (
+    <svg {...base} strokeWidth={2.1}>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+    </svg>
+  );
+}
