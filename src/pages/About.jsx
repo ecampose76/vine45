@@ -19,27 +19,25 @@ export default function About() {
 
       <section className="page prose">
         <p>
-          Vine45 is an online wine school built like the streaming apps you already use:
-          browse the catalog, start a course in one tap, and learn in short, focused lessons.
-          Inside every course it is a real class — modules, reading-first lessons, quizzes,
-          and a certificate when you finish.
+          Wine shouldn’t feel like an exam you didn’t study for. Vine45 turns curiosity into
+          confidence — short courses that teach you what’s in your glass, why it tastes that
+          way, and how to choose the next bottle like you mean it.
         </p>
         <p>
-          We teach wine lovers who want to order, taste, and talk about wine with confidence,
-          and industry professionals who sell and serve it every night. Beginners start free
-          with The Basics of Wine; Premium opens the full catalog, from Bordeaux and Burgundy
-          to tableside service.
+          New to wine? Start free and learn to taste, read a label, and order without the knot
+          in your stomach. Work the floor? Learn to sell and serve wine in a way guests
+          remember — and come back for.
         </p>
         <p>
-          Placeholder story — the founder’s note lands here. Vine45 is built by working
-          hospitality people who believe wine knowledge should feel welcoming, never like a
-          gate you have to pass.
+          Placeholder — the founder’s note lands here. The short version: Vine45 is built by
+          working hospitality people who believe wine knowledge should feel like an invitation,
+          never a gate.
         </p>
         <div className="detail-cta">
           <Link to="/signup" className="btn btn-primary">
-            <IconPlay /> Start free
+            <IconPlay /> Start learning free
           </Link>
-          <Link to="/courses" className="btn btn-translucent">Browse courses</Link>
+          <Link to="/courses" className="btn btn-translucent">See the courses</Link>
         </div>
       </section>
     </main>
