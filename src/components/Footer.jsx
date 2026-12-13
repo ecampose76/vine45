@@ -1,8 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
 
 // Full site footer. Compact on mobile (above tab-bar clearance), columns on
-// desktop. Hidden on focused flows (auth, onboarding, checkout).
+// desktop. Hidden on focused flows (auth, onboarding, checkout) and in the
+// lesson player, where the fixed action bar owns the bottom of the screen.
 const HIDDEN = ['/signin', '/signup', '/onboarding', '/checkout'];
+const LEARNING_ROUTE = /^\/course\/[^/]+(\/lesson\/[^/]+)?$/;
 
 const COLUMNS = [
   {
@@ -41,7 +43,7 @@ const COLUMNS = [
 
 export default function Footer() {
   const { pathname } = useLocation();
-  if (HIDDEN.some((p) => pathname.startsWith(p))) return null;
+  if (HIDDEN.some((p) => pathname.startsWith(p)) || LEARNING_ROUTE.test(pathname)) return null;
   return (
     <footer className="footer">
       <div className="footer-brand">
