@@ -143,7 +143,7 @@ export default function CoursePage() {
       <div className="course-body">
         <aside className="curriculum">
           <div className="curriculum-heading">
-            Inside the <span className="accent-v">course</span>
+            Inside the <span className="accent-v">series</span>
           </div>
           {course.modules.map((mod, mi) => (
             <div key={mod.id}>
