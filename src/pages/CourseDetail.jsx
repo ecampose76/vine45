@@ -113,6 +113,7 @@ export default function CourseDetail() {
                     {locked ? <span className="lesson-lock"><IconLock /></span> : done ? '✓' : '○'}
                   </span>
                   <span className="ltitle">{l.title}</span>
+                  {l.capstone && <span className="chip chip-capstone">Capstone</span>}
                   <span className="chip">{TYPE_LABEL[l.type]} · {l.minutes} MIN</span>
                 </>
               );
