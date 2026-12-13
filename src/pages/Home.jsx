@@ -111,7 +111,7 @@ export default function Home() {
           <RowTitle name="Continue learning" />
           <div className="row-scroll">
             {inProgress.map((c) => (
-              <CourseCard key={c.id} course={c} showProgress />
+              <CourseCard key={c.id} course={c} showProgress to={`/course/${c.id}`} />
             ))}
           </div>
         </section>
@@ -122,7 +122,7 @@ export default function Home() {
           <RowTitle name="Trending now" />
           <div className="row-scroll">
             {trending.map((c, i) => (
-              <Link key={c.id} to={`/course/${c.id}`} className="top5-item" title={c.title}>
+              <Link key={c.id} to={`/course/${c.id}/detail`} className="top5-item" title={c.title}>
                 <span className="top5-num">{i + 1}</span>
                 <img src={c.artwork} alt={c.title} loading="lazy" />
               </Link>
@@ -141,11 +141,6 @@ export default function Home() {
           </div>
         </section>
       ))}
-
-      <footer className="footer">
-        <div className="wordmark">Vine45</div>
-        <p>Wine Education, Simplified. Bridging the gap between curiosity and mastery.</p>
-      </footer>
     </main>
   );
 }
