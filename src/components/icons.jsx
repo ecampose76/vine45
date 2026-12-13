@@ -128,3 +128,15 @@ export function IconSparkle() {
 export function IconHelp() {
   return (<svg {...base}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14" /><circle cx="12" cy="17.2" r="0.6" fill="currentColor" /></svg>);
 }
+export function IconArrowLeft() {
+  return (<svg {...base}><path d="M20 12H5M11 6l-6 6 6 6" /></svg>);
+}
+export function IconList() {
+  return (<svg {...base}><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="0.7" fill="currentColor" /><circle cx="4.5" cy="12" r="0.7" fill="currentColor" /><circle cx="4.5" cy="18" r="0.7" fill="currentColor" /></svg>);
+}
+export function IconGlass() {
+  return (<svg {...base}><path d="M7 3.5h10c0 5-2 8-5 8s-5-3-5-8Z" /><path d="M12 11.5V19M8 21h8" /></svg>);
+}
+export function IconTarget() {
+  return (<svg {...base}><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="0.7" fill="currentColor" /></svg>);
+}
