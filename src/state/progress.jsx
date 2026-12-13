@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 const KEY = 'vine45-progress-v1';
 const LIST_KEY = 'vine45-mylist-v1';
+const LAST_KEY = 'vine45-last-lesson-v1';
 
 // Demo seed so the shell shows Continue learning / checks on first run.
 // Remove (or gate behind a flag) before real users.
@@ -42,6 +43,18 @@ export function ProgressProvider({ children }) {
     return new Set();
   });
 
+  // Last lesson opened per series, so Continue Learning resumes where the
+  // learner actually stopped — not just at the first incomplete lesson.
+  const [lastLesson, setLastLessonMap] = useState(() => {
+    try {
+      const raw = localStorage.getItem(LAST_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      /* storage unavailable */
+    }
+    return {};
+  });
+
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify([...completed]));
@@ -57,6 +70,19 @@ export function ProgressProvider({ children }) {
       /* storage unavailable */
     }
   }, [myList]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LAST_KEY, JSON.stringify(lastLesson));
+    } catch {
+      /* storage unavailable */
+    }
+  }, [lastLesson]);
+
+  const setLastLesson = (courseId, lessonId) =>
+    setLastLessonMap((prev) =>
+      prev[courseId] === lessonId ? prev : { ...prev, [courseId]: lessonId },
+    );
 
   const toggleMyList = (courseId) =>
     setMyList((prev) => {
@@ -78,7 +104,9 @@ export function ProgressProvider({ children }) {
     setCompleted((prev) => (prev.has(lessonId) ? prev : new Set(prev).add(lessonId)));
 
   return (
-    <ProgressContext.Provider value={{ completed, toggle, markComplete, myList, toggleMyList }}>
+    <ProgressContext.Provider
+      value={{ completed, toggle, markComplete, myList, toggleMyList, lastLesson, setLastLesson }}
+    >
       {children}
     </ProgressContext.Provider>
   );
