@@ -3,27 +3,27 @@
 export const FAQS = [
   {
     q: 'Do I need experience to start?',
-    a: 'No. The Basics of Wine is free and built for complete beginners. Every course is labeled by level, and lessons are short reads you can finish with a coffee.',
+    a: 'None. Start free with The Basics of Wine — built for complete beginners, in short reads you can finish with a coffee. By the end you’ll taste, order, and talk about wine with confidence.',
   },
   {
-    q: 'How do courses work?',
-    a: 'Each course is a set of modules. Lessons are reading-first, with a short video where it helps, key takeaways, and a quiz at the end of every module. Finish a course and you earn a certificate.',
+    q: 'How much time does a course take?',
+    a: 'Less than you think. Lessons are short, focused reads — most under ten minutes — with video where seeing helps and a quick check at the end of each module. Finish a course, earn a certificate, keep the knowledge.',
   },
   {
     q: 'What does Premium include?',
-    a: 'Every premium course in the catalog — regions, grapes, pairing, and the professional service courses — plus certificates for each course you finish. The free course stays free either way.',
+    a: 'Everything: Bordeaux to Burgundy, grapes, pairing, and the professional courses on selling and serving. Plus a certificate for every course you finish. And the free course stays free, Premium or not.',
   },
   {
     q: 'Can I cancel Premium anytime?',
-    a: 'Yes. Cancel in Settings and you keep access until the end of your billing period. Your progress and certificates stay on your account.',
+    a: 'Yes — cancel in Settings in two taps, keep access until your period ends, and keep your progress and certificates either way. No calls, no guilt trips.',
   },
   {
     q: 'Are the certificates official qualifications?',
-    a: 'Vine45 certificates show you completed a course here. They are great for your own record and for showing an employer what you have studied, but they are not a substitute for formal awards like WSET.',
+    a: 'They prove you finished the course and did the work — great for your record or an employer. They’re not a substitute for formal awards like WSET, and we won’t pretend otherwise.',
   },
   {
     q: 'I work in restaurants. Is this for me?',
-    a: 'Yes — the For Professionals courses cover selling wine on the floor and tableside service, written for working front-of-house staff.',
+    a: 'Especially. The For Professionals courses teach you to sell wine without pressure and serve it flawlessly — written for working front-of-house staff, by people who’ve done the job.',
   },
 ];
 
