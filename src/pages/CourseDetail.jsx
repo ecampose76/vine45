@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { TierNote } from '../components/CourseCard.jsx';
+import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import { IconPlay, IconPlus, IconCheck, IconLock } from '../components/icons.jsx';
-import { getCourse, courseLessons, courseQuizCount } from '../data/service.js';
+import { getCourse, getRelated, courseLessons, courseQuizCount } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 import NotFound from './NotFound.jsx';
@@ -10,20 +10,6 @@ import NotFound from './NotFound.jsx';
 // Course detail = sell/overview. CoursePage (/course/:id) = learning.
 // Card taps land here; Start goes to learning — or to /premium when a free
 // user starts a premium course (quiet paywall, no shame copy).
-const OUTCOMES = {
-  'basics-of-wine': ['Taste with confidence, not guesswork', 'Read any label and know what you’re buying', 'Serve wine at its best, every time'],
-  'wine-traits': ['Name what you’re tasting — acid, tannin, body', 'Predict how a wine will feel before you sip', 'Talk structure like a sommelier'],
-  'grape-varieties': ['Recognize the major grapes in the glass', 'Know which grape to reach for, and when', 'Order beyond your usual, on purpose'],
-  'winemaking-journey': ['See why your wine tastes the way it does', 'Spot quality before you pay for it', 'Understand every choice from vine to bottle'],
-  'food-wine-pairing': ['Pair by principle, not memorized rules', 'Never fear spicy, sweet, or tricky food again', 'Build a match for any menu in minutes'],
-  'bordeaux-left-bank': ['Walk the Left Bank like you know it', 'Read the 1855 ranking without the headache', 'Buy Bordeaux without overpaying'],
-  burgundy: ['Decode village to Grand Cru with ease', 'Understand terroir you can actually taste', 'Buy Burgundy without fear'],
-  tuscany: ['Tell Chianti from Brunello at a glance', 'Know when Sangiovese is worth the splurge', 'Pair it at the table like a local'],
-  napa: ['Know which Napa bottles earn their price', 'Taste the valley, district by district', 'Spot value in an expensive valley'],
-  champagne: ['Know why Champagne costs what it costs', 'Read a label and pick your style', 'Serve bubbles like a sommelier'],
-  'selling-wine': ['Start wine conversations guests enjoy', 'Recommend with confidence, not pressure', 'Sell the bottle, not the discount'],
-  'tableside-service': ['Present and decant flawlessly, every table', 'Service that makes guests order again', 'Recover from faults without missing a beat'],
-};
 const FALLBACK_OUTCOMES = ['Knowledge you’ll actually use at the table', 'Short lessons that respect your time', 'A certificate when you finish'];
 
 const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'VIDEO' };
@@ -31,14 +17,17 @@ const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'VIDEO' };
 export default function CourseDetail() {
   const { courseId } = useParams();
   const [course, setCourse] = useState(null);
+  const [related, setRelated] = useState([]);
   const [notFound, setNotFound] = useState(false);
   const { completed, myList, toggleMyList } = useProgress();
   const { isPremium } = useAuth();
 
   useEffect(() => {
     getCourse(courseId).then((c) => {
-      if (c) setCourse(c);
-      else setNotFound(true);
+      if (c) {
+        setCourse(c);
+        getRelated(c).then(setRelated);
+      } else setNotFound(true);
     });
   }, [courseId]);
 
@@ -91,7 +80,7 @@ export default function CourseDetail() {
           </div>
           {locked && (
             <p className="meta detail-lock-note">
-              This one’s part of <Link to="/premium" className="text-link">Premium</Link> — every course, one price. The free course is always open, no card needed.
+              This one’s part of <Link to="/premium" className="text-link">Premium</Link> — every series, one price. The free series is always open, no card needed.
             </p>
           )}
         </div>
@@ -103,7 +92,7 @@ export default function CourseDetail() {
           What you’ll <span className="accent-v">walk away with</span>
         </h2>
         <ul className="outcome-list">
-          {(OUTCOMES[course.id] ?? FALLBACK_OUTCOMES).map((o) => (
+          {(course.outcomes ?? FALLBACK_OUTCOMES).map((o) => (
             <li key={o}><span className="outcome-check"><IconCheck /></span>{o}</li>
           ))}
         </ul>
@@ -111,7 +100,7 @@ export default function CourseDetail() {
 
       <section className="page" style={{ paddingTop: 0 }}>
         <h2 className="section-title">
-          Inside the <span className="accent-y">course</span>
+          Inside the <span className="accent-y">series</span>
         </h2>
         {course.modules.map((mod, mi) => (
           <div key={mod.id}>
@@ -155,6 +144,19 @@ export default function CourseDetail() {
           </Link>
         </div>
       </section>
+
+      {related.length > 0 && (
+        <section className="row-section">
+          <div className="row-title">
+            More like <span className="accent-v">this</span>
+          </div>
+          <div className="row-scroll">
+            {related.map((c) => (
+              <CourseCard key={c.id} course={c} />
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }
