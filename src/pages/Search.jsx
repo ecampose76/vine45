@@ -30,6 +30,15 @@ export default function Search() {
           autoFocus
         />
       </div>
+      {!query && (
+        <div className="search-chips" aria-label="Popular searches">
+          {['Basics', 'Bordeaux', 'Pairing', 'Champagne', 'Professional'].map((term) => (
+            <button key={term} type="button" className="chip-btn" onClick={() => setQuery(term)}>
+              {term}
+            </button>
+          ))}
+        </div>
+      )}
       {results.length > 0 ? (
         <div className="poster-grid">
           {results.map((c) => (
