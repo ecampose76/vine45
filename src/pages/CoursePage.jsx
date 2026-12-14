@@ -9,6 +9,7 @@ import {
   IconCheck,
   IconGlass,
   IconList,
+  IconPause,
   IconPlay,
   IconTarget,
 } from '../components/icons.jsx';
@@ -173,6 +174,100 @@ function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function formatTime(secs) {
+  if (!Number.isFinite(secs) || secs < 0) return '0:00';
+  const m = Math.floor(secs / 60);
+  const s = Math.floor(secs % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+const SPEEDS = [1, 1.25, 1.5];
+
+// Calm "Listen" bar under the lesson title — only when the lesson has
+// narration. One accent (the play disc); everything else stays quiet.
+// Keyed by lesson id by the caller, so changing lessons stops playback.
+function AudioBar({ lesson }) {
+  const audioRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [speedIdx, setSpeedIdx] = useState(0);
+
+  useEffect(() => {
+    const el = audioRef.current;
+    return () => el?.pause();
+  }, []);
+
+  const toggle = () => {
+    const el = audioRef.current;
+    if (!el) return;
+    if (el.paused) el.play().catch(() => {});
+    else el.pause();
+  };
+
+  const scrub = (e) => {
+    const el = audioRef.current;
+    if (!el || !duration) return;
+    el.currentTime = Number(e.target.value);
+    setTime(el.currentTime);
+  };
+
+  const cycleSpeed = () => {
+    const next = (speedIdx + 1) % SPEEDS.length;
+    setSpeedIdx(next);
+    if (audioRef.current) audioRef.current.playbackRate = SPEEDS[next];
+  };
+
+  return (
+    <div className="audio-bar">
+      <audio
+        ref={audioRef}
+        src={lesson.audio}
+        preload="metadata"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+      />
+      <button
+        type="button"
+        className="audio-play"
+        onClick={toggle}
+        aria-label={playing ? 'Pause narration' : 'Listen to this lesson'}
+      >
+        {playing ? <IconPause /> : <IconPlay />}
+      </button>
+      <div className="audio-main">
+        <div className="audio-label-row">
+          <span className="audio-label">Listen</span>
+          <span className="audio-time">
+            {formatTime(time)} / {formatTime(duration)}
+          </span>
+        </div>
+        <input
+          type="range"
+          className="audio-scrub"
+          min="0"
+          max={duration || 0}
+          step="0.1"
+          value={Math.min(time, duration || 0)}
+          onChange={scrub}
+          aria-label="Narration progress"
+        />
+      </div>
+      <button
+        type="button"
+        className="audio-speed"
+        onClick={cycleSpeed}
+        aria-label={`Playback speed ${SPEEDS[speedIdx]}x. Tap to change.`}
+      >
+        {SPEEDS[speedIdx]}x
+      </button>
     </div>
   );
 }
@@ -433,6 +528,8 @@ export default function CoursePage() {
               </span>
             )}
           </div>
+
+          {!isQuiz && current.audio && <AudioBar key={current.id} lesson={current} />}
 
           {isQuiz ? (
             <>
