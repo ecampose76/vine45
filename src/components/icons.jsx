@@ -137,6 +137,13 @@ export function IconList() {
 export function IconGlass() {
   return (<svg {...base}><path d="M7 3.5h10c0 5-2 8-5 8s-5-3-5-8Z" /><path d="M12 11.5V19M8 21h8" /></svg>);
 }
+export function IconBookmark({ filled = false }) {
+  return (
+    <svg {...base} fill={filled ? 'currentColor' : 'none'}>
+      <path d="M6.5 3.5h11V21L12 16.8 6.5 21Z" />
+    </svg>
+  );
+}
 export function IconTarget() {
   return (<svg {...base}><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="0.7" fill="currentColor" /></svg>);
 }
