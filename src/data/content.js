@@ -7,7 +7,7 @@ export const FAQS = [
   },
   {
     q: 'How much time does a course take?',
-    a: 'Less than you think. Lessons are short, focused reads — most under ten minutes — with video where seeing helps and a quick check at the end of each module. Finish a course, earn a certificate, keep the knowledge.',
+    a: 'Less than you think. Lessons are short, focused reads — most under ten minutes — with narration when you’d rather listen, and a quick check at the end of each series. Finish a course, earn a certificate, keep the knowledge.',
   },
   {
     q: 'What does Premium include?',
