@@ -7,13 +7,16 @@
 // other series in catalog.js remains placeholder until its drafting is
 // commissioned.
 //
-// Shape per lesson: minutes, sections [{heading, paragraphs}], callout
+// Audio narration (voice B, see voices.js) lives at public/audio/
+// cabernet-sauvignon/<lesson-id>.mp3; quiz lesson has none.
+// Shape per lesson: minutes, audio, sections [{heading, paragraphs}], callout
 // {label, text}, tasteThis, takeaways[3]. Quiz lesson: quiz [{q, options,
 // answer, why}].
 
 export const cabernetContent = {
   'Understanding Cabernet Sauvignon': {
     minutes: 6,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l1.mp3',
     sections: [
       {
         heading: 'It did not ask to be famous',
@@ -54,6 +57,7 @@ export const cabernetContent = {
 
   'Growing Cabernet Sauvignon': {
     minutes: 6,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l2.mp3',
     sections: [
       {
         heading: 'A grape that takes its time',
@@ -95,6 +99,7 @@ export const cabernetContent = {
 
   'Cabernet Sauvignon in Napa Valley': {
     minutes: 6,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l3.mp3',
     sections: [
       {
         heading: 'The second capital',
@@ -136,6 +141,7 @@ export const cabernetContent = {
 
   'Cabernet Sauvignon in Bordeaux': {
     minutes: 6,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l4.mp3',
     sections: [
       {
         heading: 'Where it was born',
@@ -177,6 +183,7 @@ export const cabernetContent = {
 
   'Cabernet Sauvignon in Australia': {
     minutes: 5,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l5.mp3',
     sections: [
       {
         heading: 'A different accent',
@@ -217,6 +224,7 @@ export const cabernetContent = {
 
   'Flavor Profile & Structure': {
     minutes: 6,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l6.mp3',
     sections: [
       {
         heading: 'Three layers',
@@ -258,6 +266,7 @@ export const cabernetContent = {
 
   'Food Pairings': {
     minutes: 5,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l7.mp3',
     sections: [
       {
         heading: 'Built for the table',
@@ -355,6 +364,7 @@ export const cabernetContent = {
 
   'Selling Cabernet Sauvignon': {
     minutes: 7,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l9.mp3',
     sections: [
       {
         heading: 'The guest already believes',
