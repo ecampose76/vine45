@@ -864,3 +864,95 @@ img { -webkit-user-drag: none; user-select: none; }
 @media (prefers-reduced-motion: reduce) {
   .reading-progress-fill, .quiz-progress-fill { transition: none; }
 }
+
+/* ---------- LMS calm pass (Elias phone review, 2026-12-13) ----------
+   "The large area on the top of the lesson is huge. So much purple and
+   yellow it's hard to focus." Inside a series: slim header, white titles,
+   accents rationed. Discovery (Home/billboard) keeps the bolder brand;
+   the learning UI reads calm, like a book. All rules scoped to .lms. */
+
+/* Slim series header: one title row, one meta line, thin progress */
+.lms-header { padding: 10px var(--pad) 10px; }
+.lms-header-top { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.lms-back {
+  min-height: 40px; min-width: 32px; justify-content: center;
+  font-size: 26px; font-weight: 400; line-height: 1; color: var(--muted);
+  margin-left: -8px;
+}
+.lms-series-title {
+  font-family: var(--font-display); font-size: 20px; font-weight: 800;
+  line-height: 1.15; margin: 0; flex: 1; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lms-header-count { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.lms-meta { font-size: 12.5px; margin-top: 1px; }
+.lms-progress { margin-top: 9px; max-width: none; }
+.lms-progress .progress-track { height: 3px; background: rgba(255,255,255,.14); }
+.lms .progress-fill { background: var(--violet); }
+.lms-toggle { margin-top: 10px; }
+.lms-toggle button { min-height: 40px; font-size: 13.5px; }
+.lms-toggle button.on { background: rgba(255,255,255,.12); }
+
+/* Reading progress: single muted violet, no gradient */
+.lms .reading-progress-fill { background: rgba(139,92,246,.75); }
+
+/* Lesson head: smaller, white, quiet */
+.lms .lesson-pane { padding-top: 14px; }
+.lms .lesson-kicker { color: rgba(185,198,245,.75); font-size: 10.5px; letter-spacing: 1.4px; }
+.lms .capstone-badge { color: var(--muted); margin-top: 10px; }
+.lms .lesson-title { font-size: clamp(26px, 6.8vw, 32px); margin-top: 6px; }
+.lms .lesson-meta-row { margin-top: 9px; font-size: 12.5px; }
+.lms .chip-type { border-color: var(--line); color: var(--muted); }
+.lms .lesson-done-note { color: var(--muted); }
+.lms .lesson-heading { font-size: 18px; margin-top: 24px; }
+
+/* Callout / taste-this / takeaways: neutral surfaces, muted labels */
+.lms .lesson-callout { border-left-color: rgba(185,198,245,.55); font-size: 19px; }
+.lms .lesson-callout-label { color: var(--muted); }
+.lms .taste-this { background: rgba(255,255,255,.045); border-color: var(--line); }
+.lms .taste-this-icon { color: rgba(185,198,245,.85); }
+.lms .taste-this-label { color: rgba(255,255,255,.85); }
+.lms .takeaways { background: rgba(255,255,255,.045); border-color: var(--line); }
+.lms .takeaways .label { color: var(--muted); }
+.lms .outcome-check { color: rgba(185,198,245,.85); }
+
+/* Video block: quiet play affordance */
+.lms .play-disc { background: rgba(255,255,255,.92); }
+.lms .video-block .play-label { background: rgba(0,0,0,.55); color: #fff; backdrop-filter: blur(8px); }
+
+/* Curriculum: neutral current state, soft discs, quiet capstone */
+.lms .curriculum-heading { font-size: 16px; }
+.lms .module-label { color: var(--muted); }
+.lms .lesson-row.current { background: rgba(255,255,255,.08); }
+.lms .lesson-disc.now { background: rgba(139,92,246,.4); border-color: transparent; color: #fff; }
+.lms .lesson-disc.done { background: transparent; border-color: rgba(247,243,195,.4); color: var(--yellow); }
+.lms .lesson-disc.capstone { border-color: rgba(255,255,255,.4); color: var(--muted); }
+.lms .capstone-row { background: transparent; box-shadow: none; }
+.lms .capstone-row.current { background: rgba(255,255,255,.08); }
+.lms .chip-capstone { color: var(--muted); border-color: var(--line); }
+
+/* Quiz: violet progress, softer correct state, white score */
+.lms .quiz-progress-fill { background: rgba(139,92,246,.8); }
+.lms .quiz-option.correct { border-color: rgba(247,243,195,.5); background: rgba(247,243,195,.07); }
+.lms .quiz-option.correct .quiz-letter { background: rgba(247,243,195,.85); }
+.lms .quiz-option-mark { color: rgba(247,243,195,.85); }
+.lms .quiz-feedback, .lms .quiz-feedback.good {
+  background: rgba(255,255,255,.045); border-color: var(--line);
+}
+.lms .quiz-result-score { color: #fff; }
+
+/* Completion: neutral panel, one filled CTA */
+.lms .series-complete { background: rgba(255,255,255,.04); border-color: var(--line); }
+.lms .series-complete-icon { background: rgba(255,255,255,.1); color: rgba(247,243,195,.9); }
+
+/* Action bar: only Next is filled; Mark complete is a quiet outline */
+.lms .ab-complete { border-color: rgba(255,255,255,.28); font-weight: 700; }
+.lms .ab-complete.done {
+  background: transparent; color: var(--muted); border-color: var(--line);
+}
+.lms .ab-complete.done svg { color: rgba(247,243,195,.85); }
+
+@media (min-width: 900px) {
+  .lms-series-title { font-size: 22px; }
+  .lms .lesson-pane { padding-top: 20px; }
+}
