@@ -1097,3 +1097,50 @@ img { -webkit-user-drag: none; user-select: none; }
 @media (prefers-reduced-motion: reduce) {
   .ep-chev { transition: none; }
 }
+
+/* ---------- Lesson audio ("Listen" bar) ----------
+   Calm surface under the lesson title; the pale-yellow play disc is the
+   one accent. Targets ≥44px. */
+.audio-bar {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 16px; padding: 10px 12px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid var(--line); border-radius: 16px;
+}
+.audio-play {
+  flex: 0 0 auto; width: 48px; height: 48px; border-radius: 999px;
+  border: none; background: var(--yellow); color: #000;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.audio-play svg { width: 20px; height: 20px; }
+.audio-main { flex: 1 1 auto; min-width: 0; }
+.audio-label-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+}
+.audio-label { font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.audio-time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.audio-scrub {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 44px; margin: -8px 0 -14px;
+  background: transparent; cursor: pointer;
+}
+.audio-scrub::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 999px; background: rgba(255,255,255,.22);
+}
+.audio-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; margin-top: -6px; border-radius: 999px;
+  background: #fff; border: none;
+}
+.audio-scrub::-moz-range-track {
+  height: 4px; border-radius: 999px; background: rgba(255,255,255,.22);
+}
+.audio-scrub::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 999px; background: #fff; border: none;
+}
+.audio-speed {
+  flex: 0 0 auto; min-width: 48px; height: 44px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted);
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
