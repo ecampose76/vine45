@@ -9,9 +9,10 @@
 //
 // Audio narration (voice B, see voices.js) lives at public/audio/
 // cabernet-sauvignon/<lesson-id>.mp3; quiz lesson has none.
-// Shape per lesson: minutes, audio, sections [{heading, paragraphs}], callout
-// {label, text}, tasteThis, takeaways[3]. Quiz lesson: quiz [{q, options,
-// answer, why}].
+// Shape per lesson: minutes, audio, sections [{heading, paragraphs,
+// visual?}], callout {label, text}, tasteThis, takeaways[3]. Quiz lesson:
+// quiz [{q, options, answer, why}]. Section visuals (figure / structure /
+// map / pairing / compare) are documented in components/LessonVisuals.jsx.
 
 export const cabernetContent = {
   'Understanding Cabernet Sauvignon': {
@@ -33,6 +34,12 @@ export const cabernetContent = {
           'The third is that it travels. Cabernet tastes like itself in Bordeaux. In Napa. In Coonawarra, in Maipo. And still, somehow, it shows you where it grew. Few grapes offer both a signature and a sense of place. That is a rare gift. The world noticed.',
           'So it became the backbone of Bordeaux’s Left Bank. The grape that put Napa on the map. The measure against which other reds are judged. When a guest orders Cabernet, they are rarely experimenting. They are buying certainty. Your work is to make that certainty feel personal. This bottle. This vineyard. This reason it belongs on their table, tonight.',
         ],
+        visual: {
+          type: 'figure',
+          src: 'assets/hero-bordeaux.jpg',
+          alt: 'Bordeaux vineyard',
+          caption: 'Gravel underfoot, sun overhead, a long season to ripen. Cabernet asks for all three.',
+        },
       },
       {
         heading: 'What you will taste',
@@ -108,6 +115,20 @@ export const cabernetContent = {
           'Napa is generous, where Bordeaux is restrained. That generosity is why American guests reach for it first. It meets them where they are.',
           'The valley earned its name quickly. In 1976, at a blind tasting in Paris — the Judgment of Paris, they call it now — a 1973 Cabernet from Stag’s Leap Wine Cellars beat the best of Bordeaux. Napa has traded on that moment ever since. To be fair, it has mostly backed it up.',
         ],
+        visual: {
+          type: 'compare',
+          title: 'Napa and Bordeaux, side by side',
+          columns: ['Napa', 'Bordeaux'],
+          rows: [
+            { label: 'Climate', a: 'Reliable sun, fully ripe', b: 'Maritime, vintage swings' },
+            { label: 'Fruit', a: 'Ripe black cherry, plush', b: 'Blackcurrant, graphite, cedar' },
+            { label: 'Tannin', a: 'Polished, ready young', b: 'Firm, asks for time' },
+            { label: 'Blend', a: 'Usually Cabernet alone', b: 'Blended — Merlot, Cabernet Franc' },
+            { label: 'Oak', a: 'Vanilla and toast, up front', b: 'Cedar and savor, quieter' },
+            { label: 'At the table', a: '“The plush one”', b: '“The savory one”' },
+          ],
+          caption: 'Same grape. Two temperaments. Know which guest you have.',
+        },
       },
       {
         heading: 'The floor, and the mountain',
@@ -116,6 +137,29 @@ export const cabernetContent = {
           'The mountain vineyards live another life. Howell Mountain. Spring Mountain. Mount Veeder. Diamond Mountain. They sit above the fog, on rocky, poor soils. Their Cabernets are firmer. Darker. More structured, and slower to open. They ask for years. Or, at the very least, a long decant.',
           'The district names on the label are your shortcut. Oakville and Rutherford are the classic heart of the valley; Rutherford’s tannins are even said to carry a dusty signature. Stags Leap is known for silk. And when a guest asks why two Napa Cabernets cost so differently, the honest answer is usually the site. Mountain fruit and famous benchland are scarce. Yields are low. The land itself is among the most expensive in all of wine.',
         ],
+        visual: {
+          type: 'map',
+          variant: 'valley',
+          title: 'Napa, floor and mountain',
+          alt: 'Schematic map of Napa Valley: mountain districts on both flanks, valley-floor districts down the middle, San Pablo Bay to the south.',
+          riverLabel: 'Napa River',
+          bayLabel: 'San Pablo Bay',
+          zones: [
+            { label: 'Mountains', sub: 'firm, patient', x: 16, y: 10, anchor: 'middle' },
+            { label: 'Valley floor', sub: 'round, ready', x: 50, y: 8, anchor: 'middle' },
+            { label: 'Mountains', sub: 'firm, patient', x: 84, y: 10, anchor: 'middle' },
+          ],
+          places: [
+            { label: 'Diamond Mt', x: 27, y: 26, anchor: 'end' },
+            { label: 'Spring Mt', x: 25, y: 44, anchor: 'end' },
+            { label: 'Mt Veeder', x: 25, y: 72, anchor: 'end' },
+            { label: 'Howell Mt', x: 73, y: 32 },
+            { label: 'Oakville', x: 45, y: 42 },
+            { label: 'Rutherford', x: 45, y: 55 },
+            { label: 'Stags Leap', x: 52, y: 68 },
+          ],
+          caption: 'The floor ripens round and ready. The mountains stay firm, and wait.',
+        },
       },
       {
         heading: 'Selling Napa, without apology',
@@ -158,6 +202,28 @@ export const cabernetContent = {
           'So when a guest says “Bordeaux,” your first question is really two. Which bank? And how patient are they?',
           'Then there is the Classification of 1855. Napoleon III ranked the Médoc estates, and that ranking still shapes prices today. Five First Growths sit at the top. In a hundred and seventy years, it has barely changed. You need not recite it. But knowing it exists explains why a famous Pauillac costs what it costs — and why a well-chosen Cru Bourgeois, or a lesser-known appellation, can give a guest the Bordeaux experience for a fraction of the price.',
         ],
+        visual: {
+          type: 'map',
+          variant: 'river-banks',
+          title: 'Bordeaux, bank by bank',
+          alt: 'Schematic map of Bordeaux: Left Bank appellations west of the Gironde, Pomerol and Saint-Émilion on the Right Bank to the east.',
+          riverLabel: 'Gironde',
+          zones: [
+            { label: 'Left Bank', sub: 'Cabernet country', x: 17, y: 11, anchor: 'middle' },
+            { label: 'Right Bank', sub: 'Merlot country', x: 84, y: 11, anchor: 'middle' },
+          ],
+          places: [
+            { label: 'Saint-Estèphe', x: 30, y: 27, anchor: 'end' },
+            { label: 'Pauillac', x: 31, y: 41, anchor: 'end' },
+            { label: 'Saint-Julien', x: 32, y: 53, anchor: 'end' },
+            { label: 'Margaux', x: 33, y: 65, anchor: 'end' },
+            { label: 'Pessac-Léognan', x: 36, y: 86, anchor: 'end' },
+            { label: 'Pomerol', x: 74, y: 45 },
+            { label: 'Saint-Émilion', x: 72, y: 59 },
+            { label: 'Bordeaux', x: 45, y: 77, anchor: 'end', tone: 'yellow' },
+          ],
+          caption: 'West of the river, gravel and Cabernet. East of it, Merlot leads.',
+        },
       },
       {
         heading: 'Vintage, and patience',
@@ -233,6 +299,17 @@ export const cabernetContent = {
           'A young Napa Cabernet leads with the first two layers. A mature Bordeaux leads with the third. Learn which layer a guest loves, and you will know which bottle to reach for. It really is that simple.',
           'Beneath the flavors sits the structure — the architecture you feel, rather than taste. Firm tannin. High acidity. A medium-to-full body. Alcohol that runs from moderate in Bordeaux to high in the warm New World. Structure is why Cabernet ages. Why it needs food. And why it can overwhelm a delicate dish without meaning to.',
         ],
+        visual: {
+          type: 'structure',
+          title: 'Cabernet, in structure',
+          items: [
+            { label: 'Acid', value: 4, descriptor: 'Medium-high — the freshness' },
+            { label: 'Tannin', value: 4.5, descriptor: 'High — the grip' },
+            { label: 'Body', value: 4.5, descriptor: 'Full' },
+            { label: 'Alcohol', value: 3.5, descriptor: 'Medium-high — higher in warm places' },
+          ],
+          caption: 'Typical Cabernet. Warm sites push the alcohol up; cool years pull the body down.',
+        },
       },
       {
         heading: 'Tannin, acid, and time',
@@ -283,6 +360,21 @@ export const cabernetContent = {
           'The traps are just as consistent. Delicate white fish disappears beneath Cabernet, and can turn metallic against the tannin. Chili heat amplifies the alcohol, and the bitterness. Spicy dishes want a different bottle. Sweet desserts make Cabernet taste sour. And a lean, plainly cooked chicken breast gives the tannin nothing to bind to. The wine will feel harsher than it is.',
           'None of this is snobbery. It is chemistry. Chemistry your guest can taste.',
         ],
+        visual: {
+          type: 'pairing',
+          title: 'Cabernet at the table',
+          rows: [
+            { dish: 'Grilled ribeye', verdict: 'works', why: 'Fat and protein soften the tannin.' },
+            { dish: 'Rack of lamb', verdict: 'works', why: 'Savory depth meets the wine at its level.' },
+            { dish: 'Duck breast', verdict: 'works', why: 'Rich meat, firm wine. Neither backs down.' },
+            { dish: 'Aged cheddar, Gruyère', verdict: 'works', why: 'Fat and salt melt the grip.' },
+            { dish: 'Delicate white fish', verdict: 'trap', why: 'Disappears beneath it; can turn metallic.' },
+            { dish: 'Chili heat', verdict: 'trap', why: 'Amplifies the alcohol and the bitterness.' },
+            { dish: 'Sweet glazes, desserts', verdict: 'trap', why: 'Sweetness makes a dry wine taste bitter and thin.' },
+            { dish: 'Lean chicken breast', verdict: 'trap', why: 'Nothing rich for the tannin to hold on to.' },
+          ],
+          caption: 'Give the tannin something rich to hold on to, and Cabernet turns smooth.',
+        },
       },
       {
         heading: 'Pairing, at the table',
