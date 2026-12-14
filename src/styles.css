@@ -956,3 +956,144 @@ img { -webkit-user-drag: none; user-select: none; }
   .lms-series-title { font-size: 22px; }
   .lms .lesson-pane { padding-top: 20px; }
 }
+
+/* ---------- Streaming-style lesson list (Elias reference, 2026-12-14) ----------
+   Crunchyroll episode-list anatomy, Vine45 words: landscape thumbnails with
+   duration badges, numbered titles, collapsible module headers, Lessons |
+   More Like This tabs, sticky Continue pill + bookmark. Calm color rationing
+   holds: the pill is the one filled element, violet only underlines the
+   active tab. Shared by CourseDetail and the learning view's All-lessons. */
+
+/* Tabs */
+.series-tabs {
+  display: flex; gap: 26px; border-bottom: 1px solid var(--line);
+}
+.series-tabs button {
+  min-height: 48px; padding: 0 2px; background: transparent; border: 0;
+  border-bottom: 2.5px solid transparent; margin-bottom: -1px;
+  font-family: var(--font-display); font-size: 16px; font-weight: 800;
+  color: var(--muted); cursor: pointer;
+}
+.series-tabs button.on { color: #fff; border-bottom-color: var(--violet); }
+.detail-tabs-wrap { padding-bottom: 14px; }
+.curriculum .series-tabs { margin-bottom: 6px; }
+
+/* Module header rows (season-row anatomy, our words) */
+.ep-module-head {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  min-height: 52px; padding: 10px 2px; margin-top: 8px;
+  background: transparent; border: 0; border-top: 1px solid var(--line);
+  color: #fff; text-align: left; cursor: pointer;
+}
+.ep-module:first-child .ep-module-head { border-top: 0; margin-top: 0; }
+.ep-chev { display: inline-flex; color: var(--muted); transition: transform .18s ease; }
+.ep-chev svg { width: 19px; height: 19px; }
+.ep-chev.open { transform: rotate(180deg); }
+.ep-module-title {
+  flex: 1; min-width: 0; font-family: var(--font-display);
+  font-size: 16.5px; font-weight: 800; line-height: 1.25;
+}
+.ep-module-count { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+/* Lesson rows: thumbnail left (~44%), numbered title right */
+.ep-row {
+  display: flex; gap: 14px; align-items: flex-start; width: 100%;
+  padding: 10px 8px; border-radius: 12px; color: #fff;
+}
+.ep-row:active { background: rgba(255,255,255,.07); }
+.ep-row.current { background: rgba(255,255,255,.08); }
+.ep-thumb {
+  position: relative; flex: 0 0 44%; max-width: 210px;
+  aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
+  background: #16161c; display: block;
+}
+.ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ep-thumb.done img { opacity: .45; }
+.ep-play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
+.ep-play svg {
+  width: 17px; height: 17px; margin-left: 2px; padding: 9px;
+  background: rgba(0,0,0,.5); border-radius: 999px;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.ep-duration {
+  position: absolute; right: 6px; bottom: 6px;
+  background: rgba(0,0,0,.72); color: #fff;
+  font-size: 11.5px; font-weight: 700; line-height: 1;
+  padding: 4px 6px; border-radius: 5px;
+}
+.ep-badge {
+  position: absolute; left: 6px; bottom: 6px;
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(0,0,0,.72); color: rgba(247,243,195,.92);
+  font-size: 11px; font-weight: 800; line-height: 1;
+  padding: 4px 7px; border-radius: 5px;
+}
+.ep-badge svg { width: 12px; height: 12px; }
+.ep-badge-lock { color: rgba(255,255,255,.85); padding: 4px 6px; }
+.ep-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; padding-top: 2px; }
+.ep-title { font-size: 15.5px; font-weight: 600; line-height: 1.32; }
+.ep-row.current .ep-title { font-weight: 800; }
+.ep-meta {
+  font-size: 13px; line-height: 1.45; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ep-capstone {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* More Like This inside the curriculum sidebar / detail tab */
+.ep-more { display: flex; flex-wrap: wrap; gap: 14px 10px; padding: 14px 2px 6px; }
+
+/* Sticky Continue pill + circular bookmark */
+.continue-bar {
+  position: fixed; z-index: 49;
+  left: 12px; right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  display: flex; gap: 10px; align-items: center;
+}
+.continue-bar.above-tabbar { bottom: calc(86px + env(safe-area-inset-bottom)); }
+.continue-pill {
+  flex: 1; min-height: 56px; border-radius: 999px;
+  background: var(--yellow); color: #000;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-size: 16.5px; font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0,0,0,.55);
+}
+.continue-pill svg { width: 19px; height: 19px; }
+.continue-bookmark {
+  flex: 0 0 auto; width: 56px; height: 56px; border-radius: 999px;
+  background: rgba(26,26,34,.86); color: #fff;
+  border: 1.5px solid rgba(255,255,255,.35); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 12px 32px rgba(0,0,0,.55);
+}
+.continue-bookmark svg { width: 23px; height: 23px; }
+.continue-bookmark.saved { color: var(--yellow); border-color: rgba(247,243,195,.6); }
+
+/* Room for the sticky bar so the last rows/footer never hide under it */
+.detail-page { padding-bottom: 158px; }
+.course-body[data-view="lessons"] .curriculum { padding-bottom: 96px; }
+
+@media (min-width: 900px) {
+  /* Sidebar widens so thumbnails + titles breathe; lesson pane keeps room. */
+  .curriculum { flex-basis: 408px; }
+  .course-body[data-view="lessons"] .curriculum { padding-bottom: 20px; }
+  /* Desktop learning view shows sidebar + lesson together — no overlay pill. */
+  .continue-bar-lessons { display: none; }
+  /* Detail pill centers at a sane width instead of stretching full-bleed. */
+  .continue-bar { left: 50%; right: auto; transform: translateX(-50%); width: min(560px, calc(100% - 48px)); }
+  .continue-bar.above-tabbar { bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .detail-page { padding-bottom: 104px; }
+  .ep-row:hover { background: rgba(255,255,255,.05); }
+  .ep-row.current:hover { background: rgba(255,255,255,.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-chev { transition: none; }
+}
