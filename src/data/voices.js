@@ -1,0 +1,56 @@
+// Narrator roster — set by Elias 2026-12-14. He auditioned eleven voices
+// against the Cabernet opening and kept four: "I like voices B, G, H, and I.
+// Let's rotate them randomly across courses. Use B for this one."
+// One narrator per series (never mixed inside a series), assigned by a
+// deterministic hash of the series id so the rotation is stable across
+// builds and devices, with explicit overrides where Elias has chosen.
+// Speed is the synthesis speed the voice was approved at; playback speed
+// in the player is separate (1x / 1.25x / 1.5x).
+
+export const NARRATORS = {
+  B: {
+    key: 'B',
+    voiceId: 'avocado_v2:vdc_22255',
+    speed: 100,
+    description: 'Very deep, avuncular, Southern American male',
+  },
+  G: {
+    key: 'G',
+    voiceId: 'avocado_v2:qvd_04873',
+    speed: 100,
+    description: 'Deep, soothing female',
+  },
+  H: {
+    key: 'H',
+    voiceId: 'avocado_v2:vd3_qvd_03269',
+    speed: 100,
+    description: 'Deep, resonant female',
+  },
+  I: {
+    key: 'I',
+    voiceId: 'avocado_v2:TruthTeller',
+    speed: 92,
+    description: 'Calm, wise male',
+  },
+};
+
+const ROTATION = ['B', 'G', 'H', 'I'];
+
+// Elias's explicit picks win over the rotation.
+const OVERRIDES = {
+  'cabernet-sauvignon': 'B',
+};
+
+// FNV-1a hash of the series id → stable pseudo-random rotation slot.
+function rotationKey(seriesId) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < seriesId.length; i += 1) {
+    hash ^= seriesId.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return ROTATION[(hash >>> 0) % ROTATION.length];
+}
+
+export function narratorForSeries(seriesId) {
+  return NARRATORS[OVERRIDES[seriesId] ?? rotationKey(seriesId)];
+}
