@@ -5,6 +5,12 @@
 // drafting is commissioned. This file is the local stand-in for Supabase
 // tables: courses / modules / lessons / quizzes. Components never import
 // this file directly; they go through src/data/service.js.
+//
+// Exception: Cabernet Sauvignon carries REAL lesson content (commissioned
+// 2026-12-13 so Elias can see an actual course). The other 17 series stay
+// placeholder until their drafting is commissioned.
+
+import { cabernetContent } from './cabernet-content.js';
 
 const PLACEHOLDER_BODY = [
   'This lesson is still being written. When it lands, it’ll be a short, focused read — the kind you finish with a coffee and remember at the table.',
@@ -93,8 +99,10 @@ function moduleQuiz(courseId, n, label) {
 
 // Compact series builder. `modules` is [[moduleTitle, [lessonTitles]], ...];
 // a title starting with "QUIZ:" becomes a placeholder quiz lesson. Every
-// series ends with its "Sell it" capstone as the final lesson.
-function series({ modules, videos = {}, ...rest }) {
+// series ends with its "Sell it" capstone as the final lesson. `content`
+// optionally maps lesson titles to real fields (sections, callout,
+// tasteThis, takeaways, minutes, quiz) overriding the placeholders.
+function series({ modules, videos = {}, content = {}, ...rest }) {
   const total = modules.reduce((sum, [, titles]) => sum + titles.length, 0);
   let n = 0;
   return {
@@ -104,12 +112,17 @@ function series({ modules, videos = {}, ...rest }) {
       title,
       lessons: titles.map((t) => {
         n += 1;
-        if (t.startsWith('QUIZ:')) return moduleQuiz(rest.id, n, t.slice(5));
+        if (t.startsWith('QUIZ:')) {
+          const label = t.slice(5);
+          const quizLesson = moduleQuiz(rest.id, n, label);
+          return content[label] ? { ...quizLesson, ...content[label] } : quizLesson;
+        }
         // Final lesson of every series is the "Sell it" capstone; a lesson
         // with an embedded video carries the VIDEO type/chip.
         return lesson(rest.id, n, t, videos[t] ? 'video' : 'read', {
           ...(videos[t] ? { video: videos[t] } : {}),
           capstone: n === total,
+          ...(content[t] ?? {}),
         });
       }),
     })),
@@ -141,6 +154,7 @@ export const courses = [
         artwork: 'assets/napa.jpg',
       },
     },
+    content: cabernetContent,
     modules: [
       ['Understand it', ['Understanding Cabernet Sauvignon', 'Growing Cabernet Sauvignon']],
       [
