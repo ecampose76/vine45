@@ -14,11 +14,10 @@
 //   figure    { type, src, alt, caption?, credit? }
 //   structure { type, title?, caption?, items: [{ label, value, descriptor? }] }
 //             value is 0–5 (half steps fine) or 0–100; >5 is read as /100.
-//   map       { type, title?, caption?, variant: 'river-banks' | 'valley',
-//               riverLabel?, bayLabel?, zones: [{ label, sub?, x, y, anchor? }],
-//               places: [{ label, x, y, anchor?, tone? }] }
-//             x/y are 0–100 schematic coordinates. Abstract by design —
-//             every map is labeled "Schematic — not to scale".
+//   map       { type, src, alt, title?, caption?, credit? }
+//             A real map image (dark basemap + plotted markers, built by
+//             design/build-maps.py). Credit line carries the map
+//             attribution and must stay with the image.
 //   pairing   { type, title?, caption?,
 //               rows: [{ dish, verdict: 'works' | 'trap', why }] }
 //   compare   { type, title?, caption?, columns: [a, b],
@@ -81,95 +80,21 @@ function StructureVisual({ visual }) {
   );
 }
 
-// Schematic region map. Two abstract layouts share one label/place system:
-// 'river-banks' — a river band runs diagonally, zones sit on either bank;
-// 'valley' — a valley floor strip between two mountain flanks, bay below.
-// Shapes suggest relationships only; coordinates place labels, nothing more.
+// Real map image. The schematic SVG maps were retired 2026-12-14 at
+// Elias's direction ("look like someone made them on windows paint") —
+// maps are now rendered from real basemap tiles with markers plotted at
+// true coordinates (design/build-maps.py). Attribution rides in `credit`.
 function MapVisual({ visual }) {
-  const zones = visual.zones ?? [];
-  const places = visual.places ?? [];
-  const W = 360;
-  const H = 248;
-  const px = (x) => (x / 100) * W;
-  const py = (y) => (y / 100) * H;
-  const anchor = (a) => (a === 'end' ? 'end' : a === 'middle' ? 'middle' : 'start');
-
+  if (!visual.src) return null;
   return (
-    <VisualShell
-      title={visual.title}
-      caption={visual.caption}
-      className="lv-map"
-    >
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label={visual.alt ?? visual.title ?? 'Schematic region map'}
-      >
-        {visual.variant === 'valley' ? (
-          <>
-            {/* mountain flanks */}
-            <path d="M0,0 L118,0 L96,120 L104,248 L0,248 Z" className="lv-map-land lv-map-land-a" />
-            <path d="M360,0 L242,0 L264,120 L256,248 L360,248 Z" className="lv-map-land lv-map-land-a" />
-            {/* valley floor */}
-            <path d="M118,0 L242,0 L264,120 L256,248 L104,248 L96,120 Z" className="lv-map-land lv-map-land-b" />
-            {/* river down the floor to the bay */}
-            <path d="M188,6 C176,70 196,130 182,196 C178,216 180,232 182,248" className="lv-map-river" />
-            {visual.riverLabel && (
-              <text x={196} y={118} className="lv-map-river-label" transform="rotate(84 196 118)">
-                {visual.riverLabel}
-              </text>
-            )}
-            {visual.bayLabel && (
-              <text x={180} y={240} textAnchor="middle" className="lv-map-river-label">
-                {visual.bayLabel}
-              </text>
-            )}
-          </>
-        ) : (
-          <>
-            {/* two banks either side of a diagonal river band */}
-            <path d="M0,0 L150,0 L196,248 L0,248 Z" className="lv-map-land lv-map-land-a" />
-            <path d="M216,0 L360,0 L360,248 L262,248 Z" className="lv-map-land lv-map-land-b" />
-            <path d="M150,0 L216,0 L262,248 L196,248 Z" className="lv-map-river-band" />
-            {visual.riverLabel && (
-              <text x={206} y={128} textAnchor="middle" className="lv-map-river-label" transform="rotate(80 206 128)">
-                {visual.riverLabel}
-              </text>
-            )}
-          </>
-        )}
-
-        {zones.map((z, i) => (
-          <g key={`${z.label}-${i}`}>
-            <text x={px(z.x)} y={py(z.y)} textAnchor={anchor(z.anchor)} className="lv-map-zone">
-              {z.label}
-            </text>
-            {z.sub && (
-              <text x={px(z.x)} y={py(z.y) + 15} textAnchor={anchor(z.anchor)} className="lv-map-zone-sub">
-                {z.sub}
-              </text>
-            )}
-          </g>
-        ))}
-
-        {places.map((p) => (
-          <g key={p.label}>
-            <circle cx={px(p.x)} cy={py(p.y)} r="3.2" className={`lv-map-dot${p.tone ? ` tone-${p.tone}` : ''}`} />
-            <text
-              x={px(p.x) + (p.anchor === 'end' ? -8 : 8)}
-              y={py(p.y) + 4}
-              textAnchor={anchor(p.anchor)}
-              className="lv-map-place"
-            >
-              {p.label}
-            </text>
-          </g>
-        ))}
-
-        <text x={W - 8} y={H - 8} textAnchor="end" className="lv-map-note">
-          Schematic — not to scale
-        </text>
-      </svg>
+    <VisualShell title={visual.title} className="lv-map">
+      <img src={visual.src} alt={visual.alt ?? ''} loading="lazy" />
+      {(visual.caption || visual.credit) && (
+        <figcaption className="lv-caption">
+          {visual.caption}
+          {visual.credit && <span className="lv-credit"> {visual.credit}</span>}
+        </figcaption>
+      )}
     </VisualShell>
   );
 }
