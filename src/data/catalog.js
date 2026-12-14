@@ -141,7 +141,7 @@ export const courses = [
     artwork: 'assets/hero-bordeaux.jpg',
     featured: true,
     synopsis:
-      'The king of reds, decoded — where it grows, how it tastes, and how to sell it with confidence at any table.',
+      'The most famous red grape on earth. Where it grows, how it tastes, and how to sell it well.',
     outcomes: [
       'Explain Cabernet in one sentence a guest actually understands',
       'Know Napa, Bordeaux, and Australia apart in the glass',
