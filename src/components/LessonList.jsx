@@ -71,9 +71,17 @@ function LessonRow({ course, lesson, number, moduleTitle, done, isCurrent, locke
   );
 }
 
-// Module headers collapse like season rows; all start open.
+// Module headers collapse like season rows. Collapsed by default — only the
+// module holding the current (or next unfinished) lesson starts open.
 export function LessonList({ course, completed, locked = false, currentId = null }) {
-  const [collapsed, setCollapsed] = useState(() => new Set());
+  const [collapsed, setCollapsed] = useState(() => {
+    const focusId =
+      currentId ??
+      course.modules.flatMap((m) => m.lessons).find((l) => !completed.has(l.id))?.id ??
+      course.modules[0]?.lessons[0]?.id;
+    const openModule = course.modules.find((m) => m.lessons.some((l) => l.id === focusId));
+    return new Set(course.modules.filter((m) => m.id !== openModule?.id).map((m) => m.id));
+  });
   const toggleModule = (id) =>
     setCollapsed((prev) => {
       const next = new Set(prev);
