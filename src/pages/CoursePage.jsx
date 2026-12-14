@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
+import { ContinueBar, LessonList, SeriesTabs } from '../components/LessonList.jsx';
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -8,7 +9,6 @@ import {
   IconCheck,
   IconGlass,
   IconList,
-  IconLock,
   IconPlay,
   IconTarget,
 } from '../components/icons.jsx';
@@ -251,7 +251,9 @@ export default function CoursePage() {
   const [related, setRelated] = useState([]);
   const [notFound, setNotFound] = useState(false);
   const [view, setView] = useState('lesson'); // mobile toggle: lesson | lessons
-  const { completed, toggle, markComplete, lastLesson, setLastLesson } = useProgress();
+  const [listTab, setListTab] = useState('lessons'); // Lessons | More Like This
+  const { completed, toggle, markComplete, myList, toggleMyList, lastLesson, setLastLesson } =
+    useProgress();
   const { isPremium } = useAuth();
   const completionRef = useRef(null);
 
@@ -329,8 +331,6 @@ export default function CoursePage() {
     }
   };
 
-  let runningNumber = 0;
-
   return (
     <main className="lms">
       <div className="reading-progress" aria-hidden="true">
@@ -388,67 +388,28 @@ export default function CoursePage() {
 
       <div className="course-body" data-view={view}>
         <aside className="curriculum" aria-label="Series curriculum">
-          <div className="curriculum-heading">Inside the series</div>
-          {course.modules.map((mod, mi) => (
-            <div key={mod.id}>
-              <div className="module-label">
-                Module {mi + 1} · {mod.title}
-              </div>
-              {mod.lessons.map((l) => {
-                runningNumber += 1;
-                const n = runningNumber;
-                const done = completed.has(l.id);
-                const isCurrent = l.id === current.id;
-                const rowLocked = locked && !isCurrent;
-                const inner = (
-                  <>
-                    <span
-                      className={`lesson-disc${done ? ' done' : ''}${isCurrent ? ' now' : ''}${
-                        rowLocked ? ' locked' : ''
-                      }${l.capstone && !done ? ' capstone' : ''}`}
-                    >
-                      {done ? <IconCheck /> : rowLocked ? <IconLock /> : n}
-                    </span>
-                    <span className="lesson-row-main">
-                      <span className="ltitle">{l.title}</span>
-                      <span className="lesson-row-meta">
-                        {TYPE_LABEL[l.type]} · {l.minutes} min
-                        {l.capstone ? ' · Sell it' : ''}
-                      </span>
-                    </span>
-                    {l.capstone && <span className="chip chip-capstone">Capstone</span>}
-                  </>
-                );
-                const cls = `lesson-row${isCurrent ? ' current' : ''}${l.capstone ? ' capstone-row' : ''}${
-                  rowLocked ? ' lesson-locked' : ''
-                }`;
-                return rowLocked ? (
-                  <Link
-                    key={l.id}
-                    to="/premium"
-                    className={cls}
-                    aria-label={`${l.title} (Premium)`}
-                  >
-                    {inner}
-                  </Link>
-                ) : (
-                  <Link
-                    key={l.id}
-                    to={lessonPath(l)}
-                    className={cls}
-                    aria-current={isCurrent ? 'true' : undefined}
-                  >
-                    {inner}
-                  </Link>
-                );
-              })}
+          <SeriesTabs tab={listTab} onChange={setListTab} showMore={related.length > 0} />
+          {listTab === 'more' && related.length > 0 ? (
+            <div className="ep-more">
+              {related.map((c) => (
+                <CourseCard key={c.id} course={c} />
+              ))}
             </div>
-          ))}
-          {locked && (
-            <p className="meta curriculum-lock-note">
-              This series is part of <Link to="/premium" className="text-link">Premium</Link> —
-              every series, one price. The free series is always open.
-            </p>
+          ) : (
+            <>
+              <LessonList
+                course={course}
+                completed={completed}
+                locked={locked}
+                currentId={current.id}
+              />
+              {locked && (
+                <p className="meta curriculum-lock-note">
+                  This series is part of <Link to="/premium" className="text-link">Premium</Link> —
+                  every series, one price. The free series is always open.
+                </p>
+              )}
+            </>
           )}
         </aside>
 
@@ -546,6 +507,24 @@ export default function CoursePage() {
           </div>
         </section>
       </div>
+
+      {view === 'lessons' && (
+        <ContinueBar
+          className="continue-bar-lessons"
+          to={locked ? '/premium' : lessonPath(seriesComplete ? lessons[0] : current)}
+          label={
+            locked
+              ? 'Unlock with Premium'
+              : seriesComplete
+                ? 'Review the series'
+                : doneCount === 0
+                  ? 'Start Lesson 1'
+                  : `Continue Lesson ${lessonNumber}`
+          }
+          saved={myList.has(course.id)}
+          onToggleSaved={() => toggleMyList(course.id)}
+        />
+      )}
 
       {seriesComplete && related.length > 0 && (
         <section className="row-section">
