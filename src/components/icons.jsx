@@ -66,6 +66,15 @@ export function IconPlay() {
   );
 }
 
+export function IconPause() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="4.5" width="4" height="15" rx="1" />
+      <rect x="14" y="4.5" width="4" height="15" rx="1" />
+    </svg>
+  );
+}
+
 export function IconPlus() {
   return (
     <svg {...base} strokeWidth={2.1}>
