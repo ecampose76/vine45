@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
-import { IconPlay, IconPlus, IconCheck, IconLock } from '../components/icons.jsx';
+import { ContinueBar, LessonList, SeriesTabs } from '../components/LessonList.jsx';
+import { IconCheck } from '../components/icons.jsx';
 import { getCourse, getRelated, courseLessons, courseQuizCount } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
@@ -12,14 +13,14 @@ import NotFound from './NotFound.jsx';
 // user starts a premium course (quiet paywall, no shame copy).
 const FALLBACK_OUTCOMES = ['Knowledge you’ll actually use at the table', 'Short lessons that respect your time', 'A certificate when you finish'];
 
-const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'VIDEO' };
 
 export default function CourseDetail() {
   const { courseId } = useParams();
   const [course, setCourse] = useState(null);
   const [related, setRelated] = useState([]);
   const [notFound, setNotFound] = useState(false);
-  const { completed, myList, toggleMyList } = useProgress();
+  const [tab, setTab] = useState('lessons'); // Lessons | More Like This
+  const { completed, myList, toggleMyList, lastLesson } = useProgress();
   const { isPremium } = useAuth();
 
   useEffect(() => {
@@ -38,12 +39,28 @@ export default function CourseDetail() {
   const pct = coursePercent(course, completed);
   const saved = myList.has(course.id);
   const locked = course.tier === 'premium' && !isPremium;
-  const startTo = locked ? '/premium' : `/course/${course.id}`;
-  const startLabel =
-    pct > 0 && pct < 100 ? 'Continue learning' : pct === 100 ? 'Review course' : locked ? 'Unlock with Premium' : course.tier === 'free' ? 'Start free' : 'Start learning';
+  // Resume where they stopped: last-opened if unfinished, else first
+  // incomplete, else last-opened, else lesson 1.
+  const resumeId = lastLesson[course.id];
+  const resume =
+    lessons.find((l) => l.id === resumeId && !completed.has(l.id)) ??
+    lessons.find((l) => !completed.has(l.id)) ??
+    lessons.find((l) => l.id === resumeId) ??
+    lessons[0];
+  const resumeNumber = lessons.findIndex((l) => l.id === resume?.id) + 1;
+  const startTo = locked
+    ? '/premium'
+    : `/course/${course.id}/lesson/${pct === 100 ? lessons[0].id : resume.id}`;
+  const startLabel = locked
+    ? 'Unlock with Premium'
+    : pct === 100
+      ? 'Review the series'
+      : pct === 0
+        ? 'Start Lesson 1'
+        : `Continue Lesson ${resumeNumber}`;
 
   return (
-    <main>
+    <main className="detail-page">
       <section className="detail-hero">
         <img src={course.artwork} alt="" />
         <div className="shade" />
@@ -65,19 +82,6 @@ export default function CourseDetail() {
               <span className="pct">{pct}% complete</span>
             </div>
           )}
-          <div className="actions">
-            <Link to={startTo} className="btn btn-primary">
-              <IconPlay /> {startLabel}
-            </Link>
-            <button
-              type="button"
-              className="btn btn-translucent"
-              onClick={() => toggleMyList(course.id)}
-              aria-pressed={saved}
-            >
-              {saved ? <IconCheck /> : <IconPlus />} My List
-            </button>
-          </div>
           {locked && (
             <p className="meta detail-lock-note">
               This one’s part of <Link to="/premium" className="text-link">Premium</Link> — every series, one price. The free series is always open, no card needed.
@@ -86,78 +90,55 @@ export default function CourseDetail() {
         </div>
       </section>
 
-      <section className="page">
-        <p className="detail-synopsis">{course.synopsis}</p>
-        <h2 className="section-title">
-          What you’ll <span className="accent-v">walk away with</span>
-        </h2>
-        <ul className="outcome-list">
-          {(course.outcomes ?? FALLBACK_OUTCOMES).map((o) => (
-            <li key={o}><span className="outcome-check"><IconCheck /></span>{o}</li>
-          ))}
-        </ul>
-      </section>
+      <div className="page detail-tabs-wrap">
+        <SeriesTabs tab={tab} onChange={setTab} showMore={related.length > 0} />
+      </div>
 
-      <section className="page" style={{ paddingTop: 0 }}>
-        <h2 className="section-title">
-          Inside the <span className="accent-y">series</span>
-        </h2>
-        {course.modules.map((mod, mi) => (
-          <div key={mod.id}>
-            <div className="module-label">MODULE {mi + 1} · {mod.title.toUpperCase()}</div>
-            {mod.lessons.map((l) => {
-              const done = completed.has(l.id);
-              const row = (
-                <>
-                  <span className={`state ${done ? 'done' : 'todo'}`}>
-                    {locked ? <span className="lesson-lock"><IconLock /></span> : done ? '✓' : '○'}
-                  </span>
-                  <span className="ltitle">{l.title}</span>
-                  {l.capstone && <span className="chip chip-capstone">Capstone</span>}
-                  <span className="chip">{TYPE_LABEL[l.type]} · {l.minutes} MIN</span>
-                </>
-              );
-              return locked ? (
-                <div key={l.id} className="lesson-row lesson-locked" aria-label={`${l.title} (Premium)`}>
-                  {row}
-                </div>
-              ) : (
-                <Link key={l.id} to={`/course/${course.id}/lesson/${l.id}`} className="lesson-row">
-                  {row}
-                </Link>
-              );
-            })}
-          </div>
-        ))}
-      </section>
-
-      <section className="page" style={{ paddingTop: 0 }}>
-        <div className="instructor-card">
-          <span className="avatar">V</span>
-          <div>
-            <div className="step-title">Learn from people who pour for a living</div>
-            <p>Working sommeliers and hospitality trainers, teaching in plain language — the way they’d explain it across the bar. (Placeholder bio.)</p>
-          </div>
-        </div>
-        <div className="detail-cta">
-          <Link to={startTo} className="btn btn-primary">
-            <IconPlay /> {startLabel}
-          </Link>
-        </div>
-      </section>
-
-      {related.length > 0 && (
+      {tab === 'more' && related.length > 0 ? (
         <section className="row-section">
-          <div className="row-title">
-            More like <span className="accent-v">this</span>
-          </div>
           <div className="row-scroll">
             {related.map((c) => (
               <CourseCard key={c.id} course={c} />
             ))}
           </div>
         </section>
+      ) : (
+        <>
+          <section className="page" style={{ paddingTop: 0 }}>
+            <p className="detail-synopsis">{course.synopsis}</p>
+            <h2 className="section-title">
+              What you’ll <span className="accent-v">walk away with</span>
+            </h2>
+            <ul className="outcome-list">
+              {(course.outcomes ?? FALLBACK_OUTCOMES).map((o) => (
+                <li key={o}><span className="outcome-check"><IconCheck /></span>{o}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="page" style={{ paddingTop: 0 }}>
+            <LessonList course={course} completed={completed} locked={locked} />
+          </section>
+
+          <section className="page" style={{ paddingTop: 0 }}>
+            <div className="instructor-card">
+              <span className="avatar">V</span>
+              <div>
+                <div className="step-title">Learn from people who pour for a living</div>
+                <p>Working sommeliers and hospitality trainers, teaching in plain language — the way they’d explain it across the bar. (Placeholder bio.)</p>
+              </div>
+            </div>
+          </section>
+        </>
       )}
+
+      <ContinueBar
+        aboveTabBar
+        to={startTo}
+        label={startLabel}
+        saved={saved}
+        onToggleSaved={() => toggleMyList(course.id)}
+      />
     </main>
   );
 }
