@@ -97,6 +97,21 @@ function moduleQuiz(courseId, n, label) {
   });
 }
 
+// Per-lesson thumbnail pool for the streaming-style lesson list: the eight
+// existing photos, rotated from the series artwork so adjacent lessons never
+// repeat and crops vary via object-position. No new image files.
+const LESSON_PHOTOS = [
+  'assets/hero-bordeaux.jpg',
+  'assets/napa.jpg',
+  'assets/burgundy.jpg',
+  'assets/tuscany.jpg',
+  'assets/barrels.jpg',
+  'assets/champagne2.jpg',
+  'assets/pour.jpg',
+  'assets/decant.jpg',
+];
+const LESSON_CROPS = ['50% 50%', '50% 28%', '28% 50%', '72% 62%', '50% 78%'];
+
 // Compact series builder. `modules` is [[moduleTitle, [lessonTitles]], ...];
 // a title starting with "QUIZ:" becomes a placeholder quiz lesson. Every
 // series ends with its "Sell it" capstone as the final lesson. `content`
@@ -104,7 +119,9 @@ function moduleQuiz(courseId, n, label) {
 // tasteThis, takeaways, minutes, quiz) overriding the placeholders.
 function series({ modules, videos = {}, content = {}, ...rest }) {
   const total = modules.reduce((sum, [, titles]) => sum + titles.length, 0);
+  const photoStart = Math.max(0, LESSON_PHOTOS.indexOf(rest.artwork));
   let n = 0;
+  let prevImage = null;
   return {
     ...rest,
     modules: modules.map(([title, titles], mi) => ({
@@ -112,16 +129,26 @@ function series({ modules, videos = {}, content = {}, ...rest }) {
       title,
       lessons: titles.map((t) => {
         n += 1;
+        // Thumbnail: rotate the photo pool from the series artwork; a video
+        // lesson uses its own poster. Real content may override `image`.
+        let image =
+          videos[t]?.artwork ?? LESSON_PHOTOS[(photoStart + n - 1) % LESSON_PHOTOS.length];
+        if (image === prevImage) {
+          image = LESSON_PHOTOS[(LESSON_PHOTOS.indexOf(image) + 1) % LESSON_PHOTOS.length];
+        }
+        prevImage = image;
+        const thumb = { image, imagePosition: LESSON_CROPS[(n - 1) % LESSON_CROPS.length] };
         if (t.startsWith('QUIZ:')) {
           const label = t.slice(5);
           const quizLesson = moduleQuiz(rest.id, n, label);
-          return content[label] ? { ...quizLesson, ...content[label] } : quizLesson;
+          return { ...quizLesson, ...thumb, ...(content[label] ?? {}) };
         }
         // Final lesson of every series is the "Sell it" capstone; a lesson
         // with an embedded video carries the VIDEO type/chip.
         return lesson(rest.id, n, t, videos[t] ? 'video' : 'read', {
           ...(videos[t] ? { video: videos[t] } : {}),
           capstone: n === total,
+          ...thumb,
           ...(content[t] ?? {}),
         });
       }),
