@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import { ContinueBar, LessonList, SeriesTabs } from '../components/LessonList.jsx';
+import { LessonVisual } from '../components/LessonVisuals.jsx';
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -23,7 +24,8 @@ import { useAuth } from '../state/auth.js';
 // Mobile: Lesson / All lessons toggle, fixed thumb action bar replaces the
 // tab bar. Desktop: sticky curriculum sidebar, actions under the lesson.
 
-const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'VIDEO' };
+// No video in the MVP: legacy 'video' lessons are read lessons with audio.
+const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'READ' };
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 // Thin reading-progress bar under the top bar, filling as you scroll.
@@ -278,20 +280,8 @@ function LessonBody({ lesson }) {
     : [{ heading: null, paragraphs: lesson.body ?? [] }];
   return (
     <>
-      {lesson.video && (
-        <div className="video-block">
-          <img src={lesson.video.artwork} alt="" />
-          <div className="veil">
-            <span className="play-disc">
-              <IconPlay />
-            </span>
-            <span className="play-label">
-              Watch: {lesson.video.title} · {lesson.video.duration}
-            </span>
-          </div>
-        </div>
-      )}
-
+      {/* No video in the MVP — a legacy lesson.video field renders nothing;
+          the lesson is a read with the Listen bar above. */}
       {sections.map((section, si) => (
         <div key={si}>
           {section.heading && <h3 className="lesson-heading">{section.heading}</h3>}
@@ -300,6 +290,7 @@ function LessonBody({ lesson }) {
               <p key={i}>{p}</p>
             ))}
           </div>
+          <LessonVisual visual={section.visual} />
           {si === 0 && lesson.callout && (
             <blockquote className="lesson-callout">
               <span className="lesson-callout-label">{lesson.callout.label}</span>
