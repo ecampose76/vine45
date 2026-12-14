@@ -11,6 +11,7 @@
 // placeholder until their drafting is commissioned.
 
 import { cabernetContent } from './cabernet-content.js';
+import { narratorForSeries } from './voices.js';
 
 const PLACEHOLDER_BODY = [
   'This lesson is still being written. When it lands, it’ll be a short, focused read — the kind you finish with a coffee and remember at the table.',
@@ -124,6 +125,9 @@ function series({ modules, videos = {}, content = {}, ...rest }) {
   let prevImage = null;
   return {
     ...rest,
+    // One narrator per series from the four-voice roster (voices.js):
+    // deterministic pseudo-random rotation by series id, Elias overrides win.
+    narrator: narratorForSeries(rest.id),
     modules: modules.map(([title, titles], mi) => ({
       id: `${rest.id}-m${mi + 1}`,
       title,
