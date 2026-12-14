@@ -338,25 +338,27 @@ export default function CoursePage() {
       </div>
 
       <div className="course-header lms-header">
-        <Link to={`/course/${course.id}/detail`} className="back-link">
-          ‹ Series overview
-        </Link>
-        <div className="lms-kicker">{course.row}</div>
-        <h1 className="course-title">
-          <span className="a">{course.titleParts[0]}</span>{' '}
-          <span className="b">{course.titleParts[1]}</span>
-        </h1>
+        <div className="lms-header-top">
+          <Link
+            to={`/course/${course.id}/detail`}
+            className="back-link lms-back"
+            aria-label="Back to series overview"
+          >
+            ‹
+          </Link>
+          <h1 className="lms-series-title">{course.title}</h1>
+          <span className="lms-header-count">
+            {doneCount} of {lessons.length}
+          </span>
+        </div>
         <div className="meta lms-meta">
-          {course.level} · {lessons.length} lessons · ~{totalMinutes} min ·{' '}
+          {course.row} · {course.level} · ~{totalMinutes} min ·{' '}
           <TierNote tier={course.tier} />
         </div>
-        <div className="course-progress">
+        <div className="course-progress lms-progress">
           <div className="progress-track">
             <div className="progress-fill" style={{ width: `${pct}%` }} />
           </div>
-          <span className="pct">
-            {doneCount} of {lessons.length} lessons
-          </span>
         </div>
 
         <div className="lms-toggle" role="tablist" aria-label="Lesson or all lessons">
@@ -386,9 +388,7 @@ export default function CoursePage() {
 
       <div className="course-body" data-view={view}>
         <aside className="curriculum" aria-label="Series curriculum">
-          <div className="curriculum-heading">
-            Inside the <span className="accent-v">series</span>
-          </div>
+          <div className="curriculum-heading">Inside the series</div>
           {course.modules.map((mod, mi) => (
             <div key={mod.id}>
               <div className="module-label">
@@ -476,7 +476,7 @@ export default function CoursePage() {
           {isQuiz ? (
             <>
               <p className="lesson-intro">
-                Quick check — three questions, no grades. Wrong answers teach; that’s the point.
+                Quick check — no grades. Wrong answers teach; that’s the point.
               </p>
               <QuizBlock
                 lesson={current}
@@ -494,9 +494,7 @@ export default function CoursePage() {
               <span className="series-complete-icon">
                 <IconAward />
               </span>
-              <h3 className="series-complete-title">
-                Series <span className="accent-y">complete</span>
-              </h3>
+              <h3 className="series-complete-title">Series complete</h3>
               <p className="series-complete-copy">
                 {capstone
                   ? `You finished with “${capstone.title}” — that’s the part that pays. The knowledge is yours; here’s the proof.`
@@ -524,7 +522,7 @@ export default function CoursePage() {
             ) : (
               <button
                 type="button"
-                className={`btn ab-btn ab-complete${isDone ? ' done' : ' btn-violet'}`}
+                className={`btn btn-ghost ab-btn ab-complete${isDone ? ' done' : ''}`}
                 onClick={onMarkComplete}
                 aria-pressed={isDone}
               >
@@ -551,9 +549,7 @@ export default function CoursePage() {
 
       {seriesComplete && related.length > 0 && (
         <section className="row-section">
-          <div className="row-title">
-            More like <span className="accent-v">this</span>
-          </div>
+          <div className="row-title">More like this</div>
           <div className="row-scroll">
             {related.map((c) => (
               <CourseCard key={c.id} course={c} />
