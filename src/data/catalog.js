@@ -15,7 +15,7 @@ import { narratorForSeries } from './voices.js';
 
 const PLACEHOLDER_BODY = [
   'This lesson is still being written. When it lands, it’ll be a short, focused read — the kind you finish with a coffee and remember at the table.',
-  'Every Vine45 lesson earns its place: plain language, key takeaways, and video only where seeing it beats reading it.',
+  'Every Vine45 lesson earns its place: plain language, key takeaways, and a voice in your ear when you’d rather listen than read.',
 ];
 
 // Placeholder lesson structure: real headings/labels, placeholder prose.
@@ -98,20 +98,12 @@ function moduleQuiz(courseId, n, label) {
   });
 }
 
-// Per-lesson thumbnail pool for the streaming-style lesson list: the eight
-// existing photos, rotated from the series artwork so adjacent lessons never
-// repeat and crops vary via object-position. No new image files.
-const LESSON_PHOTOS = [
-  'assets/hero-bordeaux.jpg',
-  'assets/napa.jpg',
-  'assets/burgundy.jpg',
-  'assets/tuscany.jpg',
-  'assets/barrels.jpg',
-  'assets/champagne2.jpg',
-  'assets/pour.jpg',
-  'assets/decant.jpg',
-];
-const LESSON_CROPS = ['50% 50%', '50% 28%', '28% 50%', '72% 62%', '50% 78%'];
+// Artwork (2026-12-14): every series has its own poster and every lesson
+// its own thumbnail — 143 distinct real photos (Pexels free license),
+// sources in design/ARTWORK-SOURCES.md. Paths are derived from ids:
+// series poster assets/series/<series-id>.jpg, lesson thumb
+// assets/lessons/<lesson-id>.jpg. The old 8-photo rotation is retired;
+// those files remain only where lesson figures reference them.
 
 // Compact series builder. `modules` is [[moduleTitle, [lessonTitles]], ...];
 // a title starting with "QUIZ:" becomes a placeholder quiz lesson. Every
@@ -120,11 +112,10 @@ const LESSON_CROPS = ['50% 50%', '50% 28%', '28% 50%', '72% 62%', '50% 78%'];
 // tasteThis, takeaways, minutes, quiz) overriding the placeholders.
 function series({ modules, videos = {}, content = {}, ...rest }) {
   const total = modules.reduce((sum, [, titles]) => sum + titles.length, 0);
-  const photoStart = Math.max(0, LESSON_PHOTOS.indexOf(rest.artwork));
   let n = 0;
-  let prevImage = null;
   return {
     ...rest,
+    artwork: `assets/series/${rest.id}.jpg`,
     // One narrator per series from the four-voice roster (voices.js):
     // deterministic pseudo-random rotation by series id, Elias overrides win.
     narrator: narratorForSeries(rest.id),
@@ -133,22 +124,16 @@ function series({ modules, videos = {}, content = {}, ...rest }) {
       title,
       lessons: titles.map((t) => {
         n += 1;
-        // Thumbnail: rotate the photo pool from the series artwork; a video
-        // lesson uses its own poster. Real content may override `image`.
-        let image =
-          videos[t]?.artwork ?? LESSON_PHOTOS[(photoStart + n - 1) % LESSON_PHOTOS.length];
-        if (image === prevImage) {
-          image = LESSON_PHOTOS[(LESSON_PHOTOS.indexOf(image) + 1) % LESSON_PHOTOS.length];
-        }
-        prevImage = image;
-        const thumb = { image, imagePosition: LESSON_CROPS[(n - 1) % LESSON_CROPS.length] };
+        // Distinct thumbnail per lesson (see artwork note above).
+        const thumb = { image: `assets/lessons/${rest.id}-l${n}.jpg` };
         if (t.startsWith('QUIZ:')) {
           const label = t.slice(5);
           const quizLesson = moduleQuiz(rest.id, n, label);
           return { ...quizLesson, ...thumb, ...(content[label] ?? {}) };
         }
         // Final lesson of every series is the "Sell it" capstone; a lesson
-        // with an embedded video carries the VIDEO type/chip.
+        // No video in the MVP: a legacy video field stays in the data but
+        // renders as a READ lesson with audio (see DESIGN-SYSTEM.md).
         return lesson(rest.id, n, t, videos[t] ? 'video' : 'read', {
           ...(videos[t] ? { video: videos[t] } : {}),
           capstone: n === total,
