@@ -9,7 +9,8 @@ import { IconBookmark, IconCheck, IconChevronDown, IconLock, IconPlay } from './
 // so both read the same. Colors stay rationed: the Continue pill is the one
 // filled element; violet appears only as the active-tab underline.
 
-const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'VIDEO' };
+// No video in the MVP: legacy 'video' lessons are read lessons with audio.
+const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'READ' };
 
 // One-line hook under the title: the lesson's first takeaway when it's real
 // copy (Cabernet), otherwise quiet type/module meta — never placeholder text.
@@ -30,11 +31,6 @@ function LessonRow({ course, lesson, number, moduleTitle, done, isCurrent, locke
           loading="lazy"
           style={lesson.imagePosition ? { objectPosition: lesson.imagePosition } : undefined}
         />
-        {lesson.type === 'video' && (
-          <span className="ep-play" aria-hidden="true">
-            <IconPlay />
-          </span>
-        )}
         {done ? (
           <span className="ep-badge ep-badge-done">
             <IconCheck /> Done
