@@ -1,0 +1,178 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { IconBookmark, IconCheck, IconChevronDown, IconLock, IconPlay } from './icons.jsx';
+
+// Streaming-style lesson list (Crunchyroll anatomy, Vine45 words): landscape
+// thumbnail + duration badge, numbered title, module headers like season
+// rows, "Lessons | More Like This" tabs, sticky Continue pill + bookmark.
+// Shared by the series detail page and the learning view's All-lessons list
+// so both read the same. Colors stay rationed: the Continue pill is the one
+// filled element; violet appears only as the active-tab underline.
+
+const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'VIDEO' };
+
+// One-line hook under the title: the lesson's first takeaway when it's real
+// copy (Cabernet), otherwise quiet type/module meta — never placeholder text.
+function hookFor(lesson, moduleTitle) {
+  const t = lesson.takeaways?.[0];
+  if (t && !t.startsWith('Placeholder')) return t;
+  return `${TYPE_LABEL[lesson.type]} · ${moduleTitle}`;
+}
+
+function LessonRow({ course, lesson, number, moduleTitle, done, isCurrent, locked }) {
+  const rowLocked = locked && !isCurrent;
+  const inner = (
+    <>
+      <span className={`ep-thumb${done ? ' done' : ''}`}>
+        <img
+          src={lesson.image ?? course.artwork}
+          alt=""
+          loading="lazy"
+          style={lesson.imagePosition ? { objectPosition: lesson.imagePosition } : undefined}
+        />
+        {lesson.type === 'video' && (
+          <span className="ep-play" aria-hidden="true">
+            <IconPlay />
+          </span>
+        )}
+        {done ? (
+          <span className="ep-badge ep-badge-done">
+            <IconCheck /> Done
+          </span>
+        ) : rowLocked ? (
+          <span className="ep-badge ep-badge-lock" aria-hidden="true">
+            <IconLock />
+          </span>
+        ) : null}
+        <span className="ep-duration">{lesson.minutes}m</span>
+      </span>
+      <span className="ep-main">
+        <span className="ep-title">
+          {number}. {lesson.title}
+        </span>
+        <span className="ep-meta">{hookFor(lesson, moduleTitle)}</span>
+        {lesson.capstone && <span className="ep-capstone">Capstone · Sell it</span>}
+      </span>
+    </>
+  );
+  const cls = `ep-row${isCurrent ? ' current' : ''}${rowLocked ? ' locked' : ''}`;
+  return rowLocked ? (
+    <Link to="/premium" className={cls} aria-label={`${lesson.title} (Premium)`}>
+      {inner}
+    </Link>
+  ) : (
+    <Link
+      to={`/course/${course.id}/lesson/${lesson.id}`}
+      className={cls}
+      aria-current={isCurrent ? 'true' : undefined}
+    >
+      {inner}
+    </Link>
+  );
+}
+
+// Module headers collapse like season rows; all start open.
+export function LessonList({ course, completed, locked = false, currentId = null }) {
+  const [collapsed, setCollapsed] = useState(() => new Set());
+  const toggleModule = (id) =>
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  let running = 0;
+  return (
+    <div className="ep-list">
+      {course.modules.map((mod, mi) => {
+        const start = running;
+        running += mod.lessons.length;
+        const open = !collapsed.has(mod.id);
+        return (
+          <div key={mod.id} className="ep-module">
+            <button
+              type="button"
+              className="ep-module-head"
+              aria-expanded={open}
+              onClick={() => toggleModule(mod.id)}
+            >
+              <span className={`ep-chev${open ? ' open' : ''}`} aria-hidden="true">
+                <IconChevronDown />
+              </span>
+              <span className="ep-module-title">
+                Module {mi + 1} · {mod.title}
+              </span>
+              <span className="ep-module-count">
+                {mod.lessons.length} {mod.lessons.length === 1 ? 'lesson' : 'lessons'}
+              </span>
+            </button>
+            {open &&
+              mod.lessons.map((l, li) => (
+                <LessonRow
+                  key={l.id}
+                  course={course}
+                  lesson={l}
+                  number={start + li + 1}
+                  moduleTitle={mod.title}
+                  done={completed.has(l.id)}
+                  isCurrent={l.id === currentId}
+                  locked={locked}
+                />
+              ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// "Lessons | More Like This" — active tab underlined in violet.
+export function SeriesTabs({ tab, onChange, showMore = true }) {
+  return (
+    <div className="series-tabs" role="tablist" aria-label="Lessons or more like this">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={tab === 'lessons'}
+        className={tab === 'lessons' ? 'on' : ''}
+        onClick={() => onChange('lessons')}
+      >
+        Lessons
+      </button>
+      {showMore && (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'more'}
+          className={tab === 'more' ? 'on' : ''}
+          onClick={() => onChange('more')}
+        >
+          More Like This
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Sticky bottom: big pale-yellow Continue pill + circular My List bookmark.
+// `aboveTabBar` lifts it over the floating tab bar (detail page); the
+// learning view hides the tab bar, so it sits at the safe-area bottom.
+export function ContinueBar({ to, label, saved, onToggleSaved, aboveTabBar = false, className = '' }) {
+  return (
+    <div className={`continue-bar${aboveTabBar ? ' above-tabbar' : ''} ${className}`}>
+      <Link to={to} className="continue-pill">
+        <IconPlay /> {label}
+      </Link>
+      <button
+        type="button"
+        className={`continue-bookmark${saved ? ' saved' : ''}`}
+        onClick={onToggleSaved}
+        aria-pressed={saved}
+        aria-label={saved ? 'Remove from My List' : 'Add to My List'}
+      >
+        <IconBookmark filled={saved} />
+      </button>
+    </div>
+  );
+}
