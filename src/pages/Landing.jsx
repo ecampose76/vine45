@@ -21,9 +21,12 @@ export default function Landing() {
     getAllCourses().then(setCourses);
   }, []);
 
-  const featured = courses.filter((c) =>
-    ['the-grapevine', 'cabernet-sauvignon', 'napa-valley', 'sparkling-wines'].includes(c.id),
-  );
+  // "Start here" order is the list order (not catalog order): Structure
+  // leads when it exists, so the gentle sequence starts there. Ids not yet
+  // in the catalog simply drop out.
+  const featured = ['structure-of-wine', 'the-grapevine', 'cabernet-sauvignon', 'napa-valley', 'sparkling-wines']
+    .map((id) => courses.find((c) => c.id === id))
+    .filter(Boolean);
 
   return (
     <main>

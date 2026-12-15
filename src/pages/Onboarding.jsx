@@ -1,9 +1,26 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { IconCheck } from '../components/icons.jsx';
+import { getCourse } from '../data/service.js';
 
 // Lightweight post-signup onboarding: level, interests, goal. Visual state
 // only — answers would save to the Supabase profile and order the Home rows.
+//
+// Sequencing nudge (quiet, no gate): beginners, tasting-curious, and
+// food-pairing-curious learners land on The Structure of Wine first —
+// pairing and tasting both run on acid / tannin / body, so Structure is
+// the on-ramp even when pairing is the goal. Everyone else lands Home,
+// Skip always lands Home, and if Structure is not in the catalog yet the
+// nudge silently falls back to Home instead of a dead end.
+const STRUCTURE_COURSE_ID = 'structure-of-wine';
+const STRUCTURE_INTERESTS = ['Tasting skills', 'Food pairing'];
+
+function shouldStartWithStructure(answers) {
+  return (
+    answers.level === 'Complete beginner' ||
+    answers.interests.some((interest) => STRUCTURE_INTERESTS.includes(interest))
+  );
+}
 const STEPS = [
   {
     key: 'level',
@@ -17,7 +34,7 @@ const STEPS = [
     title: ['What pulls', 'you in?'],
     sub: 'Follow your curiosity. You can change course anytime.',
     multi: true,
-    options: ['Regions', 'Grapes', 'Sparkling wines', 'Tasting skills', 'Selling wine', 'How it’s made'],
+    options: ['Regions', 'Grapes', 'Sparkling wines', 'Tasting skills', 'Food pairing', 'Selling wine', 'How it’s made'],
   },
   {
     key: 'goal',
@@ -32,7 +49,18 @@ export default function Onboarding() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({ level: null, interests: [], goal: null });
+  const [structureAvailable, setStructureAvailable] = useState(false);
   const current = STEPS[step];
+
+  useEffect(() => {
+    let live = true;
+    getCourse(STRUCTURE_COURSE_ID).then((c) => {
+      if (live) setStructureAvailable(Boolean(c));
+    });
+    return () => { live = false; };
+  }, []);
+
+  const startWithStructure = structureAvailable && shouldStartWithStructure(answers);
   const selected = answers[current.key];
   const canContinue = current.multi ? selected.length > 0 : selected !== null;
 
@@ -51,7 +79,7 @@ export default function Onboarding() {
 
   const next = () => {
     if (step < STEPS.length - 1) setStep(step + 1);
-    else navigate('/');
+    else navigate(startWithStructure ? `/course/${STRUCTURE_COURSE_ID}/detail` : '/');
   };
 
   return (
@@ -89,7 +117,7 @@ export default function Onboarding() {
 
       <div className="onboard-actions">
         <button type="button" className="btn btn-primary" disabled={!canContinue} onClick={next}>
-          {step < STEPS.length - 1 ? 'Continue' : 'See my courses'}
+          {step < STEPS.length - 1 ? 'Continue' : startWithStructure ? 'Start with Structure' : 'See my courses'}
         </button>
         {step > 0 && (
           <button type="button" className="btn btn-ghost" onClick={() => setStep(step - 1)}>

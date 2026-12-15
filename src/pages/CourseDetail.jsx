@@ -13,6 +13,55 @@ import NotFound from './NotFound.jsx';
 // user starts a premium course (quiet paywall, no shame copy).
 const FALLBACK_OUTCOMES = ['Knowledge you’ll actually use at the table', 'Short lessons that respect your time', 'A certificate when you finish'];
 
+// Sequencing nudges (quiet, never gates — see design/DESIGN-SYSTEM.md):
+// a course may carry startWith { courseId?, title, note } ("take that one
+// first") and/or recommendedBefore { title, note } ("this one sets up that
+// one"). Both render as calm notes above the synopsis; neither ever blocks
+// starting this course. startWith links only when its courseId resolves in
+// the catalog — until then (or without a courseId) it is text only.
+function SequenceNotes({ course }) {
+  const startWith = course.startWith;
+  const recommendedBefore = course.recommendedBefore;
+  const [startWithCourse, setStartWithCourse] = useState(null);
+
+  useEffect(() => {
+    let live = true;
+    setStartWithCourse(null);
+    if (startWith?.courseId && startWith.courseId !== course.id) {
+      getCourse(startWith.courseId).then((c) => {
+        if (live) setStartWithCourse(c);
+      });
+    }
+    return () => { live = false; };
+  }, [course.id, startWith?.courseId]);
+
+  const startWithTitle = startWith?.title ?? startWithCourse?.title;
+  if (!startWithTitle && !recommendedBefore?.title) return null;
+
+  return (
+    <>
+      {startWithTitle && (
+        <aside className="sequence-note">
+          {startWithCourse ? (
+            <Link to={`/course/${startWithCourse.id}/detail`} className="sequence-note-title sequence-note-link">
+              Start with {startWithTitle} <span aria-hidden="true">›</span>
+            </Link>
+          ) : (
+            <p className="sequence-note-title">Start with {startWithTitle}</p>
+          )}
+          {startWith.note && <p className="sequence-note-text">{startWith.note}</p>}
+        </aside>
+      )}
+      {recommendedBefore?.title && (
+        <aside className="sequence-note sequence-note-quiet">
+          <p className="sequence-note-title">Recommended before {recommendedBefore.title}</p>
+          {recommendedBefore.note && <p className="sequence-note-text">{recommendedBefore.note}</p>}
+        </aside>
+      )}
+    </>
+  );
+}
+
 
 export default function CourseDetail() {
   const { courseId } = useParams();
@@ -105,6 +154,7 @@ export default function CourseDetail() {
       ) : (
         <>
           <section className="page" style={{ paddingTop: 0 }}>
+            <SequenceNotes course={course} />
             <p className="detail-synopsis">{course.synopsis}</p>
             <h2 className="section-title">
               What you’ll <span className="accent-v">walk away with</span>
