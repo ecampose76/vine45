@@ -28,7 +28,7 @@ function Toggle({ label, sub, value, onChange }) {
 }
 
 export default function Settings() {
-  const { user, isPremium } = useAuth();
+  const { user, isPremium, signOut } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState('you@example.com');
@@ -105,14 +105,14 @@ export default function Settings() {
         <div className="setting-row">
           <div>
             <div className="setting-label">Password</div>
-            <div className="setting-sub">Last changed — demo account</div>
+            <div className="setting-sub">Managed by your Vine45 account</div>
           </div>
           <button type="button" className="btn btn-ghost btn-small">Change</button>
         </div>
         <button
           type="button"
           className="btn btn-translucent form-submit"
-          onClick={() => navigate('/welcome')}
+          onClick={async () => { await signOut?.(); navigate('/welcome'); }}
         >
           Sign out
         </button>
