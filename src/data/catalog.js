@@ -1,5 +1,5 @@
 // Catalog — finished courses only (Elias, 2026-12-15: no placeholders).
-// Nine series across eight categories, each with real lesson content and
+// Ten series across nine categories, each with real lesson content and
 // narration, ending in a "Sell it" capstone. New series are added here
 // only when built. Components never import this file directly; they go
 // through src/data/service.js. Local stand-in for Supabase tables:
@@ -14,6 +14,7 @@ import { structureContent } from './structure-content.js';
 import { pairingContent } from './pairing-content.js';
 import { tablesideContent } from './tableside-content.js';
 import { sellingContent } from './selling-content.js';
+import { hospitalityGuestExperienceContent } from './hospitality-guest-experience-content.js';
 import { narratorForSeries } from './voices.js';
 import { lessonTags } from './tags.js';
 
@@ -560,6 +561,45 @@ export const courses = [
       ['At the table', ['QUIZ:Series check', 'Selling with Integrity']],
     ],
   }),
+  // ---- Hospitality & Guest Experience ----------------------------------
+  // Reading people and recovery; Tableside owns mechanics, Selling owns
+  // the conversation and the close. Cross-tagged, not repeated.
+  series({
+    id: 'hospitality-guest-experience',
+    title: 'Hospitality & Guest Experience',
+    titleParts: ['Hospitality &', 'Guest Experience'],
+    row: 'Hospitality & Guest Experience',
+    level: 'All levels',
+    tier: 'premium',
+    synopsis:
+      'Service is what you do; hospitality is how it lands. Read the occasion, the mood, and the person in front of you — and recover gracefully when the evening goes wrong.',
+    outcomes: [
+      'Read any table in seconds: occasion, mood, pace, who decides',
+      'Handle the nervous guest, the expert, and the quiet table with ease',
+      'Own a mistake before the guest has to name it, and recover the evening',
+    ],
+    content: hospitalityGuestExperienceContent,
+    modules: [
+      ['Understand it', ['Understanding Hospitality', 'Reading the Table', 'Occasions & Moods']],
+      [
+        'The guest in front of you',
+        [
+          'Budget Signals',
+          'The Nervous Guest',
+          'The Wine Expert at the Table',
+          'The Celebration Table',
+          'The Business Table',
+          'Regulars & First-Timers',
+          'The Quiet Table',
+        ],
+      ],
+      [
+        'When it goes wrong',
+        ['When Things Go Wrong', 'Complaints with Grace', 'Difficult Moments'],
+      ],
+      ['At the table', ['QUIZ:Series check', 'Selling to the Guest in Front of You']],
+    ],
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
@@ -573,6 +613,7 @@ export const rowOrder = [
   'Wine & Food Pairing',
   'Wine Service',
   'Wine Sales Techniques',
+  'Hospitality & Guest Experience',
 ];
 
 // Curated on-ramp rail: the best first steps into the library.
