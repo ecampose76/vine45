@@ -7,11 +7,13 @@
 // this file directly; they go through src/data/service.js.
 //
 // Exception: Cabernet Sauvignon carries REAL lesson content (commissioned
-// 2026-12-13 so Elias can see an actual course). The other 17 series stay
+// 2026-12-13 so Elias can see an actual course). The other series stay
 // placeholder until their drafting is commissioned.
 
 import { cabernetContent } from './cabernet-content.js';
 import { napaContent } from './napa-content.js';
+import { vineToBottleContent } from './vine-to-bottle-content.js';
+import { grapevineContent } from './grapevine-content.js';
 import { narratorForSeries } from './voices.js';
 
 const PLACEHOLDER_BODY = [
@@ -298,27 +300,92 @@ export const courses = [
 
   // ---- Winemaking ------------------------------------------------------
   series({
+    id: 'the-grapevine',
+    title: 'The Grapevine',
+    titleParts: ['The', 'Grapevine'],
+    row: 'Winemaking',
+    level: 'All levels',
+    tier: 'premium',
+    synopsis:
+      'Before the cellar, there is the vine. Site, soil, seasons, and harvest — where wine quality is actually decided.',
+    outcomes: [
+      'Explain site, soil, and climate without the mysticism',
+      'Follow the vine from dormancy to harvest',
+      'Sell terroir in words a guest can taste',
+    ],
+    content: grapevineContent,
+    modules: [
+      [
+        'Understand it',
+        [
+          'Understanding the Vine',
+          'Site Selection: Climate, Aspect & Altitude',
+          'Soils',
+          'Water & Irrigation',
+        ],
+      ],
+      [
+        'Growing it',
+        [
+          'Vine Anatomy & Life Cycle',
+          'Rootstocks, Phylloxera & Planting',
+          'Training & Pruning Systems',
+          'The Vineyard Year',
+          'Canopy Management',
+          'Pests, Disease & Vine Health',
+          'Yields & Quality',
+          'Organic, Biodynamic & Regenerative',
+          'Ripening: Sugar, Acid & Phenolics',
+          'Harvest Decisions & Picking',
+        ],
+      ],
+      ['At the table', ['QUIZ:Series check', 'Selling the Vineyard']],
+    ],
+  }),
+  series({
     id: 'from-vine-to-bottle',
-    title: 'From Vine to Bottle',
-    titleParts: ['From Vine', 'to Bottle'],
+    title: 'Winemaking',
+    titleParts: ['Wine', 'making'],
     row: 'Winemaking',
     level: 'All levels',
     tier: 'premium',
     artwork: 'assets/tuscany.jpg',
     synopsis:
-      'Why does your wine taste like that? Follow the choices from vineyard to bottle and spot quality before you pay.',
+      'Why does your wine taste like that? Follow the cellar choices from crush to bottle and spot quality before you pay.',
     outcomes: [
-      'See why your wine tastes the way it does',
-      'Spot quality before you pay for it',
+      'Follow every cellar choice from crushing to bottle ageing',
+      'Read oak, lees, and extraction in the glass',
       'Turn winemaking facts into stories guests love',
     ],
+    content: vineToBottleContent,
     modules: [
-      ['In the vineyard', ['The Vineyard Year', 'Harvest Decisions']],
+      ['Understand it', ['Understanding Winemaking']],
       [
         'In the cellar',
-        ['Fermentation, Simply', 'Ageing Choices', 'Blending & Bottling'],
+        [
+          'Crushing, Pressing & the Must',
+          'Fermentation, Simply',
+          'Making White Wine',
+          'Making Red Wine',
+          'Making Rosé',
+          'Carbonic & Whole-Bunch Fermentation',
+          'Malolactic & Lees Ageing',
+          'Oak & Barrel Ageing',
+          'Blending: The Winemaker\'s Signature',
+          'Sweet & Fortified Wines',
+          'Fining, Filtering & Bottling',
+          'Closures & Bottle Ageing',
+        ],
       ],
-      ['At the table', ['QUIZ:Series check', 'Talking Winemaking at the Table']],
+      [
+        'At the table',
+        [
+          'Reading the Making in the Glass',
+          'Wine Faults',
+          'QUIZ:Series check',
+          'Selling Winemaking at the Table',
+        ],
+      ],
     ],
   }),
   series({

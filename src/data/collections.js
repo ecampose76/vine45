@@ -39,6 +39,8 @@ export const collections = [
       'selling-on-the-floor:Selling on the Floor: Put It Together',
       'handling-price-objections:Selling Value, Not Discounts',
       'cabernet-sauvignon:Selling Cabernet Sauvignon',
+      'the-grapevine:Selling the Vineyard',
+      'from-vine-to-bottle:Selling Winemaking at the Table',
       'reading-the-guest:Selling to the Guest in Front of You',
       'pairing-principles:Selling the Pairing',
       'steakhouse-pairings:Selling Steakhouse Pairings',
