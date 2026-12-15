@@ -1,7 +1,8 @@
 // Progress state for the shell: completed lesson ids in localStorage.
 // Supabase seam: replace load/save with a `progress` table keyed by
 // (user_id, lesson_id) once auth exists; the context API stays the same.
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { supabase } from '../lib/supabase.js';
 
 const KEY = 'vine45-progress-v1';
 const LIST_KEY = 'vine45-mylist-v1';
@@ -55,6 +56,29 @@ export function ProgressProvider({ children }) {
     return {};
   });
 
+  // Supabase sync when signed in: merge remote progress/my-list into local
+  // state on login; writes below upsert/delete. Guest = localStorage only.
+  const userIdRef = useRef(null);
+  useEffect(() => {
+    let alive = true;
+    const pull = async (uid) => {
+      userIdRef.current = uid;
+      if (!uid) return;
+      try {
+        const [{ data: prog }, { data: list }] = await Promise.all([
+          supabase.from('lesson_progress').select('lesson_id').eq('user_id', uid),
+          supabase.from('my_list').select('course_id').eq('user_id', uid),
+        ]);
+        if (!alive) return;
+        if (prog?.length) setCompleted((prev) => new Set([...prev, ...prog.map((r) => r.lesson_id)]));
+        if (list?.length) setMyList((prev) => new Set([...prev, ...list.map((r) => r.course_id)]));
+      } catch { /* tables may not exist yet — local state stands */ }
+    };
+    supabase.auth.getSession().then(({ data }) => pull(data.session?.user?.id ?? null)).catch(() => {});
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, sess) => pull(sess?.user?.id ?? null));
+    return () => { alive = false; sub.subscription.unsubscribe(); };
+  }, []);
+
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify([...completed]));
@@ -84,24 +108,44 @@ export function ProgressProvider({ children }) {
       prev[courseId] === lessonId ? prev : { ...prev, [courseId]: lessonId },
     );
 
-  const toggleMyList = (courseId) =>
+  const toggleMyList = (courseId) => {
+    const uid = userIdRef.current;
     setMyList((prev) => {
       const next = new Set(prev);
-      if (next.has(courseId)) next.delete(courseId);
-      else next.add(courseId);
+      const adding = !next.has(courseId);
+      if (adding) next.add(courseId); else next.delete(courseId);
+      if (uid) {
+        const q = adding
+          ? supabase.from('my_list').upsert({ user_id: uid, course_id: courseId })
+          : supabase.from('my_list').delete().eq('user_id', uid).eq('course_id', courseId);
+        q.then(() => {}, () => {});
+      }
       return next;
     });
+  };
+
+  const syncLesson = (lessonId, done) => {
+    const uid = userIdRef.current;
+    if (!uid) return;
+    const q = done
+      ? supabase.from('lesson_progress').upsert({ user_id: uid, lesson_id: lessonId })
+      : supabase.from('lesson_progress').delete().eq('user_id', uid).eq('lesson_id', lessonId);
+    q.then(() => {}, () => {});
+  };
 
   const toggle = (lessonId) =>
     setCompleted((prev) => {
       const next = new Set(prev);
-      if (next.has(lessonId)) next.delete(lessonId);
-      else next.add(lessonId);
+      const done = !next.has(lessonId);
+      if (done) next.add(lessonId); else next.delete(lessonId);
+      syncLesson(lessonId, done);
       return next;
     });
 
-  const markComplete = (lessonId) =>
+  const markComplete = (lessonId) => {
+    syncLesson(lessonId, true);
     setCompleted((prev) => (prev.has(lessonId) ? prev : new Set(prev).add(lessonId)));
+  };
 
   return (
     <ProgressContext.Provider
