@@ -21,6 +21,7 @@ import About from './pages/About.jsx';
 import { Terms, Privacy } from './pages/Legal.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { ProgressProvider } from './state/progress.jsx';
+import { AuthProvider } from './state/auth.js';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -36,6 +37,7 @@ function ScrollToTop() {
 // Premium course Start detours free users through /premium → /checkout.
 export default function App() {
   return (
+    <AuthProvider>
     <ProgressProvider>
       <HashRouter>
         <ScrollToTop />
@@ -67,5 +69,6 @@ export default function App() {
         <TabBar />
       </HashRouter>
     </ProgressProvider>
+    </AuthProvider>
   );
 }
