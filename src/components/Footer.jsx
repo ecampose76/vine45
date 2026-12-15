@@ -11,7 +11,7 @@ const COLUMNS = [
     title: 'Courses',
     links: [
       ['All courses', '/courses'],
-      ['Start free', '/course/basics-of-wine/detail'],
+      ['Start here', '/course/the-grapevine/detail'],
       ['Premium', '/premium'],
       ['Search', '/search'],
     ],
