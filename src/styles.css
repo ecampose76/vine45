@@ -489,6 +489,19 @@ img { -webkit-user-drag: none; user-select: none; }
 .detail-hero .course-progress { margin-top: 14px; }
 .detail-lock-note { margin-top: 12px; text-align: center; }
 .detail-synopsis { font-size: 16px; line-height: 1.6; margin: 8px 0 0; max-width: 68ch; }
+/* Sequencing nudges: calm note above the synopsis, color rationed to a
+   periwinkle tint + one violet edge. A suggestion, never a gate. */
+.sequence-note {
+  margin: 8px 0 14px; padding: 13px 15px; max-width: 68ch;
+  background: rgba(185,198,245,.08); border: 1px solid var(--line);
+  border-left: 3px solid var(--violet); border-radius: 12px;
+}
+.sequence-note + .sequence-note { margin-top: -6px; }
+.sequence-note-quiet { background: rgba(255,255,255,.04); border-left-color: var(--line); }
+.sequence-note-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.sequence-note-link { display: inline-block; color: var(--periwinkle); padding: 2px 0; }
+.sequence-note-link:hover, .sequence-note-link:focus-visible { text-decoration: underline; }
+.sequence-note-text { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
 .outcome-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .outcome-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
 .outcome-check { display: inline-flex; color: var(--yellow); flex: 0 0 auto; margin-top: 1px; }
