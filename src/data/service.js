@@ -2,7 +2,36 @@
 // catalog. When Supabase lands, reimplement these against Supabase queries
 // (courses / modules / lessons / quizzes tables, content behind RLS) and no
 // component changes. All functions are async-shaped for that reason.
-import { courses, rowOrder, startHereIds, trendingIds } from './catalog.js';
+import { courses as bundled, rowOrder, startHereIds, trendingIds } from './catalog.js';
+import { supabase } from '../lib/supabase.js';
+
+// Catalog source: bundled catalog is the fallback and carries lesson
+// content for now. When Supabase tables are seeded, course metadata
+// (title/tier/level/synopsis/artwork) overlays from the DB by id; empty
+// tables or any error leave the bundled catalog untouched, so guest/demo
+// never breaks. Premium bodies move behind RLS in a later step.
+let courses = bundled;
+let overlayPromise = null;
+function overlayFromSupabase() {
+  overlayPromise ??= (async () => {
+    try {
+      const { data, error } = await supabase
+        .from('courses')
+        .select('id,title,tier,level,synopsis,artwork,row_name');
+      if (error || !data?.length) return;
+      const byId = new Map(data.map((r) => [r.id, r]));
+      courses = bundled.map((c) => {
+        const r = byId.get(c.id);
+        if (!r) return c;
+        return { ...c, title: r.title ?? c.title, tier: r.tier ?? c.tier,
+          level: r.level ?? c.level, synopsis: r.synopsis ?? c.synopsis,
+          artwork: r.artwork ?? c.artwork, row: r.row_name ?? c.row };
+      });
+    } catch { /* offline / unseeded — bundled stands */ }
+  })();
+  return overlayPromise;
+}
+overlayFromSupabase();
 
 export async function getFeaturedCourse() {
   return courses.find((c) => c.featured) ?? courses[0];
