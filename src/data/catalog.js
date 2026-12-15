@@ -14,6 +14,7 @@ import { cabernetContent } from './cabernet-content.js';
 import { napaContent } from './napa-content.js';
 import { vineToBottleContent } from './vine-to-bottle-content.js';
 import { grapevineContent } from './grapevine-content.js';
+import { sparklingContent } from './sparkling-content.js';
 import { narratorForSeries } from './voices.js';
 
 const PLACEHOLDER_BODY = [
@@ -420,16 +421,41 @@ export const courses = [
     tier: 'premium',
     artwork: 'assets/champagne2.jpg',
     synopsis:
-      'Champagne, Prosecco, Cava — why bubbles cost what they cost, and how to sell celebration any night of the week.',
+      'Champagne to Lambrusco — every method, every classic home, and how to sell celebration any night of the week.',
     outcomes: [
-      'Know why Champagne costs what it costs',
-      'Read a label and pick your style',
+      'Know every method and what it does to the glass',
+      'Tell eleven sparkling homes apart, and read any label',
       'Sell bubbles beyond birthdays and New Year’s',
     ],
+    content: sparklingContent,
     modules: [
-      ['Understand it', ['Understanding Sparkling Wine', 'The Traditional Method']],
-      ['Where it lives', ['Champagne vs Prosecco vs Cava', 'Sweetness, Decoded']],
-      ['At the table', ['Serving Bubbles Right', 'QUIZ:Series check', 'Selling Sparkling Wine']],
+      [
+        'Understand it',
+        [
+          'Why Wine Sparkles',
+          'The Traditional Method',
+          'The Tank Method',
+          'Ancestral & the Rest',
+          'Reading the Label',
+        ],
+      ],
+      [
+        'The homes',
+        [
+          'Champagne',
+          'Crémant',
+          'Cava',
+          'Franciacorta',
+          'Prosecco',
+          'Asti & Moscato d\'Asti',
+          'Lambrusco',
+          'English Sparkling',
+          'Sekt',
+          'Cap Classique',
+          'California Sparkling',
+        ],
+      ],
+      ['At the table', ['Serving Sparkling Right', 'QUIZ:Series check', 'Selling Sparkling']],
     ],
   }),
   series({

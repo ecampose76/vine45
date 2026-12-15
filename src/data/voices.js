@@ -39,6 +39,7 @@ const ROTATION = ['B', 'G', 'H', 'I'];
 // Elias's explicit picks win over the rotation.
 const OVERRIDES = {
   'cabernet-sauvignon': 'B',
+  'sparkling-wines': 'I', // Elias approved narrator I 2026-12-15
 };
 
 // FNV-1a hash of the series id → stable pseudo-random rotation slot.

@@ -46,6 +46,7 @@ export const collections = [
       'steakhouse-pairings:Selling Steakhouse Pairings',
       'tableside-service:Selling Through Service',
       'recovery-difficult-moments:The Comeback: Turning Recovery into Loyalty',
+      'sparkling-wines:Selling Sparkling',
     ],
   },
   {
