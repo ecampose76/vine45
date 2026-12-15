@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { IconEye, IconEyeOff } from '../components/icons.jsx';
+import { useAuth } from '../state/auth.js';
 
 // Sign in / sign up — visual only. Supabase seam: onSubmit becomes
 // supabase.auth.signInWithPassword / signUp; the error state below maps to
 // the auth error message; "continue as guest" stays a plain route to Home.
 function AuthForm({ mode }) {
   const navigate = useNavigate();
+  const { signIn, signUp } = useAuth();
+  const [busy, setBusy] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -20,14 +23,24 @@ function AuthForm({ mode }) {
   const nameOk = !isSignup || name.trim().length > 0;
   const valid = emailOk && pwOk && nameOk;
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setTouched(true);
-    if (!valid) return;
-    // Demo only: a real sign-in failure would setError(...) here, e.g.
-    // "That email and password don't match. Try again."
-    setError('');
-    navigate(isSignup ? '/onboarding' : '/');
+    if (!valid || busy) return;
+    setBusy(true); setError('');
+    try {
+      const { data, error: err } = isSignup
+        ? await signUp(email, password, name.trim())
+        : await signIn(email, password);
+      if (err) { setError(err.message); return; }
+      if (isSignup && !data.session) {
+        setError('Check your email to confirm your account, then sign in.');
+        return;
+      }
+      navigate(isSignup ? '/onboarding' : '/');
+    } catch {
+      setError('Something went wrong. Try again.');
+    } finally { setBusy(false); }
   };
 
   return (
@@ -92,7 +105,7 @@ function AuthForm({ mode }) {
 
         {error && <p className="form-error" role="alert">{error}</p>}
 
-        <button type="submit" className="btn btn-primary form-submit">
+        <button type="submit" className="btn btn-primary form-submit" disabled={busy}>
           {isSignup ? 'Start learning free' : 'Sign in'}
         </button>
       </form>
