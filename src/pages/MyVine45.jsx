@@ -10,7 +10,7 @@ import { useAuth } from '../state/auth.js';
 export default function MyVine45() {
   const [courses, setCourses] = useState([]);
   const { completed, myList } = useProgress();
-  const { user, isPremium } = useAuth();
+  const { user, isPremium, signOut, session } = useAuth();
 
   useEffect(() => {
     getAllCourses().then(setCourses);
@@ -111,6 +111,19 @@ export default function MyVine45() {
               <span className="menu-label">Help &amp; FAQ</span>
               <span className="menu-chev">›</span>
             </Link>
+            {session ? (
+              <button type="button" className="menu-row" onClick={async () => { await signOut?.(); window.location.hash = '#/welcome'; }}>
+                <span className="menu-icon"><IconGear /></span>
+                <span className="menu-label">Sign out</span>
+                <span className="menu-chev">›</span>
+              </button>
+            ) : (
+              <Link to="/signin" className="menu-row">
+                <span className="menu-icon"><IconGear /></span>
+                <span className="menu-label">Sign in</span>
+                <span className="menu-chev">›</span>
+              </Link>
+            )}
             <Link to="/welcome" className="menu-row">
               <span className="menu-icon"><IconSparkle /></span>
               <span className="menu-label">Why Vine45</span>
