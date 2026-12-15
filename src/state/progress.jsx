@@ -10,22 +10,22 @@ const LAST_KEY = 'vine45-last-lesson-v1';
 
 // Demo seed so the shell shows Continue learning / checks on first run.
 // Remove (or gate behind a flag) before real users.
-const DEMO_SEED = [
-  'basics-of-wine-l1',
-  'basics-of-wine-l2',
-  'basics-of-wine-l3',
-  'basics-of-wine-l4',
-  'cabernet-sauvignon-l1',
-  'cabernet-sauvignon-l2',
-  'selling-on-the-floor-l1',
-];
+const DEMO_SEED = ['cabernet-sauvignon-l1', 'cabernet-sauvignon-l2'];
+
+// Only finished courses exist (2026-12-15); prune any saved ids from
+// removed placeholder series so counts and My List stay honest.
+const KEEP_COURSES = new Set([
+  'cabernet-sauvignon', 'napa-valley', 'the-grapevine',
+  'from-vine-to-bottle', 'sparkling-wines',
+]);
+const keepLesson = (id) => [...KEEP_COURSES].some((c) => id.startsWith(`${c}-l`));
 
 const ProgressContext = createContext(null);
 
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return new Set(JSON.parse(raw));
+    if (raw) return new Set(JSON.parse(raw).filter(keepLesson));
   } catch {
     /* storage unavailable */
   }
@@ -37,7 +37,7 @@ export function ProgressProvider({ children }) {
   const [myList, setMyList] = useState(() => {
     try {
       const raw = localStorage.getItem(LIST_KEY);
-      if (raw) return new Set(JSON.parse(raw));
+      if (raw) return new Set(JSON.parse(raw).filter((id) => KEEP_COURSES.has(id)));
     } catch {
       /* storage unavailable */
     }
@@ -49,7 +49,7 @@ export function ProgressProvider({ children }) {
   const [lastLesson, setLastLessonMap] = useState(() => {
     try {
       const raw = localStorage.getItem(LAST_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) return Object.fromEntries(Object.entries(JSON.parse(raw)).filter(([id]) => KEEP_COURSES.has(id)));
     } catch {
       /* storage unavailable */
     }
@@ -70,8 +70,8 @@ export function ProgressProvider({ children }) {
           supabase.from('my_list').select('course_id').eq('user_id', uid),
         ]);
         if (!alive) return;
-        if (prog?.length) setCompleted((prev) => new Set([...prev, ...prog.map((r) => r.lesson_id)]));
-        if (list?.length) setMyList((prev) => new Set([...prev, ...list.map((r) => r.course_id)]));
+        if (prog?.length) setCompleted((prev) => new Set([...prev, ...prog.map((r) => r.lesson_id).filter(keepLesson)]));
+        if (list?.length) setMyList((prev) => new Set([...prev, ...list.map((r) => r.course_id).filter((id) => KEEP_COURSES.has(id))]));
       } catch { /* tables may not exist yet — local state stands */ }
     };
     supabase.auth.getSession().then(({ data }) => pull(data.session?.user?.id ?? null)).catch(() => {});
