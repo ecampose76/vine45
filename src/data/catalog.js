@@ -160,7 +160,7 @@ export const courses = [
       'The most famous red grape on earth. Where it grows, how it tastes, and how to sell it well.',
     outcomes: [
       'Explain Cabernet in one sentence a guest actually understands',
-      'Know Napa, Bordeaux, and Australia apart in the glass',
+      'Know Cabernet’s nine homes apart in the glass — Napa to Washington',
       'Sell the bottle on value, not discount',
     ],
     videos: {
@@ -179,6 +179,12 @@ export const courses = [
           'Cabernet Sauvignon in Napa Valley',
           'Cabernet Sauvignon in Bordeaux',
           'Cabernet Sauvignon in Australia',
+          'Cabernet Sauvignon in Chile',
+          'Cabernet Sauvignon in Argentina',
+          'Cabernet Sauvignon in Italy',
+          'Cabernet Sauvignon in Spain',
+          'Cabernet Sauvignon in South Africa',
+          'Cabernet Sauvignon in Washington',
         ],
       ],
       [
