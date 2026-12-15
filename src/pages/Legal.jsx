@@ -3,7 +3,7 @@
 const TERMS = [
   ['1. The service', 'Vine45 provides online wine education courses, quizzes, and certificates. Course content is for your personal learning; it does not replace formal qualifications.'],
   ['2. Accounts', 'You are responsible for your account and password. Tell us promptly about any unauthorized use. You must be of legal drinking age in your jurisdiction to use Vine45.'],
-  ['3. Free and Premium plans', 'The free plan includes selected courses at no charge. Premium is a recurring subscription that unlocks the full catalog while active. Prices are shown before purchase and may change with notice.'],
+  ['3. Free and Premium plans', 'A free account can browse the catalog. Premium is a recurring subscription that unlocks the full catalog while active. Prices are shown before purchase and may change with notice.'],
   ['4. Billing and cancellation', 'Premium renews automatically until cancelled. Cancel anytime in Settings; access continues until the end of the paid period. Refunds follow applicable law and our posted policy.'],
   ['5. Certificates', 'Certificates record course completion on Vine45. They are not accredited awards and must not be represented as such.'],
   ['6. Acceptable use', 'Do not copy, redistribute, or resell course content, scrape the catalog, or interfere with the service. Accounts that do may be suspended.'],

@@ -17,7 +17,7 @@ const STEPS = [
     title: ['What pulls', 'you in?'],
     sub: 'Follow your curiosity. You can change course anytime.',
     multi: true,
-    options: ['Regions', 'Grapes', 'Food pairing', 'Tasting skills', 'Service & selling', 'How it’s made'],
+    options: ['Regions', 'Grapes', 'Sparkling wines', 'Tasting skills', 'Selling wine', 'How it’s made'],
   },
   {
     key: 'goal',

@@ -14,18 +14,13 @@ const ACCENTS = {
 };
 
 // Category chips (Netflix-mobile pattern) scroll to their library row.
-// The 9 categories from CONCEPT.md, in library order.
+// Only categories with finished courses (Elias, 2026-12-15).
 const CHIPS = [
   'Episodes',
   'Grape Varieties',
   'Wine Regions',
   'Winemaking',
   'Wine Styles',
-  'Wine & Food Pairing',
-  'Wine Service',
-  'Wine Sales Techniques',
-  'Wine Tasting & Evaluation',
-  'Hospitality & Guest Experience',
 ];
 
 const rowId = (name) => `row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -135,7 +130,7 @@ export default function Home() {
 
       {startHere.length > 0 && (
         <section className="row-section">
-          <RowTitle name="Start Here" sub="free first series" />
+          <RowTitle name="Start Here" sub="first steps" />
           <div className="row-scroll">
             {startHere.map((c) => (
               <CourseCard key={c.id} course={c} />

@@ -5,8 +5,8 @@ import { IconSearch } from '../components/icons.jsx';
 import { searchCourses, searchLessons } from '../data/service.js';
 
 // Search covers series AND single lessons (episodes): a guest looking for
-// "Bordeaux" should find the series and "Cabernet Sauvignon in Bordeaux"
-// as its own completable episode. Results group Series first, Episodes
+// "Bordeaux" finds "Cabernet Sauvignon in Bordeaux" as its own completable
+// episode. Results group Series first, Episodes
 // second; empty query keeps the full series grid.
 export default function Search() {
   const [query, setQuery] = useState('');
@@ -36,14 +36,14 @@ export default function Search() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Try “Cabernet”, “Bordeaux”, “selling”…"
+          placeholder="Try “Cabernet”, “Napa”, “selling”…"
           aria-label="Search series and lessons"
           autoFocus
         />
       </div>
       {!query && (
         <div className="search-chips" aria-label="Popular searches">
-          {['Basics', 'Cabernet', 'Bordeaux', 'Pairing', 'Selling'].map((term) => (
+          {['Cabernet', 'Napa', 'Sparkling', 'Grapevine', 'Selling'].map((term) => (
             <button key={term} type="button" className="chip-btn" onClick={() => setQuery(term)}>
               {term}
             </button>
@@ -52,7 +52,7 @@ export default function Search() {
       )}
       {nothing ? (
         <p className="empty-note">
-          Nothing for “{query}” — yet. Try a grape, a region, or start with the basics.
+          Nothing for “{query}” — yet. Try a grape, a region, or a method.
         </p>
       ) : (
         <>

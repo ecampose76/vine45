@@ -53,7 +53,7 @@ function AuthForm({ mode }) {
         )}
       </h1>
       <p className="meta auth-sub">
-        {isSignup ? 'Free to start — The Basics of Wine is on us, no card needed.' : 'Pick up right where you left off.'}
+        {isSignup ? 'Your account is free — browse the library, Premium unlocks the lessons.' : 'Pick up right where you left off.'}
       </p>
 
       <form className="form" onSubmit={submit} noValidate>
@@ -106,7 +106,7 @@ function AuthForm({ mode }) {
         {error && <p className="form-error" role="alert">{error}</p>}
 
         <button type="submit" className="btn btn-primary form-submit" disabled={busy}>
-          {isSignup ? 'Start learning free' : 'Sign in'}
+          {isSignup ? 'Create account' : 'Sign in'}
         </button>
       </form>
 

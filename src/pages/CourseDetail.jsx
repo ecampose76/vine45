@@ -84,7 +84,7 @@ export default function CourseDetail() {
           )}
           {locked && (
             <p className="meta detail-lock-note">
-              This one’s part of <Link to="/premium" className="text-link">Premium</Link> — every series, one price. The free series is always open, no card needed.
+              This one’s part of <Link to="/premium" className="text-link">Premium</Link> — every series, one price.
             </p>
           )}
         </div>

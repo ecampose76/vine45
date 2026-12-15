@@ -506,7 +506,7 @@ export default function CoursePage() {
               {locked && (
                 <p className="meta curriculum-lock-note">
                   This series is part of <Link to="/premium" className="text-link">Premium</Link> —
-                  every series, one price. The free series is always open.
+                  every series, one price.
                 </p>
               )}
             </>

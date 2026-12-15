@@ -16,12 +16,12 @@ export default function Certificate() {
   const { user } = useAuth();
 
   useEffect(() => {
-    getCourse(courseId ?? 'basics-of-wine').then((c) => {
+    getCourse(courseId ?? 'cabernet-sauvignon').then((c) => {
       if (c) setCourse(c);
       else setNotFound(true);
     });
     getAllCourses().then((all) =>
-      setNext(all.filter((c) => c.id !== (courseId ?? 'basics-of-wine')).slice(0, 6)),
+      setNext(all.filter((c) => c.id !== (courseId ?? 'cabernet-sauvignon')).slice(0, 6)),
     );
   }, [courseId]);
 

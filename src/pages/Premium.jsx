@@ -4,14 +4,15 @@ import { IconCheck, IconChevronDown } from '../components/icons.jsx';
 import { FAQS, PREMIUM_PRICE } from '../data/content.js';
 import { useAuth } from '../state/auth.js';
 
-// Premium page + paywall destination. Quiet by design: free stays good,
-// Premium is simply more. Price is a placeholder from the old vine45.co.
+// Premium page + paywall destination. Quiet by design. All current
+// courses are Premium; a free account browses the library. Price is a
+// placeholder from the old vine45.co.
 const COMPARE = [
-  ['The Basics of Wine series', true, true],
-  ['The full premium library', false, true],
-  ['Grapes, regions, pairing & service', false, true],
-  ['Sell and serve like a pro', false, true],
-  ['Certificates', 'Free series', 'Every series'],
+  ['Browse the library & lesson lists', true, true],
+  ['Every course, every lesson', false, true],
+  ['Grapes, regions, winemaking & sparkling', false, true],
+  ['Narration on every lesson', false, true],
+  ['Certificates', false, 'Every series'],
   ['New series, the day they land', false, true],
 ];
 
@@ -39,7 +40,7 @@ export default function Premium() {
           <span className="meta">/month · placeholder price</span>
         </div>
         <ul className="outcome-list">
-          <li><span className="outcome-check"><IconCheck /></span>Every premium series — grapes, regions, pairing, service, selling</li>
+          <li><span className="outcome-check"><IconCheck /></span>Every series — grapes, regions, winemaking, sparkling</li>
           <li><span className="outcome-check"><IconCheck /></span>A certificate for every series you finish, proof you did the work</li>
           <li><span className="outcome-check"><IconCheck /></span>Cancel anytime — no calls, no guilt trips</li>
         </ul>
@@ -48,7 +49,7 @@ export default function Premium() {
         ) : (
           <Link to="/checkout" className="btn btn-primary form-submit">Unlock every series</Link>
         )}
-        <p className="meta auth-fine">Not ready? The Basics of Wine is free forever. Start there — Premium will wait.</p>
+        <p className="meta auth-fine">Not ready? Browse the library first — Premium will wait.</p>
       </div>
 
       <h2 className="section-title">

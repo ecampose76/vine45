@@ -27,7 +27,7 @@ export default function About() {
           Built professionals-first — for servers, bartenders, sommeliers, and wine reps who
           sell wine for a living, with every series ending at the table: how to sell and serve
           what you just learned. And if you simply love wine, you’re equally at home here.
-          Start free and learn to taste, read a label, and order without the knot in your
+          Start here and learn to taste, read a label, and order without the knot in your
           stomach.
         </p>
         <p>
@@ -37,7 +37,7 @@ export default function About() {
         </p>
         <div className="detail-cta">
           <Link to="/signup" className="btn btn-primary">
-            <IconPlay /> Start learning free
+            <IconPlay /> Start learning
           </Link>
           <Link to="/courses" className="btn btn-translucent">See the courses</Link>
         </div>

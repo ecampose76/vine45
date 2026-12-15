@@ -22,7 +22,7 @@ export default function Landing() {
   }, []);
 
   const featured = courses.filter((c) =>
-    ['basics-of-wine', 'cabernet-sauvignon', 'selling-on-the-floor', 'pairing-principles'].includes(c.id),
+    ['the-grapevine', 'cabernet-sauvignon', 'napa-valley', 'sparkling-wines'].includes(c.id),
   );
 
   return (
@@ -42,7 +42,7 @@ export default function Landing() {
           </p>
           <div className="actions">
             <Link to="/signup" className="btn btn-primary">
-              <IconPlay /> Start learning free
+              <IconPlay /> Start learning
             </Link>
             <Link to="/courses" className="btn btn-translucent">
               See the courses
@@ -83,7 +83,7 @@ export default function Landing() {
             <div className="step-title">
               V45 <span className="accent-y">Premium</span>
             </div>
-            <p>Every course. One price. No more staring at a wine list hoping. {PREMIUM_PRICE}/month — and the free course stays free.</p>
+            <p>Every course. One price. No more staring at a wine list hoping. {PREMIUM_PRICE}/month.</p>
           </div>
           <Link to="/premium" className="btn btn-ghost">Unlock everything</Link>
         </div>

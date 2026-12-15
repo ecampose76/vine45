@@ -69,7 +69,7 @@ export default function Settings() {
           <div>
             <div className="setting-label">{isPremium ? 'V45 Premium' : 'Free plan'}</div>
             <div className="setting-sub">
-              {isPremium ? `${PREMIUM_PRICE}/month · renews monthly` : 'The Basics of Wine, free forever'}
+              {isPremium ? `${PREMIUM_PRICE}/month · renews monthly` : 'Browse free — Premium unlocks every lesson'}
             </div>
           </div>
           <Link to="/premium" className="btn btn-ghost btn-small">
