@@ -1,5 +1,5 @@
 // Catalog — finished courses only (Elias, 2026-12-15: no placeholders).
-// Eight series across seven categories, each with real lesson content and
+// Nine series across eight categories, each with real lesson content and
 // narration, ending in a "Sell it" capstone. New series are added here
 // only when built. Components never import this file directly; they go
 // through src/data/service.js. Local stand-in for Supabase tables:
@@ -13,6 +13,7 @@ import { sparklingContent } from './sparkling-content.js';
 import { structureContent } from './structure-content.js';
 import { pairingContent } from './pairing-content.js';
 import { tablesideContent } from './tableside-content.js';
+import { sellingContent } from './selling-content.js';
 import { narratorForSeries } from './voices.js';
 import { lessonTags } from './tags.js';
 
@@ -519,6 +520,46 @@ export const courses = [
       ],
     ],
   }),
+  // ---- Wine Sales Techniques -------------------------------------------
+  series({
+    id: 'selling-on-the-floor',
+    title: 'Selling on the Floor',
+    titleParts: ['Selling on', 'the Floor'],
+    row: 'Wine Sales Techniques',
+    level: 'All levels',
+    tier: 'premium',
+    synopsis:
+      'The conversation that turns a wine list into a bottle on the table — reading guests, asking the right questions, recommending with confidence, and handling price without apology.',
+    outcomes: [
+      'Read any table in seconds and open the conversation well',
+      'Recommend two bottles at two prices and let the guest choose',
+      'Trade up, answer objections, and sell the second bottle with integrity',
+    ],
+    content: sellingContent,
+    modules: [
+      ['Understand it', ['Understanding Wine Sales', 'Reading the Table', 'The First Thirty Seconds']],
+      [
+        'The conversation',
+        [
+          'Asking Questions That Sell',
+          'The Recommendation',
+          'Storytelling at the Table',
+          'Describing Wine Without Jargon',
+        ],
+      ],
+      [
+        'The close',
+        [
+          'Price Anchoring & Trading Up',
+          'Handling Price Objections',
+          'The By-the-Glass Upsell',
+          'Selling the Second Bottle',
+          'When They Say No',
+        ],
+      ],
+      ['At the table', ['QUIZ:Series check', 'Selling with Integrity']],
+    ],
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
@@ -531,6 +572,7 @@ export const rowOrder = [
   'Wine Styles',
   'Wine & Food Pairing',
   'Wine Service',
+  'Wine Sales Techniques',
 ];
 
 // Curated on-ramp rail: the best first steps into the library.
