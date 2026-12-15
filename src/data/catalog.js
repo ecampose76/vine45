@@ -1,14 +1,9 @@
-// Placeholder catalog — restructured 2026-12-13 to Elias's concept
-// (docs/CONCEPT.md): a nonlinear library of 9 categories; each subject is a
-// series of ordered, reading-first lessons ending in a "Sell it" capstone.
-// Structure only — lesson bodies are short placeholders until content
-// drafting is commissioned. This file is the local stand-in for Supabase
-// tables: courses / modules / lessons / quizzes. Components never import
-// this file directly; they go through src/data/service.js.
-//
-// Exception: Cabernet Sauvignon carries REAL lesson content (commissioned
-// 2026-12-13 so Elias can see an actual course). The other series stay
-// placeholder until their drafting is commissioned.
+// Catalog — finished courses only (Elias, 2026-12-15: no placeholders).
+// Five series across four categories, each with real lesson content and
+// narration, ending in a "Sell it" capstone. New series are added here
+// only when built. Components never import this file directly; they go
+// through src/data/service.js. Local stand-in for Supabase tables:
+// courses / modules / lessons / quizzes.
 
 import { cabernetContent } from './cabernet-content.js';
 import { napaContent } from './napa-content.js';
@@ -202,56 +197,7 @@ export const courses = [
       ],
     ],
   }),
-  series({
-    id: 'pinot-noir',
-    title: 'Pinot Noir',
-    titleParts: ['Pinot', 'Noir'],
-    row: 'Grape Varieties',
-    level: 'Intermediate',
-    tier: 'premium',
-    artwork: 'assets/burgundy.jpg',
-    synopsis:
-      'The diva grape, made approachable — why Pinot costs what it costs, and how to hand-sell it to a curious guest.',
-    outcomes: [
-      'Say why Pinot Noir is delicate, expensive, and worth it',
-      'Tell Burgundy from Oregon in the glass',
-      'Recommend Pinot to guests who “only drink big reds”',
-    ],
-    modules: [
-      ['Understand it', ['Understanding Pinot Noir', 'Growing Pinot: The Diva Grape']],
-      ['Where it lives', ['Pinot Noir in Burgundy', 'Pinot Noir in Oregon & New Zealand']],
-      [
-        'At the table',
-        ['Flavor Profile & Structure', 'Pairing Pinot Noir', 'QUIZ:Series check', 'Selling Pinot Noir'],
-      ],
-    ],
-  }),
-
   // ---- Wine Regions ----------------------------------------------------
-  series({
-    id: 'bordeaux',
-    title: 'Bordeaux',
-    titleParts: ['Bordeaux', 'Decoded'],
-    row: 'Wine Regions',
-    level: 'Intermediate',
-    tier: 'premium',
-    artwork: 'assets/hero-bordeaux.jpg',
-    synopsis:
-      'The ranking that still runs the wine world, decoded. Walk both banks, know the great names, buy without overpaying.',
-    outcomes: [
-      'Walk the Left Bank like you know it',
-      'Read the 1855 ranking without the headache',
-      'Sell Bordeaux at every price point, not just the famous ones',
-    ],
-    modules: [
-      ['Understand it', ['Understanding Bordeaux', 'Left Bank vs Right Bank']],
-      [
-        'Where it lives',
-        ['Médoc & the 1855 Ranking', 'Saint-Émilion & Pomerol', 'Graves & Sauternes'],
-      ],
-      ['At the table', ['Taste & Structure', 'QUIZ:Series check', 'Selling Bordeaux']],
-    ],
-  }),
   series({
     id: 'napa-valley',
     title: 'Napa Valley',
@@ -389,28 +335,6 @@ export const courses = [
       ],
     ],
   }),
-  series({
-    id: 'oak-and-ageing',
-    title: 'Oak & Ageing',
-    titleParts: ['Oak &', 'Ageing'],
-    row: 'Winemaking',
-    level: 'Intermediate',
-    tier: 'premium',
-    artwork: 'assets/barrels.jpg',
-    synopsis:
-      'Vanilla, toast, time, and money — what oak really does to wine, and how to explain age and price to a guest.',
-    outcomes: [
-      'Taste oak and name what it added',
-      'Tell French oak from American in the glass',
-      'Explain why aged wine costs more — in one breath',
-    ],
-    modules: [
-      ['Understand it', ['Why Oak?', 'French vs American Oak']],
-      ['How it works', ['Toast, Time & New vs Used', 'Ageing Beyond Oak', 'Spotting Over-Oaked Wine']],
-      ['At the table', ['QUIZ:Series check', 'Selling Oak & Ageing']],
-    ],
-  }),
-
   // ---- Wine Styles -----------------------------------------------------
   series({
     id: 'sparkling-wines',
@@ -458,293 +382,25 @@ export const courses = [
       ['At the table', ['Serving Sparkling Right', 'QUIZ:Series check', 'Selling Sparkling']],
     ],
   }),
-  series({
-    id: 'rose-skin-contact',
-    title: 'Rosé & Skin-Contact',
-    titleParts: ['Rosé &', 'Skin-Contact'],
-    row: 'Wine Styles',
-    level: 'All levels',
-    tier: 'premium',
-    artwork: 'assets/tuscany.jpg',
-    synopsis:
-      'Pink is not a flavor. Rosé and orange wine, explained simply — and sold beyond the patio season.',
-    outcomes: [
-      'Explain how rosé gets its color',
-      'Demystify orange wine in one sentence',
-      'Sell pink and amber all year, not just summer',
-    ],
-    modules: [
-      ['Understand it', ['Understanding Rosé', 'How Rosé Gets Its Color']],
-      ['Where it lives', ['Provence & Beyond', 'Orange Wine, Explained']],
-      ['At the table', ['Pairing Pink & Amber', 'QUIZ:Series check', 'Selling Rosé & Skin-Contact']],
-    ],
-  }),
-
-  // ---- Wine & Food Pairing ---------------------------------------------
-  series({
-    id: 'pairing-principles',
-    title: 'Pairing Principles',
-    titleParts: ['Pairing', 'Principles'],
-    row: 'Wine & Food Pairing',
-    level: 'All levels',
-    tier: 'premium',
-    artwork: 'assets/champagne2.jpg',
-    synopsis:
-      'Stop memorizing matches. Learn the principles, and you’ll pair any dish with confidence — even the tricky ones.',
-    outcomes: [
-      'Pair by principle, not memorized rules',
-      'Never fear spicy, sweet, or tricky food again',
-      'Build a match for any menu in minutes',
-    ],
-    modules: [
-      ['The principles', ['Match Weight, Mind Acid', 'Fat, Salt & Tannin']],
-      ['In practice', ['Sweet & Spicy Traps', 'Classic Matches That Work', 'Pairing on a Budget']],
-      ['At the table', ['QUIZ:Series check', 'Selling the Pairing']],
-    ],
-  }),
-  series({
-    id: 'steakhouse-pairings',
-    title: 'Steakhouse Pairings',
-    titleParts: ['Steakhouse', 'Pairings'],
-    row: 'Wine & Food Pairing',
-    level: 'Professional',
-    tier: 'premium',
-    artwork: 'assets/napa.jpg',
-    synopsis:
-      'Ribeye, filet, tomahawk — the right bottle for every cut, and the words that get it ordered.',
-    outcomes: [
-      'Match the cut to the bottle, every time',
-      'Offer a great alternative when Cabernet isn’t it',
-      'Pair the sides and sauces, not just the steak',
-    ],
-    modules: [
-      ['Understand it', ['Steak Cuts & Wine Weight', 'Cabernet & the Classics']],
-      ['In practice', ['Beyond Cabernet: Malbec, Syrah, Rioja', 'Sides, Sauces & Starters']],
-      ['At the table', ['QUIZ:Series check', 'Selling Steakhouse Pairings']],
-    ],
-  }),
-
-  // ---- Wine Service ----------------------------------------------------
-  series({
-    id: 'tableside-service',
-    title: 'Tableside Service',
-    titleParts: ['Tableside', 'Service'],
-    row: 'Wine Service',
-    level: 'Professional',
-    tier: 'premium',
-    artwork: 'assets/pour.jpg',
-    synopsis:
-      'Service guests remember — and reorder from. Present, pour, and recover from faults without missing a beat.',
-    outcomes: [
-      'Present and open flawlessly, every table',
-      'Service that makes guests order again',
-      'Recover from faults without missing a beat',
-    ],
-    modules: [
-      ['At the table', ['Presentation & Opening', 'The Taste Pour']],
-      ['In practice', ['Pouring with Confidence', 'Faults Without the Drama']],
-      ['Sell it', ['QUIZ:Series check', 'Selling Through Service']],
-    ],
-  }),
-  series({
-    id: 'decanting-glassware',
-    title: 'Decanting & Glassware',
-    titleParts: ['Decanting &', 'Glassware'],
-    row: 'Wine Service',
-    level: 'Professional',
-    tier: 'premium',
-    artwork: 'assets/decant.jpg',
-    synopsis:
-      'When to decant, which glass, what temperature — small rituals that make wine taste better and guests feel cared for.',
-    outcomes: [
-      'Decant with purpose, not theater',
-      'Pick the glass that flatters the wine',
-      'Turn the decant into a moment guests talk about',
-    ],
-    videos: {
-      'Why Decant?': { title: 'The Decant, Poured', duration: '2:40', artwork: 'assets/decant.jpg' },
-    },
-    modules: [
-      ['Understand it', ['Why Decant?', 'Young, Old & Fragile Wines']],
-      ['In practice', ['Glass Shapes That Matter', 'Temperature, Nailed']],
-      ['At the table', ['QUIZ:Series check', 'Selling the Decant']],
-    ],
-  }),
-
-  // ---- Wine Sales Techniques -------------------------------------------
-  series({
-    id: 'selling-on-the-floor',
-    title: 'Selling on the Floor',
-    titleParts: ['Selling on', 'the Floor'],
-    row: 'Wine Sales Techniques',
-    level: 'Professional',
-    tier: 'premium',
-    artwork: 'assets/pour.jpg',
-    synopsis:
-      'Sell the bottle, not the discount. Read the guest, recommend with confidence, earn the second bottle.',
-    outcomes: [
-      'Start wine conversations guests enjoy',
-      'Recommend with confidence, not pressure',
-      'Earn the second bottle, honestly',
-    ],
-    modules: [
-      ['The conversation', ['The First 30 Seconds', 'Describing Without Listing']],
-      ['In practice', ['Recommend, Don’t Recite', 'The Second Bottle']],
-      ['Sell it', ['QUIZ:Series check', 'Selling on the Floor: Put It Together']],
-    ],
-  }),
-  series({
-    id: 'handling-price-objections',
-    title: 'Handling Price Objections',
-    titleParts: ['Handling Price', 'Objections'],
-    row: 'Wine Sales Techniques',
-    level: 'Professional',
-    tier: 'premium',
-    artwork: 'assets/decant.jpg',
-    synopsis:
-      '“That’s a bit more than we wanted to spend.” Answer with grace, keep the sale, keep the guest.',
-    outcomes: [
-      'Hear what a price objection really means',
-      'Trade guests up without pressure',
-      'Protect the check and the relationship',
-    ],
-    modules: [
-      ['Understand it', ['Why Guests Push Back', 'Anchoring the List']],
-      ['In practice', ['Trading Up Without Pressure', 'When They Say “Too Expensive”']],
-      ['At the table', ['QUIZ:Series check', 'Selling Value, Not Discounts']],
-    ],
-  }),
-
-  // ---- Wine Tasting & Evaluation ---------------------------------------
-  series({
-    id: 'basics-of-wine',
-    title: 'The Basics of Wine',
-    titleParts: ['The Basics', 'of Wine'],
-    row: 'Wine Tasting & Evaluation',
-    level: 'Beginner',
-    tier: 'free',
-    artwork: 'assets/pour.jpg',
-    synopsis:
-      'Never freeze at a wine list again. Taste with confidence, read any label, and serve wine at its best — free, start to finish.',
-    outcomes: [
-      'Taste with confidence, not guesswork',
-      'Read any label and know what you’re buying',
-      'Serve wine at its best, every time',
-    ],
-    videos: {
-      'Serving & Storing': {
-        title: 'The Decant, Poured',
-        duration: '2:40',
-        artwork: 'assets/decant.jpg',
-      },
-    },
-    modules: [
-      [
-        'What wine actually is',
-        ['What Wine Actually Is', 'Red, White, Rosé, Sparkling', 'Look, Smell, Sip'],
-      ],
-      [
-        'At the table',
-        [
-          'Words for What You Taste',
-          'Reading a Label',
-          'Serving & Storing',
-          'QUIZ:Series check',
-          'Your First Recommendation',
-        ],
-      ],
-    ],
-  }),
-  series({
-    id: 'structure-acid-tannin-body',
-    title: 'Structure: Acid, Tannin, Body',
-    titleParts: ['Structure:', 'Acid, Tannin, Body'],
-    row: 'Wine Tasting & Evaluation',
-    level: 'Beginner+',
-    tier: 'premium',
-    artwork: 'assets/barrels.jpg',
-    synopsis:
-      'Five traits explain every glass you’ll ever drink. Learn to name them, and wine stops being a mystery.',
-    outcomes: [
-      'Name what you’re tasting — acid, tannin, body',
-      'Predict how a wine will feel before you sip',
-      'Talk structure like a sommelier',
-    ],
-    modules: [
-      ['The traits', ['Acid: The Spine', 'Tannin: The Grip', 'Body, Alcohol & Sweetness']],
-      ['In the glass', ['Balance in the Glass', 'Faults & How to Spot Them']],
-      ['At the table', ['QUIZ:Series check', 'Talking Structure at the Table']],
-    ],
-  }),
-
-  // ---- Hospitality & Guest Experience ----------------------------------
-  series({
-    id: 'reading-the-guest',
-    title: 'Reading the Guest',
-    titleParts: ['Reading', 'the Guest'],
-    row: 'Hospitality & Guest Experience',
-    level: 'Professional',
-    tier: 'premium',
-    artwork: 'assets/burgundy.jpg',
-    synopsis:
-      'Every table is telling you something. Learn to hear it — occasion, mood, budget — and recommend like you know them.',
-    outcomes: [
-      'Read a table in the first minute',
-      'Spot budget signals without asking',
-      'Handle the wine expert at the table with ease',
-    ],
-    modules: [
-      ['Understand it', ['Reading the Table', 'Occasions & Moods']],
-      ['In practice', ['Budget Signals', 'The Wine Expert at the Table']],
-      ['At the table', ['QUIZ:Series check', 'Selling to the Guest in Front of You']],
-    ],
-  }),
-  series({
-    id: 'recovery-difficult-moments',
-    title: 'Recovery & Difficult Moments',
-    titleParts: ['Recovery &', 'Difficult Moments'],
-    row: 'Hospitality & Guest Experience',
-    level: 'Professional',
-    tier: 'premium',
-    artwork: 'assets/decant.jpg',
-    synopsis:
-      'Corked bottles, cold food, hot tempers — recover with grace and turn the worst moment of the night into loyalty.',
-    outcomes: [
-      'Handle a corked bottle without the drama',
-      'Take complaints without taking them personally',
-      'Turn a bad moment into a regular',
-    ],
-    modules: [
-      ['Understand it', ['When Things Go Wrong', 'The Corked Bottle']],
-      ['In practice', ['Complaints with Grace', 'Difficult Moments, Calmly']],
-      ['At the table', ['QUIZ:Series check', 'The Comeback: Turning Recovery into Loyalty']],
-    ],
-  }),
 ];
 
-// The 9 library categories, in order (CONCEPT.md). Rows grow by adding
-// series, never by restructuring.
+// Library categories with finished courses, in order. A category appears
+// here only once its first course is built.
 export const rowOrder = [
   'Grape Varieties',
   'Wine Regions',
   'Winemaking',
   'Wine Styles',
-  'Wine & Food Pairing',
-  'Wine Service',
-  'Wine Sales Techniques',
-  'Wine Tasting & Evaluation',
-  'Hospitality & Guest Experience',
 ];
 
-// Curated on-ramp rail (not a 10th category): the free series plus the two
-// most useful first steps for working professionals.
-export const startHereIds = ['basics-of-wine', 'selling-on-the-floor', 'pairing-principles'];
+// Curated on-ramp rail: the best first steps into the library.
+export const startHereIds = ['the-grapevine', 'cabernet-sauvignon', 'sparkling-wines'];
 
-// Trending Top 5 (placeholder ranking, across categories).
+// Trending Top 5 — the full finished library, ranked.
 export const trendingIds = [
   'cabernet-sauvignon',
-  'bordeaux',
+  'napa-valley',
   'sparkling-wines',
-  'selling-on-the-floor',
-  'pinot-noir',
+  'the-grapevine',
+  'from-vine-to-bottle',
 ];

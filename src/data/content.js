@@ -1,9 +1,8 @@
-// Shared placeholder copy for marketing/support pages. Real copy lands with
-// content drafting; structure and tone are final.
+// Shared copy for marketing/support pages.
 export const FAQS = [
   {
     q: 'Do I need experience to start?',
-    a: 'None. Start free with The Basics of Wine — built for complete beginners, in short reads you can finish with a coffee. By the end you’ll taste, order, and talk about wine with confidence.',
+    a: 'None. The Grapevine starts at the very beginning — the vine itself — in short reads you can finish with a coffee. By the end you’ll taste, order, and talk about wine with confidence.',
   },
   {
     q: 'How much time does a course take?',
@@ -11,7 +10,7 @@ export const FAQS = [
   },
   {
     q: 'What does Premium include?',
-    a: 'Everything: every series in the library — grapes, regions, pairing, service, and selling. Plus a certificate for every series you finish. And the free series stays free, Premium or not.',
+    a: 'Everything: every series in the library — grapes, regions, winemaking, and sparkling wines, each ending in how to sell it. Plus a certificate for every series you finish.',
   },
   {
     q: 'Can I cancel Premium anytime?',
@@ -23,7 +22,7 @@ export const FAQS = [
   },
   {
     q: 'I work in restaurants. Is this for me?',
-    a: 'Especially. Vine45 is built professionals-first — servers, bartenders, sommeliers, and wine reps — with every series ending in how to sell and serve it. Wine lovers are just as welcome; the free series is the place to start.',
+    a: 'Especially. Vine45 is built professionals-first — servers, bartenders, sommeliers, and wine reps — with every series ending in how to sell and serve it. Wine lovers are just as welcome.',
   },
 ];
 
