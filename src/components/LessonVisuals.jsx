@@ -1,4 +1,4 @@
-// In-lesson visual blocks — data-driven, calm, rationed color.
+// In-lesson visual blocks, data-driven, calm, rationed color.
 //
 // DATA MODEL (chosen placement): a section may carry `visual`, either one
 // visual object or an array of them. CoursePage renders it/them right after
@@ -13,7 +13,7 @@
 // Visual shapes by `type`:
 //   figure    { type, src, alt, caption?, credit? }
 //   structure { type, title?, caption?, items: [{ label, value, descriptor? }] }
-//             value is 0–5 (half steps fine) or 0–100; >5 is read as /100.
+//             value is 0-5 (half steps fine) or 0-100; >5 is read as /100.
 //   map       { type, src, alt, title?, caption?, credit? }
 //             A real map image (dark basemap + plotted markers, built by
 //             design/build-maps.py). Credit line carries the map
@@ -23,7 +23,7 @@
 //   compare   { type, title?, caption?, columns: [a, b],
 //               rows: [{ label, a, b }] }
 //
-// Unknown types render nothing. No video type: the MVP has no video —
+// Unknown types render nothing. No video type: the MVP has no video,
 // lessons are read + audio (see DESIGN-SYSTEM.md).
 
 function VisualShell({ title, caption, children, className = '' }) {
@@ -81,7 +81,7 @@ function StructureVisual({ visual }) {
 }
 
 // Real map image. The schematic SVG maps were retired 2026-12-14 at
-// Elias's direction ("look like someone made them on windows paint") —
+// Elias's direction ("look like someone made them on windows paint"),
 // maps are now rendered from real basemap tiles with markers plotted at
 // true coordinates (design/build-maps.py). Attribution rides in `credit`.
 function MapVisual({ visual }) {

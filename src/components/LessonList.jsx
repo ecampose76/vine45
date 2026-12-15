@@ -13,7 +13,7 @@ import { IconBookmark, IconCheck, IconChevronDown, IconLock, IconPlay } from './
 const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'READ' };
 
 // One-line hook under the title: the lesson's first takeaway when it's real
-// copy (Cabernet), otherwise quiet type/module meta — never placeholder text.
+// copy (Cabernet), otherwise quiet type/module meta, never placeholder text.
 function hookFor(lesson, moduleTitle) {
   const t = lesson.takeaways?.[0];
   if (t && !t.startsWith('Placeholder')) return t;
@@ -67,7 +67,7 @@ function LessonRow({ course, lesson, number, moduleTitle, done, isCurrent, locke
   );
 }
 
-// Module headers collapse like season rows. Collapsed by default — only the
+// Module headers collapse like season rows. Collapsed by default, only the
 // module holding the current (or next unfinished) lesson starts open.
 export function LessonList({ course, completed, locked = false, currentId = null }) {
   const [collapsed, setCollapsed] = useState(() => {
@@ -131,7 +131,7 @@ export function LessonList({ course, completed, locked = false, currentId = null
   );
 }
 
-// "Lessons | More Like This" — active tab underlined in violet.
+// "Lessons | More Like This", active tab underlined in violet.
 export function SeriesTabs({ tab, onChange, showMore = true }) {
   return (
     <div className="series-tabs" role="tablist" aria-label="Lessons or more like this">

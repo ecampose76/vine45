@@ -18,7 +18,6 @@ const LABELS = [
   [/^\/course\//, 'Series'],
   [/^\/premium/, 'Premium'],
   [/^\/checkout/, 'Checkout'],
-  [/^\/certificate/, 'Certificate'],
   [/^\/settings/, 'Settings'],
   [/^\/help/, 'Help'],
   [/^\/about/, 'About'],

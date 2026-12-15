@@ -6,7 +6,7 @@ import { useProgress } from '../state/progress.jsx';
 
 // One portrait card for a single lesson ("episode"), same anatomy as
 // CourseCard: poster + title + one muted meta line, quiet tier note.
-// Tap goes straight into that lesson — lessons are completable anytime,
+// Tap goes straight into that lesson, lessons are completable anytime,
 // not only in series order. Premium lesson + free user detours to
 // /premium, same gating as starting a premium series.
 export default function LessonCard({ episode }) {
@@ -18,7 +18,7 @@ export default function LessonCard({ episode }) {
     <Link
       to={locked ? '/premium' : episode.path}
       className="card episode-card"
-      aria-label={`${episode.title} — ${episode.courseTitle}${locked ? ' (Premium)' : ''}`}
+      aria-label={`${episode.title}, ${episode.courseTitle}${locked ? ' (Premium)' : ''}`}
     >
       <div className="thumb">
         <img

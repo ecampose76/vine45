@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { IconHome, IconCourses, IconSearch, IconSmile } from './icons.jsx';
 
-// Floating pill bottom tab bar — mobile only (hidden >=900px, top nav
+// Floating pill bottom tab bar, mobile only (hidden >=900px, top nav
 // covers desktop). Netflix-mobile pattern.
 const TABS = [
   { to: '/', label: 'Home', Icon: IconHome, end: true },
@@ -14,7 +14,7 @@ export default function TabBar() {
   const { pathname } = useLocation();
   // Focused flows (auth, onboarding, checkout) keep the screen clean.
   // The lesson player replaces the tab bar with its own action bar
-  // (Prev / Mark complete / Next) — one thumb zone, one job.
+  // (Prev / Mark complete / Next), one thumb zone, one job.
   if (['/signin', '/signup', '/onboarding', '/checkout'].some((p) => pathname.startsWith(p))) {
     return null;
   }

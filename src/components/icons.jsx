@@ -113,12 +113,6 @@ export function IconAward() {
 export function IconGear() {
   return (<svg {...base}><circle cx="12" cy="12" r="3.2" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" /></svg>);
 }
-export function IconShare() {
-  return (<svg {...base}><path d="M12 15V4M8 7.5 12 3.5l4 4" /><path d="M5 13v7h14v-7" /></svg>);
-}
-export function IconDownload() {
-  return (<svg {...base}><path d="M12 4v11M7.5 11 12 15.5 16.5 11" /><path d="M5 20h14" /></svg>);
-}
 export function IconEye() {
   return (<svg {...base}><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></svg>);
 }
