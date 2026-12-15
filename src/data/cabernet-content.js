@@ -259,7 +259,302 @@ export const cabernetContent = {
     ],
   },
 
+  'Cabernet Sauvignon in Chile': {
+    minutes: 5,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l10.mp3',
+    image: 'assets/lessons/cabernet-sauvignon-l10.jpg',
+    sections: [
+      {
+        heading: 'Gravel, under the Andes',
+        paragraphs: [
+          'Chile grows Cabernet Sauvignon in the shadow of the Andes. And the best of it grows on gravel. The Maipo Valley, just south of Santiago, is the historic heart. Its finest vineyards climb toward the mountains — Maipo Alto, Puente Alto — where ancient river gravels drain freely, and the days are warm, and the nights fall cold. That swing, between heat and cold, is Chile’s gift. The grapes ripen fully. The acidity stays. The wine tastes ripe, and alive, at the same time.',
+          'If Bordeaux is Cabernet’s birthplace, and Napa its second capital, Maipo is where the grape learned to speak with a mountain accent. Snowmelt for water. Thin, stony soils. Sun you can set your watch by. It is a combination Bordeaux can only envy, in a wet year.',
+        ],
+        visual: {
+          type: 'map',
+          src: 'assets/maps/chile-maipo.jpg',
+          title: 'Maipo, under the Andes',
+          alt: 'Map of Chile’s Maipo Valley south of Santiago: Puente Alto and Maipo Alto on the gravel benchland toward the Andes in the east, Isla de Maipo to the southwest, and Colchagua’s Santa Cruz further south, with the Pacific Ocean to the west.',
+          caption: 'The closer to the Andes, the more gravel, the cooler the night. That is where Chile’s finest Cabernet lives.',
+          credit: 'Map: Esri, HERE, Garmin, © OpenStreetMap contributors',
+        },
+      },
+      {
+        heading: 'Mint, cassis, and cedar',
+        paragraphs: [
+          'Chilean Cabernet has a signature, and you will know it once you have smelled it. Blackcurrant. Cedar. And above it all, a lift of mint, or eucalyptus. In lesser wines, that greenness can shout. In the great Maipo Alto bottles, it whispers — a cool herbal thread through ripe, dark fruit. Tannins are firm, but polished. The frame is more Bordeaux than Napa. The fruit is more generous than Bordeaux usually allows.',
+          'South of Maipo lies Colchagua. Warmer. Richer. Its Cabernet, especially from the hills of Apalta, is rounder, darker, more plush. Where Maipo Alto is the tailored suit, Colchagua is the open collar. Both are Chile. They simply answer to different guests.',
+          'Chile was making fine Cabernet long before the world paid attention. Some of its oldest vines descend from Bordeaux cuttings carried across the ocean in the eighteen-hundreds, before phylloxera reached France. Chile’s isolation — desert to the north, ice to the south, ocean and mountains on either side — kept the louse out. Many vines still grow on their own roots. A small fact. Guests who love wine enjoy it.',
+        ],
+      },
+      {
+        heading: 'The smart bottle, again',
+        paragraphs: [
+          'At the table, Chile is one of your finest value plays. A serious Maipo Alto Cabernet delivers gravel, structure, and age-worthiness at a fraction of Napa money. The pitch is honest, and it is easy. “This is Chile’s answer to Bordeaux — cassis, cedar, a touch of mint, from gravel vineyards under the Andes. And it costs half what the Napa does.”',
+          'It suits the guest who finds Napa too ripe, and Bordeaux too austere, and the guest who simply loves a discovery. With lamb, with grilled beef, with anything carrying herbs and char, that minty lift in the wine meets the food halfway. Sell it as the insider’s bottle. Because it is.',
+        ],
+      },
+    ],
+    callout: {
+      label: 'Worth knowing',
+      text: 'Maipo Alto gravel, cold Andean nights, cassis and mint. Chile is Bordeaux’s structure, with New World sunshine.',
+    },
+    tasteThis:
+      'Find a Maipo Cabernet and smell for the mint above the blackcurrant. Then notice the freshness underneath the ripe fruit. That tension — ripe, yet fresh — is the cold mountain night, in the glass.',
+    takeaways: [
+      'Maipo Alto is Chile’s Cabernet heartland. Gravel, Andes, cold nights.',
+      'Cassis, cedar, mint. Bordeaux structure, sunnier fruit.',
+      'Colchagua is warmer and rounder. Maipo is the tailored one.',
+    ],
+  },
+
+  'Cabernet Sauvignon in Argentina': {
+    minutes: 5,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l11.mp3',
+    image: 'assets/lessons/cabernet-sauvignon-l11.jpg',
+    sections: [
+      {
+        heading: 'In Malbec’s house',
+        paragraphs: [
+          'In Argentina, Cabernet Sauvignon lives in Malbec’s house. Malbec is the famous one. The grape on the posters. But walk the great vineyards of Mendoza, and you will find Cabernet planted beside it, row after row. It has been there since the eighteen-hundreds, when French cuttings crossed the Andes, and Argentine wine began.',
+          'Cabernet’s role here is different. It rarely seeks the spotlight alone, though fine varietal bottles exist. More often, it is the backbone. The structure in the blend. Malbec brings the plush fruit, the violet perfume. Cabernet brings the spine — tannin, acidity, the architecture that lets a wine age. Together, in the high vineyards of the Uco Valley, they make some of South America’s most complete reds.',
+        ],
+      },
+      {
+        heading: 'Altitude is the climate',
+        paragraphs: [
+          'Argentina’s vineyards sit in desert, at the foot of the Andes. Mendoza’s best sites climb from nine hundred meters to well past fourteen hundred. Up there, the sun is fierce, and the nights are cold. The air is thin, and dry. Rain is scarce; the vines drink snowmelt, carried down from the mountains in channels older than the wineries.',
+          'Altitude does for Argentina what the ocean does for Bordeaux. It moderates. It preserves acidity. It gives Cabernet ripe black fruit with a freshness you would not expect from so much sun. In the stony, limestone-flecked soils of Gualtallary, in the Uco Valley, the wines turn taut and mineral. In warmer Luján de Cuyo and Agrelo, they turn rounder, richer, more generous. Same grape. The mountain decides.',
+          'There is a hazard, too. Hail. Mendoza’s summer storms can shred a vineyard in minutes, which is why you will see nets over the vines. Farming here is not gentle. It is negotiated, every season, with the mountain.',
+        ],
+      },
+      {
+        heading: 'Selling the blend',
+        paragraphs: [
+          'Your guest may never ask for Argentine Cabernet by name. That is your opening. When a table loves Malbec but wants more structure — or loves Cabernet but flinches at Napa prices — the Argentine blend is the bridge. “This is Malbec with Cabernet in it, from high vineyards in the Uco Valley. You get the plush fruit you love, with a firmer spine, and it will stand up to the steak beautifully.”',
+          'For the Cabernet loyalist, a varietal bottle from the Uco Valley is a genuine discovery. Dark fruit. Herbs. Fine, chalky tannin. Freshness that keeps the second glass interesting. Argentina is still priced like a secret. Secrets, shared at the right moment, are what regulars are made of.',
+        ],
+      },
+    ],
+    callout: {
+      label: 'Worth knowing',
+      text: 'In Argentina, Malbec brings the fruit and Cabernet brings the spine. Altitude keeps both of them fresh.',
+    },
+    tasteThis:
+      'Taste an Argentine Malbec beside a Malbec–Cabernet blend from the Uco Valley. Feel for the difference in the tannin. The blend grips a little more. That grip is Cabernet, doing its quiet work.',
+    takeaways: [
+      'Malbec leads in Argentina. Cabernet is the backbone of the blend.',
+      'High desert vineyards: fierce sun, cold nights, snowmelt water.',
+      'The bridge bottle — for Malbec lovers who want structure, at a kind price.',
+    ],
+  },
+
+  'Cabernet Sauvignon in Italy': {
+    minutes: 6,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l12.mp3',
+    image: 'assets/lessons/cabernet-sauvignon-l12.jpg',
+    sections: [
+      {
+        heading: 'The rebel on the coast',
+        paragraphs: [
+          'Italy was not supposed to make great Cabernet Sauvignon. Italy had Sangiovese. Italy had tradition, and rules, and centuries of doing things its own way. Then, on the Tuscan coast near Bolgheri, a marquis named Mario Incisa della Rocchetta planted Cabernet on his estate, Tenuta San Guido. He wanted a wine like the Bordeaux he loved. The gravelly soils reminded him of the Médoc. He called the wine Sassicaia — the place of stones.',
+          'The first vintage offered for sale was 1968. The authorities were unimpressed. A Cabernet, from Tuscany, outside the rules, could only be labeled as a humble table wine. The world was impressed anyway. Sassicaia became one of the most famous reds on earth. And it opened a door that has never closed.',
+        ],
+        visual: {
+          type: 'map',
+          src: 'assets/maps/italy-bolgheri.jpg',
+          title: 'Bolgheri, on the Tuscan coast',
+          alt: 'Map of coastal Tuscany: Bolgheri and Castagneto Carducci near the Tyrrhenian Sea, Livorno to the north, and the Maremma toward Grosseto to the south.',
+          caption: 'Gravel near the sea, a short drive from nowhere famous. That is where Italian Cabernet rewrote the rules.',
+          credit: 'Map: Esri, HERE, Garmin, © OpenStreetMap contributors',
+        },
+      },
+      {
+        heading: 'Super Tuscans',
+        paragraphs: [
+          'Others followed. In Chianti country, producers began blending Cabernet with Sangiovese, or making Cabernet on its own, and accepting the humble label as the price of freedom. The wines were so good that the world gave them a nickname. Super Tuscans. Eventually, the rules themselves gave way, and a new category was created to hold them.',
+          'Bolgheri remains the heartland. A narrow coastal strip, where sea breezes cool the vines, and gravel, sand, and clay lie side by side. The style is unmistakably Cabernet — cassis, cedar, graphite — but with a Mediterranean accent. Wild herbs. A savory warmth. Tannins polished to a shine. Where Bordeaux can be reserved, Bolgheri is composed, and generous. It does not shout. It does not need to.',
+          'Elsewhere in Italy, Cabernet plays supporting roles. In blends across Tuscany. In the south, in Sicily, where it adds structure to local grapes. But the coast is the story. One estate, one stubborn idea, and a coastline of imitators who turned out to be masters themselves.',
+        ],
+      },
+      {
+        heading: 'Selling the story',
+        paragraphs: [
+          'Italian Cabernet sells on story as much as flavor. And it is a story guests love. “This is a Super Tuscan. Cabernet, from the Tuscan coast. It was so good, and so against the rules, that Italy had to invent a new category for it.” Say that, and you have their attention. Then the wine does the rest. Dark fruit. Mediterranean herbs. A polish that flatters grilled lamb, bistecca, anything with olive oil and char.',
+          'Know the range, too. The famous Bolgheri names command serious prices, and earn them. But the wider Tuscan coast, and the Maremma to the south, offer Cabernet blends of real quality for far less. For the guest who loves Bordeaux and Italian food in equal measure, this is their bottle. It always was. They just had not been told.',
+        ],
+      },
+    ],
+    callout: {
+      label: 'Worth knowing',
+      text: 'Sassicaia broke the rules so well that Italy changed them. Bolgheri gravel is now Cabernet holy ground.',
+    },
+    tasteThis:
+      'Taste a Bolgheri Cabernet and look for the Mediterranean herbs beneath the cassis — sage, rosemary, warm earth. That savory thread is the coast, speaking through the grape.',
+    takeaways: [
+      'Bolgheri is Italy’s Cabernet heartland. Gravel, sea breeze, polish.',
+      'Super Tuscans: rule-breaking blends that forced Italy to change its laws.',
+      'Sell the story first. The wine closes the sale.',
+    ],
+  },
+
+  'Cabernet Sauvignon in Spain': {
+    minutes: 5,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l13.mp3',
+    image: 'assets/lessons/cabernet-sauvignon-l13.jpg',
+    sections: [
+      {
+        heading: 'A guest in Tempranillo’s country',
+        paragraphs: [
+          'Spain belongs to Tempranillo. Let us be clear about that. Rioja, Ribera del Duero — the great Spanish reds are built on it. Cabernet Sauvignon is a guest in this house. But it is a guest that has been coming to dinner for a very long time, and it has earned its seat.',
+          'In the Penedès, near Barcelona, Cabernet has been planted since the nineteen-sixties, and it produced one of Spain’s quiet triumphs. A Penedès Cabernet from the 1970 vintage beat the great Bordeaux of its day at a famous Paris tasting in 1979. Spain noticed. So did everyone else. In Ribera del Duero, high on the central plateau, Cabernet is a permitted partner in the blend — a small proportion, seasoning Tempranillo with structure and dark fruit. Even Spain’s most legendary estate has long included it in its flagship wine.',
+        ],
+      },
+      {
+        heading: 'Altitude, sun, and patience',
+        paragraphs: [
+          'Spanish Cabernet tastes of its landscape. In Ribera del Duero, vineyards sit seven hundred to a thousand meters up. Continental climate. Hot days. Cold nights. Winters that bite. The wines are dark, structured, and slow to unfold. In the Penedès, the Mediterranean softens things. Riper fruit. A warmer embrace.',
+          'Then there is the Spanish relationship with oak, and with time. Spain ages its wines longer than almost anyone, traditionally in American oak, which lends vanilla, coconut, and sweet spice. A mature Spanish Cabernet blend is a savory thing. Tobacco. Leather. Dried herbs. Fruit that has stepped back, to let the years speak. Guests who love old Bordeaux often fall for it, the moment they taste it.',
+          'Cabernet has older homes in Europe, too. Bulgaria and Moldova planted it widely. Hungary’s Villány region makes serious, structured bottles. Romania, as well. Eastern Europe’s Cabernet is still underpriced, and still largely undiscovered at American tables. Remember it, when a curious guest asks what else you have.',
+        ],
+      },
+      {
+        heading: 'Selling Spain’s seasoning',
+        paragraphs: [
+          'You will rarely sell Spanish Cabernet on its own name. You sell the blend, and the patience. “This is Ribera del Duero. Mostly Tempranillo, with a little Cabernet for structure, aged for years before release. Dark, savory, made for lamb.” That sentence respects both grapes, and tells the guest exactly what is in the glass.',
+          'It is also your answer for the guest who wants maturity without the Bordeaux price. Spain releases wines when they are ready, not when the market demands. A bottle that has already waited for your guest is an easy kind of luxury to sell. Let the years do the talking.',
+        ],
+      },
+    ],
+    callout: {
+      label: 'Worth knowing',
+      text: 'In Spain, Cabernet seasons Tempranillo. A little structure, a little dark fruit, and years of patience in oak.',
+    },
+    tasteThis:
+      'Taste a Ribera del Duero blend and look for the savory register — tobacco, leather, dried herbs — over dark fruit. That is altitude, oak, and time. Cabernet’s structure is holding it all together.',
+    takeaways: [
+      'Tempranillo rules Spain. Cabernet is the seasoning in the blend.',
+      'High plateau, hot days, cold nights. Dark, savory, patient wines.',
+      'Spain sells maturity. The bottle has already waited for your guest.',
+    ],
+  },
+
+  'Cabernet Sauvignon in South Africa': {
+    minutes: 5,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l14.mp3',
+    image: 'assets/lessons/cabernet-sauvignon-l14.jpg',
+    sections: [
+      {
+        heading: 'Between two worlds',
+        paragraphs: [
+          'South African Cabernet Sauvignon sits between two worlds, and it knows it. The sunshine is New World. The restraint is Old. Nowhere is that clearer than Stellenbosch, the country’s Cabernet capital, where vineyards climb the slopes of the Helderberg and the Simonsberg, an hour from Cape Town.',
+          'The soils here are old. Decomposed granite. Shale. The mountains catch the ocean breeze off False Bay, cooling the vines in the afternoon. Around the vineyards grows fynbos — the wild, aromatic scrub of the Cape, found almost nowhere else on earth. Some of that wildness finds its way into the glass. Herbs. Graphite. A savory edge that Napa rarely shows, and Bordeaux would recognize.',
+        ],
+        visual: {
+          type: 'map',
+          src: 'assets/maps/south-africa-stellenbosch.jpg',
+          title: 'Stellenbosch, under the Helderberg',
+          alt: 'Map of the Cape Winelands: Cape Town to the west, Paarl and Franschhoek to the northeast, Stellenbosch beneath the mountains, Helderberg and Somerset West toward False Bay to the south.',
+          caption: 'Granite slopes, ocean breeze off False Bay. That is where the restraint comes from.',
+          credit: 'Map: Esri, HERE, Garmin, © OpenStreetMap contributors',
+        },
+      },
+      {
+        heading: 'A long history, a hard road',
+        paragraphs: [
+          'Wine in South Africa is older than most guests imagine. Vines were planted at the Cape in the sixteen-hundreds. By the nineteen-eighties, estates in Stellenbosch were making Bordeaux-style blends of real ambition, and Cabernet was their backbone. Then came the years of isolation, when sanctions closed the world’s markets, and a virus spread quietly through the vineyards, weakening vines and wines alike.',
+          'The comeback is the story now. Healthier vineyards. Better sites, chosen slope by slope. A generation of winemakers who have worked harvests on every continent, and come home. The best Stellenbosch Cabernet today is structured, fresh, and built to age. Cassis and cedar. Fine, firm tannin. That graphite-and-herb signature underneath. It tastes like a wine that has something to prove, because for a long time, it did.',
+        ],
+      },
+      {
+        heading: 'The value of the comeback',
+        paragraphs: [
+          'At the table, South Africa is still priced for its past, not its present. That gap is your opportunity. “This is Stellenbosch Cabernet. Mountain slopes, ocean breeze, a little wild-herb savor under the cassis. It drinks like Bordeaux, at a much kinder price.” For the guest who loves structure but not the classified-growth bill, it is a revelation.',
+          'It pairs where Cabernet always pairs. Steak. Lamb. Anything grilled over open flame — and South Africans, who built a culture around the braai, would insist on nothing less. Sell the comeback, honestly. Guests root for a wine with a story of return. So do I.',
+        ],
+      },
+    ],
+    callout: {
+      label: 'Worth knowing',
+      text: 'Stellenbosch: granite slopes, ocean breeze, wild fynbos herbs. Bordeaux restraint, under African sun.',
+    },
+    tasteThis:
+      'In a Stellenbosch Cabernet, look past the cassis for graphite and dried herbs. That savory thread, in a ripe wine, is the Cape speaking. It is what separates South Africa from every other warm-climate Cabernet.',
+    takeaways: [
+      'Stellenbosch is the heartland. Helderberg slopes, granite, ocean breeze.',
+      'Cassis, cedar, graphite, fynbos herbs. Old World restraint, New World sun.',
+      'Priced for its past. Drinks like its present. Sell the comeback.',
+    ],
+  },
+
+  'Cabernet Sauvignon in Washington': {
+    minutes: 6,
+    audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l15.mp3',
+    image: 'assets/lessons/cabernet-sauvignon-l15.jpg',
+    sections: [
+      {
+        heading: 'Desert Cabernet',
+        paragraphs: [
+          'Washington State makes Cabernet Sauvignon in a desert. East of the Cascade Mountains, the rain stops. The Columbia Valley receives a handful of inches a year. Summers are hot, and long. Nights turn cold. And through it all runs the Columbia River, carrying the water that makes wine possible.',
+          'It sounds inhospitable. It is, in fact, nearly perfect. Long summer days at a northern latitude give the grapes hours of light. Cold nights preserve the acidity. Dry air keeps disease away. Irrigation, measured drop by drop, lets the grower decide exactly how much the vine drinks. Control like that is rare. Washington Cabernet shows it — ripe, dark, and fresh, all at once.',
+        ],
+        visual: {
+          type: 'map',
+          src: 'assets/maps/washington-columbia.jpg',
+          title: 'The Columbia Valley',
+          alt: 'Map of eastern Washington: Yakima to the northwest, Red Mountain near the Columbia River bend, Walla Walla to the southeast, the Columbia River running through the desert valley.',
+          caption: 'A desert, a river, and cold nights. Red Mountain is the slope to know.',
+          credit: 'Map: Esri, HERE, Garmin, © OpenStreetMap contributors',
+        },
+      },
+      {
+        heading: 'Red Mountain, and the valley',
+        paragraphs: [
+          'The Columbia Valley is vast, and Cabernet finds its best expressions in pockets. Red Mountain, near the Tri-Cities, is the famous one. A warm, windswept slope of gravel and sand, where small berries and thick skins make Cabernet of real power and structure. Walla Walla, in the southeast, adds a savory, earthy register — herbs, olive, dark fruit — that sommeliers chase. Horse Heaven Hills, along the river, gives polish and perfume.',
+          'The style sits in a useful place. More structure than most Napa, at the same price. More fruit than Bordeaux, with the freshness to carry it. Tannins are firm, but ripe. The wines age well, and they are priced, still, like a region the world has not quite caught up to. It will. It always does.',
+          'And the map keeps growing. In China, the foothills of the Helan Mountains in Ningxia now produce Cabernet of genuine ambition, planted in desert, buried against the winter cold. The grape that began as an accident in Bordeaux now grows on every continent that makes wine. It adapts. It always has.',
+        ],
+        visual: {
+          type: 'compare',
+          title: 'Cabernet around the world',
+          columns: ['In the glass', 'At the table'],
+          rows: [
+            { label: 'Napa Valley', a: 'Plush, ripe black cherry, polished tannin', b: '“The plush one — ready tonight”' },
+            { label: 'Bordeaux', a: 'Graphite, cedar, firm, savory', b: '“The classic — made for lamb and ageing”' },
+            { label: 'Australia', a: 'Mint, cassis, medium body, fresh', b: '“The smart value — Coonawarra elegance”' },
+            { label: 'Chile', a: 'Cassis, mint, cedar, mountain freshness', b: '“Bordeaux structure, Andes sunshine”' },
+            { label: 'Argentina', a: 'Dark fruit, herbs, chalky tannin, altitude lift', b: '“Malbec’s backbone — structure with the fruit”' },
+            { label: 'Italy', a: 'Cassis, Mediterranean herbs, polished', b: '“The Super Tuscan — the rule-breaker”' },
+            { label: 'Spain', a: 'Savory, tobacco, leather, patient oak', b: '“Tempranillo’s seasoning — already matured”' },
+            { label: 'South Africa', a: 'Graphite, fynbos herbs, firm and fresh', b: '“The comeback — Bordeaux manners, kinder price”' },
+            { label: 'Washington', a: 'Dark, structured, desert-ripe, cold-night fresh', b: '“The insider’s Napa alternative”' },
+          ],
+          caption: 'Nine homes. One grape. The accent changes; the backbone does not.',
+        },
+      },
+      {
+        heading: 'The insider’s alternative',
+        paragraphs: [
+          'Washington is the bottle you reach for when a guest loves Napa, but not the number beside it. The pitch respects their taste, and their wallet. “If you like Napa Cabernet, may I show you Washington? Red Mountain fruit. Same dark, structured style, a little more freshness, and it leaves room in the budget for the good steak.” Guests hear expertise in that sentence. They also hear that you are on their side.',
+          'For the collector, Washington rewards patience, too. The best bottles cellar for fifteen years and more, trading dark fruit for cedar and tobacco, at prices Napa left behind long ago. Recommend it with confidence. You are not offering a substitute. You are offering a region, in its own right, that happens to be underpriced. There is a difference. Guests can taste it.',
+        ],
+      },
+    ],
+    callout: {
+      label: 'Worth knowing',
+      text: 'Desert sun, cold nights, river water, measured by the drop. Washington Cabernet is ripe, structured, and still underpriced.',
+    },
+    tasteThis:
+      'Taste a Washington Cabernet beside a Napa one at the same price. Look for the freshness — the acidity that lifts the dark fruit — and the firmer tannin. That is the cold desert night, doing its work.',
+    takeaways: [
+      'Columbia Valley desert: long days, cold nights, irrigation by the drop.',
+      'Red Mountain for power. Walla Walla for savor. Freshness throughout.',
+      'The insider’s Napa alternative. Structure and value, in one bottle.',
+    ],
+  },
+
   'Flavor Profile & Structure': {
+    image: 'assets/lessons/cabernet-sauvignon-l6.jpg',
     minutes: 6,
     audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l6.mp3',
     sections: [
@@ -313,6 +608,7 @@ export const cabernetContent = {
   },
 
   'Food Pairings': {
+    image: 'assets/lessons/cabernet-sauvignon-l7.jpg',
     minutes: 5,
     audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l7.mp3',
     sections: [
@@ -370,6 +666,7 @@ export const cabernetContent = {
   },
 
   'Series check': {
+    image: 'assets/lessons/cabernet-sauvignon-l8.jpg',
     minutes: 4,
     quiz: [
       {
@@ -426,6 +723,7 @@ export const cabernetContent = {
   },
 
   'Selling Cabernet Sauvignon': {
+    image: 'assets/lessons/cabernet-sauvignon-l9.jpg',
     minutes: 7,
     audio: 'audio/cabernet-sauvignon/cabernet-sauvignon-l9.mp3',
     sections: [
