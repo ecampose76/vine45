@@ -14,7 +14,6 @@ import Onboarding from './pages/Onboarding.jsx';
 import CourseDetail from './pages/CourseDetail.jsx';
 import Premium from './pages/Premium.jsx';
 import Checkout from './pages/Checkout.jsx';
-import Certificate from './pages/Certificate.jsx';
 import Settings from './pages/Settings.jsx';
 import Help from './pages/Help.jsx';
 import About from './pages/About.jsx';
@@ -33,7 +32,7 @@ function ScrollToTop() {
 
 // HashRouter: safe for GitHub Pages static hosting (no server rewrites).
 // Journey: /welcome (front door) → /signup → /onboarding → Home catalog →
-// /course/:id/detail (overview) → /course/:id (learning) → /certificate.
+// /course/:id/detail (overview) → /course/:id (learning).
 // Premium course Start detours free users through /premium → /checkout.
 export default function App() {
   return (
@@ -56,8 +55,6 @@ export default function App() {
           <Route path="/course/:courseId/lesson/:lessonId" element={<CoursePage />} />
           <Route path="/premium" element={<Premium />} />
           <Route path="/checkout" element={<Checkout />} />
-          <Route path="/certificate" element={<Certificate />} />
-          <Route path="/certificate/:courseId" element={<Certificate />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/help" element={<Help />} />
           <Route path="/about" element={<About />} />

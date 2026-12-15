@@ -1,4 +1,4 @@
-/* Vine45 — mobile-first. Base styles target ~390px phones (Netflix-mobile
+/* Vine45, mobile-first. Base styles target ~390px phones (Netflix-mobile
    pattern: everything horizontal, minimal whitespace); min-width queries
    scale up to desktop. Brand: black, violet, pale yellow, periwinkle. */
 :root {
@@ -63,7 +63,7 @@ img { -webkit-user-drag: none; user-select: none; }
   display: inline-flex; align-items: center; justify-content: center;
   font-weight: 800; font-size: 15px; flex: 0 0 auto;
 }
-/* Desktop text nav — hidden on phones, tab bar covers it */
+/* Desktop text nav, hidden on phones, tab bar covers it */
 .topbar .desk-links { display: none; }
 
 /* ---------- Category chips ---------- */
@@ -176,7 +176,7 @@ img { -webkit-user-drag: none; user-select: none; }
   display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
   font-size: 11.5px; color: var(--muted); margin-top: 2px;
 }
-/* Quiet tier note under the title (Prime Video style) — no pills on posters */
+/* Quiet tier note under the title (Prime Video style), no pills on posters */
 .tier-note { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
 .tier-note svg { width: 11px; height: 11px; flex: 0 0 auto; }
 .tier-note.tier-free { color: rgba(185, 198, 245, 0.85); }
@@ -381,7 +381,7 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 
 /* ---------- Full page set: landing, auth, onboarding, detail, premium,
-   checkout, certificate, settings, help, about, legal, 404, footer ---------- */
+   checkout, settings, help, about, legal, 404, footer ---------- */
 .section-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; margin: 18px 0 10px; }
 .section-title .accent-v { color: var(--violet); }
 .section-title .accent-y { color: var(--yellow); }
@@ -539,7 +539,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .compare-premium { color: var(--yellow); }
 .compare-check { display: inline-flex; color: var(--yellow); }
 .compare-check svg { width: 18px; height: 18px; }
-.compare-dash { color: var(--muted); }
+.compare-no { color: var(--muted); }
 .compare-text { font-size: 12.5px; color: var(--muted); }
 .order-summary {
   border: 1px solid var(--line); border-radius: 12px; padding: 6px 16px;
@@ -549,25 +549,6 @@ img { -webkit-user-drag: none; user-select: none; }
 .order-row + .order-row { border-top: 1px solid var(--line); }
 .muted-row { color: var(--muted); font-weight: 500; font-size: 13.5px; }
 .order-total { font-family: var(--font-display); font-size: 17px; font-weight: 900; }
-
-/* Certificate */
-.certificate {
-  position: relative; text-align: center; border-radius: 16px; padding: 30px 20px 26px;
-  background:
-    radial-gradient(110% 200px at 50% -60px, rgba(139,92,246,.5), rgba(0,0,0,0) 70%),
-    linear-gradient(160deg, #14101f, #0a0a0a);
-  border: 1px solid rgba(247,243,195,.4);
-}
-.cert-mark { position: absolute; top: 14px; left: 16px; font-family: var(--font-display); font-size: 18px; font-weight: 900; color: var(--violet); }
-.cert-icon { display: inline-flex; color: var(--yellow); }
-.cert-icon svg { width: 52px; height: 52px; }
-.cert-label { font-size: 11px; letter-spacing: 2px; font-weight: 800; color: var(--periwinkle); margin-top: 12px; }
-.cert-name { font-family: var(--font-display); font-size: 32px; font-weight: 900; margin-top: 12px; }
-.cert-text { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
-.cert-course { font-family: var(--font-display); font-size: 23px; font-weight: 800; color: var(--yellow); margin-top: 6px; line-height: 1.2; }
-.cert-meta { color: var(--muted); font-size: 13px; margin-top: 16px; }
-.cert-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-.cert-actions .btn { width: 100%; }
 
 /* Settings + My Vine45 menu */
 .settings-block { margin-top: 8px; }
@@ -626,8 +607,8 @@ img { -webkit-user-drag: none; user-select: none; }
 @media (min-width: 700px) {
   .step-grid { grid-template-columns: repeat(3, 1fr); }
   .premium-teaser { flex-direction: row; align-items: center; justify-content: space-between; }
-  .detail-hero .actions, .detail-cta, .cert-actions, .onboard-actions { flex-direction: row; }
-  .detail-hero .actions .btn, .detail-cta .btn, .cert-actions .btn { width: auto; min-width: 200px; }
+  .detail-hero .actions, .detail-cta, .onboard-actions { flex-direction: row; }
+  .detail-hero .actions .btn, .detail-cta .btn { width: auto; min-width: 200px; }
   .onboard-actions .btn { width: auto; min-width: 200px; }
   .footer-cols { grid-template-columns: repeat(4, 1fr); }
   .detail-hero-content { padding: 16px 36px 32px; max-width: 760px; }
@@ -823,7 +804,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .series-complete-copy { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 9px auto 20px; max-width: 46ch; }
 .series-complete .btn { min-width: min(260px, 100%); }
 
-/* Bottom action bar: in-flow at lesson end (Elias 2026-12-15 — audio is
+/* Bottom action bar: in-flow at lesson end (Elias 2026-12-15, audio is
    the sticky element now, so controls stay reachable while reading) */
 .lesson-actionbar {
   display: flex; gap: 6px; padding: 6px; margin-top: 30px;
@@ -1076,7 +1057,7 @@ img { -webkit-user-drag: none; user-select: none; }
   /* Sidebar widens so thumbnails + titles breathe; lesson pane keeps room. */
   .curriculum { flex-basis: 408px; }
   .course-body[data-view="lessons"] .curriculum { padding-bottom: 20px; }
-  /* Desktop learning view shows sidebar + lesson together — no overlay pill. */
+  /* Desktop learning view shows sidebar + lesson together, no overlay pill. */
   .continue-bar-lessons { display: none; }
   /* Detail pill centers at a sane width instead of stretching full-bleed. */
   .continue-bar { left: 50%; right: auto; transform: translateX(-50%); width: min(560px, calc(100% - 48px)); }
