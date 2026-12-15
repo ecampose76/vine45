@@ -17,6 +17,7 @@ import {
 import { getCourse, getRelated, courseLessons } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
+import { resolveAudioUrl } from '../lib/supabase.js';
 
 // The LMS core: inside a series. Netflix discovery stops at the door —
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -198,6 +199,8 @@ function AudioBar({ lesson }) {
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speedIdx, setSpeedIdx] = useState(0);
+  const [src, setSrc] = useState(lesson.audio);
+  useEffect(() => { let on = true; resolveAudioUrl(lesson).then((u) => { if (on && u) setSrc(u); }); return () => { on = false; }; }, [lesson]);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -228,7 +231,7 @@ function AudioBar({ lesson }) {
     <div className="audio-bar">
       <audio
         ref={audioRef}
-        src={lesson.audio}
+        src={src}
         preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -274,7 +277,11 @@ function AudioBar({ lesson }) {
   );
 }
 
-function LessonBody({ lesson }) {
+// Courses narrated before 2026-12-15 read the callout after all sections;
+// their page matches the audio. New courses: callout after section 1 in both.
+const CALLOUT_AT_END_COURSES = new Set(['cabernet-sauvignon', 'napa-valley', 'the-grapevine', 'from-vine-to-bottle']);
+function LessonBody({ lesson, courseId }) {
+  const calloutAtEnd = CALLOUT_AT_END_COURSES.has(courseId);
   const sections = lesson.sections?.length
     ? lesson.sections
     : [{ heading: null, paragraphs: lesson.body ?? [] }];
@@ -291,7 +298,7 @@ function LessonBody({ lesson }) {
             ))}
           </div>
           <LessonVisual visual={section.visual} />
-          {si === 0 && lesson.callout && (
+          {si === 0 && !calloutAtEnd && lesson.callout && (
             <blockquote className="lesson-callout">
               <span className="lesson-callout-label">{lesson.callout.label}</span>
               {lesson.callout.text}
@@ -299,6 +306,13 @@ function LessonBody({ lesson }) {
           )}
         </div>
       ))}
+
+      {calloutAtEnd && lesson.callout && (
+        <blockquote className="lesson-callout">
+          <span className="lesson-callout-label">{lesson.callout.label}</span>
+          {lesson.callout.text}
+        </blockquote>
+      )}
 
       {lesson.tasteThis && (
         <div className="taste-this">
@@ -535,7 +549,7 @@ export default function CoursePage() {
               />
             </>
           ) : (
-            <LessonBody lesson={current} />
+            <LessonBody lesson={current} courseId={course.id} />
           )}
 
           {seriesComplete && (
