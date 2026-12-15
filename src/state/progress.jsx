@@ -45,7 +45,7 @@ export function ProgressProvider({ children }) {
   });
 
   // Last lesson opened per series, so Continue Learning resumes where the
-  // learner actually stopped — not just at the first incomplete lesson.
+  // learner actually stopped, not just at the first incomplete lesson.
   const [lastLesson, setLastLessonMap] = useState(() => {
     try {
       const raw = localStorage.getItem(LAST_KEY);
@@ -72,7 +72,7 @@ export function ProgressProvider({ children }) {
         if (!alive) return;
         if (prog?.length) setCompleted((prev) => new Set([...prev, ...prog.map((r) => r.lesson_id).filter(keepLesson)]));
         if (list?.length) setMyList((prev) => new Set([...prev, ...list.map((r) => r.course_id).filter((id) => KEEP_COURSES.has(id))]));
-      } catch { /* tables may not exist yet — local state stands */ }
+      } catch { /* tables may not exist yet, local state stands */ }
     };
     supabase.auth.getSession().then(({ data }) => pull(data.session?.user?.id ?? null)).catch(() => {});
     const { data: sub } = supabase.auth.onAuthStateChange((_e, sess) => pull(sess?.user?.id ?? null));
@@ -160,7 +160,7 @@ export function useProgress() {
   return useContext(ProgressContext);
 }
 
-// 0–100 for a course given the completed set.
+// 0-100 for a course given the completed set.
 export function coursePercent(course, completed) {
   const lessons = course.modules.flatMap((m) => m.lessons);
   if (lessons.length === 0) return 0;
