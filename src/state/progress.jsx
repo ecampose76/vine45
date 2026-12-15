@@ -3,21 +3,16 @@
 // (user_id, lesson_id) once auth exists; the context API stays the same.
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { supabase } from '../lib/supabase.js';
+import { courses } from '../data/catalog.js';
 
 const KEY = 'vine45-progress-v1';
 const LIST_KEY = 'vine45-mylist-v1';
 const LAST_KEY = 'vine45-last-lesson-v1';
 
-// Demo seed so the shell shows Continue learning / checks on first run.
-// Remove (or gate behind a flag) before real users.
-const DEMO_SEED = ['cabernet-sauvignon-l1', 'cabernet-sauvignon-l2'];
-
 // Only finished courses exist (2026-12-15); prune any saved ids from
 // removed placeholder series so counts and My List stay honest.
-const KEEP_COURSES = new Set([
-  'cabernet-sauvignon', 'napa-valley', 'the-grapevine',
-  'from-vine-to-bottle', 'sparkling-wines',
-]);
+// Derived from the catalog so new courses keep their progress.
+const KEEP_COURSES = new Set(courses.map((c) => c.id));
 const keepLesson = (id) => [...KEEP_COURSES].some((c) => id.startsWith(`${c}-l`));
 
 const ProgressContext = createContext(null);
@@ -29,7 +24,7 @@ function load() {
   } catch {
     /* storage unavailable */
   }
-  return new Set(DEMO_SEED);
+  return new Set();
 }
 
 export function ProgressProvider({ children }) {
