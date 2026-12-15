@@ -1,5 +1,5 @@
 // Catalog — finished courses only (Elias, 2026-12-15: no placeholders).
-// Seven series across six categories, each with real lesson content and
+// Eight series across seven categories, each with real lesson content and
 // narration, ending in a "Sell it" capstone. New series are added here
 // only when built. Components never import this file directly; they go
 // through src/data/service.js. Local stand-in for Supabase tables:
@@ -12,6 +12,7 @@ import { grapevineContent } from './grapevine-content.js';
 import { sparklingContent } from './sparkling-content.js';
 import { structureContent } from './structure-content.js';
 import { pairingContent } from './pairing-content.js';
+import { tablesideContent } from './tableside-content.js';
 import { narratorForSeries } from './voices.js';
 import { lessonTags } from './tags.js';
 
@@ -475,6 +476,49 @@ export const courses = [
       ],
     ],
   }),
+  // ---- Wine Service ----------------------------------------------------
+  series({
+    id: 'tableside-service',
+    title: 'Tableside Service',
+    titleParts: ['Tableside', 'Service'],
+    row: 'Wine Service',
+    level: 'All levels',
+    tier: 'premium',
+    synopsis:
+      'The craft between the cellar and the guest — presentation, opening, pouring, temperature, glassware, decanting, and recovering gracefully when a bottle goes wrong.',
+    outcomes: [
+      'Open still and sparkling wine cleanly, every time',
+      'Pour, portion, and temperature-control like a sommelier',
+      'Handle a corked bottle or a difficult moment without losing the table',
+    ],
+    content: tablesideContent,
+    modules: [
+      ['Understand it', ['Understanding Wine Service', 'Mise en Place & Station']],
+      [
+        'The ritual',
+        [
+          'Presenting the Bottle',
+          'Opening Still Wine',
+          'Opening Sparkling',
+          'The Taste & Approval Ritual',
+          'Pouring & Portion Control',
+        ],
+      ],
+      [
+        'The details',
+        [
+          'Serving Temperatures',
+          'Glassware: Selection, Handling & Polishing',
+          'Decanting: Young, Old & Sediment',
+          'By-the-Glass Service & Preservation',
+        ],
+      ],
+      [
+        'At the table',
+        ['Handling Faults at the Table', 'Difficult Moments', 'QUIZ:Series check', 'Selling Service'],
+      ],
+    ],
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
@@ -486,6 +530,7 @@ export const rowOrder = [
   'Winemaking',
   'Wine Styles',
   'Wine & Food Pairing',
+  'Wine Service',
 ];
 
 // Curated on-ramp rail: the best first steps into the library.
