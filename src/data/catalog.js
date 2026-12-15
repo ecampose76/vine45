@@ -11,6 +11,7 @@ import { vineToBottleContent } from './vine-to-bottle-content.js';
 import { grapevineContent } from './grapevine-content.js';
 import { sparklingContent } from './sparkling-content.js';
 import { narratorForSeries } from './voices.js';
+import { lessonTags } from './tags.js';
 
 const PLACEHOLDER_BODY = [
   'This lesson is still being written. When it lands, it’ll be a short, focused read — the kind you finish with a coffee and remember at the table.',
@@ -104,6 +105,19 @@ function moduleQuiz(courseId, n, label) {
 // assets/lessons/<lesson-id>.jpg. The old 8-photo rotation is retired;
 // those files remain only where lesson figures reference them.
 
+// Tag slug: 'Wine Styles' -> 'wine-styles', 'At the table' -> 'at-the-table'.
+const tagSlug = (s) =>
+  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Lesson tags (tags.js): base category + module slugs merged with the
+// lesson's explicit topic tags, deduped. 3–7 per lesson by design.
+function tagsFor(course, moduleTitle, title) {
+  const base = [tagSlug(course.row), tagSlug(moduleTitle)];
+  const explicit = lessonTags[course.id]?.[title] ?? [];
+  return [...new Set([...explicit, ...base])];
+}
+
 // Compact series builder. `modules` is [[moduleTitle, [lessonTitles]], ...];
 // a title starting with "QUIZ:" becomes a placeholder quiz lesson. Every
 // series ends with its "Sell it" capstone as the final lesson. `content`
@@ -128,7 +142,7 @@ function series({ modules, videos = {}, content = {}, ...rest }) {
         if (t.startsWith('QUIZ:')) {
           const label = t.slice(5);
           const quizLesson = moduleQuiz(rest.id, n, label);
-          return { ...quizLesson, ...thumb, ...(content[label] ?? {}) };
+          return { ...quizLesson, ...thumb, ...(content[label] ?? {}), tags: tagsFor(rest, title, label) };
         }
         // Final lesson of every series is the "Sell it" capstone; a lesson
         // No video in the MVP: a legacy video field stays in the data but
@@ -138,6 +152,7 @@ function series({ modules, videos = {}, content = {}, ...rest }) {
           capstone: n === total,
           ...thumb,
           ...(content[t] ?? {}),
+          tags: tagsFor(rest, title, t),
         });
       }),
     })),

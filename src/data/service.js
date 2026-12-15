@@ -2,7 +2,7 @@
 // catalog. When Supabase lands, reimplement these against Supabase queries
 // (courses / modules / lessons / quizzes tables, content behind RLS) and no
 // component changes. All functions are async-shaped for that reason.
-import { courses as bundled, rowOrder, startHereIds, trendingIds } from './catalog.js';
+import { courses as bundled, rowOrder, trendingIds } from './catalog.js';
 import { collections } from './collections.js';
 import { supabase } from '../lib/supabase.js';
 
@@ -44,12 +44,6 @@ export async function getRows() {
     .filter((r) => r.courses.length > 0);
 }
 
-export async function getStartHere() {
-  return startHereIds
-    .map((id) => courses.find((c) => c.id === id))
-    .filter(Boolean);
-}
-
 export async function getTrending() {
   return trendingIds
     .map((id) => courses.find((c) => c.id === id))
@@ -89,8 +83,10 @@ export function courseLessons(course) {
 
 // ---- Lesson-level discovery (episodes) -----------------------------------
 // Single lessons are completable anytime and discoverable on their own
-// (Elias, 2026-12-15): homepage collection rows + search. The index is
-// derived from the catalog, so new series/lessons appear automatically.
+// (Elias, 2026-12-15) via search and tag queries. The index is derived
+// from the catalog, so new series/lessons appear automatically. Every
+// entry carries the lesson's tags (data/tags.js) — the metadata layer
+// future homepage rows query.
 
 const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'READ' };
 
@@ -123,6 +119,7 @@ export function lessonIndex() {
           moduleTitle: mod.title,
           moduleNumber: mi + 1,
           number: n, // position in series (1-based)
+          tags: lesson.tags ?? [],
           path: `/course/${course.id}/lesson/${lesson.id}`,
         };
       }),
@@ -134,37 +131,29 @@ export async function getLessonIndex() {
   return lessonIndex();
 }
 
-// Resolve a collection ref: "courseId/lessonId" or "courseId:Lesson Title".
-function resolveRef(ref, index) {
-  const slash = ref.indexOf('/');
-  if (slash > 0) {
-    const courseId = ref.slice(0, slash);
-    const lessonId = ref.slice(slash + 1);
-    return index.find((e) => e.courseId === courseId && e.lessonId === lessonId);
-  }
-  const colon = ref.indexOf(':');
-  if (colon > 0) {
-    const courseId = ref.slice(0, colon);
-    const title = ref.slice(colon + 1);
-    return index.find((e) => e.courseId === courseId && e.title === title);
-  }
-  return undefined;
+// Every lesson carrying a tag, across all courses, catalog order.
+// This is how future homepage rows are built (data/collections.js).
+export function lessonsByTag(tag) {
+  const t = tag.trim().toLowerCase();
+  return lessonIndex().filter((e) => e.tags.includes(t));
 }
 
-// Curated collections from data/collections.js — config-only. Unknown
-// refs skip silently; empty collections drop out.
+export async function getLessonsByTag(tag) {
+  return lessonsByTag(tag);
+}
+
+// Tag-query collections from data/collections.js — config-only. A
+// collection is { id, title, subtitle, tag }; empty ones drop out.
+// Homepage renders none for now (courses only, Elias 2026-12-15).
 export async function getCollections() {
-  const index = lessonIndex();
   return collections
-    .map((c) => ({
-      ...c,
-      episodes: c.lessons.map((ref) => resolveRef(ref, index)).filter(Boolean),
-    }))
+    .map((c) => ({ ...c, episodes: lessonsByTag(c.tag) }))
     .filter((c) => c.episodes.length > 0);
 }
 
-// Lesson search by title, hook, series, module, or category. Title
-// matches rank first, then series matches, then the rest.
+// Lesson search by title, tags, hook, series, module, or category.
+// Title matches rank first, then exact tag, then series, then the rest.
+// "traditional method" matches the tag traditional-method.
 export async function searchLessons(query, limit = 24) {
   const q = query.trim().toLowerCase();
   if (!q) return [];
@@ -173,10 +162,13 @@ export async function searchLessons(query, limit = 24) {
     const title = e.title.toLowerCase();
     const course = e.courseTitle.toLowerCase();
     const rest = [e.hook, e.moduleTitle, e.category].join(' ').toLowerCase();
+    const tagQuery = q.replace(/\s+/g, '-');
     let score = -1;
     if (title.includes(q)) score = 0;
-    else if (course.includes(q)) score = 1;
-    else if (rest.includes(q)) score = 2;
+    else if (e.tags.includes(tagQuery)) score = 1;
+    else if (e.tags.some((tag) => tag.includes(tagQuery))) score = 2;
+    else if (course.includes(q)) score = 3;
+    else if (rest.includes(q)) score = 4;
     if (score >= 0) scored.push({ score, e });
   }
   return scored
