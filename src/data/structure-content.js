@@ -1,9 +1,9 @@
-// Real content for The Structure of Wine — Wine Styles.
+// Real content for The Structure of Wine, Wine Styles.
 // Fourteen lessons: components, aroma, texture, balance, finish, intensity,
 // reading structure, quiz, selling capstone.
 // Freeman documentary house voice. Audio at
 // public/audio/structure-of-wine/structure-of-wine-l<N>.mp3, quiz none.
-// Narration scripts follow PAGE order (Worth Knowing after section one) —
+// Narration scripts follow PAGE order (Worth Knowing after section one),
 // do not add this course to CALLOUT_AT_END_COURSES in CoursePage.jsx.
 
 export const structureContent = {
@@ -62,7 +62,7 @@ export const structureContent = {
               "descriptor": "Clear and sustained"
             }
           ],
-          "caption": "No single component shouts. Each supports the others — that is balance."
+          "caption": "No single component shouts. Each supports the others, that is balance."
         }
       },
       {
@@ -75,7 +75,7 @@ export const structureContent = {
     ],
     "takeaways": [
       "Structure is the frame: sweetness, acidity, tannin, alcohol, and body.",
-      "Components interact — sweetness softens acid, acid freshens sweetness, alcohol adds weight.",
+      "Components interact, sweetness softens acid, acid freshens sweetness, alcohol adds weight.",
       "Guest words like crisp, smooth, and bold are structural requests to translate."
     ],
     "tasteThis": "Taste two contrasting wines, one light and crisp, one full and soft. Ignore flavour for a moment and name the structure of each: sweetness, acidity, tannin, alcohol, and body.",
@@ -139,14 +139,14 @@ export const structureContent = {
         "heading": "Selling sweetness without fear",
         "paragraphs": [
           "Many guests say they do not like sweet wine when what they dislike is flabby wine. Offer them balance instead of a label. A touch of residual sugar can tame spice, soften acidity, and make a wine feel rounder and more welcoming. The question is never sweet or dry in the abstract. It is sweet in service of what? That is why sweet wines belong with more than dessert. They belong wherever heat, salt, or sharp acidity needs a gentle counterweight.",
-          "Listen for clues. A guest who loves ripe fruit flavours may enjoy an off-dry wine even while asking for dry. Guide gently, and let them taste. Say: “This has just a touch of sweetness, but the acidity keeps it fresh — it will soften the spice beautifully.” That sentence has converted many sceptics."
+          "Listen for clues. A guest who loves ripe fruit flavours may enjoy an off-dry wine even while asking for dry. Guide gently, and let them taste. Say: “This has just a touch of sweetness, but the acidity keeps it fresh, it will soften the spice beautifully.” That sentence has converted many sceptics."
         ]
       }
     ],
     "takeaways": [
       "Sweetness is residual sugar left after fermentation, measured in grams per litre.",
       "Acidity, cold, alcohol, and ripe fruit all change how sweet a wine seems.",
-      "Fruity is aroma; sweet is sugar — never confuse the two at the table."
+      "Fruity is aroma; sweet is sugar, never confuse the two at the table."
     ],
     "tasteThis": "Taste a dry wine beside an off-dry wine of similar style. Notice how the sugar rounds the acidity, then chill both further and see how the sweetness retreats.",
     "image": "assets/lessons/structure-of-wine-l2.jpg",
@@ -215,7 +215,7 @@ export const structureContent = {
     ],
     "takeaways": [
       "Acidity brings freshness, salivation, longevity, and food-pairing power.",
-      "Total acidity measures quantity; pH measures strength — lower pH tastes sharper.",
+      "Total acidity measures quantity; pH measures strength, lower pH tastes sharper.",
       "Malolactic conversion turns sharp malic acid into softer lactic acid."
     ],
     "tasteThis": "Squeeze a little lemon into water and taste the salivation. Then taste a soft, low-acid wine beside a crisp, high-acid one and feel which refreshes you more.",
@@ -279,12 +279,12 @@ export const structureContent = {
         "heading": "Translating the grip",
         "paragraphs": [
           "Guests describe tannin without naming it. Smooth usually means low or ripe tannin. Harsh, dry, or bitter often means tannin they were not expecting. Bold may mean they want more of it. Listen carefully, because the same guest who rejects a grippy young Cabernet may love a silky Pinot Noir or a mature red whose tannins have melted.",
-          "Never argue with a palate. Redirect it. Say: “If you like your reds smooth, this one has soft, ripe tannins — all the depth, none of the grip.” Or, for the guest who wants structure: “This has firm tannin that will love the steak.” Either way, tannin becomes a promise, not a warning. Decanting a young, firm red can also help, softening the impression of tannin and letting fruit emerge before the wine meets the food."
+          "Never argue with a palate. Redirect it. Say: “If you like your reds smooth, this one has soft, ripe tannins, all the depth, none of the grip.” Or, for the guest who wants structure: “This has firm tannin that will love the steak.” Either way, tannin becomes a promise, not a warning. Decanting a young, firm red can also help, softening the impression of tannin and letting fruit emerge before the wine meets the food."
         ]
       }
     ],
     "takeaways": [
-      "Tannin comes from skins, seeds, stems, and oak — it is felt, not tasted.",
+      "Tannin comes from skins, seeds, stems, and oak, it is felt, not tasted.",
       "Ripe tannin is fine-grained; unripe tannin is coarse, bitter, and green.",
       "Protein and fat soften tannin, which is why firm reds love steak and cheese."
     ],
@@ -319,27 +319,27 @@ export const structureContent = {
             {
               "label": "Moscato d'Asti style",
               "value": 1,
-              "descriptor": "Around 5–6%, feather-light"
+              "descriptor": "Around 5-6%, feather-light"
             },
             {
               "label": "Light Riesling style",
               "value": 2,
-              "descriptor": "Around 8–10%, delicate"
+              "descriptor": "Around 8-10%, delicate"
             },
             {
               "label": "Classic table wine",
               "value": 3,
-              "descriptor": "Around 12–13%, balanced"
+              "descriptor": "Around 12-13%, balanced"
             },
             {
               "label": "Ripe, warm-climate red",
               "value": 4,
-              "descriptor": "Around 14–15%, warm and full"
+              "descriptor": "Around 14-15%, warm and full"
             },
             {
               "label": "Fortified wine",
               "value": 5,
-              "descriptor": "Around 17–20%, spirit-strengthened"
+              "descriptor": "Around 17-20%, spirit-strengthened"
             }
           ],
           "caption": "Alcohol brings body and warmth; balance decides whether it comforts or burns."
@@ -354,8 +354,8 @@ export const structureContent = {
       }
     ],
     "takeaways": [
-      "Alcohol comes from fermented grape sugar; most table wines are 11–15%.",
-      "Alcohol adds body, warmth, and apparent sweetness — too much tastes hot.",
+      "Alcohol comes from fermented grape sugar; most table wines are 11 to 15%.",
+      "Alcohol adds body, warmth, and apparent sweetness, too much tastes hot.",
       "Cooler serving temperatures keep alcohol composed; warm wine shows its heat."
     ],
     "tasteThis": "Taste a low-alcohol wine beside a high-alcohol one. Note the warmth at the back of the throat, the weight on the palate, and how each feels after several sips.",
@@ -373,7 +373,7 @@ export const structureContent = {
         "heading": "Weight you can feel",
         "paragraphs": [
           "Body describes how full, heavy, or light a wine feels on the palate. A light-bodied wine feels delicate and fleeting, like water with flavour. A full-bodied wine coats the mouth and lingers with weight. Body is not quality. A light wine can be profound, and a heavy wine can be clumsy. It is simply a measure of presence.",
-          "Several forces build that presence. Alcohol is the largest contributor, which is why stronger wines usually feel fuller. Residual sugar adds weight. Tannin, extract, and flavour concentration add substance. Glycerol, a by-product of fermentation, contributes smoothness. When guests ask for a big wine, they are usually asking for body, even if they use other words. Dry extract — the dissolved solids left if wine were evaporated — is part of that substance, a quiet measure of how much material the vineyard actually delivered."
+          "Several forces build that presence. Alcohol is the largest contributor, which is why stronger wines usually feel fuller. Residual sugar adds weight. Tannin, extract, and flavour concentration add substance. Glycerol, a by-product of fermentation, contributes smoothness. When guests ask for a big wine, they are usually asking for body, even if they use other words. Dry extract, the dissolved solids left if wine were evaporated, is part of that substance, a quiet measure of how much material the vineyard actually delivered."
         ]
       },
       {
@@ -449,7 +449,7 @@ export const structureContent = {
       {
         "heading": "Young fruit, old soul",
         "paragraphs": [
-          "A young wine speaks in primary aromas: fresh berries, citrus, blossom. With time, those notes deepen and change. Red fruit becomes dried fruit and leather. White fruit becomes honey, nuts, and petrol in some great Rieslings. Neither stage is better. They are different pleasures, and guests often have a strong, unspoken preference for one or the other. Faults announce themselves here as well — musty cork taint, oxidised bruised apple, or vinegar sharpness — and a trained nose protects the guest before the first sip.",
+          "A young wine speaks in primary aromas: fresh berries, citrus, blossom. With time, those notes deepen and change. Red fruit becomes dried fruit and leather. White fruit becomes honey, nuts, and petrol in some great Rieslings. Neither stage is better. They are different pleasures, and guests often have a strong, unspoken preference for one or the other. Faults announce themselves here as well, musty cork taint, oxidised bruised apple, or vinegar sharpness, and a trained nose protects the guest before the first sip.",
           "Intensity matters as much as identity. Some wines whisper a single clear note; others present a chorus. When you describe aroma, choose two or three vivid images rather than a shopping list. A guest can hold lemon, white flowers, and wet stone. Twelve descriptors become noise. Precision is kindness."
         ],
         "visual": {
@@ -531,7 +531,7 @@ export const structureContent = {
       }
     ],
     "takeaways": [
-      "Texture is tactile: silky, creamy, grippy, prickly — felt, not tasted.",
+      "Texture is tactile: silky, creamy, grippy, prickly, felt, not tasted.",
       "Lees, glycerol, oak, and carbon dioxide all shape mouthfeel.",
       "Smooth is a texture request; honour it with soft tannin and rounded acid."
     ],
@@ -600,14 +600,14 @@ export const structureContent = {
         "heading": "The promise of harmony",
         "paragraphs": [
           "Guests may not use the word balance, but they recognise it instantly. It is the wine where nothing jars, where the second sip is as inviting as the first, where the bottle empties without fatigue. Selling balance is selling ease: the confidence that this wine will please everyone at the table, all evening long. Balance is also the safest recommendation for a mixed table, where palates differ and nobody wants a wine that demands an argument.",
-          "Put it simply. Say: “This is beautifully balanced — fresh but not sharp, rich but not heavy — so it will carry the whole meal.” You have promised harmony in words a guest can test. When the wine keeps that promise, your credibility grows with every glass."
+          "Put it simply. Say: “This is beautifully balanced, fresh but not sharp, rich but not heavy, so it will carry the whole meal.” You have promised harmony in words a guest can test. When the wine keeps that promise, your credibility grows with every glass."
         ]
       }
     ],
     "takeaways": [
       "Balance means components in proportion, at any level of power or sweetness.",
       "Imbalance is one element shouting: sour, flabby, bitter, or hot.",
-      "Food can restore balance — fat softens tannin, salt tames bitterness."
+      "Food can restore balance, fat softens tannin, salt tames bitterness."
     ],
     "tasteThis": "Taste a wine you find unbalanced and name the shouting component. Then taste it with food that answers that component, and notice how harmony returns.",
     "image": "assets/lessons/structure-of-wine-l9.jpg",
@@ -637,8 +637,8 @@ export const structureContent = {
       {
         "heading": "Selling the last impression",
         "paragraphs": [
-          "Talk about the finish as the wine's signature. Guests understand lingering flavour from food, from coffee, from chocolate. Invite them to notice it. A small instruction — wait, after you swallow — turns a sip into an experience, and experiences are what people pay for and remember. Invite comparison when two wines are open: the longer finish usually wins the table's affection, even when guests cannot say why.",
-          "Say: “Take a sip, swallow, and wait — the flavour just keeps unfolding.” Then be quiet and let it happen. Few selling tools are stronger than a guest discovering length for themselves. You have not described quality. You have let them feel it."
+          "Talk about the finish as the wine's signature. Guests understand lingering flavour from food, from coffee, from chocolate. Invite them to notice it. A small instruction, wait, after you swallow, turns a sip into an experience, and experiences are what people pay for and remember. Invite comparison when two wines are open: the longer finish usually wins the table's affection, even when guests cannot say why.",
+          "Say: “Take a sip, swallow, and wait, the flavour just keeps unfolding.” Then be quiet and let it happen. Few selling tools are stronger than a guest discovering length for themselves. You have not described quality. You have let them feel it."
         ]
       }
     ],
@@ -789,7 +789,7 @@ export const structureContent = {
         "heading": "From reading to recommending",
         "paragraphs": [
           "This routine is what separates guessing from professional judgement. In under a minute, you can read a wine well enough to place it: who it suits, what it suits, and how to describe it honestly. Practise until the order becomes automatic, and unfamiliar bottles stop being intimidating. They become readable. Keep notes, however brief: a line per wine, written honestly, becomes a palate library you can draw on for years of service.",
-          "Share the reading, not the routine. Say: “It is dry and bright, medium-bodied with soft tannins and a long, clean finish — perfect with what you have ordered.” Structure, flavour, finish, and fit, in one sentence.  That is the whole course, working at the table. Nothing more is needed, and nothing less will do."
+          "Share the reading, not the routine. Say: “It is dry and bright, medium-bodied with soft tannins and a long, clean finish, perfect with what you have ordered.” Structure, flavour, finish, and fit, in one sentence.  That is the whole course, working at the table. Nothing more is needed, and nothing less will do."
         ]
       }
     ],
@@ -868,7 +868,7 @@ export const structureContent = {
       {
         "heading": "Translate, do not lecture",
         "paragraphs": [
-          "Everything in this course exists for one moment: a guest, a menu, and a decision. They will speak in feelings — something crisp, something smooth, nothing too heavy. You now know those feelings are structure. Acidity is crisp. Soft tannin is smooth. Body and alcohol are weight. Your skill is translation, delivered without a lecture. Price enters the conversation more gracefully this way, because the guest understands what the extra money buys: concentration, length, balance, or time.",
+          "Everything in this course exists for one moment: a guest, a menu, and a decision. They will speak in feelings, something crisp, something smooth, nothing too heavy. You now know those feelings are structure. Acidity is crisp. Soft tannin is smooth. Body and alcohol are weight. Your skill is translation, delivered without a lecture. Price enters the conversation more gracefully this way, because the guest understands what the extra money buys: concentration, length, balance, or time.",
           "Ask two questions and you will rarely miss. Light or full? Crisp or soft? Add the dish they have ordered, and the field narrows to a few honest candidates. Then describe the wine you choose in structure and flavour together: how it feels, what it tastes of, and why it fits their food."
         ]
       },
@@ -876,14 +876,14 @@ export const structureContent = {
         "heading": "Structure builds trust",
         "paragraphs": [
           "Recommendations based on structure are testable, and that is why they build trust. When you promise bright acidity and the wine refreshes, when you promise silk and the tannins glide, the guest learns that your words predict their experience. Next time, they will ask you sooner and follow you further. Trust is the real currency of the floor. When a guest disagrees, believe them and adjust: their palate is the only one that must be pleased, and flexibility is its own form of expertise.",
-          "Structure also protects guests from expensive mistakes. A powerful, tannic wine with a delicate dish, a sweet wine where dryness was wanted, a heavy wine at a light lunch — each is a structural mismatch, and each is preventable. Reading structure is hospitality in its most practical form: the right wine, for this person, tonight. By-the-glass pours are your laboratory: taste them, read their structure, and practise one honest sentence for each before service begins."
+          "Structure also protects guests from expensive mistakes. A powerful, tannic wine with a delicate dish, a sweet wine where dryness was wanted, a heavy wine at a light lunch, each is a structural mismatch, and each is preventable. Reading structure is hospitality in its most practical form: the right wine, for this person, tonight. By-the-glass pours are your laboratory: taste them, read their structure, and practise one honest sentence for each before service begins."
         ]
       },
       {
         "heading": "The sentence that sells",
         "paragraphs": [
           "Build your recommendation as one sentence with three parts: structure, flavour, and fit. Crisp and medium-bodied, citrus and white flowers, made for the crudo. Silky and full, dark cherry and cedar, built for the steak. The pattern works for every wine on every list, because it mirrors how guests actually experience the glass. End with the dish, always: structure explains the wine, flavour paints it, but fit with the food is what makes the recommendation feel inevitable.",
-          "Say it with confidence and then stop talking. “This is bright and silky, with red cherry fruit and a long, clean finish — it will lift the whole dish.” Silence after a good recommendation is not emptiness. It is room for the guest to say yes. Structure, well spoken, sells itself."
+          "Say it with confidence and then stop talking. “This is bright and silky, with red cherry fruit and a long, clean finish, it will lift the whole dish.” Silence after a good recommendation is not emptiness. It is room for the guest to say yes. Structure, well spoken, sells itself."
         ]
       }
     ],

@@ -1,4 +1,4 @@
-// Lesson tags — the metadata layer (Elias, 2026-12-15).
+// Lesson tags, the metadata layer (Elias, 2026-12-15).
 //
 // Every lesson carries tags[]: identifiers that say what the lesson is
 // ABOUT, independent of which course it lives in. Future homepage rows
@@ -6,15 +6,15 @@
 // lesson tagged `alsace`, wherever it lives. Search matches tags too.
 //
 // Two layers, merged in catalog.js (series builder):
-//   base tags     derived automatically — category slug + module slug
+//   base tags     derived automatically, category slug + module slug
 //                 (e.g. 'wine-styles', 'the-homes'). Never hand-write
 //                 these; explicit tags carry the subject itself.
 //   explicit tags the topic tags below, keyed by course id, then lesson
-//                 title. Region, grape, method, skill — the words a
+//                 title. Region, grape, method, skill, the words a
 //                 future row or a search would use.
 //
 // Naming rules (see design/DESIGN-SYSTEM.md "Lesson tags"):
-//   lowercase kebab-case, singular concepts, no course names, 3–7 tags
+//   lowercase kebab-case, singular concepts, no course names, 3-7 tags
 //   per lesson total. Reuse an existing tag before inventing a synonym.
 // EVERY new lesson must get explicit tags here when its course is built.
 

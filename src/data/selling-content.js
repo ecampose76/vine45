@@ -1,4 +1,4 @@
-// Real content for Selling on the Floor — Wine Sales Techniques.
+// Real content for Selling on the Floor, Wine Sales Techniques.
 // Fourteen lessons: understanding sales, reading the table, first
 // impressions, questions, the two-bottle recommendation, storytelling,
 // plain-language description, anchoring, objections, by-the-glass,
@@ -6,7 +6,7 @@
 // house voice, narrator G (override: rotation repeats H after Tableside).
 // Audio at public/audio/selling-on-the-floor/selling-on-the-floor-l<N>.mp3,
 // quiz none. Narration scripts follow PAGE order (Worth Knowing after
-// section one) — do not add this course to CALLOUT_AT_END_COURSES.
+// section one), do not add this course to CALLOUT_AT_END_COURSES.
 
 export const sellingContent = {
   "Understanding Wine Sales": {
@@ -148,7 +148,7 @@ export const sellingContent = {
         "heading": "Ask about the occasion",
         "paragraphs": [
           "Finally, ask what the bottle is for. A quiet Tuesday asks for comfort. An anniversary may ask for ceremony. A table of old friends may value generosity over rarity. Occasion tells you how much story, theatre, and adventure the moment can carry. It also helps you judge budget without making money the headline, which is rarely where good hospitality begins. Listen for budget hiding inside other words. Easy, sensible, and a treat all mean something. Honour the hint without naming it, and choose accordingly with care.",
-          "Keep the number of questions small. Three well chosen ones will usually do. Then summarise what you heard and move to a recommendation with confidence. Endless questioning feels like stalling, and guests can tell. At the table, bring it together and Say: \"Something crisp, generous with the food, and a little special for the occasion — shall I show you two favourites?\""
+          "Keep the number of questions small. Three well chosen ones will usually do. Then summarise what you heard and move to a recommendation with confidence. Endless questioning feels like stalling, and guests can tell. At the table, bring it together and Say: \"Something crisp, generous with the food, and a little special for the occasion, shall I show you two favourites?\""
         ]
       }
     ],

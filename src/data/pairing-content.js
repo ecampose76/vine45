@@ -1,9 +1,9 @@
-// Real content for Pairing Principles — Wine & Food Pairing.
+// Real content for Pairing Principles, Wine & Food Pairing.
 // Seventeen lessons: why pairing works, reading a dish, weight, the seven
 // interactions, congruent vs contrasting, traps, cheese, dessert, quiz,
 // selling capstone. Freeman documentary house voice, narrator B. Audio at
 // public/audio/pairing-principles/pairing-principles-l<N>.mp3, quiz none.
-// Narration scripts follow PAGE order (Worth Knowing after section one) —
+// Narration scripts follow PAGE order (Worth Knowing after section one),
 // do not add this course to CALLOUT_AT_END_COURSES in CoursePage.jsx.
 
 export const pairingContent = {

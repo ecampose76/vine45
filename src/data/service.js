@@ -1,4 +1,4 @@
-// Data access seam. Components call these functions only — never the raw
+// Data access seam. Components call these functions only, never the raw
 // catalog. When Supabase lands, reimplement these against Supabase queries
 // (courses / modules / lessons / quizzes tables, content behind RLS) and no
 // component changes. All functions are async-shaped for that reason.
@@ -28,7 +28,7 @@ function overlayFromSupabase() {
           level: r.level ?? c.level, synopsis: r.synopsis ?? c.synopsis,
           artwork: r.artwork ?? c.artwork, row: r.row_name ?? c.row };
       });
-    } catch { /* offline / unseeded — bundled stands */ }
+    } catch { /* offline / unseeded, bundled stands */ }
   })();
   return overlayPromise;
 }
@@ -85,7 +85,7 @@ export function courseLessons(course) {
 // Single lessons are completable anytime and discoverable on their own
 // (Elias, 2026-12-15) via search and tag queries. The index is derived
 // from the catalog, so new series/lessons appear automatically. Every
-// entry carries the lesson's tags (data/tags.js) — the metadata layer
+// entry carries the lesson's tags (data/tags.js), the metadata layer
 // future homepage rows query.
 
 const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'READ' };
@@ -142,7 +142,7 @@ export async function getLessonsByTag(tag) {
   return lessonsByTag(tag);
 }
 
-// Tag-query collections from data/collections.js — config-only. A
+// Tag-query collections from data/collections.js, config-only. A
 // collection is { id, title, subtitle, tag }; empty ones drop out.
 // Homepage renders none for now (courses only, Elias 2026-12-15).
 export async function getCollections() {

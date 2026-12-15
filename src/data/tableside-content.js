@@ -1,11 +1,11 @@
-// Real content for Tableside Service — Wine Service.
+// Real content for Tableside Service, Wine Service.
 // Fifteen lessons: understanding service, mise en place, presenting,
 // opening still and sparkling, the taste ritual, pouring, temperatures,
 // glassware, decanting, by-the-glass preservation, faults, difficult
 // moments, quiz, selling capstone. Freeman documentary house voice,
 // narrator H. Audio at
 // public/audio/tableside-service/tableside-service-l<N>.mp3, quiz none.
-// Narration scripts follow PAGE order (Worth Knowing after section one) —
+// Narration scripts follow PAGE order (Worth Knowing after section one),
 // do not add this course to CALLOUT_AT_END_COURSES in CoursePage.jsx.
 
 export const tablesideContent = {
@@ -110,7 +110,7 @@ export const tablesideContent = {
         "heading": "The quiet contract",
         "paragraphs": [
           "Presentation creates a quiet contract: this is the wine you chose, at the price on the list, and we are about to open it together. That clarity matters most with expensive bottles, where a misunderstanding can sour an otherwise perfect meal. Never open first and explain later. Once the cork is out, the conversation changes from choice to consequence.",
-          "Done well, the moment takes only seconds and builds real confidence. The host feels respected, the table feels cared for, and you proceed with certainty. Say: “Here is the bottle you chose — shall I open it for you?” Then wait for the answer. Consent, clearly given, is the foundation of everything that follows."
+          "Done well, the moment takes only seconds and builds real confidence. The host feels respected, the table feels cared for, and you proceed with certainty. Say: “Here is the bottle you chose, shall I open it for you?” Then wait for the answer. Consent, clearly given, is the foundation of everything that follows."
         ]
       }
     ],
@@ -191,7 +191,7 @@ export const tablesideContent = {
       }
     ],
     "takeaways": [
-      "Chill sparkling wine to 6–8°C, 43–46°F; cold wine is calmer, safer, and fresher.",
+      "Chill sparkling wine to 6 to 8°C, 43 to 46°F; cold wine is calmer, safer, and fresher.",
       "Thumb on the cork once the cage loosens, bottle at 45 degrees, pointed away.",
       "Twist the bottle, hold the cork, and aim for a sigh, never a pop."
     ],
@@ -341,28 +341,28 @@ export const tablesideContent = {
           "rows": [
             {
               "label": "Sparkling",
-              "a": "6–8°C",
-              "b": "43–46°F"
+              "a": "6-8°C",
+              "b": "43-46°F"
             },
             {
               "label": "Light, crisp white",
-              "a": "7–10°C",
-              "b": "45–50°F"
+              "a": "7-10°C",
+              "b": "45-50°F"
             },
             {
               "label": "Full, oaked white",
-              "a": "10–13°C",
-              "b": "50–55°F"
+              "a": "10-13°C",
+              "b": "50-55°F"
             },
             {
               "label": "Light red",
-              "a": "13–15°C",
-              "b": "55–59°F"
+              "a": "13-15°C",
+              "b": "55-59°F"
             },
             {
               "label": "Full red",
-              "a": "15–18°C",
-              "b": "59–64°F"
+              "a": "15-18°C",
+              "b": "59-64°F"
             }
           ],
           "caption": "Room temperature is usually too warm. Err cooler; the glass will do the rest."
@@ -378,7 +378,7 @@ export const tablesideContent = {
     ],
     "takeaways": [
       "Cold mutes aroma and sweetness; warmth exaggerates alcohol and blurs flavour.",
-      "Sparkling 6–8°C, light whites 7–10°C, full whites 10–13°C, reds 13–18°C.",
+      "Sparkling 6 to 8°C, light whites 7 to 10°C, full whites 10 to 13°C, reds 13 to 18°C.",
       "Serve at the cool end of the range; wine warms in the glass, never cools."
     ],
     "tasteThis": "Taste the same white wine at fridge temperature and again after fifteen minutes in the glass. Then taste a red warm and slightly cooled, noting alcohol, aroma, and freshness.",
@@ -499,7 +499,7 @@ export const tablesideContent = {
             },
             {
               "label": "Timing",
-              "a": "30–60 minutes ahead",
+              "a": "30 to 60 minutes ahead",
               "b": "Just before serving"
             },
             {
@@ -709,12 +709,12 @@ export const tablesideContent = {
       {
         "q": "A full, oaked white is served ice-cold and tastes muted. What went wrong?",
         "options": [
-          "It should be served at 10–13°C, 50–55°F, so aroma and texture can show",
+          "It should be served at 10 to 13°C, 50 to 55°F, so aroma and texture can show",
           "White wine must always be as cold as possible",
           "The glass is too large"
         ],
         "answer": 0,
-        "why": "Cold suppresses aroma. Fuller whites need 10–13°C, while light, crisp whites suit 7–10°C and sparkling wines 6–8°C."
+        "why": "Cold suppresses aroma. Fuller whites need 10 to 13°C, while light, crisp whites suit 7 to 10°C and sparkling wines 6 to 8°C."
       },
       {
         "q": "An old red has heavy sediment. How do you decant it?",

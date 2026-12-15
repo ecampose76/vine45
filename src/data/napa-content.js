@@ -1,4 +1,4 @@
-// Real content for the Napa Valley series — Wine Regions standard-setter,
+// Real content for the Napa Valley series, Wine Regions standard-setter,
 // commissioned by Elias 2026-12-15. All 17 sub-AVAs, each its own episode.
 // Freeman documentary house voice. Narrator G (voices.js); audio at
 // public/audio/napa-valley/napa-valley-l<N>.mp3, quiz has none.
@@ -34,7 +34,7 @@ export const napaContent = {
         "heading": "One name, seventeen neighborhoods",
         "paragraphs": [
           "The Napa Valley AVA was established in 1981, and inside it sit seventeen smaller sub-AVAs, each with its own claim about soil, altitude, and air. That is the thing to hold on to. Napa is not a single flavor. It is a family of places sharing one famous last name.",
-          "Cabernet Sauvignon leads, as you would expect. But Chardonnay thrives in the cooler south. Sauvignon Blanc keeps its snap. Merlot, Cabernet Franc, and a little Pinot Noir in the coldest corners all find room. When a guest says they love Napa, your first job is a gentle question. Which Napa? The answer tells you where to pour. Try it at the table: “Napa runs cool in the south and warm in the north — do you like your reds bright and firm, or rich and round? That tells me exactly where in the valley to look.”"
+          "Cabernet Sauvignon leads, as you would expect. But Chardonnay thrives in the cooler south. Sauvignon Blanc keeps its snap. Merlot, Cabernet Franc, and a little Pinot Noir in the coldest corners all find room. When a guest says they love Napa, your first job is a gentle question. Which Napa? The answer tells you where to pour. Try it at the table: “Napa runs cool in the south and warm in the north, do you like your reds bright and firm, or rich and round? That tells me exactly where in the valley to look.”"
         ]
       }
     ],
@@ -172,21 +172,21 @@ export const napaContent = {
         "heading": "Where Napa meets the bay",
         "paragraphs": [
           "Begin at the bottom of the valley, where Napa runs out of land and meets the water. Los Carneros sits along San Pablo Bay, and it does not respect county lines. The appellation, established in 1983, reaches across both Napa and Sonoma. The bay does not care which side you are on. It sends the same wind, and the same fog, to everyone.",
-          "That wind is the whole story. It arrives most afternoons, cool off the water, and it slows everything down. Grapes ripen late here. Sometimes reluctantly. The soils help the cause no further — heavy clay, shallow in places, holding winter rain and giving the vines little to celebrate. A vine that struggles a little tends to concentrate. Carneros vines struggle with dignity."
+          "That wind is the whole story. It arrives most afternoons, cool off the water, and it slows everything down. Grapes ripen late here. Sometimes reluctantly. The soils help the cause no further, heavy clay, shallow in places, holding winter rain and giving the vines little to celebrate. A vine that struggles a little tends to concentrate. Carneros vines struggle with dignity."
         ]
       },
       {
         "heading": "Pinot, Chardonnay, and patience",
         "paragraphs": [
           "This is not Cabernet country, and it has never pretended to be. Los Carneros belongs to Pinot Noir and Chardonnay, the two grapes of Burgundy, and to sparkling wine, which asks for exactly what this place provides. Acidity. Sparkling wine is built on grapes picked before they grow soft, and a cold, windy shore makes that easy.",
-          "The Pinot Noir is bright rather than plush. Red cherry, cranberry, a thread of earth underneath. The Chardonnay keeps its line — citrus, green apple, a saline edge that seems to remember the bay. Nothing here is fat. Nothing is in a hurry. If up-valley Napa is a warm embrace, Carneros is a firm handshake from someone wearing a jacket in July."
+          "The Pinot Noir is bright rather than plush. Red cherry, cranberry, a thread of earth underneath. The Chardonnay keeps its line, citrus, green apple, a saline edge that seems to remember the bay. Nothing here is fat. Nothing is in a hurry. If up-valley Napa is a warm embrace, Carneros is a firm handshake from someone wearing a jacket in July."
         ]
       },
       {
         "heading": "The cool end of the list",
         "paragraphs": [
           "At the table, Los Carneros is your answer for the guest who finds Napa too ripe, too warm, too much. They still want California. They simply want it with its collar buttoned. A Carneros Pinot beside salmon, duck, or mushroom anything will make you look wise, and the acidity will carry the food rather than sit on top of it.",
-          "Say it plainly. “This is Napa’s cool shore — Pinot Noir shaped by bay wind and fog, bright and earthy rather than big.” Then let the glass argue your case. It will. Guests who thought they had finished with California Pinot often discover they had only finished with the warm kind."
+          "Say it plainly. “This is Napa’s cool shore, Pinot Noir shaped by bay wind and fog, bright and earthy rather than big.” Then let the glass argue your case. It will. Guests who thought they had finished with California Pinot often discover they had only finished with the warm kind."
         ]
       }
     ],
@@ -194,11 +194,11 @@ export const napaContent = {
       "label": "Worth knowing",
       "text": "Los Carneros was one of Napa’s early appellations, approved in 1983, and it is defined by climate rather than county. Wind and fog from San Pablo Bay matter more than the border."
     },
-    "tasteThis": "Pour a Carneros Pinot Noir and look for the chill in it — red fruit first, then earth, then a finish that stays fresh instead of turning sweet. That freshness is the afternoon wind, still at work.",
+    "tasteThis": "Pour a Carneros Pinot Noir and look for the chill in it, red fruit first, then earth, then a finish that stays fresh instead of turning sweet. That freshness is the afternoon wind, still at work.",
     "takeaways": [
       "Los Carneros spans Napa and Sonoma along San Pablo Bay, cooled daily by wind and fog.",
       "Clay soils and a cold shore suit Pinot Noir, Chardonnay, and sparkling wine.",
-      "Sell it as Napa with restraint — bright, earthy, and built for food."
+      "Sell it as Napa with restraint, bright, earthy, and built for food."
     ],
     "audio": "audio/napa-valley/napa-valley-l4.mp3"
   },
@@ -225,7 +225,7 @@ export const napaContent = {
         "heading": "Selling the rarity, honestly",
         "paragraphs": [
           "Rarity is a selling tool, but only when it is true. Here, it is. Wild Horse Valley suits the guest who collects appellations the way others collect stamps, and the guest who simply enjoys drinking something their friends have never heard of. Both guests exist. Both tip their curiosity toward you.",
-          "Keep the pitch short. “Almost nobody grows grapes up there — it is high, windy, and cold, so the Chardonnay stays bright and lean.” Then stop talking. A wine this scarce does not need decoration. It needs a server who knows why it tastes the way it does, and now you are that server."
+          "Keep the pitch short. “Almost nobody grows grapes up there, it is high, windy, and cold, so the Chardonnay stays bright and lean.” Then stop talking. A wine this scarce does not need decoration. It needs a server who knows why it tastes the way it does, and now you are that server."
         ]
       }
     ],
@@ -233,7 +233,7 @@ export const napaContent = {
       "label": "Worth knowing",
       "text": "Wild Horse Valley is among Napa’s tiniest appellations, with only a few vineyards planted on its high, windy eastern hills. Scarcity here is geography, not marketing."
     },
-    "tasteThis": "If a bottle ever crosses your path, taste it beside a valley-floor Chardonnay. The difference is the lesson — less weight, more line, and a finish that feels like cool air.",
+    "tasteThis": "If a bottle ever crosses your path, taste it beside a valley-floor Chardonnay. The difference is the lesson, less weight, more line, and a finish that feels like cool air.",
     "takeaways": [
       "Wild Horse Valley, approved in 1988, is a tiny district on the eastern rim above Napa town.",
       "High, windy, and cool, it grows mainly Pinot Noir and Chardonnay in very few vineyards.",
@@ -249,7 +249,7 @@ export const napaContent = {
       {
         "heading": "An amphitheater of old volcanoes",
         "paragraphs": [
-          "East of the town of Napa, the hills fold around a quiet bowl of vineyards. That bowl is Coombsville, and it was once a volcano. The ridges that ring it are the remains of ancient eruptions, and the soils inside carry that volcanic inheritance — rocky, free-draining, and stingy enough to keep vines honest.",
+          "East of the town of Napa, the hills fold around a quiet bowl of vineyards. That bowl is Coombsville, and it was once a volcano. The ridges that ring it are the remains of ancient eruptions, and the soils inside carry that volcanic inheritance, rocky, free-draining, and stingy enough to keep vines honest.",
           "The appellation was approved in 2011, which makes it one of Napa’s youngest. The place itself is old. Cool air drifts in from San Pablo Bay and settles into the amphitheater, so mornings start cold and the season stretches long. Grapes here get time. In wine, time is the one ingredient nobody can buy later."
         ]
       },
@@ -257,14 +257,14 @@ export const napaContent = {
         "heading": "Cabernet with its freshness kept",
         "paragraphs": [
           "Coombsville grows Cabernet Sauvignon and Merlot, but it grows them cooler than the valley’s famous middle. The result is a Cabernet that surprises people who think they know Napa. Dark fruit, yes. But also lift. Acidity that keeps the wine standing upright. Tannins that feel fine-grained rather than upholstered.",
-          "Think of it as elegance with a backbone. The Merlot, too, stays composed — plush without going soft, the way Merlot behaves when a cool site refuses to let it lounge. These are wines that develop slowly and reward a guest who pays attention across the whole meal, not just the first sip. There is a savory side as well, a hint of dried herb and dark earth that keeps the fruit from ever feeling simple. Coombsville does not chase the loudest voice in the room. It trusts the listener to lean in."
+          "Think of it as elegance with a backbone. The Merlot, too, stays composed, plush without going soft, the way Merlot behaves when a cool site refuses to let it lounge. These are wines that develop slowly and reward a guest who pays attention across the whole meal, not just the first sip. There is a savory side as well, a hint of dried herb and dark earth that keeps the fruit from ever feeling simple. Coombsville does not chase the loudest voice in the room. It trusts the listener to lean in."
         ]
       },
       {
         "heading": "For the guest who wants finesse",
         "paragraphs": [
-          "Every list needs a Napa Cabernet for the guest who says the others are too big. Coombsville is that bottle. It flatters food instead of competing with it — roast lamb, a properly cooked steak, anything with herbs — because its freshness resets the palate between bites instead of coating it.",
-          "Your line writes itself. “This is Coombsville, east of Napa town — a volcanic bowl cooled by the bay, so the Cabernet stays fresh and elegant.” Guests hear a place they have not tried and a style they already like. That combination sells itself, politely, all evening long."
+          "Every list needs a Napa Cabernet for the guest who says the others are too big. Coombsville is that bottle. It flatters food instead of competing with it, roast lamb, a properly cooked steak, anything with herbs, because its freshness resets the palate between bites instead of coating it.",
+          "Your line writes itself. “This is Coombsville, east of Napa town, a volcanic bowl cooled by the bay, so the Cabernet stays fresh and elegant.” Guests hear a place they have not tried and a style they already like. That combination sells itself, politely, all evening long."
         ]
       }
     ],
@@ -289,21 +289,21 @@ export const napaContent = {
         "heading": "The cool southern floor",
         "paragraphs": [
           "Travel north from the town of Napa and the valley floor opens up. This is the Oak Knoll District, named for the oak-dotted knolls that rise from the flat land, and approved as an appellation in 2004. It is southern Napa, which in this valley means one thing above all. Cooler.",
-          "Fog reaches here. Bay air reaches here. The afternoons warm up, but rarely to the generosity found farther north. The soils are alluvial — gravel, sand, and loam carried down from the hills over ages and laid across the floor. Good drainage. Moderate vigor. A vine can ripen its fruit here without being pushed."
+          "Fog reaches here. Bay air reaches here. The afternoons warm up, but rarely to the generosity found farther north. The soils are alluvial, gravel, sand, and loam carried down from the hills over ages and laid across the floor. Good drainage. Moderate vigor. A vine can ripen its fruit here without being pushed."
         ]
       },
       {
         "heading": "Brightness is the signature",
         "paragraphs": [
           "Oak Knoll makes Cabernet Sauvignon, and fine Cabernet at that, but listen to how it speaks. The fruit is ripe without turning jammy. The acidity is brighter, more present, than in the warmer districts up the road. Structure arrives with a certain crispness, like a sentence with its punctuation intact.",
-          "The district also grows white grapes well, which tells you about the climate more honestly than any brochure. Chardonnay and other whites keep their freshness here, and that versatility is rare on the Napa floor. Oak Knoll is a transition zone — too cool to be plush, too warm to be severe — and transition zones often make the most balanced wine. Nothing in the glass feels exaggerated. The fruit, the acidity, and the tannin seem to have reached an agreement, and agreements like that are what sommeliers mean by harmony."
+          "The district also grows white grapes well, which tells you about the climate more honestly than any brochure. Chardonnay and other whites keep their freshness here, and that versatility is rare on the Napa floor. Oak Knoll is a transition zone, too cool to be plush, too warm to be severe, and transition zones often make the most balanced wine. Nothing in the glass feels exaggerated. The fruit, the acidity, and the tannin seem to have reached an agreement, and agreements like that are what sommeliers mean by harmony."
         ]
       },
       {
         "heading": "Balance, poured by the glass",
         "paragraphs": [
           "At the table, balance is the easiest virtue to sell and the hardest to fake. An Oak Knoll Cabernet suits the guest who wants Napa character without Napa heft, and it behaves beautifully with food because its acidity does the quiet work of a good host. It refreshes. It invites another bite.",
-          "Try this. “Oak Knoll is the cool southern floor — the Cabernet keeps brighter acidity, so it stays lively with food.” You have explained geography, style, and benefit in one breath. The guest hears confidence. The kitchen hears a pairing that will not bully the plate. Everybody wins, which is the point of the exercise."
+          "Try this. “Oak Knoll is the cool southern floor, the Cabernet keeps brighter acidity, so it stays lively with food.” You have explained geography, style, and benefit in one breath. The guest hears confidence. The kitchen hears a pairing that will not bully the plate. Everybody wins, which is the point of the exercise."
         ]
       }
     ],
@@ -315,7 +315,7 @@ export const napaContent = {
     "takeaways": [
       "Oak Knoll District, approved in 2004, covers the cool southern valley floor on alluvial soils.",
       "Its Cabernet keeps brighter acidity, and the district also grows quality white wines.",
-      "Sell balance — Napa character that stays lively and food-friendly."
+      "Sell balance, Napa character that stays lively and food-friendly."
     ],
     "audio": "audio/napa-valley/napa-valley-l7.mp3"
   },
@@ -334,7 +334,7 @@ export const napaContent = {
       {
         "heading": "An iron fist, in a velvet glove",
         "paragraphs": [
-          "There is an old description of Stags Leap Cabernet, and it has survived because it is accurate. An iron fist in a velvet glove. The strength is real — dark fruit, firm structure, the ability to age. But the tannins arrive soft. Silky. They wrap around the palate instead of gripping it.",
+          "There is an old description of Stags Leap Cabernet, and it has survived because it is accurate. An iron fist in a velvet glove. The strength is real, dark fruit, firm structure, the ability to age. But the tannins arrive soft. Silky. They wrap around the palate instead of gripping it.",
           "That texture is the district’s signature, and guests notice it even when they lack the vocabulary. The wine feels generous without being heavy, powerful without being rough. Black cherry, cassis, a hint of cocoa or warm stone. In a valley full of impressive Cabernet, Stags Leap built its reputation on being impressive and graceful at the same time. It is the rare wine that satisfies the guest who wants depth and the guest who fears it, sometimes at the same table, sometimes in the same person."
         ]
       },
@@ -342,7 +342,7 @@ export const napaContent = {
         "heading": "Power that behaves at dinner",
         "paragraphs": [
           "This is the bottle for the guest who wants a serious Napa Cabernet but flinches at the word tannic. Stags Leap gives them the depth they came for and spares them the sandpaper. With a steak, with lamb, with anything rich enough to need structure, the silky tannin meets the fat and the whole table relaxes.",
-          "Say it the way the old hands did. “Stags Leap is famous for soft, silky tannin — an iron fist in a velvet glove.” Then pour. Some phrases endure because they do the work of a paragraph. This one has been closing sales, gracefully, for decades."
+          "Say it the way the old hands did. “Stags Leap is famous for soft, silky tannin, an iron fist in a velvet glove.” Then pour. Some phrases endure because they do the work of a paragraph. This one has been closing sales, gracefully, for decades."
         ]
       }
     ],
@@ -354,7 +354,7 @@ export const napaContent = {
     "takeaways": [
       "Stags Leap District, approved in 1989, lies beneath the volcanic Palisades on Napa’s east side.",
       "Reflected afternoon heat and cool nights yield Cabernet with famously soft, silky tannins.",
-      "Sell the texture — power and grace together, the iron fist in a velvet glove."
+      "Sell the texture, power and grace together, the iron fist in a velvet glove."
     ],
     "audio": "audio/napa-valley/napa-valley-l8.mp3"
   },
@@ -380,7 +380,7 @@ export const napaContent = {
       {
         "heading": "A district that understands dinner",
         "paragraphs": [
-          "Yountville wines were practically designed for the table, which is fitting for a town built around eating well. The reds flatter a wide range of dishes because restraint travels. The Sauvignon Blanc opens a meal the way a good greeting opens an evening — brightly, and without taking over.",
+          "Yountville wines were practically designed for the table, which is fitting for a town built around eating well. The reds flatter a wide range of dishes because restraint travels. The Sauvignon Blanc opens a meal the way a good greeting opens an evening, brightly, and without taking over.",
           "Your pitch can be gentle. “Yountville is mid-valley but breezy, so the Cabernet stays restrained and food-friendly.” Guests who fear Napa excess hear relief. Guests who love Napa hear a new name to explore. Either way, you have moved the conversation from price to place, and that is where good service lives."
         ]
       }
@@ -393,7 +393,7 @@ export const napaContent = {
     "takeaways": [
       "Yountville, approved in 1999, sits mid-valley on gravel and alluvial soils, cooled by southern breezes.",
       "Its Cabernet and Merlot are restrained, and its Sauvignon Blanc keeps a crisp edge.",
-      "Sell it as Napa composed for dinner — food-friendly reds and a bright white option."
+      "Sell it as Napa composed for dinner, food-friendly reds and a bright white option."
     ],
     "audio": "audio/napa-valley/napa-valley-l9.mp3"
   },
@@ -419,7 +419,7 @@ export const napaContent = {
       {
         "heading": "Selling the center of Napa",
         "paragraphs": [
-          "At the table, Oakville is for the guest who asks for classic Napa Cabernet and means it. Not the biggest wine on the list. Not the most obscure. The one that tastes like the place they came to understand. Your line can be simple: “If you want Napa at its most classic, this is Oakville — ripe black fruit, cedar, polished tannin, and that gravelly structure underneath.” Then stop. Let the wine finish the argument.",
+          "At the table, Oakville is for the guest who asks for classic Napa Cabernet and means it. Not the biggest wine on the list. Not the most obscure. The one that tastes like the place they came to understand. Your line can be simple: “If you want Napa at its most classic, this is Oakville, ripe black fruit, cedar, polished tannin, and that gravelly structure underneath.” Then stop. Let the wine finish the argument.",
           "It belongs beside grilled ribeye, lamb, duck, and mushrooms with some char on them. Fat softens the tannin. Char meets the cedar. A short decant helps a young bottle open, though patience in the glass works too. Sell Oakville as the center of the map, because geographically and stylistically, that is exactly where it stands."
         ]
       }
@@ -458,7 +458,7 @@ export const napaContent = {
       {
         "heading": "A phrase guests can taste",
         "paragraphs": [
-          "Rutherford gives you a story a guest can test in the glass, which is the best kind. Say: “This is Rutherford Cabernet — dark fruit and cedar, with that famous dusty tannin André Tchelistcheff talked about. You feel it on the finish.” Now the guest is not just drinking. They are looking for something. And when they find it, the bottle becomes memorable.",
+          "Rutherford gives you a story a guest can test in the glass, which is the best kind. Say: “This is Rutherford Cabernet, dark fruit and cedar, with that famous dusty tannin André Tchelistcheff talked about. You feel it on the finish.” Now the guest is not just drinking. They are looking for something. And when they find it, the bottle becomes memorable.",
           "Pair it with grilled steak, lamb chops, short ribs, or aged hard cheese. Protein and fat soften the tannin without erasing it. If the bottle is young, decant it and pour a taste first, so the guest can watch it open. Rutherford suits the drinker who likes Napa richness but wants architecture with it. Dust, in this case, is a compliment."
         ]
       }
@@ -497,7 +497,7 @@ export const napaContent = {
       {
         "heading": "For guests who love richness",
         "paragraphs": [
-          "Recommend St. Helena to the guest who wants Napa Cabernet with warmth and presence, perhaps with a story attached. Your line: “St. Helena is the historic heart of old Napa — narrow, warm, and known for ripe, polished Cabernet from estates that have been here since the eighteen-hundreds.” That gives them place, style, and heritage in one breath. A good selling line should never need a second breath.",
+          "Recommend St. Helena to the guest who wants Napa Cabernet with warmth and presence, perhaps with a story attached. Your line: “St. Helena is the historic heart of old Napa, narrow, warm, and known for ripe, polished Cabernet from estates that have been here since the eighteen-hundreds.” That gives them place, style, and heritage in one breath. A good selling line should never need a second breath.",
           "Serve it with ribeye, braised short ribs, lamb, or a rich mushroom dish. The wine’s ripe fruit meets caramelized edges beautifully, while its tannin cuts through fat. Decant a young bottle to let the oak and fruit settle together. St. Helena is not the choice for austerity. It is the choice for a guest who wants the valley’s warmth, poured generously."
         ]
       }
@@ -536,7 +536,7 @@ export const napaContent = {
       {
         "heading": "Selling warmth without apology",
         "paragraphs": [
-          "Calistoga is for the guest who asks for a big red and means it. Do not soften the pitch. Say: “Calistoga is Napa’s hot north end, volcanic soils and full ripeness — this Cabernet is dark, rich, and built for steak.” If they prefer something less formal, a Calistoga Zinfandel offers the same sunshine with a friendlier grin. Petite Sirah is your choice for the guest who wants depth and grip.",
+          "Calistoga is for the guest who asks for a big red and means it. Do not soften the pitch. Say: “Calistoga is Napa’s hot north end, volcanic soils and full ripeness, this Cabernet is dark, rich, and built for steak.” If they prefer something less formal, a Calistoga Zinfandel offers the same sunshine with a friendlier grin. Petite Sirah is your choice for the guest who wants depth and grip.",
           "Pair these wines with grilled ribeye, barbecue, lamb, sausage, or anything carrying smoke and char. Delicate fish should make other plans. Decant young Cabernet and Petite Sirah, and serve them slightly cool so the alcohol stays in proportion. Calistoga rewards confidence. Recommend it clearly, match it with hearty food, and let its northern heat do the rest."
         ]
       }
@@ -575,7 +575,7 @@ export const napaContent = {
       {
         "heading": "For the guest who wants backbone",
         "paragraphs": [
-          "Recommend Mount Veeder to the guest who finds valley-floor Cabernet too ripe or too smooth. Your line: “This is mountain Cabernet from Mount Veeder — steep slopes above the fog, low yields, dark fruit, and real structure. It is the wilder side of Napa.” That tells them exactly why the wine tastes different, and why it belongs on a serious list.",
+          "Recommend Mount Veeder to the guest who finds valley-floor Cabernet too ripe or too smooth. Your line: “This is mountain Cabernet from Mount Veeder, steep slopes above the fog, low yields, dark fruit, and real structure. It is the wilder side of Napa.” That tells them exactly why the wine tastes different, and why it belongs on a serious list.",
           "It needs food with substance: grilled lamb, venison, ribeye, or mushrooms roasted until their edges darken. Fat and protein tame the tannin, while savory flavors echo the wine’s herbal depth. Decant a young bottle well before serving. Mount Veeder is not an easygoing pour. It is a memorable one, for guests who value backbone over charm and patience over instant gratification."
         ]
       }
@@ -614,7 +614,7 @@ export const napaContent = {
       {
         "heading": "Selling quiet confidence",
         "paragraphs": [
-          "Spring Mountain suits the guest who wants Napa Cabernet with elegance, perhaps someone who admires Bordeaux but still loves California fruit. Say: “This is Spring Mountain, above St. Helena — forested slopes, eastern exposure, and Cabernet that is structured but restrained, with cherry, cedar, and a little pine.” That image is vivid, accurate, and easy for a guest to hold onto.",
+          "Spring Mountain suits the guest who wants Napa Cabernet with elegance, perhaps someone who admires Bordeaux but still loves California fruit. Say: “This is Spring Mountain, above St. Helena, forested slopes, eastern exposure, and Cabernet that is structured but restrained, with cherry, cedar, and a little pine.” That image is vivid, accurate, and easy for a guest to hold onto.",
           "Pair it with lamb, duck, grilled mushrooms, or a steak that is seasoned rather than buried under sauce. The wine’s acidity refreshes the palate, and its tannins appreciate protein without demanding the richest cut on the menu. Decant young bottles briefly and let the aromatics unfold. Spring Mountain sells through understatement. For the right guest, quiet confidence is the strongest pitch of all."
         ]
       }
@@ -848,12 +848,12 @@ export const napaContent = {
             {
               "label": "Acid",
               "value": 3.5,
-              "descriptor": "Medium-high — the freshness"
+              "descriptor": "Medium-high, the freshness"
             },
             {
               "label": "Tannin",
               "value": 4.5,
-              "descriptor": "High — polished on the floor, firm in the mountains"
+              "descriptor": "High, polished on the floor, firm in the mountains"
             },
             {
               "label": "Body",
@@ -863,7 +863,7 @@ export const napaContent = {
             {
               "label": "Alcohol",
               "value": 4,
-              "descriptor": "High — warm sun, full ripeness"
+              "descriptor": "High, warm sun, full ripeness"
             }
           ],
           "caption": "Typical Napa Cabernet. Mountain sites push tannin up; cool southern districts keep acid bright."

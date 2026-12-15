@@ -1,4 +1,4 @@
-// Narrator roster — set by Elias 2026-12-14. He auditioned eleven voices
+// Narrator roster, set by Elias 2026-12-14. He auditioned eleven voices
 // against the Cabernet opening and kept four: "I like voices B, G, H, and I.
 // Let's rotate them randomly across courses. Use B for this one."
 // One narrator per series (never mixed inside a series), assigned by a

@@ -1,4 +1,4 @@
-// Real content for The Grapevine — viticulture standard-setter, commissioned
+// Real content for The Grapevine, viticulture standard-setter, commissioned
 // by Elias 2026-12-15. Sixteen lessons from site selection to the winery door.
 // Winemaking is a separate course; this series ends when picked fruit arrives.
 // Freeman documentary house voice. Narrator H (voices.js); audio at

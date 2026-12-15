@@ -1,4 +1,4 @@
-// Real content for Hospitality & Guest Experience — reading the guest.
+// Real content for Hospitality & Guest Experience, reading the guest.
 // Fifteen lessons: understanding hospitality, reading the table,
 // occasions and moods, budget signals, the nervous guest, the wine
 // expert, celebration and business tables, regulars and first-timers,
@@ -7,7 +7,7 @@
 // front of you. Freeman documentary house voice, narrator B.
 // Audio at public/audio/hospitality-guest-experience/hospitality-guest-experience-l<N>.mp3,
 // quiz none. Narration scripts follow PAGE order (Worth Knowing after
-// section one) — do not add this course to CALLOUT_AT_END_COURSES.
+// section one), do not add this course to CALLOUT_AT_END_COURSES.
 
 export const hospitalityGuestExperienceContent = {
   "Understanding Hospitality": {

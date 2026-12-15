@@ -1,4 +1,4 @@
-// Real content for Winemaking — commissioned by Elias 2026-12-15.
+// Real content for Winemaking, commissioned by Elias 2026-12-15.
 // Seventeen lessons, cellar-focused from the winery door to bottle ageing;
 // red/white/rosé each its own episode. Viticulture split to The Grapevine
 // 2026-12-15, with the handoff at harvest. Freeman documentary house voice.

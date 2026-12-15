@@ -2,10 +2,10 @@
 //
 // A collection is no longer a hand-built list of lesson refs. It is a
 // tag: every lesson carrying that tag, from any course, in catalog
-// order. The metadata is the catalog — tag lessons well (data/tags.js)
+// order. The metadata is the catalog, tag lessons well (data/tags.js)
 // and rows build themselves, the way streaming platforms do it.
 //
-// TO ADD A FUTURE HOMEPAGE ROW (config only — no component changes):
+// TO ADD A FUTURE HOMEPAGE ROW (config only, no component changes):
 //   { id: 'wines-from-alsace', title: 'Wines from Alsace',
 //     subtitle: 'one region, every grape', tag: 'alsace' }
 // It resolves the moment lessons tagged `alsace` exist, wherever they

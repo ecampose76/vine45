@@ -1,9 +1,9 @@
-// Real content for Sparkling Wines — Wine Styles standard-setter, approved
+// Real content for Sparkling Wines, Wine Styles standard-setter, approved
 // by Elias 2026-12-15. Nineteen lessons: methods, label, eleven homes each
 // its own episode, service, quiz, selling capstone.
 // Freeman documentary house voice. Narrator I (voices.js override);
 // audio at public/audio/sparkling-wines/sparkling-wines-l<N>.mp3, quiz none.
-// Narration scripts follow PAGE order (Worth Knowing after section one) —
+// Narration scripts follow PAGE order (Worth Knowing after section one),
 // do not add this course to CALLOUT_AT_END_COURSES in CoursePage.jsx.
 
 export const sparklingContent = {
@@ -32,12 +32,12 @@ export const sparklingContent = {
         "heading": "Selling the sparkle",
         "paragraphs": [
           "Guests often treat sparkling wine as a celebration prop. Your job is to move it to the table, where it belongs. Talk about refreshment, not just festivity. Talk about acidity that cuts, bubbles that cleanse, and a wine that can start a meal and carry it. That is a far larger job than one toast at midnight.",
-          "Keep it simple and confident. When a guest hesitates, try this: \"This is not just for celebrating — the bubbles and acidity make it one of the best food wines we pour.\" Then name the dish it will lift. A reason beats a ritual, every time."
+          "Keep it simple and confident. When a guest hesitates, try this: \"This is not just for celebrating, the bubbles and acidity make it one of the best food wines we pour.\" Then name the dish it will lift. A reason beats a ritual, every time."
         ]
       }
     ],
     "takeaways": [
-      "Bubbles are trapped carbon dioxide under pressure — and that pressure is the point.",
+      "Bubbles are trapped carbon dioxide under pressure, and that pressure is the point.",
       "Traditional-method wines hold about five to six atmospheres of pressure, so handle the cork with care.",
       "Bubble size alone does not prove quality; sell sparkling wine as a food wine, not just a celebration."
     ],
@@ -144,7 +144,7 @@ export const sparklingContent = {
         "heading": "Selling freshness honestly",
         "paragraphs": [
           "Never apologise for a tank-method wine, and never dress it up as something it is not. It will not show the toast and biscuit of long lees ageing, and it should not. What it offers is vivid fruit, soft bubbles, and immediate pleasure, usually at a friendlier price. For an aperitif, a brunch, or a guest who wants something light, that is exactly right.",
-          "Say it plainly: \"This one is made for freshness — bright fruit, gentle bubbles, nothing heavy.\" Guests trust a server who knows why a wine tastes the way it does. Honesty about method is not a weakness in the sale. It is the sale."
+          "Say it plainly: \"This one is made for freshness, bright fruit, gentle bubbles, nothing heavy.\" Guests trust a server who knows why a wine tastes the way it does. Honesty about method is not a weakness in the sale. It is the sale."
         ]
       }
     ],
@@ -182,14 +182,14 @@ export const sparklingContent = {
         "heading": "Matching method to guest",
         "paragraphs": [
           "Each method answers a different question. Traditional method asks for patience and pays in complexity. Tank method protects aroma and freshness. Ancestral method offers raw, rustic charm and a little adventure. Transfer balances character with efficiency. Carbonation delivers simple fizz at a simple price. None of these is automatically best. The right one depends on the guest in front of you.",
-          "For the curious guest, try this: \"This is a pét-nat — bottled before it finished fermenting, so it is cloudy, lively, and a little wild.\" You have set the expectation and made the wildness a feature. A warned guest is a delighted guest. A surprised one asks for the manager."
+          "For the curious guest, try this: \"This is a pét-nat, bottled before it finished fermenting, so it is cloudy, lively, and a little wild.\" You have set the expectation and made the wildness a feature. A warned guest is a delighted guest. A surprised one asks for the manager."
         ]
       }
     ],
     "takeaways": [
       "Ancestral-method pét-nat sparkles from a single fermentation finished inside the bottle.",
       "Transfer method ages in bottle, then filters and rebottles under pressure for efficiency.",
-      "Carbonation injects CO2 directly — simple fizz that should be sold as exactly that."
+      "Carbonation injects CO2 directly, simple fizz that should be sold as exactly that."
     ],
     "tasteThis": "Pour a pét-nat and watch it in the glass. Note the cloudiness, the softer pressure, and the raw fruit character. Compare that energy with a polished traditional-method wine poured beside it.",
     "image": "assets/lessons/sparkling-wines-l4.jpg",
@@ -215,12 +215,12 @@ export const sparklingContent = {
             {
               "label": "Brut nature",
               "value": 0.5,
-              "descriptor": "0–3 g/L, no added sugar"
+              "descriptor": "0-3 g/L, no added sugar"
             },
             {
               "label": "Extra brut",
               "value": 1,
-              "descriptor": "0–6 g/L, bone dry"
+              "descriptor": "0-6 g/L, bone dry"
             },
             {
               "label": "Brut",
@@ -230,17 +230,17 @@ export const sparklingContent = {
             {
               "label": "Extra dry",
               "value": 2.5,
-              "descriptor": "12–17 g/L, softer than brut"
+              "descriptor": "12-17 g/L, softer than brut"
             },
             {
               "label": "Sec",
               "value": 3.5,
-              "descriptor": "17–32 g/L, noticeably sweet"
+              "descriptor": "17-32 g/L, noticeably sweet"
             },
             {
               "label": "Demi-sec",
               "value": 4.5,
-              "descriptor": "32–50 g/L, dessert territory"
+              "descriptor": "32-50 g/L, dessert territory"
             }
           ],
           "caption": "Extra dry is sweeter than brut. The label is history, not logic."
@@ -257,12 +257,12 @@ export const sparklingContent = {
         "heading": "Turning words into a sale",
         "paragraphs": [
           "A label is a list of clues, not a script. Your job is to pick the two clues that matter to this guest. Dry or soft? Fresh or toasty? White grapes for finesse, black grapes for body? A vintage for a special occasion, an NV for reliable pleasure tonight? Answer those, and the label has done its work.",
-          "Put it together in one breath: \"This is a brut blanc de blancs — dry, all white grapes, so expect citrus, chalk, and a clean finish.\" The guest hears flavour, not vocabulary. That is the whole skill. Read the label so the guest does not have to."
+          "Put it together in one breath: \"This is a brut blanc de blancs, dry, all white grapes, so expect citrus, chalk, and a clean finish.\" The guest hears flavour, not vocabulary. That is the whole skill. Read the label so the guest does not have to."
         ]
       }
     ],
     "takeaways": [
-      "The sweetness scale runs from brut nature to doux — and extra dry is sweeter than brut.",
+      "The sweetness scale runs from brut nature to doux, and extra dry is sweeter than brut.",
       "NV blends years for consistency; vintage, blanc de blancs, and blanc de noirs tell you the grapes and the year.",
       "Translate two label clues into flavour, and the guest never has to decode the bottle."
     ],
@@ -303,7 +303,7 @@ export const sparklingContent = {
         "heading": "Time, reserves, and the sale",
         "paragraphs": [
           "The rules enforce patience. A non-vintage Champagne must age at least fifteen months in total, twelve of them on its lees, the spent yeast that lends notes of brioche and toast. A vintage wine, from one declared year, waits at least three years. Reserve wines, kept back from earlier harvests, are folded into the blend to add depth and to steady a difficult year.",
-          "That is why Champagne tastes composed rather than merely fresh. When a guest hesitates, do not reach for celebration clichés. Reach for the truth of the glass. Say: “This is not just bubbles for a toast — it is a cool-climate white wine with years of cellar time behind it, and it will carry the whole meal.” Then let the acidity do the rest."
+          "That is why Champagne tastes composed rather than merely fresh. When a guest hesitates, do not reach for celebration clichés. Reach for the truth of the glass. Say: “This is not just bubbles for a toast, it is a cool-climate white wine with years of cellar time behind it, and it will carry the whole meal.” Then let the acidity do the rest."
         ]
       }
     ],
@@ -319,7 +319,7 @@ export const sparklingContent = {
   "Crémant": {
     "callout": {
       "label": "Worth knowing",
-      "text": "Crémant is a method and a family of appellations, not a single region. Always check which one you are pouring — Alsace, Loire, Burgundy, and Limoux taste noticeably different."
+      "text": "Crémant is a method and a family of appellations, not a single region. Always check which one you are pouring, Alsace, Loire, Burgundy, and Limoux taste noticeably different."
     },
     "minutes": 5,
     "sections": [
@@ -341,12 +341,12 @@ export const sparklingContent = {
         "heading": "The value argument",
         "paragraphs": [
           "Here is the commercial truth, stated plainly. Crémant delivers bottle-fermented complexity, fine bubbles, and real regional character, usually for considerably less than Champagne. The land costs less, the name carries less theatre, and the guest pays for wine rather than mythology. For a by-the-glass program, that arithmetic is difficult to argue with.",
-          "Sell it on its own terms, not as a substitute. When a guest wants something sparkling and smart, say: “This is made exactly the way Champagne is made, from grapes grown in its own region — you get the craft and the character, without paying for the famous postcode.” Most guests, given that choice honestly, will take it."
+          "Sell it on its own terms, not as a substitute. When a guest wants something sparkling and smart, say: “This is made exactly the way Champagne is made, from grapes grown in its own region, you get the craft and the character, without paying for the famous postcode.” Most guests, given that choice honestly, will take it."
         ]
       }
     ],
     "takeaways": [
-      "Crémant is Champagne's method with a local accent — and usually a friendlier price.",
+      "Crémant is Champagne's method with a local accent, and usually a friendlier price.",
       "Alsace, Loire, Burgundy, and Limoux each use their own grapes and style.",
       "Expect at least twelve months' ageing, nine on lees, and a fresher profile."
     ],
@@ -357,7 +357,7 @@ export const sparklingContent = {
   "Cava": {
     "callout": {
       "label": "Worth knowing",
-      "text": "The words Reserva and Gran Reserva on a Cava label are legal ageing claims — eighteen and thirty months on lees — not marketing decoration. They predict richness reliably."
+      "text": "The words Reserva and Gran Reserva on a Cava label are legal ageing claims, eighteen and thirty months on lees, not marketing decoration. They predict richness reliably."
     },
     "minutes": 5,
     "sections": [
@@ -379,7 +379,7 @@ export const sparklingContent = {
         "heading": "Selling sunshine with structure",
         "paragraphs": [
           "Cava's great virtue is generosity. It offers traditional-method craft, real ageing, and food-friendly balance at prices that still surprise guests who know what bottle fermentation costs elsewhere. Served well chilled, its citrus, white flowers, and gentle toast make it one of the easiest sparkling wines to place at a table. It is, in short, difficult to dislike and easy to place.",
-          "Do not sell it as a cheap alternative to anything. Sell it as itself. Say: “This is bottle-fermented like Champagne, but from sunny Catalonia — riper fruit, softer edges, and it loves food, especially anything fried, salty, or from the sea.” A guest who hears that rarely needs a second argument."
+          "Do not sell it as a cheap alternative to anything. Sell it as itself. Say: “This is bottle-fermented like Champagne, but from sunny Catalonia, riper fruit, softer edges, and it loves food, especially anything fried, salty, or from the sea.” A guest who hears that rarely needs a second argument."
         ]
       }
     ],
@@ -417,7 +417,7 @@ export const sparklingContent = {
         "heading": "For the guest who thinks they know Italy",
         "paragraphs": [
           "Many guests file Italian sparkling wine under one word: Prosecco. Franciacorta is the correction, delivered politely. It costs more, ages longer, and behaves at the table like a fine white Burgundy with bubbles. With risotto, raw seafood, or aged hard cheese, it does not merely accompany the food. It improves the conversation. It also ages gracefully after release, gaining honey and dried fruit, so a bottle held back a few years becomes a different and often better argument for the region.",
-          "When a guest asks for something sparkling and serious, this is your moment. Say: “If you want Italy's answer to Champagne — bottle-fermented, long-aged on its lees, mostly Chardonnay — this is Franciacorta, and it drinks like a great white wine that happens to sparkle.” Then watch a Prosecco drinker reconsider."
+          "When a guest asks for something sparkling and serious, this is your moment. Say: “If you want Italy's answer to Champagne, bottle-fermented, long-aged on its lees, mostly Chardonnay, this is Franciacorta, and it drinks like a great white wine that happens to sparkle.” Then watch a Prosecco drinker reconsider."
         ]
       }
     ],
@@ -433,7 +433,7 @@ export const sparklingContent = {
   "Prosecco": {
     "callout": {
       "label": "Worth knowing",
-      "text": "Extra Dry Prosecco is sweeter than Brut. The name is a relic, not a description — always translate it for the guest before the bottle is opened."
+      "text": "Extra Dry Prosecco is sweeter than Brut. The name is a relic, not a description, always translate it for the guest before the bottle is opened."
     },
     "minutes": 5,
     "sections": [
@@ -455,13 +455,13 @@ export const sparklingContent = {
         "heading": "The sweetness trap, and the sale",
         "paragraphs": [
           "Prosecco labels confuse almost everyone, so be the person who un-confuses them. Brut is the driest style. Extra Dry, despite its name, is actually sweeter than Brut, a historical quirk that has misled generations. Dry is sweeter still. Many guests who say they dislike Prosecco have simply been poured the wrong sweetness. Ask what they actually enjoy, sweet or dry, before you decide they dislike the category, because the label has been setting this trap for decades and guests walk into it innocently.",
-          "Match the style to the guest and the food, and the wine sells itself. Say: “If you like it crisp and dry, take the Brut from the hills of Valdobbiadene — pear and white flowers, bone-dry finish. If you prefer a touch of softness, the Extra Dry is actually the sweeter one.” Clarity, here, is hospitality."
+          "Match the style to the guest and the food, and the wine sells itself. Say: “If you like it crisp and dry, take the Brut from the hills of Valdobbiadene, pear and white flowers, bone-dry finish. If you prefer a touch of softness, the Extra Dry is actually the sweeter one.” Clarity, here, is hospitality."
         ]
       }
     ],
     "takeaways": [
       "Prosecco is tank-fermented Glera, made to taste fresh, not aged.",
-      "The hill DOCGs — Conegliano Valdobbiadene and Asolo — outclass the broad DOC.",
+      "The hill DOCGs, Conegliano Valdobbiadene and Asolo, outclass the broad DOC.",
       "Brut is drier than Extra Dry; always translate the label."
     ],
     "tasteThis": "Taste a DOC Prosecco Extra Dry beside a Conegliano Valdobbiadene DOCG Brut. Feel the hill wine's tighter acidity and drier finish, and notice how sweetness changes the whole impression.",
@@ -493,12 +493,12 @@ export const sparklingContent = {
         "heading": "Sweetness with a purpose",
         "paragraphs": [
           "These wines suffer from being sold carelessly, as cheap sweetness. Poured well chilled, in the right moment, they are precise instruments: with fruit desserts, panettone, soft cheeses, or spicy food where sweetness calms heat. Their low alcohol also makes them the kindest glass on the list for a guest who wants flavour without weight. At brunch, with pastry, it is close to unbeatable. The bubbles are gentle enough to refresh without scrubbing the palate clean.",
-          "Offer them without apology and with a clear picture. Say: “This is Moscato d'Asti — lightly sparkling, naturally sweet, all peach and orange blossom, and only about five percent alcohol, so it refreshes instead of overwhelming.” For the right guest, that sentence is not a compromise. It is the best news of the meal."
+          "Offer them without apology and with a clear picture. Say: “This is Moscato d'Asti, lightly sparkling, naturally sweet, all peach and orange blossom, and only about five percent alcohol, so it refreshes instead of overwhelming.” For the right guest, that sentence is not a compromise. It is the best news of the meal."
         ]
       }
     ],
     "takeaways": [
-      "Asti and Moscato d'Asti are sweet, aromatic, and low in alcohol — by design.",
+      "Asti and Moscato d'Asti are sweet, aromatic, and low in alcohol, by design.",
       "One tank fermentation, stopped early, preserves Moscato Bianco's perfume.",
       "Moscato d'Asti is the frizzante, lighter sibling of fully sparkling Asti."
     ],
@@ -537,7 +537,7 @@ export const sparklingContent = {
     },
     "tasteThis": "Taste dry Sorbara beside Grasparossa, both secco, and compare color, tannin, and fruit weight.",
     "takeaways": [
-      "Dry Lambrusco is not a sweet novelty — it is Emilia’s answer to rich food.",
+      "Dry Lambrusco is not a sweet novelty, it is Emilia’s answer to rich food.",
       "Sorbara is pale and delicate, Grasparossa darker and firmer, Salamino in between.",
       "Frizzante is gently sparkling, spumante fully sparkling, and secco means dry."
     ],
@@ -565,7 +565,7 @@ export const sparklingContent = {
         "heading": "How to talk about it",
         "paragraphs": [
           "In the glass, expect lemon zest, green apple, white flowers, and wet stone, with the lees aging adding a fine layer of pastry and almond. The acidity will be high, sometimes strikingly so, and that is a feature to sell rather than apologize for. It makes the wine superb with oysters, shellfish, fried foods, and anything salty or rich that needs a clean, cutting edge beside it.",
-          "Guests often hesitate because England still sounds unlikely. That hesitation is your opening, because the story is genuinely interesting and the wine usually over-delivers. Do not sell it as a cheaper substitute for anything; sell it on its own terms, as chalk, cool air, and patience. Try saying: “This is traditional-method sparkling from chalk vineyards in southern England — same grapes, same patience, but with a brighter, more electric acidity.” Curiosity, handled well, becomes a second glass."
+          "Guests often hesitate because England still sounds unlikely. That hesitation is your opening, because the story is genuinely interesting and the wine usually over-delivers. Do not sell it as a cheaper substitute for anything; sell it on its own terms, as chalk, cool air, and patience. Try saying: “This is traditional-method sparkling from chalk vineyards in southern England, same grapes, same patience, but with a brighter, more electric acidity.” Curiosity, handled well, becomes a second glass."
         ]
       }
     ],
@@ -577,7 +577,7 @@ export const sparklingContent = {
     "takeaways": [
       "England makes sparkling wine on Champagne’s chalk, at the cool edge of ripeness.",
       "Chardonnay, Pinot Noir, and Pinot Meunier, traditional method, long lees aging.",
-      "High acidity is the signature — sell it as energy with seafood."
+      "High acidity is the signature, sell it as energy with seafood."
     ],
     "image": "assets/lessons/sparkling-wines-l13.jpg",
     "audio": "audio/sparkling-wines/sparkling-wines-l13.mp3"
@@ -603,17 +603,17 @@ export const sparklingContent = {
         "heading": "Reading the sweetness, selling the wine",
         "paragraphs": [
           "German labels carry their own sweetness language. Trocken means dry, though on sparkling wine it can still allow a small amount of sugar. Brut is drier still, and it is the style most fine Sekt aims for, letting acidity and fruit carry the wine. Knowing that one distinction saves a guest from ordering the wrong bottle and blaming the wine for it. Always check the label before you promise a guest a bone-dry glass.",
-          "At the table, Riesling Sekt is a gift: its acidity loves smoked fish, schnitzel, soft cheeses, salads with vinaigrette, and gently spiced dishes. It also suits guests who find Champagne too toasty or too formal. Try saying: “If you love Riesling’s freshness, this is that same bright fruit with fine bubbles — dry, lively, and wonderful with food.” You have given the guest a familiar door into an unfamiliar name, and that is often all it takes."
+          "At the table, Riesling Sekt is a gift: its acidity loves smoked fish, schnitzel, soft cheeses, salads with vinaigrette, and gently spiced dishes. It also suits guests who find Champagne too toasty or too formal. Try saying: “If you love Riesling’s freshness, this is that same bright fruit with fine bubbles, dry, lively, and wonderful with food.” You have given the guest a familiar door into an unfamiliar name, and that is often all it takes."
         ]
       }
     ],
     "callout": {
       "label": "Worth knowing",
-      "text": "Winzersekt is grower-made, traditional method, from the estate’s own grapes — the top of the Sekt ladder."
+      "text": "Winzersekt is grower-made, traditional method, from the estate’s own grapes, the top of the Sekt ladder."
     },
     "tasteThis": "Taste tank-method Riesling Sekt beside Winzersekt brut; compare bubbles, acidity, and depth.",
     "takeaways": [
-      "Sekt runs from simple to serious — the label tells you where a bottle sits.",
+      "Sekt runs from simple to serious, the label tells you where a bottle sits.",
       "Deutscher Sekt uses German grapes; Sekt bA comes from a defined region.",
       "Riesling gives Sekt its lime-bright acidity; brut is drier than trocken."
     ],
@@ -633,7 +633,7 @@ export const sparklingContent = {
       {
         "heading": "Chardonnay, Pinot Noir, and the Cape",
         "paragraphs": [
-          "The classic varieties lead here too: Chardonnay and Pinot Noir, sometimes with Pinot Meunier, blended for acidity, fruit, and structure. South Africa’s sunshine ripens these grapes more fully than cooler regions can, so Cap Classique often shows a little more generosity of fruit — ripe apple, pear, citrus, and stone fruit — held in check by fresh acidity and the savory frame that lees aging provides. The balance between ripeness and freshness is its signature.",
+          "The classic varieties lead here too: Chardonnay and Pinot Noir, sometimes with Pinot Meunier, blended for acidity, fruit, and structure. South Africa’s sunshine ripens these grapes more fully than cooler regions can, so Cap Classique often shows a little more generosity of fruit, ripe apple, pear, citrus, and stone fruit, held in check by fresh acidity and the savory frame that lees aging provides. The balance between ripeness and freshness is its signature.",
           "Certain places have become especially associated with it. Robertson, with its limestone-rich soils, is a historic heartland of Cap Classique. Stellenbosch brings structure and depth, and Franschhoek, ringed by mountains, produces elegant, finely drawn wines. Cooler sites and coastal influence help preserve the acidity sparkling wine needs. When a guest asks where it comes from, naming a place and a soil makes the wine feel real rather than generic."
         ]
       },
@@ -641,7 +641,7 @@ export const sparklingContent = {
         "heading": "Selling the Cape in a glass",
         "paragraphs": [
           "Cap Classique occupies a happy position on a list. It offers traditional-method quality, real lees character, and a story guests have usually not heard, often at a friendlier price than the famous names of Europe. It suits celebration, certainly, but it is equally at home with food: oysters, grilled fish, roast chicken, creamy dishes, and anything that benefits from bubbles and acidity working together.",
-          "The selling move is confidence without comparison. Do not present it as an imitation of Champagne; present it as South Africa’s own classic, made the slow way. Try saying: “This is Méthode Cap Classique from South Africa — traditional method, a year or more on the lees, with ripe fruit and a fine, toasty finish.” Guests respect a wine that knows what it is, and they remember the server who introduced them to it, long after the meal itself has ended."
+          "The selling move is confidence without comparison. Do not present it as an imitation of Champagne; present it as South Africa’s own classic, made the slow way. Try saying: “This is Méthode Cap Classique from South Africa, traditional method, a year or more on the lees, with ripe fruit and a fine, toasty finish.” Guests respect a wine that knows what it is, and they remember the server who introduced them to it, long after the meal itself has ended."
         ]
       }
     ],
@@ -678,8 +678,8 @@ export const sparklingContent = {
       {
         "heading": "Where it fits, and how to sell it",
         "paragraphs": [
-          "That combination — traditional-method craft with slightly riper fruit — makes California sparkling unusually versatile at the table. It has the acidity for oysters and fried food, the body for roast chicken or creamy pasta, and the polish for a celebration toast. For guests who find some European sparkling austere, the extra fruit generosity can be exactly the bridge they need.",
-          "Sell it on place and method, not on imitation. Name the cool valley, name the grapes, and name the patience in the cellar. Try saying: “This is traditional-method sparkling from a cool California valley — Chardonnay and Pinot Noir, aged on the lees, with bright acidity and a little more ripe fruit than Champagne.” The guest hears quality, understands the difference, and feels guided rather than sold to."
+          "That combination, traditional-method craft with slightly riper fruit, makes California sparkling unusually versatile at the table. It has the acidity for oysters and fried food, the body for roast chicken or creamy pasta, and the polish for a celebration toast. For guests who find some European sparkling austere, the extra fruit generosity can be exactly the bridge they need.",
+          "Sell it on place and method, not on imitation. Name the cool valley, name the grapes, and name the patience in the cellar. Try saying: “This is traditional-method sparkling from a cool California valley, Chardonnay and Pinot Noir, aged on the lees, with bright acidity and a little more ripe fruit than Champagne.” The guest hears quality, understands the difference, and feels guided rather than sold to."
         ]
       }
     ],
@@ -847,7 +847,7 @@ export const sparklingContent = {
       {
         "heading": "By the glass, and at the table",
         "paragraphs": [
-          "By-the-glass sparkling is where exploration begins, because a single glass asks little commitment. A thoughtful by-glass choice — one fresh and fruity, one traditional-method and toasty — lets guests discover the range and often leads to a bottle for the table. Keep those open bottles stoppered, cold, and fresh, because a tired by-glass pour teaches the guest exactly the wrong lesson about the category.",
+          "By-the-glass sparkling is where exploration begins, because a single glass asks little commitment. A thoughtful by-glass choice, one fresh and fruity, one traditional-method and toasty, lets guests discover the range and often leads to a bottle for the table. Keep those open bottles stoppered, cold, and fresh, because a tired by-glass pour teaches the guest exactly the wrong lesson about the category.",
           "Pairing is your closing argument. Fried and salty foods are sparkling wine’s natural partners: the bubbles and acidity cut fat and reset the palate, so fried chicken, tempura, oysters, cured meats, and salty cheeses all shine. Put it together in one confident line: “With the fried dishes you’ve ordered, a dry traditional-method sparkling will cut the richness and keep every bite tasting like the first.” That is not selling a bottle. That is improving a meal, and guests remember it."
         ]
       }

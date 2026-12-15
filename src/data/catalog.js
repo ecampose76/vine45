@@ -1,4 +1,4 @@
-// Catalog — finished courses only (Elias, 2026-12-15: no placeholders).
+// Catalog, finished courses only (Elias, 2026-12-15: no placeholders).
 // Ten series across nine categories, each with real lesson content and
 // narration, ending in a "Sell it" capstone. New series are added here
 // only when built. Components never import this file directly; they go
@@ -19,7 +19,7 @@ import { narratorForSeries } from './voices.js';
 import { lessonTags } from './tags.js';
 
 const PLACEHOLDER_BODY = [
-  'This lesson is still being written. When it lands, it’ll be a short, focused read — the kind you finish with a coffee and remember at the table.',
+  'This lesson is still being written. When it lands, it’ll be a short, focused read, the kind you finish with a coffee and remember at the table.',
   'Every Vine45 lesson earns its place: plain language, key takeaways, and a voice in your ear when you’d rather listen than read.',
 ];
 
@@ -30,30 +30,30 @@ const PLACEHOLDER_SECTIONS = [
   {
     heading: 'The short version',
     paragraphs: [
-      'Placeholder opening — the one idea this lesson teaches, in plain language, before any detail. Short enough to remember at the table.',
-      'Placeholder depth — the why behind it, with an example a guest would actually understand.',
+      'Placeholder opening, the one idea this lesson teaches, in plain language, before any detail. Short enough to remember at the table.',
+      'Placeholder depth, the why behind it, with an example a guest would actually understand.',
     ],
   },
   {
     heading: 'Why it matters at the table',
     paragraphs: [
-      'Placeholder application — how this turns into a better recommendation, a better pour, or a better conversation with the guest in front of you.',
+      'Placeholder application, how this turns into a better recommendation, a better pour, or a better conversation with the guest in front of you.',
     ],
   },
 ];
 
 const PLACEHOLDER_CALLOUT = {
   label: 'Worth knowing',
-  text: 'Placeholder pull-quote — the one line from this lesson worth repeating to a guest.',
+  text: 'Placeholder pull-quote, the one line from this lesson worth repeating to a guest.',
 };
 
 const PLACEHOLDER_TASTE_THIS =
-  'Placeholder: a two-minute thing to try with a real glass will live here — pour, compare, notice.';
+  'Placeholder: a two-minute thing to try with a real glass will live here, pour, compare, notice.';
 
 const PLACEHOLDER_TAKEAWAYS = [
-  'Placeholder takeaway one — the headline idea.',
-  'Placeholder takeaway two — what to say at the table.',
-  'Placeholder takeaway three — what to watch for in the glass.',
+  'Placeholder takeaway one, the headline idea.',
+  'Placeholder takeaway two, what to say at the table.',
+  'Placeholder takeaway three, what to watch for in the glass.',
 ];
 
 function lesson(courseId, n, title, type = 'read', extra = {}) {
@@ -61,7 +61,7 @@ function lesson(courseId, n, title, type = 'read', extra = {}) {
     id: `${courseId}-l${n}`,
     title,
     type, // 'read' | 'quiz' | 'video'
-    // Placeholder durations, 4–8 min: short lessons that respect a shift.
+    // Placeholder durations, 4-8 min: short lessons that respect a shift.
     minutes: type === 'quiz' ? 4 : type === 'video' ? 5 + (n % 3) : 5 + (n % 4),
     body: PLACEHOLDER_BODY,
     sections: PLACEHOLDER_SECTIONS,
@@ -104,7 +104,7 @@ function moduleQuiz(courseId, n, label) {
 }
 
 // Artwork (2026-12-14): every series has its own poster and every lesson
-// its own thumbnail — 143 distinct real photos (Pexels free license),
+// its own thumbnail, 143 distinct real photos (Pexels free license),
 // sources in design/ARTWORK-SOURCES.md. Paths are derived from ids:
 // series poster assets/series/<series-id>.jpg, lesson thumb
 // assets/lessons/<lesson-id>.jpg. The old 8-photo rotation is retired;
@@ -116,7 +116,7 @@ const tagSlug = (s) =>
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // Lesson tags (tags.js): base category + module slugs merged with the
-// lesson's explicit topic tags, deduped. 3–7 per lesson by design.
+// lesson's explicit topic tags, deduped. 3-7 per lesson by design.
 function tagsFor(course, moduleTitle, title) {
   const base = [tagSlug(course.row), tagSlug(moduleTitle)];
   const explicit = lessonTags[course.id]?.[title] ?? [];
@@ -167,7 +167,7 @@ function series({ modules, videos = {}, content = {}, ...rest }) {
 export const courses = [
   // ---- Wine Tasting & Evaluation ---------------------------------------
   // Foundation course (Elias, 2026-12-15): structure before pairing.
-  // Quiet sequencing only — recommendedBefore note, no gates. The future
+  // Quiet sequencing only, recommendedBefore note, no gates. The future
   // Pairing Principles course must set startWith -> structure-of-wine
   // (see DESIGN-SYSTEM.md "Sequencing nudges").
   series({
@@ -178,11 +178,11 @@ export const courses = [
     level: 'All levels',
     tier: 'premium',
     synopsis:
-      'Sweetness, acidity, tannin, alcohol, body — the architecture inside every glass, and the language that makes pairing make sense.',
+      'Sweetness, acidity, tannin, alcohol, body, the architecture inside every glass, and the language that makes pairing make sense.',
     outcomes: [
       'Name and judge every structural component in the glass',
       'Taste systematically, sight to conclusion, with confidence',
-      'Use structure language guests understand — and that sells',
+      'Use structure language guests understand, and that sells',
     ],
     recommendedBefore: {
       title: 'Wine & Food Pairing',
@@ -213,7 +213,7 @@ export const courses = [
       'The most famous red grape on earth. Where it grows, how it tastes, and how to sell it well.',
     outcomes: [
       'Explain Cabernet in one sentence a guest actually understands',
-      'Know Cabernet’s nine homes apart in the glass — Napa to Washington',
+      'Know Cabernet’s nine homes apart in the glass, Napa to Washington',
       'Sell the bottle on value, not discount',
     ],
     videos: {
@@ -261,7 +261,7 @@ export const courses = [
     tier: 'premium',
     artwork: 'assets/napa.jpg',
     synopsis:
-      'How a small valley became Cabernet’s second capital — and which bottles actually earn their price.',
+      'How a small valley became Cabernet’s second capital, and which bottles actually earn their price.',
     outcomes: [
       'Know all 17 sub-AVAs apart in the glass',
       'Taste the valley, district by district',
@@ -308,7 +308,7 @@ export const courses = [
     level: 'All levels',
     tier: 'premium',
     synopsis:
-      'Before the cellar, there is the vine. Site, soil, seasons, and harvest — where wine quality is actually decided.',
+      'Before the cellar, there is the vine. Site, soil, seasons, and harvest, where wine quality is actually decided.',
     outcomes: [
       'Explain site, soil, and climate without the mysticism',
       'Follow the vine from dormancy to harvest',
@@ -399,7 +399,7 @@ export const courses = [
     tier: 'premium',
     artwork: 'assets/champagne2.jpg',
     synopsis:
-      'Champagne to Lambrusco — every method, every classic home, and how to sell celebration any night of the week.',
+      'Champagne to Lambrusco, every method, every classic home, and how to sell celebration any night of the week.',
     outcomes: [
       'Know every method and what it does to the glass',
       'Tell eleven sparkling homes apart, and read any label',
@@ -447,10 +447,10 @@ export const courses = [
     level: 'All levels',
     tier: 'premium',
     synopsis:
-      'Why some bottles sing beside a dish and others fall flat — the levers of acid, fat, salt, sweet, heat, and umami, and how to pull them at the table.',
+      'Why some bottles sing beside a dish and others fall flat, the levers of acid, fat, salt, sweet, heat, and umami, and how to pull them at the table.',
     outcomes: [
       'Read any dish in seconds and know what the wine must do',
-      'Pull each pairing lever on purpose — acid, fat, salt, heat, umami',
+      'Pull each pairing lever on purpose, acid, fat, salt, heat, umami',
       'Offer two pairings at two prices and let the guest choose',
     ],
     startWith: {
@@ -487,7 +487,7 @@ export const courses = [
     level: 'All levels',
     tier: 'premium',
     synopsis:
-      'The craft between the cellar and the guest — presentation, opening, pouring, temperature, glassware, decanting, and recovering gracefully when a bottle goes wrong.',
+      'The craft between the cellar and the guest, presentation, opening, pouring, temperature, glassware, decanting, and recovering gracefully when a bottle goes wrong.',
     outcomes: [
       'Open still and sparkling wine cleanly, every time',
       'Pour, portion, and temperature-control like a sommelier',
@@ -530,7 +530,7 @@ export const courses = [
     level: 'All levels',
     tier: 'premium',
     synopsis:
-      'The conversation that turns a wine list into a bottle on the table — reading guests, asking the right questions, recommending with confidence, and handling price without apology.',
+      'The conversation that turns a wine list into a bottle on the table, reading guests, asking the right questions, recommending with confidence, and handling price without apology.',
     outcomes: [
       'Read any table in seconds and open the conversation well',
       'Recommend two bottles at two prices and let the guest choose',
@@ -572,7 +572,7 @@ export const courses = [
     level: 'All levels',
     tier: 'premium',
     synopsis:
-      'Service is what you do; hospitality is how it lands. Read the occasion, the mood, and the person in front of you — and recover gracefully when the evening goes wrong.',
+      'Service is what you do; hospitality is how it lands. Read the occasion, the mood, and the person in front of you, and recover gracefully when the evening goes wrong.',
     outcomes: [
       'Read any table in seconds: occasion, mood, pace, who decides',
       'Handle the nervous guest, the expert, and the quiet table with ease',
@@ -619,7 +619,7 @@ export const rowOrder = [
 // Curated on-ramp rail: the best first steps into the library.
 export const startHereIds = ['structure-of-wine', 'the-grapevine', 'cabernet-sauvignon', 'sparkling-wines'];
 
-// Trending Top 5 — the full finished library, ranked.
+// Trending Top 5, the full finished library, ranked.
 export const trendingIds = [
   'structure-of-wine',
   'cabernet-sauvignon',
