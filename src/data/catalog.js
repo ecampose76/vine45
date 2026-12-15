@@ -1,5 +1,5 @@
 // Catalog — finished courses only (Elias, 2026-12-15: no placeholders).
-// Five series across four categories, each with real lesson content and
+// Six series across five categories, each with real lesson content and
 // narration, ending in a "Sell it" capstone. New series are added here
 // only when built. Components never import this file directly; they go
 // through src/data/service.js. Local stand-in for Supabase tables:
@@ -10,6 +10,7 @@ import { napaContent } from './napa-content.js';
 import { vineToBottleContent } from './vine-to-bottle-content.js';
 import { grapevineContent } from './grapevine-content.js';
 import { sparklingContent } from './sparkling-content.js';
+import { structureContent } from './structure-content.js';
 import { narratorForSeries } from './voices.js';
 import { lessonTags } from './tags.js';
 
@@ -160,6 +161,40 @@ function series({ modules, videos = {}, content = {}, ...rest }) {
 }
 
 export const courses = [
+  // ---- Wine Tasting & Evaluation ---------------------------------------
+  // Foundation course (Elias, 2026-12-15): structure before pairing.
+  // Quiet sequencing only — recommendedBefore note, no gates. The future
+  // Pairing Principles course must set startWith -> structure-of-wine
+  // (see DESIGN-SYSTEM.md "Sequencing nudges").
+  series({
+    id: 'structure-of-wine',
+    title: 'The Structure of Wine',
+    titleParts: ['The Structure', 'of Wine'],
+    row: 'Wine Tasting & Evaluation',
+    level: 'All levels',
+    tier: 'premium',
+    synopsis:
+      'Sweetness, acidity, tannin, alcohol, body — the architecture inside every glass, and the language that makes pairing make sense.',
+    outcomes: [
+      'Name and judge every structural component in the glass',
+      'Taste systematically, sight to conclusion, with confidence',
+      'Use structure language guests understand — and that sells',
+    ],
+    recommendedBefore: {
+      title: 'Wine & Food Pairing',
+      note: 'Pairing is structure meeting food. Learn the architecture first and every pairing rule that follows will make sense.',
+    },
+    content: structureContent,
+    modules: [
+      ['Understand it', ['Understanding Structure']],
+      ['The components', ['Sweetness', 'Acidity', 'Tannin', 'Alcohol', 'Body']],
+      [
+        'Beyond the components',
+        ['Aroma & Flavor', 'Texture & Mouthfeel', 'Balance & Harmony', 'Finish & Length', 'Intensity & Concentration'],
+      ],
+      ['At the table', ['Reading Structure in the Glass', 'QUIZ:Series check', 'Selling Structure']],
+    ],
+  }),
   // ---- Grape Varieties -------------------------------------------------
   series({
     id: 'cabernet-sauvignon',
@@ -402,6 +437,7 @@ export const courses = [
 // Library categories with finished courses, in order. A category appears
 // here only once its first course is built.
 export const rowOrder = [
+  'Wine Tasting & Evaluation',
   'Grape Varieties',
   'Wine Regions',
   'Winemaking',
@@ -409,13 +445,13 @@ export const rowOrder = [
 ];
 
 // Curated on-ramp rail: the best first steps into the library.
-export const startHereIds = ['the-grapevine', 'cabernet-sauvignon', 'sparkling-wines'];
+export const startHereIds = ['structure-of-wine', 'the-grapevine', 'cabernet-sauvignon', 'sparkling-wines'];
 
 // Trending Top 5 — the full finished library, ranked.
 export const trendingIds = [
+  'structure-of-wine',
   'cabernet-sauvignon',
   'napa-valley',
   'sparkling-wines',
   'the-grapevine',
-  'from-vine-to-bottle',
 ];
