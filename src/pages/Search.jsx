@@ -1,21 +1,32 @@
 import { useEffect, useState } from 'react';
 import CourseCard from '../components/CourseCard.jsx';
+import LessonCard from '../components/LessonCard.jsx';
 import { IconSearch } from '../components/icons.jsx';
-import { searchCourses } from '../data/service.js';
+import { searchCourses, searchLessons } from '../data/service.js';
 
+// Search covers series AND single lessons (episodes): a guest looking for
+// "Bordeaux" should find the series and "Cabernet Sauvignon in Bordeaux"
+// as its own completable episode. Results group Series first, Episodes
+// second; empty query keeps the full series grid.
 export default function Search() {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
+  const [series, setSeries] = useState([]);
+  const [episodes, setEpisodes] = useState([]);
 
   useEffect(() => {
     let live = true;
-    searchCourses(query).then((r) => {
-      if (live) setResults(r);
+    Promise.all([searchCourses(query), searchLessons(query)]).then(([s, e]) => {
+      if (!live) return;
+      setSeries(s);
+      setEpisodes(e);
     });
     return () => {
       live = false;
     };
   }, [query]);
+
+  const searching = query.trim().length > 0;
+  const nothing = searching && series.length === 0 && episodes.length === 0;
 
   return (
     <main className="page">
@@ -25,8 +36,8 @@ export default function Search() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Try “Cabernet”, “pairing”, “selling”…"
-          aria-label="Search courses"
+          placeholder="Try “Cabernet”, “Bordeaux”, “selling”…"
+          aria-label="Search series and lessons"
           autoFocus
         />
       </div>
@@ -39,16 +50,33 @@ export default function Search() {
           ))}
         </div>
       )}
-      {results.length > 0 ? (
-        <div className="poster-grid">
-          {results.map((c) => (
-            <CourseCard key={c.id} course={c} />
-          ))}
-        </div>
-      ) : (
+      {nothing ? (
         <p className="empty-note">
           Nothing for “{query}” — yet. Try a grape, a region, or start with the basics.
         </p>
+      ) : (
+        <>
+          {series.length > 0 && (
+            <section aria-label="Series results">
+              {searching && <div className="search-group-title">Series</div>}
+              <div className="poster-grid">
+                {series.map((c) => (
+                  <CourseCard key={c.id} course={c} />
+                ))}
+              </div>
+            </section>
+          )}
+          {searching && episodes.length > 0 && (
+            <section aria-label="Episode results">
+              <div className="search-group-title">Episodes</div>
+              <div className="poster-grid">
+                {episodes.map((episode) => (
+                  <LessonCard key={episode.lessonId} episode={episode} />
+                ))}
+              </div>
+            </section>
+          )}
+        </>
       )}
     </main>
   );

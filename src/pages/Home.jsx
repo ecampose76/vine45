@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
+import LessonCard from '../components/LessonCard.jsx';
 import { IconPlay, IconPlus, IconCheck } from '../components/icons.jsx';
-import { getFeaturedCourse, getRows, getStartHere, getTrending } from '../data/service.js';
+import { getCollections, getFeaturedCourse, getRows, getStartHere, getTrending } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 
 // Two-tone row titles in brand style.
@@ -15,6 +16,7 @@ const ACCENTS = {
 // Category chips (Netflix-mobile pattern) scroll to their library row.
 // The 9 categories from CONCEPT.md, in library order.
 const CHIPS = [
+  'Episodes',
   'Grape Varieties',
   'Wine Regions',
   'Winemaking',
@@ -53,6 +55,7 @@ export default function Home() {
   const [rows, setRows] = useState([]);
   const [startHere, setStartHere] = useState([]);
   const [trending, setTrending] = useState([]);
+  const [collections, setCollections] = useState([]);
   const { completed, myList, toggleMyList } = useProgress();
 
   useEffect(() => {
@@ -60,6 +63,7 @@ export default function Home() {
     getRows().then(setRows);
     getStartHere().then(setStartHere);
     getTrending().then(setTrending);
+    getCollections().then(setCollections);
   }, []);
 
   const allCourses = rows.flatMap((r) => r.courses);
@@ -153,6 +157,25 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* Episode collections: single lessons, completable anytime, mixed
+          across series (data/collections.js). Placed after the series
+          discovery rows and before the category library, so a guest can
+          grab one lesson without committing to a series first. */}
+      {collections.map((collection, i) => (
+        <section
+          className="row-section"
+          key={collection.id}
+          id={i === 0 ? 'row-episodes' : undefined}
+        >
+          <RowTitle name={collection.title} sub={collection.subtitle} />
+          <div className="row-scroll">
+            {collection.episodes.map((episode) => (
+              <LessonCard key={episode.lessonId} episode={episode} />
+            ))}
+          </div>
+        </section>
+      ))}
 
       {rows.map((row) => (
         <section className="row-section" key={row.name} id={rowId(row.name)}>
