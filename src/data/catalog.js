@@ -11,6 +11,7 @@
 // placeholder until their drafting is commissioned.
 
 import { cabernetContent } from './cabernet-content.js';
+import { napaContent } from './napa-content.js';
 import { narratorForSeries } from './voices.js';
 
 const PLACEHOLDER_BODY = [
@@ -259,17 +260,39 @@ export const courses = [
     synopsis:
       'How a small valley became Cabernet’s second capital — and which bottles actually earn their price.',
     outcomes: [
-      'Know which Napa bottles earn their price',
+      'Know all 17 sub-AVAs apart in the glass',
       'Taste the valley, district by district',
       'Sell Napa without apologizing for the price tag',
     ],
+    content: napaContent,
     modules: [
-      ['Understand it', ['Understanding Napa Valley', 'Valley Floor vs Mountain Fruit']],
       [
-        'Where it lives',
-        ['Oakville & Rutherford', 'Stags Leap & Howell Mountain', 'The 1976 Judgment of Paris'],
+        'Understand it',
+        ['Understanding Napa Valley', 'Valley Floor vs Mountain Fruit', 'The 1976 Judgment of Paris'],
       ],
-      ['At the table', ['Taste & Structure', 'QUIZ:Series check', 'Selling Napa Cabernet']],
+      [
+        'The districts',
+        [
+          'Los Carneros',
+          'Wild Horse Valley',
+          'Coombsville',
+          'Oak Knoll District',
+          'Stags Leap District',
+          'Yountville',
+          'Oakville',
+          'Rutherford',
+          'St. Helena',
+          'Calistoga',
+          'Mount Veeder',
+          'Spring Mountain District',
+          'Diamond Mountain District',
+          'Crystal Springs of Napa Valley',
+          'Howell Mountain',
+          'Atlas Peak',
+          'Chiles Valley',
+        ],
+      ],
+      ['At the table', ['Taste & Structure', 'QUIZ:Series check', 'Selling Napa Valley']],
     ],
   }),
 
