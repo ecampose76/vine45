@@ -190,6 +190,15 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .card .thumb .progress-fill { border-radius: 0; }
 
+/* Episode cards (single lessons): same portrait anatomy as series cards;
+   the extra meta line names the home series, clamped to one line. */
+.episode-from {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.search-group-title {
+  font-size: 17px; font-weight: 800; padding: 18px 0 0;
+}
+
 /* Top 5 */
 .top5-item { display: flex; align-items: flex-end; flex: 0 0 auto; }
 .top5-num {
