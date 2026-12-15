@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { IconPlay } from '../components/icons.jsx';
 
-// About — placeholder story, final structure and tone.
+// About, placeholder story, final structure and tone.
 export default function About() {
   return (
     <main>
@@ -20,18 +20,18 @@ export default function About() {
       <section className="page prose">
         <p>
           Wine shouldn’t feel like an exam you didn’t study for. Vine45 turns curiosity into
-          confidence — short courses that teach you what’s in your glass, why it tastes that
+          confidence, short courses that teach you what’s in your glass, why it tastes that
           way, and how to choose the next bottle like you mean it.
         </p>
         <p>
-          Built professionals-first — for servers, bartenders, sommeliers, and wine reps who
+          Built professionals-first, for servers, bartenders, sommeliers, and wine reps who
           sell wine for a living, with every series ending at the table: how to sell and serve
           what you just learned. And if you simply love wine, you’re equally at home here.
           Start here and learn to taste, read a label, and order without the knot in your
           stomach.
         </p>
         <p>
-          Placeholder — the founder’s note lands here. The short version: Vine45 is built by
+          Placeholder, the founder’s note lands here. The short version: Vine45 is built by
           working hospitality people who believe wine knowledge should feel like an invitation,
           never a gate.
         </p>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import CourseCard from '../components/CourseCard.jsx';
 import { getRows } from '../data/service.js';
 
-// Full catalog, grouped by category — poster grid, mobile-first.
+// Full catalog, grouped by category, poster grid, mobile-first.
 export default function Courses() {
   const [rows, setRows] = useState([]);
 

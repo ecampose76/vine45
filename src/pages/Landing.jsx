@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
-import { IconPlay, IconBook, IconCheck, IconAward, IconChevronDown } from '../components/icons.jsx';
+import { IconPlay, IconBook, IconCheck, IconTarget, IconChevronDown } from '../components/icons.jsx';
 import { getAllCourses } from '../data/service.js';
 import { FAQS, PREMIUM_PRICE } from '../data/content.js';
 
 // Logged-out front door (/welcome). Home stays the default route until
 // Elias decides otherwise; this is linked from the footer and My Vine45.
 const STEPS = [
-  { Icon: IconBook, title: 'Learn in minutes', text: 'Short, sharp lessons that fit a coffee break — and actually stick.' },
+  { Icon: IconBook, title: 'Learn in minutes', text: 'Short, sharp lessons that fit a coffee break, and actually stick.' },
   { Icon: IconCheck, title: 'Prove it to yourself', text: 'Quick checks after each module, so the knowledge is yours, not just familiar.' },
-  { Icon: IconAward, title: 'Walk away certified', text: 'Finish a course, keep the proof — for your résumé or just your pride.' },
+  { Icon: IconTarget, title: 'Sell with confidence', text: 'Every series ends at the table, with words you can use on your next shift.' },
 ];
 
 export default function Landing() {
@@ -41,7 +41,7 @@ export default function Landing() {
           </h1>
           <div className="kicker">Stop guessing at the wine list.</div>
           <p className="meta landing-audience">
-            Built for servers, bartenders, sommeliers, and wine reps — and anyone who simply loves wine.
+            Built for servers, bartenders, sommeliers, and wine reps, and anyone who simply loves wine.
           </p>
           <div className="actions">
             <Link to="/signup" className="btn btn-primary">

@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
-import { IconAward, IconGear, IconHelp, IconSparkle } from '../components/icons.jsx';
+import { IconCheck, IconGear, IconHelp, IconSparkle } from '../components/icons.jsx';
 import { getAllCourses } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 
-// "My Vine45" — profile, continue learning, and My List.
+// "My Vine45", profile, continue learning, and My List.
 export default function MyVine45() {
   const [courses, setCourses] = useState([]);
   const { completed, myList } = useProgress();
@@ -75,13 +75,13 @@ export default function MyVine45() {
       {finished.length > 0 && (
         <section className="row-section">
           <div className="row-title">
-            Your <span className="accent-y">certificates</span>
+            Finished <span className="accent-y">series</span>
           </div>
           <div className="page" style={{ paddingTop: 0 }}>
             <div className="menu-list">
               {finished.map((c) => (
-                <Link key={c.id} to={`/certificate/${c.id}`} className="menu-row">
-                  <span className="menu-icon"><IconAward /></span>
+                <Link key={c.id} to={`/course/${c.id}/detail`} className="menu-row">
+                  <span className="menu-icon"><IconCheck /></span>
                   <span className="menu-label">{c.title}</span>
                   <span className="menu-chev">›</span>
                 </Link>

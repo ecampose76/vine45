@@ -19,7 +19,7 @@ import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 import { resolveAudioUrl } from '../lib/supabase.js';
 
-// The LMS core: inside a series. Netflix discovery stops at the door —
+// The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
 // one "Sell it" capstone at the end, progress you can see.
 // Mobile: Lesson / All lessons toggle, fixed thumb action bar replaces the
@@ -51,7 +51,7 @@ function useReadingProgress(deps) {
 
 // One question at a time: instant feedback, wrong answers teach.
 // Perfect score completes the lesson; anything less can retry or move on
-// and come back — progress stays honest either way.
+// and come back, progress stays honest either way.
 function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
   const questions = lesson.quiz ?? [];
   const [index, setIndex] = useState(0);
@@ -100,8 +100,8 @@ function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
           </div>
           <p className="quiz-result-copy">
             {perfect
-              ? 'Nailed it. That’s the series, in your pocket — on to the capstone.'
-              : 'Close. One more look and you’ve got it — the misses above are the lesson.'}
+              ? 'Nailed it. That’s the series, in your pocket, on to the capstone.'
+              : 'Close. One more look and you’ve got it, the misses above are the lesson.'}
           </p>
           <div className="quiz-result-actions">
             {!perfect && (
@@ -168,7 +168,7 @@ function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
         {revealed && (
           <div className={`quiz-feedback${picked === question.answer ? ' good' : ''}`}>
             <div className="quiz-feedback-head">
-              {picked === question.answer ? 'Exactly right.' : 'Not quite — here’s the thing.'}
+              {picked === question.answer ? 'Exactly right.' : 'Not quite, here’s the thing.'}
             </div>
             <p className="quiz-why">{question.why}</p>
             <button type="button" className="btn btn-primary quiz-continue" onClick={advance}>
@@ -190,7 +190,7 @@ function formatTime(secs) {
 
 const SPEEDS = [1, 1.25, 1.5];
 
-// Calm "Listen" bar under the lesson title — only when the lesson has
+// Calm "Listen" bar under the lesson title, only when the lesson has
 // narration. One accent (the play disc); everything else stays quiet.
 // Keyed by lesson id by the caller, so changing lessons stops playback.
 function AudioBar({ lesson }) {
@@ -287,7 +287,7 @@ function LessonBody({ lesson, courseId }) {
     : [{ heading: null, paragraphs: lesson.body ?? [] }];
   return (
     <>
-      {/* No video in the MVP — a legacy lesson.video field renders nothing;
+      {/* No video in the MVP, a legacy lesson.video field renders nothing;
           the lesson is a read with the Listen bar above. */}
       {sections.map((section, si) => (
         <div key={si}>
@@ -505,7 +505,7 @@ export default function CoursePage() {
               />
               {locked && (
                 <p className="meta curriculum-lock-note">
-                  This series is part of <Link to="/premium" className="text-link">Premium</Link> —
+                  This series is part of <Link to="/premium" className="text-link">Premium</Link>,
                   every series, one price.
                 </p>
               )}
@@ -539,7 +539,7 @@ export default function CoursePage() {
           {isQuiz ? (
             <>
               <p className="lesson-intro">
-                Quick check — no grades. Wrong answers teach; that’s the point.
+                Quick check, no grades. Wrong answers teach; that’s the point.
               </p>
               <QuizBlock
                 lesson={current}
@@ -560,11 +560,11 @@ export default function CoursePage() {
               <h3 className="series-complete-title">Series complete</h3>
               <p className="series-complete-copy">
                 {capstone
-                  ? `You finished with “${capstone.title}” — that’s the part that pays. The knowledge is yours; here’s the proof.`
-                  : 'The knowledge is yours; here’s the proof.'}
+                  ? `You finished with “${capstone.title}”, and that is the part that pays. The knowledge is yours.`
+                  : 'The knowledge is yours.'}
               </p>
-              <Link to={`/certificate/${course.id}`} className="btn btn-primary">
-                <IconAward /> Claim your certificate
+              <Link to="/my" className="btn btn-primary">
+                <IconCheck /> Back to My Vine45
               </Link>
             </div>
           )}
@@ -598,12 +598,12 @@ export default function CoursePage() {
                 <span>{next.capstone ? 'Capstone' : 'Next'}</span> <IconArrowRight />
               </Link>
             ) : seriesComplete ? (
-              <Link to={`/certificate/${course.id}`} className="btn btn-primary ab-btn">
-                <IconAward /> <span>Certificate</span>
+              <Link to="/my" className="btn btn-primary ab-btn">
+                <IconCheck /> <span>Done</span>
               </Link>
             ) : (
               <span className="btn btn-ghost ab-btn ab-disabled" aria-disabled="true">
-                <IconAward /> <span>Certificate</span>
+                <span>Next</span> <IconArrowRight />
               </span>
             )}
           </div>

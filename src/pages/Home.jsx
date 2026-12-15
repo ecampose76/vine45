@@ -136,7 +136,7 @@ export default function Home() {
       )}
 
       {/* Courses only (Elias, 2026-12-15): no episode/collection rows
-          on Home. Future rows are tag queries — see data/collections.js
+          on Home. Future rows are tag queries, see data/collections.js
           and data/tags.js. Single lessons stay findable via search. */}
 
       {rows.map((row) => (

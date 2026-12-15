@@ -52,7 +52,7 @@ export default function Search() {
       )}
       {nothing ? (
         <p className="empty-note">
-          Nothing for “{query}” — yet. Try a grape, a region, or a method.
+          Nothing for “{query}”, yet. Try a grape, a region, or a method.
         </p>
       ) : (
         <>

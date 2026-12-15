@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../state/auth.js';
 import { PREMIUM_PRICE } from '../data/content.js';
 
-// Account settings — visual state with working toggles. Supabase seam:
+// Account settings, visual state with working toggles. Supabase seam:
 // profile fields and notification prefs persist to the profile row;
 // password change and sign-out go through supabase.auth.
 function Toggle({ label, sub, value, onChange }) {
@@ -69,7 +69,7 @@ export default function Settings() {
           <div>
             <div className="setting-label">{isPremium ? 'V45 Premium' : 'Free plan'}</div>
             <div className="setting-sub">
-              {isPremium ? `${PREMIUM_PRICE}/month · renews monthly` : 'Browse free — Premium unlocks every lesson'}
+              {isPremium ? `${PREMIUM_PRICE}/month · renews monthly` : 'Browse free, Premium unlocks every lesson'}
             </div>
           </div>
           <Link to="/premium" className="btn btn-ghost btn-small">

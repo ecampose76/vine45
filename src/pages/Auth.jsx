@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { IconEye, IconEyeOff } from '../components/icons.jsx';
 import { useAuth } from '../state/auth.js';
 
-// Sign in / sign up — visual only. Supabase seam: onSubmit becomes
+// Sign in / sign up, visual only. Supabase seam: onSubmit becomes
 // supabase.auth.signInWithPassword / signUp; the error state below maps to
 // the auth error message; "continue as guest" stays a plain route to Home.
 function AuthForm({ mode }) {
@@ -53,7 +53,7 @@ function AuthForm({ mode }) {
         )}
       </h1>
       <p className="meta auth-sub">
-        {isSignup ? 'Your account is free — browse the library, Premium unlocks the lessons.' : 'Pick up right where you left off.'}
+        {isSignup ? 'Your account is free, browse the library, Premium unlocks the lessons.' : 'Pick up right where you left off.'}
       </p>
 
       <form className="form" onSubmit={submit} noValidate>
@@ -67,7 +67,7 @@ function AuthForm({ mode }) {
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
             />
-            {touched && !nameOk && <span className="field-error">We need a name for your certificate.</span>}
+            {touched && !nameOk && <span className="field-error">We need your name.</span>}
           </label>
         )}
         <label className="field">

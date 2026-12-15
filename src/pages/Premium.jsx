@@ -12,20 +12,20 @@ const COMPARE = [
   ['Every course, every lesson', false, true],
   ['Grapes, regions, winemaking & sparkling', false, true],
   ['Narration on every lesson', false, true],
-  ['Certificates', false, 'Every series'],
+  ['A selling capstone in every series', false, true],
   ['New series, the day they land', false, true],
 ];
 
 function Cell({ value }) {
   if (value === true) return <span className="compare-check"><IconCheck /></span>;
-  if (value === false) return <span className="compare-dash">—</span>;
+  if (value === false) return <span className="compare-no">No</span>;
   return <span className="compare-text">{value}</span>;
 }
 
 export default function Premium() {
   const { isPremium } = useAuth();
   const [openFaq, setOpenFaq] = useState(null);
-  const faqs = FAQS.filter((f) => /Premium|cancel|certificate/i.test(f.q));
+  const faqs = FAQS.filter((f) => /Premium|cancel/i.test(f.q));
 
   return (
     <main className="page">
@@ -40,16 +40,16 @@ export default function Premium() {
           <span className="meta">/month · placeholder price</span>
         </div>
         <ul className="outcome-list">
-          <li><span className="outcome-check"><IconCheck /></span>Every series — grapes, regions, winemaking, sparkling</li>
-          <li><span className="outcome-check"><IconCheck /></span>A certificate for every series you finish, proof you did the work</li>
-          <li><span className="outcome-check"><IconCheck /></span>Cancel anytime — no calls, no guilt trips</li>
+          <li><span className="outcome-check"><IconCheck /></span>Every series, grapes, regions, winemaking, sparkling</li>
+          <li><span className="outcome-check"><IconCheck /></span>A selling capstone at the end of every series</li>
+          <li><span className="outcome-check"><IconCheck /></span>Cancel anytime, no calls, no guilt trips</li>
         </ul>
         {isPremium ? (
-          <p className="meta">You’re in. Every series is open — enjoy. Manage your plan in <Link to="/settings" className="text-link">Settings</Link>.</p>
+          <p className="meta">You’re in. Every series is open, enjoy. Manage your plan in <Link to="/settings" className="text-link">Settings</Link>.</p>
         ) : (
           <Link to="/checkout" className="btn btn-primary form-submit">Unlock every series</Link>
         )}
-        <p className="meta auth-fine">Not ready? Browse the library first — Premium will wait.</p>
+        <p className="meta auth-fine">Not ready? Browse the library first, Premium will wait.</p>
       </div>
 
       <h2 className="section-title">

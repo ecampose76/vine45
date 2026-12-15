@@ -9,16 +9,16 @@ import { useAuth } from '../state/auth.js';
 import NotFound from './NotFound.jsx';
 
 // Course detail = sell/overview. CoursePage (/course/:id) = learning.
-// Card taps land here; Start goes to learning — or to /premium when a free
+// Card taps land here; Start goes to learning, or to /premium when a free
 // user starts a premium course (quiet paywall, no shame copy).
-const FALLBACK_OUTCOMES = ['Knowledge you’ll actually use at the table', 'Short lessons that respect your time', 'A certificate when you finish'];
+const FALLBACK_OUTCOMES = ['Knowledge you’ll actually use at the table', 'Short lessons that respect your time', 'Confidence you can use on your next shift'];
 
-// Sequencing nudges (quiet, never gates — see design/DESIGN-SYSTEM.md):
+// Sequencing nudges (quiet, never gates, see design/DESIGN-SYSTEM.md):
 // a course may carry startWith { courseId?, title, note } ("take that one
 // first") and/or recommendedBefore { title, note } ("this one sets up that
 // one"). Both render as calm notes above the synopsis; neither ever blocks
 // starting this course. startWith links only when its courseId resolves in
-// the catalog — until then (or without a courseId) it is text only.
+// the catalog, until then (or without a courseId) it is text only.
 function SequenceNotes({ course }) {
   const startWith = course.startWith;
   const recommendedBefore = course.recommendedBefore;
@@ -120,7 +120,7 @@ export default function CourseDetail() {
             <span className="b">{course.titleParts[1]}</span>
           </h1>
           <div className="kicker">
-            {course.level} · {lessons.length} lessons · {courseQuizCount(course)} quizzes · Certificate
+            {course.level} · {lessons.length} lessons · {courseQuizCount(course)} quizzes
             <span className="kicker-tier">· <TierNote tier={course.tier} /></span>
           </div>
           {pct > 0 && (
@@ -133,7 +133,7 @@ export default function CourseDetail() {
           )}
           {locked && (
             <p className="meta detail-lock-note">
-              This one’s part of <Link to="/premium" className="text-link">Premium</Link> — every series, one price.
+              This one’s part of <Link to="/premium" className="text-link">Premium</Link>, every series, one price.
             </p>
           )}
         </div>
@@ -175,7 +175,7 @@ export default function CourseDetail() {
               <span className="avatar">V</span>
               <div>
                 <div className="step-title">Learn from people who pour for a living</div>
-                <p>Working sommeliers and hospitality trainers, teaching in plain language — the way they’d explain it across the bar. (Placeholder bio.)</p>
+                <p>Working sommeliers and hospitality trainers, teaching in plain language, the way they’d explain it across the bar. (Placeholder bio.)</p>
               </div>
             </div>
           </section>

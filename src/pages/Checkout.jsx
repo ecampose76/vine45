@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { IconCard, IconLock } from '../components/icons.jsx';
 import { PREMIUM_PRICE } from '../data/content.js';
 
-// Checkout placeholder — visual only, no payment is taken. Stripe seam:
+// Checkout placeholder, visual only, no payment is taken. Stripe seam:
 // this form becomes a Stripe Payment Element / hosted checkout redirect.
 export default function Checkout() {
   return (
@@ -11,7 +11,7 @@ export default function Checkout() {
       <h1 className="page-title">
         <span className="a">Unlock</span> <span className="b">everything</span>
       </h1>
-      <p className="meta auth-sub">Demo checkout — no card is charged.</p>
+      <p className="meta auth-sub">Demo checkout, no card is charged.</p>
 
       <div className="order-summary">
         <div className="order-row">
@@ -19,7 +19,7 @@ export default function Checkout() {
           <span>{PREMIUM_PRICE}/month</span>
         </div>
         <div className="order-row muted-row">
-          <span>Every course, every certificate</span>
+          <span>Every course, every lesson</span>
           <span>Cancel anytime</span>
         </div>
         <div className="order-row order-total">
@@ -51,12 +51,12 @@ export default function Checkout() {
           </label>
         </div>
         <button type="submit" className="btn btn-primary form-submit" disabled>
-          <IconLock /> Pay {PREMIUM_PRICE} — demo only
+          <IconLock /> Pay {PREMIUM_PRICE}, demo only
         </button>
       </form>
 
       <p className="meta auth-fine">
-        This checkout is a placeholder — no card is collected or charged here. Real payments arrive with Stripe.
+        This checkout is a placeholder, no card is collected or charged here. Real payments arrive with Stripe.
         See <Link to="/terms" className="text-link">Terms</Link>.
       </p>
     </main>

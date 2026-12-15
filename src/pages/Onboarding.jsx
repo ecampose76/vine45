@@ -4,10 +4,10 @@ import { IconCheck } from '../components/icons.jsx';
 import { getCourse } from '../data/service.js';
 
 // Lightweight post-signup onboarding: level, interests, goal. Visual state
-// only — answers would save to the Supabase profile and order the Home rows.
+// only, answers would save to the Supabase profile and order the Home rows.
 //
 // Sequencing nudge (quiet, no gate): beginners, tasting-curious, and
-// food-pairing-curious learners land on The Structure of Wine first —
+// food-pairing-curious learners land on The Structure of Wine first,
 // pairing and tasting both run on acid / tannin / body, so Structure is
 // the on-ramp even when pairing is the goal. Everyone else lands Home,
 // Skip always lands Home, and if Structure is not in the catalog yet the
@@ -25,7 +25,7 @@ const STEPS = [
   {
     key: 'level',
     title: ['Where are', 'you starting?'],
-    sub: 'No wrong answer — this just sets your starting line.',
+    sub: 'No wrong answer, this just sets your starting line.',
     multi: false,
     options: ['Complete beginner', 'I know the basics', 'Confident taster', 'Industry professional'],
   },
