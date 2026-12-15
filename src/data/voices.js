@@ -40,6 +40,7 @@ const ROTATION = ['B', 'G', 'H', 'I'];
 const OVERRIDES = {
   'cabernet-sauvignon': 'B',
   'sparkling-wines': 'I', // Elias approved narrator I 2026-12-15
+  'pairing-principles': 'B', // Elias approved narrator B 2026-12-15 (rotation would repeat I)
 };
 
 // FNV-1a hash of the series id → stable pseudo-random rotation slot.

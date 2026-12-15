@@ -1,5 +1,5 @@
 // Catalog — finished courses only (Elias, 2026-12-15: no placeholders).
-// Six series across five categories, each with real lesson content and
+// Seven series across six categories, each with real lesson content and
 // narration, ending in a "Sell it" capstone. New series are added here
 // only when built. Components never import this file directly; they go
 // through src/data/service.js. Local stand-in for Supabase tables:
@@ -11,6 +11,7 @@ import { vineToBottleContent } from './vine-to-bottle-content.js';
 import { grapevineContent } from './grapevine-content.js';
 import { sparklingContent } from './sparkling-content.js';
 import { structureContent } from './structure-content.js';
+import { pairingContent } from './pairing-content.js';
 import { narratorForSeries } from './voices.js';
 import { lessonTags } from './tags.js';
 
@@ -432,6 +433,48 @@ export const courses = [
       ['At the table', ['Serving Sparkling Right', 'QUIZ:Series check', 'Selling Sparkling']],
     ],
   }),
+  // ---- Wine & Food Pairing ---------------------------------------------
+  // Pairing is applied structure (Elias, 2026-12-15): quiet startWith
+  // nudge to The Structure of Wine, never a gate.
+  series({
+    id: 'pairing-principles',
+    title: 'Pairing Principles',
+    titleParts: ['Pairing', 'Principles'],
+    row: 'Wine & Food Pairing',
+    level: 'All levels',
+    tier: 'premium',
+    synopsis:
+      'Why some bottles sing beside a dish and others fall flat — the levers of acid, fat, salt, sweet, heat, and umami, and how to pull them at the table.',
+    outcomes: [
+      'Read any dish in seconds and know what the wine must do',
+      'Pull each pairing lever on purpose — acid, fat, salt, heat, umami',
+      'Offer two pairings at two prices and let the guest choose',
+    ],
+    startWith: {
+      courseId: 'structure-of-wine',
+      title: 'The Structure of Wine',
+      note: 'Pairing is structure meeting food. An hour with sweetness, acidity, tannin, alcohol, and body first, and every lever in this course will feel obvious.',
+    },
+    content: pairingContent,
+    modules: [
+      ['Understand it', ['Why Pairing Works', 'Reading a Dish', 'Weight & Intensity']],
+      [
+        'The interactions',
+        ['Acid', 'Fat', 'Salt', 'Sweetness', 'Heat & Spice', 'Umami', 'Tannin & Protein', 'Alcohol & Body'],
+      ],
+      [
+        'At the table',
+        [
+          'Congruent vs Contrasting',
+          'The Classic Traps',
+          'The Cheese Board',
+          'Dessert & Sweet Wine',
+          'QUIZ:Series check',
+          'Selling the Pairing',
+        ],
+      ],
+    ],
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
@@ -442,6 +485,7 @@ export const rowOrder = [
   'Wine Regions',
   'Winemaking',
   'Wine Styles',
+  'Wine & Food Pairing',
 ];
 
 // Curated on-ramp rail: the best first steps into the library.
