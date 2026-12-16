@@ -27,7 +27,7 @@ function LegalPage({ titleA, titleB, sections }) {
       <h1 className="page-title">
         <span className="a">{titleA}</span> <span className="b">{titleB}</span>
       </h1>
-      <p className="meta auth-sub">Placeholder text, final legal copy pending review.</p>
+      <p className="meta auth-sub">Last updated December 16, 2026.</p>
       {sections.map(([heading, body]) => (
         <section key={heading}>
           <h2 className="legal-heading">{heading}</h2>
