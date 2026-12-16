@@ -44,10 +44,32 @@ export async function getRows() {
     .filter((r) => r.courses.length > 0);
 }
 
+// Trending now: real activity when there is enough of it, curated
+// until then (Elias, 2026-12-16: keep the label, wire it up ready).
+// trending_courses() RPC returns aggregate counts only (completions
+// double, course starts single, last 7 days). Below the event
+// threshold, or on any error (RPC not deployed yet, offline), the
+// curated trendingIds stand. Real ranks fill first, curated courses
+// fill any remaining slots so the row always shows five.
+const TRENDING_MIN_EVENTS = 20;
 export async function getTrending() {
-  return trendingIds
+  const curated = trendingIds
     .map((id) => courses.find((c) => c.id === id))
     .filter(Boolean);
+  try {
+    const { data, error } = await supabase.rpc('trending_courses', { days: 7, lim: 5 });
+    if (error || !data?.length) return curated;
+    const totalEvents = data.reduce((sum, r) => sum + Number(r.events || 0), 0);
+    if (totalEvents < TRENDING_MIN_EVENTS) return curated;
+    const ranked = data
+      .map((r) => courses.find((c) => c.id === r.course_id))
+      .filter(Boolean);
+    if (!ranked.length) return curated;
+    const seen = new Set(ranked.map((c) => c.id));
+    return [...ranked, ...curated.filter((c) => !seen.has(c.id))].slice(0, 5);
+  } catch {
+    return curated;
+  }
 }
 
 export async function getCourse(courseId) {
