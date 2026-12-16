@@ -18,7 +18,7 @@ import { getCourse, getRelated, courseLessons } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 import { resolveAudioUrl } from '../lib/supabase.js';
-import { KARAOKE_TIMINGS } from '../data/karaoke.js';
+import { hasKaraoke, loadKaraoke } from '../data/karaoke.js';
 
 // The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -578,11 +578,9 @@ export default function CoursePage() {
     setKaraokeActive(-1);
     setKaraokePlaying(false);
     sentenceRefs.current.clear();
-    const path = currentAudio ? KARAOKE_TIMINGS[currentAudio] : null;
-    if (!path) return undefined;
+    if (!hasKaraoke(currentAudio)) return undefined;
     let on = true;
-    fetch(path)
-      .then((r) => (r.ok ? r.json() : null))
+    loadKaraoke(currentAudio)
       .then((data) => {
         if (on && data?.sentences?.length) setKaraokeSentences(data.sentences);
       })
@@ -752,7 +750,7 @@ export default function CoursePage() {
                   lesson={current}
                   onPlayback={onPlayback}
                   seekRef={seekRef}
-                  showFollowToggle={Boolean(KARAOKE_TIMINGS[current.audio])}
+                  showFollowToggle={hasKaraoke(current.audio)}
                   followAlong={followAlong}
                   onToggleFollow={toggleFollowAlong}
                 />
