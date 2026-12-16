@@ -1231,3 +1231,22 @@ img { -webkit-user-drag: none; user-select: none; }
 .lv-compare-table tbody td { font-size: 13.5px; line-height: 1.5; }
 .lv-compare-table tbody tr + tr th,
 .lv-compare-table tbody tr + tr td { border-top: 1px solid var(--line); }
+
+/* ---------- Karaoke follow-along ----------
+   Book layout unchanged. While narration plays, sentences dim and the
+   one being read stays bright white. No weight change, so lines never
+   reflow as the highlight moves. */
+.karaoke-sentence {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity .45s ease, color .45s ease;
+}
+.karaoke-sentence.karaoke-dim { opacity: .38; }
+.karaoke-sentence.karaoke-active {
+  opacity: 1;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255,255,255,.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .karaoke-sentence { transition: none; }
+}
