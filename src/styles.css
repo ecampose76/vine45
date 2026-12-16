@@ -49,11 +49,14 @@ img { -webkit-user-drag: none; user-select: none; }
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
-.topbar .wordmark { font-size: 25px; font-weight: 900; color: var(--violet); letter-spacing: 0.2px; line-height: 1; }
-.topbar .page-label { font-size: 21px; font-weight: 800; line-height: 1; }
-.topbar .spacer { flex: 1; }
+.topbar .wordmark { font-size: 25px; font-weight: 900; color: var(--violet); letter-spacing: 0.2px; line-height: 1; white-space: nowrap; flex: 0 0 auto; }
+.topbar .page-label {
+  font-size: 21px; font-weight: 800; line-height: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+.topbar .spacer { flex: 1 1 auto; min-width: 0; }
 .topbar .icon-btn {
-  width: 44px; height: 44px; border: 0; background: transparent;
+  width: 44px; height: 44px; border: 0; background: transparent; flex: 0 0 auto;
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 999px; color: #fff;
 }
@@ -600,6 +603,9 @@ img { -webkit-user-drag: none; user-select: none; }
 .menu-row {
   display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 14px;
   font-size: 15px; font-weight: 700;
+  /* Rows can be links or buttons (Sign out); reset button defaults so
+     both render identical: full width, transparent, inherited text. */
+  width: 100%; background: transparent; border: 0; color: inherit; text-align: left;
 }
 .menu-row + .menu-row { border-top: 1px solid var(--line); }
 .menu-icon { display: inline-flex; color: var(--periwinkle); flex: 0 0 auto; }
