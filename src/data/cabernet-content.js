@@ -45,7 +45,7 @@ export const cabernetContent = {
         heading: 'What you will taste',
         paragraphs: [
           'Young Cabernet is dark, and firm. Blackcurrant and black cherry. Sometimes a hint of bell pepper, or mint. The tannins grip the gums, like strong black tea. Given time, it softens. It turns savory, cedar, tobacco, leather, graphite, dried herbs. The body is medium to full. The finish should be long. If a Cabernet tastes thin, or sweet, or simple, something went wrong in the vineyard or the cellar. This grape does not do bland on purpose.',
-          'One sentence can carry all of this to the table. “Cabernet is the structured one, dark fruit, firm tannin, built for food and for ageing.” Say it plainly. Say it with confidence. Most guests will relax. They came for a wine that feels important. You have just told them they chose well.',
+          'One sentence can carry all of this to the table. “Cabernet is the structured one, dark fruit, firm tannin, built for food and for aging.” Say it plainly. Say it with confidence. Most guests will relax. They came for a wine that feels important. You have just told them they chose well.',
         ],
       },
     ],
@@ -58,7 +58,7 @@ export const cabernetContent = {
     takeaways: [
       'Dark fruit. Firm tannin. High acidity. Built to age.',
       'Cabernet Franc and Sauvignon Blanc are its parents. A story guests keep.',
-      'At the table: “the structured one, built for food and ageing.”',
+      'At the table: “the structured one, built for food and aging.”',
     ],
   },
 
@@ -200,7 +200,7 @@ export const cabernetContent = {
         heading: 'Vintage, and patience',
         paragraphs: [
           'Bordeaux changes with the year, more than Napa does. A warm, dry vintage gives ripe, generous wines. A cool, wet one gives leaner bottles, more herbal, needing food and time. Young, top Bordeaux can be hard work. The tannins close like a fist. That is not a flaw. It is a wine built for a decade from now.',
-          'Your work is to match the bottle to the night. A mature vintage, or a softer one, for tonight’s dinner. A great young wine only for the guest who wants to decant, and wait, and talk about it. Sell the difference, not the difficulty. “Bordeaux is the savory one, cedar, graphite, blackcurrant. Made for lamb, and for ageing.” Guests who love it, love it for life. Guests who want fruit and softness tonight will be happier with Napa. Sending them there is not a lost sale. It is good service.',
+          'Your work is to match the bottle to the night. A mature vintage, or a softer one, for tonight’s dinner. A great young wine only for the guest who wants to decant, and wait, and talk about it. Sell the difference, not the difficulty. “Bordeaux is the savory one, cedar, graphite, blackcurrant. Made for lamb, and for aging.” Guests who love it, love it for life. Guests who want fruit and softness tonight will be happier with Napa. Sending them there is not a lost sale. It is good service.',
           'Blending, in the end, is Bordeaux’s insurance. In a year when Cabernet struggles to ripen, Merlot, earlier, softer, carries the wine. In a great Cabernet year, Cabernet leads. The blend absorbs the weather. That is why Bordeaux keeps its character even as vintages swing, and why two bottles from the same estate may differ in proportion, year to year. Wine-loving guests enjoy hearing that. It is a small truth, honestly told.',
         ],
       },
@@ -242,7 +242,7 @@ export const cabernetContent = {
         paragraphs: [
           'Australia is your answer when a guest loves Cabernet, but not the price of Napa or classified Bordeaux. The pitch writes itself. “Same grape. Cooler climate. Mint and blackcurrant, at half the price of the Napa you were looking at. And honestly, with lamb, it might be the better bottle.” That is not a downgrade. That is expertise. Guests remember the server who saved them money without costing them pleasure.',
           'It suits another guest, too, the one who finds Napa too ripe, and Bordeaux too austere. Australian Cabernet often sits between the two. Fruit you can taste. Structure you can feel. Freshness that keeps the second glass interesting.',
-          'And it ages. The best Coonawarra and Margaret River bottles cellar for fifteen years or more, trading mint and cassis for cedar, tobacco, and leather. For the guest who collects, that is a second story. World-class ageing, without Bordeaux pricing. Many of these wines are screw-capped, as well. You can promise a clean bottle. No cork taint roulette, at the table.',
+          'And it ages. The best Coonawarra and Margaret River bottles cellar for fifteen years or more, trading mint and cassis for cedar, tobacco, and leather. For the guest who collects, that is a second story. World-class aging, without Bordeaux pricing. Many of these wines are screw-capped, as well. You can promise a clean bottle. No cork taint roulette, at the table.',
         ],
       },
     ],
@@ -323,7 +323,7 @@ export const cabernetContent = {
       {
         heading: 'Altitude is the climate',
         paragraphs: [
-          'Argentina’s vineyards sit in desert, at the foot of the Andes. Mendoza’s best sites climb from about three thousand feet (nine hundred metres) to well past forty-six hundred feet (fourteen hundred metres). Up there, the sun is fierce, and the nights are cold. The air is thin, and dry. Rain is scarce; the vines drink snowmelt, carried down from the mountains in channels older than the wineries.',
+          'Argentina’s vineyards sit in desert, at the foot of the Andes. Mendoza’s best sites climb from about three thousand feet (nine hundred meters) to well past forty-six hundred feet (fourteen hundred meters). Up there, the sun is fierce, and the nights are cold. The air is thin, and dry. Rain is scarce; the vines drink snowmelt, carried down from the mountains in channels older than the wineries.',
           'Altitude does for Argentina what the ocean does for Bordeaux. It moderates. It preserves acidity. It gives Cabernet ripe black fruit with a freshness you would not expect from so much sun. In the stony, limestone-flecked soils of Gualtallary, in the Uco Valley, the wines turn taut and mineral. In warmer Luján de Cuyo and Agrelo, they turn rounder, richer, more generous. Same grape. The mountain decides.',
           'There is a hazard, too. Hail. Mendoza’s summer storms can shred a vineyard in minutes, which is why you will see nets over the vines. Farming here is not gentle. It is negotiated, every season, with the mountain.',
         ],
@@ -413,7 +413,7 @@ export const cabernetContent = {
       {
         heading: 'Altitude, sun, and patience',
         paragraphs: [
-          'Spanish Cabernet tastes of its landscape. In Ribera del Duero, vineyards sit about twenty-three hundred to thirty-three hundred feet up (seven hundred to a thousand metres). Continental climate. Hot days. Cold nights. Winters that bite. The wines are dark, structured, and slow to unfold. In the Penedès, the Mediterranean softens things. Riper fruit. A warmer embrace.',
+          'Spanish Cabernet tastes of its landscape. In Ribera del Duero, vineyards sit about twenty-three hundred to thirty-three hundred feet up (seven hundred to a thousand meters). Continental climate. Hot days. Cold nights. Winters that bite. The wines are dark, structured, and slow to unfold. In the Penedès, the Mediterranean softens things. Riper fruit. A warmer embrace.',
           'Then there is the Spanish relationship with oak, and with time. Spain ages its wines longer than almost anyone, traditionally in American oak, which lends vanilla, coconut, and sweet spice. A mature Spanish Cabernet blend is a savory thing. Tobacco. Leather. Dried herbs. Fruit that has stepped back, to let the years speak. Guests who love old Bordeaux often fall for it, the moment they taste it.',
           'Cabernet has older homes in Europe, too. Bulgaria and Moldova planted it widely. Hungary’s Villány region makes serious, structured bottles. Romania, as well. Eastern Europe’s Cabernet is still underpriced, and still largely undiscovered at American tables. Remember it, when a curious guest asks what else you have.',
         ],
@@ -520,7 +520,7 @@ export const cabernetContent = {
           columns: ['In the glass', 'At the table'],
           rows: [
             { label: 'Napa Valley', a: 'Plush, ripe black cherry, polished tannin', b: '“The plush one, ready tonight”' },
-            { label: 'Bordeaux', a: 'Graphite, cedar, firm, savory', b: '“The classic, made for lamb and ageing”' },
+            { label: 'Bordeaux', a: 'Graphite, cedar, firm, savory', b: '“The classic, made for lamb and aging”' },
             { label: 'Australia', a: 'Mint, cassis, medium body, fresh', b: '“The smart value, Coonawarra elegance”' },
             { label: 'Chile', a: 'Cassis, mint, cedar, mountain freshness', b: '“Bordeaux structure, Andes sunshine”' },
             { label: 'Argentina', a: 'Dark fruit, herbs, chalky tannin, altitude lift', b: '“Malbec’s backbone, structure with the fruit”' },
@@ -590,7 +590,7 @@ export const cabernetContent = {
         paragraphs: [
           'Put it together, and you can read a Cabernet quickly. Deep color, ripe black fruit, vanilla, a warm climate, new oak. Drink it now. Graphite, cedar, dried herbs, tannin softened, age, and restraint. Likely Bordeaux, or a cooler site. Green bell pepper, up front, underripe, or a cool vintage. And a musty smell, like wet cardboard, is cork taint. A fault, not a style. The bottle should be replaced, without debate.',
           'At the table, translate structure into language a guest can hold. “Firm” becomes “structured, built for the steak.” “High acid” becomes “fresh. It will cut through the richness.” “Needs decanting” becomes “give it twenty minutes, and it really opens up.” The same facts. No lecture.',
-          'Ageing potential follows structure, in the end. The Cabernets that age longest hold three things in balance. Ripe tannin. Firm acidity. Concentrated fruit. A wine that is merely tannic will dry out before it softens. A wine that is merely fruity will fade. When a guest asks whether a bottle will keep, that balance is your answer. Structure, plus fruit, equals time. And the great bottles reward the patient guest twice. Once in the glass. Once in the story.',
+          'Aging potential follows structure, in the end. The Cabernets that age longest hold three things in balance. Ripe tannin. Firm acidity. Concentrated fruit. A wine that is merely tannic will dry out before it softens. A wine that is merely fruity will fade. When a guest asks whether a bottle will keep, that balance is your answer. Structure, plus fruit, equals time. And the great bottles reward the patient guest twice. Once in the glass. Once in the story.',
         ],
       },
     ],
@@ -739,7 +739,7 @@ export const cabernetContent = {
         heading: 'Words that work',
         paragraphs: [
           'For the Napa lover: “This is valley-floor Oakville. Ripe black cherry, smooth tannins, ready tonight. It is the bottle people order when they want Cabernet to feel generous.”',
-          'For the Bordeaux curious: “Left Bank. Gravel soils. Blackcurrant, cedar, graphite. The savory style, made for lamb and for ageing. I will decant it, so it opens up by the entrée.”',
+          'For the Bordeaux curious: “Left Bank. Gravel soils. Blackcurrant, cedar, graphite. The savory style, made for lamb and for aging. I will decant it, so it opens up by the entrée.”',
           'For the value hunter: “May I show you the smart bottle? Coonawarra. Red earth over limestone. Mint, blackcurrant, real structure, at half the Napa price.”',
           'Notice what those words do. Place. Flavor. Occasion. All in one breath. No scores. No percentages. No vineyard trivia the guest did not ask for. If they lean in, then go deeper. The DNA story. The ranking of 1855. The red earth of terra rossa. Storytelling is a second pour. Never the first.',
         ],

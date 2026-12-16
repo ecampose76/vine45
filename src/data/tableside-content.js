@@ -26,7 +26,7 @@ export const tablesideContent = {
       {
         "heading": "Care the guest can taste",
         "paragraphs": [
-          "Technique serves flavour before it serves ceremony. A sparkling wine poured warm loses its fine bead and freshness. A young red given air can soften and open. An old bottle handled roughly can cloud with sediment. The ritual matters because each movement protects something real in the glass. When you understand the reason, the gesture stops being performance and becomes craft. That trust is not built by grand gestures, but by small things done correctly, in sequence, every single time they are needed.",
+          "Technique serves flavor before it serves ceremony. A sparkling wine poured warm loses its fine bead and freshness. A young red given air can soften and open. An old bottle handled roughly can cloud with sediment. The ritual matters because each movement protects something real in the glass. When you understand the reason, the gesture stops being performance and becomes craft. That trust is not built by grand gestures, but by small things done correctly, in sequence, every single time they are needed.",
           "Service also protects trust. Presenting the label confirms the choice. The taste pour lets the host check that the bottle is sound. Pouring with control respects both the wine and the guest's pace. These small assurances allow people to relax and enjoy what they have ordered. Confidence at the table is built from evidence, offered quietly and in the right order."
         ]
       },
@@ -64,7 +64,7 @@ export const tablesideContent = {
       {
         "heading": "A station that thinks ahead",
         "paragraphs": [
-          "Organise the station for the sequence of service. Glasses where they can be reached without clinking, cloths folded and dry, buckets filled with ice and water so bottles chill evenly. Water matters: ice alone leaves air gaps, while an ice-and-water bath touches the whole bottle. Keep the pass, the bar, and the cellar routes clear in your mind, because timing is part of temperature. Check cloths, stoppers, and spare corkscrews with the same seriousness as the wine list, because the smallest missing tool can interrupt the largest moment.",
+          "Organize the station for the sequence of service. Glasses where they can be reached without clinking, cloths folded and dry, buckets filled with ice and water so bottles chill evenly. Water matters: ice alone leaves air gaps, while an ice-and-water bath touches the whole bottle. Keep the pass, the bar, and the cellar routes clear in your mind, because timing is part of temperature. Check cloths, stoppers, and spare corkscrews with the same seriousness as the wine list, because the smallest missing tool can interrupt the largest moment.",
           "Preparation also means knowing the menu. Which dishes are rich, spicy, delicate, or sweet tonight? Which specials change the pairing conversation? A server who has read the menu and tasted the by-the-glass wines can answer in seconds. That speed is not improvisation. It is mise en place of the mind, completed before the doors opened and the first order arrived."
         ]
       },
@@ -119,14 +119,14 @@ export const tablesideContent = {
       "Check vintage, cuvée, size, and temperature yourself before reaching the table.",
       "Pause for genuine confirmation; an error caught here costs nothing to correct."
     ],
-    "tasteThis": "Practise presenting three bottles, naming producer, wine, and vintage each time. Have a colleague change one vintage, and notice how the pause lets you catch it before opening.",
+    "tasteThis": "Practice presenting three bottles, naming producer, wine, and vintage each time. Have a colleague change one vintage, and notice how the pause lets you catch it before opening.",
     "image": "assets/lessons/tableside-service-l3.jpg",
     "audio": "audio/tableside-service/tableside-service-l3.mp3"
   },
   "Opening Still Wine": {
     "callout": {
       "label": "Worth knowing",
-      "text": "Open still wine at the table, cleanly and without struggle. Cut the foil below the lip, centre the worm, and ease the cork out with control. The bottle should never wrestle you in front of guests."
+      "text": "Open still wine at the table, cleanly and without struggle. Cut the foil below the lip, center the worm, and ease the cork out with control. The bottle should never wrestle you in front of guests."
     },
     "minutes": 5,
     "sections": [
@@ -140,7 +140,7 @@ export const tablesideContent = {
       {
         "heading": "The worm and the lever",
         "paragraphs": [
-          "Centre the tip of the worm in the middle of the cork and twist it in straight, keeping the spiral aligned with the bottle's neck. An off-centre worm can tear through the side of the cork and break it. Drive it deep enough to grip firmly, but not so far that it pierces the bottom and drops cork fragments into the wine. Then set the lever on the lip and lift in controlled stages.",
+          "Center the tip of the worm in the middle of the cork and twist it in straight, keeping the spiral aligned with the bottle's neck. An off-center worm can tear through the side of the cork and break it. Drive it deep enough to grip firmly, but not so far that it pierces the bottom and drops cork fragments into the wine. Then set the lever on the lip and lift in controlled stages.",
           "Use the two-step lever as it was designed: first step to start the cork moving, second to draw it most of the way out. For the final inch or so, ease the cork out by hand with a gentle rocking motion, so it leaves with a soft sigh rather than a pop. Still wine should be opened quietly. Control here is not showmanship. It protects the cork, the wine, and the table."
         ]
       },
@@ -154,7 +154,7 @@ export const tablesideContent = {
     ],
     "takeaways": [
       "Cut foil below the lip, wipe the top, and check cork and fill for warning signs.",
-      "Centre the worm, drive it straight, and use the lever in two controlled stages.",
+      "Center the worm, drive it straight, and use the lever in two controlled stages.",
       "Ease the cork out quietly by hand, wipe the lip, and keep fragments from the pour."
     ],
     "tasteThis": "Open three bottles with a waiter's friend, aiming for a clean foil cut, a centred worm, and a silent cork each time. Note where your hand position helps or hinders control.",
@@ -186,7 +186,7 @@ export const tablesideContent = {
         "heading": "Pouring the first glass",
         "paragraphs": [
           "Pour sparkling wine in two stages if it foams: a little first, let the mousse settle, then complete the pour, holding the glass at a slight angle or pouring gently down its side. Fill to about two-thirds at most, leaving room for aroma and bubbles. Then return the bottle to its ice bucket, or fit a proper sparkling stopper that clamps over the lip to hold pressure.",
-          "Celebration does not require danger or waste. The theatre guests love is the rising bead, the fine foam, and the first fresh sip. Say: “I will open this gently to keep every bubble in the glass where it belongs.” Safety, explained as care for the wine, sounds exactly like what it is: professionalism."
+          "Celebration does not require danger or waste. The theater guests love is the rising bead, the fine foam, and the first fresh sip. Say: “I will open this gently to keep every bubble in the glass where it belongs.” Safety, explained as care for the wine, sounds exactly like what it is: professionalism."
         ]
       }
     ],
@@ -195,7 +195,7 @@ export const tablesideContent = {
       "Thumb on the cork once the cage loosens, bottle at 45 degrees, pointed away.",
       "Twist the bottle, hold the cork, and aim for a sigh, never a pop."
     ],
-    "tasteThis": "Practise opening a chilled sparkling bottle with thumb control and a forty-five-degree angle. Listen for the sigh, then pour in two stages and watch the bead settle.",
+    "tasteThis": "Practice opening a chilled sparkling bottle with thumb control and a forty-five-degree angle. Listen for the sigh, then pour in two stages and watch the bead settle.",
     "image": "assets/lessons/tableside-service-l5.jpg",
     "audio": "audio/tableside-service/tableside-service-l5.mp3"
   },
@@ -209,7 +209,7 @@ export const tablesideContent = {
       {
         "heading": "A small pour with a purpose",
         "paragraphs": [
-          "After opening, pour a small taste, roughly one ounce (thirty millilitres), into the host's glass. That is enough to smell and sip, and no more. Present the cork nearby if your house style requires it, but do not insist the host sniff it. The wine in the glass tells the truth; the cork, at best, offers a hint. Then step back slightly and give the moment room.",
+          "After opening, pour a small taste, roughly one ounce (thirty milliliters), into the host's glass. That is enough to smell and sip, and no more. Present the cork nearby if your house style requires it, but do not insist the host sniff it. The wine in the glass tells the truth; the cork, at best, offers a hint. Then step back slightly and give the moment room.",
           "Watch without hovering. The host may swirl, smell, taste, or simply nod. Some guests feel self-conscious performing expertise they do not claim, so make the ritual easy. Your calm expression tells them there is no examination here, only a check that the bottle is as it should be. Silence, briefly held, is part of good service. If the host asks you to taste instead, accept graciously, check for faults, and report simply, without turning their generosity into a performance."
         ]
       },
@@ -233,21 +233,21 @@ export const tablesideContent = {
       "After approval, serve guests first and the host last, from the right where possible.",
       "Replace faulty bottles without argument; handle dislike with grace, never debate."
     ],
-    "tasteThis": "Role-play the full ritual: present, open, pour a taste, wait, then serve the table and the host last. Practise your response when the host says the wine smells musty.",
+    "tasteThis": "Role-play the full ritual: present, open, pour a taste, wait, then serve the table and the host last. Practice your response when the host says the wine smells musty.",
     "image": "assets/lessons/tableside-service-l6.jpg",
     "audio": "audio/tableside-service/tableside-service-l6.mp3"
   },
   "Pouring & Portion Control": {
     "callout": {
       "label": "Worth knowing",
-      "text": "A standard pour is five ounces (150 millilitres), and a 750-millilitre bottle holds five of them. Knowing that arithmetic lets you pour generously and fairly, without emptying the bottle on the first round."
+      "text": "A standard pour is five ounces (150 milliliters), and a 750-milliliter bottle holds five of them. Knowing that arithmetic lets you pour generously and fairly, without emptying the bottle on the first round."
     },
     "minutes": 5,
     "sections": [
       {
         "heading": "The measure in your eye",
         "paragraphs": [
-          "Portion control begins with a calibrated eye. Pour water into your house glasses until five ounces (150 millilitres) looks familiar at every angle: roughly one-third of a large wine glass, a little more in a smaller one. Glasses differ, so learn each shape your restaurant uses. Guessing is how one guest receives a double measure while another watches the bottle run dry.",
+          "Portion control begins with a calibrated eye. Pour water into your house glasses until five ounces (150 milliliters) looks familiar at every angle: roughly one-third of a large wine glass, a little more in a smaller one. Glasses differ, so learn each shape your restaurant uses. Guessing is how one guest receives a double measure while another watches the bottle run dry.",
           "For by-the-glass service, accuracy is fairness and margin at once. Overpouring quietly gives away the bottle; underpouring makes guests feel short-changed. Neither builds a business or a reputation. A measured pour, delivered consistently, looks generous because the glass is right, the wine has room to breathe, and the guest can swirl without fear of spilling. Watch the level in each glass as the meal unfolds, because equal pours at the start can become unequal through appetite, conversation, and time."
         ]
       },
@@ -255,7 +255,7 @@ export const tablesideContent = {
         "heading": "Pouring with control",
         "paragraphs": [
           "Hold the bottle by its base or body, label facing the guest, and pour in a steady stream close to the glass. Finish with a slight twist and lift to cut the flow cleanly, so no drip runs down the bottle or onto the cloth. A service cloth in your other hand catches the rare drop before it lands. Never let the bottle's lip touch the rim of the glass. A clean finish to the pour also keeps labels dry and readable, so the bottle remains presentable when it returns to the table later.",
-          "Pace the bottle across the meal. Do not top up so eagerly that guests lose track of how much they have drunk, and never fill a glass to the brim. A third full invites swirling, smelling, and conversation. It also leaves the bottle with enough wine for the next course. Attention to pace is both hospitality and responsible service, practised one pour at a time."
+          "Pace the bottle across the meal. Do not top up so eagerly that guests lose track of how much they have drunk, and never fill a glass to the brim. A third full invites swirling, smelling, and conversation. It also leaves the bottle with enough wine for the next course. Attention to pace is both hospitality and responsible service, practiced one pour at a time."
         ],
         "visual": {
           "type": "compare",
@@ -307,7 +307,7 @@ export const tablesideContent = {
       "Calibrate your eye to each house glass; accuracy is fairness and margin together.",
       "Fill glasses about one-third, pour cleanly, and plan the bottle across the meal."
     ],
-    "tasteThis": "Pour five ounces (150 millilitres) of water into each house glass shape, checking against a measure until your eye is reliable. Then divide a bottle among four, five, and six imaginary guests.",
+    "tasteThis": "Pour five ounces (150 milliliters) of water into each house glass shape, checking against a measure until your eye is reliable. Then divide a bottle among four, five, and six imaginary guests.",
     "image": "assets/lessons/tableside-service-l7.jpg",
     "audio": "audio/tableside-service/tableside-service-l7.mp3"
   },
@@ -322,7 +322,7 @@ export const tablesideContent = {
         "heading": "Why temperature changes taste",
         "paragraphs": [
           "Cold suppresses aroma and sweetness while emphasising acidity and tannin. Warmth releases aroma but also alcohol vapour, making wine seem hot, heavy, and blurred. Every wine therefore has a range where its parts agree. Serving within that range is not fussiness. It is the difference between a wine that tastes composed and one that tastes like a rough draft of itself.",
-          "Remember that wine warms quickly in the glass, especially in a warm dining room and warm hands. Serve at the cooler end of the range and let it evolve. A white poured ice-cold will open as it warms; a red poured warm has nowhere good to go. The bucket and the cellar are your tools, but timing is your judgement. Dessert and fortified wines follow the same logic, generally served cool enough to feel fresh, never so warm that sweetness and alcohol take command."
+          "Remember that wine warms quickly in the glass, especially in a warm dining room and warm hands. Serve at the cooler end of the range and let it evolve. A white poured ice-cold will open as it warms; a red poured warm has nowhere good to go. The bucket and the cellar are your tools, but timing is your judgment. Dessert and fortified wines follow the same logic, generally served cool enough to feel fresh, never so warm that sweetness and alcohol take command."
         ]
       },
       {
@@ -377,7 +377,7 @@ export const tablesideContent = {
       }
     ],
     "takeaways": [
-      "Cold mutes aroma and sweetness; warmth exaggerates alcohol and blurs flavour.",
+      "Cold mutes aroma and sweetness; warmth exaggerates alcohol and blurs flavor.",
       "Sparkling 43 to 46°F (6 to 8°C), light whites 45 to 50°F (7 to 10°C), full whites 50 to 55°F (10 to 13°C), reds 55 to 64°F (13 to 18°C).",
       "Serve at the cool end of the range; wine warms in the glass, never cools."
     ],
@@ -403,7 +403,7 @@ export const tablesideContent = {
         "heading": "Handling without a trace",
         "paragraphs": [
           "Hold glasses by the stem or the base, never by the bowl. Fingers on the bowl warm the wine and leave prints that catch the light. Carry glasses by their stems, a few at a time, without clinking rims together. Place them gently, to the right of the guest where the setting allows, and check each rim for chips before it leaves your station. Replace any glass with a persistent odour rather than polishing harder, because some smells live in storage, cloths, or detergent residue.",
-          "Inspect every glass before service: chips, cracks, lipstick, water spots, and stale odours from storage. A glass that smells of cardboard or detergent will flavour the wine before the first sip. Store glasses upright in a clean, odour-free place, or hanging by the base, away from kitchen smells. Cleanliness you cannot see can still be smelled."
+          "Inspect every glass before service: chips, cracks, lipstick, water spots, and stale odours from storage. A glass that smells of cardboard or detergent will flavor the wine before the first sip. Store glasses upright in a clean, odour-free place, or hanging by the base, away from kitchen smells. Cleanliness you cannot see can still be smelled."
         ],
         "visual": {
           "type": "compare",
@@ -462,7 +462,7 @@ export const tablesideContent = {
   "Decanting: Young, Old & Sediment": {
     "callout": {
       "label": "Worth knowing",
-      "text": "Decanting does two different jobs. For young wines, it adds air. For old wines, it separates clear wine from sediment. Confusing the two can harm exactly the bottle you meant to honour."
+      "text": "Decanting does two different jobs. For young wines, it adds air. For old wines, it separates clear wine from sediment. Confusing the two can harm exactly the bottle you meant to honor."
     },
     "minutes": 5,
     "sections": [
@@ -470,7 +470,7 @@ export const tablesideContent = {
         "heading": "Young wines and air",
         "paragraphs": [
           "A young, firm red often tastes tight on opening: tannin grips, fruit hides, and aroma stays locked. Decanting with a confident, splashing pour exposes the wine to oxygen, softening its edges and letting fruit emerge. Thirty minutes to an hour can transform the glass, though every wine differs. Taste as it evolves, because air is an ingredient, and too much of it flattens what it first improved.",
-          "Young whites rarely need decanting, though a rich, reductive, or tightly wound white can benefit from air in a decanter or simply time in the glass. The question is always the same: will oxygen help this wine, and how much? Decant with intent, not as theatre. A decanter used without a reason is just another vessel to wash. Decanting can also separate a wine unsettled by travel, though rest in a cool cellar usually settles sediment better than haste."
+          "Young whites rarely need decanting, though a rich, reductive, or tightly wound white can benefit from air in a decanter or simply time in the glass. The question is always the same: will oxygen help this wine, and how much? Decant with intent, not as theater. A decanter used without a reason is just another vessel to wash. Decanting can also separate a wine unsettled by travel, though rest in a cool cellar usually settles sediment better than haste."
         ]
       },
       {
@@ -517,9 +517,9 @@ export const tablesideContent = {
         }
       },
       {
-        "heading": "Judgement, explained simply",
+        "heading": "Judgment, explained simply",
         "paragraphs": [
-          "Not every old wine needs decanting, and not every young wine benefits. A delicate, mature bottle may be best poured carefully straight from the bottle, sediment and all left undisturbed. Tartrate crystals in white wine are harmless and need no ceremony. Your judgement rests on age, style, and how the wine tastes on opening. When unsure, taste first and decide second. If the wine is both old and fragile, pour smaller measures and return to the table often rather than leaving it exposed.",
+          "Not every old wine needs decanting, and not every young wine benefits. A delicate, mature bottle may be best poured carefully straight from the bottle, sediment and all left undisturbed. Tartrate crystals in white wine are harmless and need no ceremony. Your judgment rests on age, style, and how the wine tastes on opening. When unsure, taste first and decide second. If the wine is both old and fragile, pour smaller measures and return to the table often rather than leaving it exposed.",
           "Explain the choice in terms of pleasure. Say: “This is young and firm, so I will decant it to let it open before your main course.” Or: “This bottle has sediment, so I will pour it gently over a light to keep it crystal clear.” Either way, the guest sees care with a reason."
         ]
       }
@@ -543,7 +543,7 @@ export const tablesideContent = {
       {
         "heading": "What oxygen does to an open bottle",
         "paragraphs": [
-          "Once opened, wine meets air and begins to oxidise. Aromatics fade first, then fruit turns flat, and eventually bruised-apple and nutty notes take over. Most table wines show their best within two to three days of opening, though sturdy, tannic, or sweet wines can last longer. Refrigeration slows the decline for every style, reds included. Cold is preservation, whatever the colour.",
+          "Once opened, wine meets air and begins to oxidise. Aromatics fade first, then fruit turns flat, and eventually bruised-apple and nutty notes take over. Most table wines show their best within two to three days of opening, though sturdy, tannic, or sweet wines can last longer. Refrigeration slows the decline for every style, reds included. Cold is preservation, whatever the color.",
           "Date every opened bottle, taste by-the-glass wines at the start of service, and never serve a wine you have not checked. A guest's first glass of the evening may come from a bottle opened three days ago. If it tastes tired to you, it will taste tired to them, and no description on the list can rescue it. Rotation matters as much as technology, so open new bottles behind older stock and finish sound open wines before starting duplicates."
         ]
       },
@@ -593,7 +593,7 @@ export const tablesideContent = {
       {
         "heading": "Honesty in the glass",
         "paragraphs": [
-          "Build the programme around freshness: a list sized to your turnover, bottles dated and tasted daily, and staff empowered to retire a wine that has faded. Pouring the last tired glass to avoid waste costs more in trust than the wine was worth. Guests forgive a short list. They do not forgive a dull glass sold with a flourish. Price by-the-glass pours with expected waste in mind, so honesty about freshness never feels like a financial penalty for doing the right thing.",
+          "Build the program around freshness: a list sized to your turnover, bottles dated and tasted daily, and staff empowered to retire a wine that has faded. Pouring the last tired glass to avoid waste costs more in trust than the wine was worth. Guests forgive a short list. They do not forgive a dull glass sold with a flourish. Price by-the-glass pours with expected waste in mind, so honesty about freshness never feels like a financial penalty for doing the right thing.",
           "When preservation lets you offer something special by the glass, say so. Say: “We pour this under argon, so you can taste a bottle most restaurants only sell whole.” Technology, translated into opportunity, becomes hospitality. The guest hears rarity made accessible, and the glass must then prove it."
         ]
       }
@@ -617,7 +617,7 @@ export const tablesideContent = {
       {
         "heading": "The faults you will meet",
         "paragraphs": [
-          "Cork taint, caused mainly by the compound TCA, smells of wet cardboard, damp cellar, and mould, and it strips fruit from the wine. It can affect any bottle sealed with natural cork, however fine. Oxidation smells of bruised apple, nuts, and flatness, the signature of too much air or a failed seal. Volatile acidity brings vinegar and nail-polish sharpness that no food can soften.",
+          "Cork taint, caused mainly by the compound TCA, smells of wet cardboard, damp cellar, and mold, and it strips fruit from the wine. It can affect any bottle sealed with natural cork, however fine. Oxidation smells of bruised apple, nuts, and flatness, the signature of too much air or a failed seal. Volatile acidity brings vinegar and nail-polish sharpness that no food can soften.",
           "Other faults wear different faces. Reduction can smell of rotten egg or struck match, though it often blows off with air and decanting. A still wine that fizzes slightly may have refermented. Heat damage cooks fruit into stewed, jammy flatness, sometimes pushing the cork outward. Light strike dulls delicate wines. Learn the signatures, and you will diagnose quickly and calmly. Keep a simple fault log with date, wine, vintage, and symptoms, because memory is unreliable and suppliers respond better to records than anecdotes."
         ]
       },
@@ -641,7 +641,7 @@ export const tablesideContent = {
       "Believe the evidence, replace the bottle, and never debate the guest's palate.",
       "Distinguish fault from preference, but answer both with grace."
     ],
-    "tasteThis": "Smell a corked bottle if one is available, beside a sound example of the same style. Learn the wet-cardboard signature, then practise the words you would use at the table.",
+    "tasteThis": "Smell a corked bottle if one is available, beside a sound example of the same style. Learn the wet-cardboard signature, then practice the words you would use at the table.",
     "image": "assets/lessons/tableside-service-l12.jpg",
     "audio": "audio/tableside-service/tableside-service-l12.mp3"
   },
@@ -655,7 +655,7 @@ export const tablesideContent = {
       {
         "heading": "Accidents without drama",
         "paragraphs": [
-          "Corks break, glasses spill, and bottles occasionally arrive at the wrong temperature. The guest remembers your response longer than the accident. Apologise once, clearly, then act: fresh glassware, a clean cloth, a replacement pour, a few minutes in ice. Never blame the cork, the cellar, or a colleague in front of the table. Ownership, quietly taken, is what professionalism sounds like.",
+          "Corks break, glasses spill, and bottles occasionally arrive at the wrong temperature. The guest remembers your response longer than the accident. Apologize once, clearly, then act: fresh glassware, a clean cloth, a replacement pour, a few minutes in ice. Never blame the cork, the cellar, or a colleague in front of the table. Ownership, quietly taken, is what professionalism sounds like.",
           "If wine spills on a guest, attend to them before the table. Offer napkins, sparkling water for the stain, and genuine concern without fuss. Replace what was lost and check back once, briefly. Drama multiplies discomfort; calm competence dissolves it. The same holds for a broken glass near food: clear it thoroughly, replace what may be contaminated, and say plainly what you have done. Keep your voice level and your movements unhurried, because tables take emotional cues from the person standing beside them with the bottle."
         ]
       },
@@ -663,7 +663,7 @@ export const tablesideContent = {
         "heading": "When expectations collide",
         "paragraphs": [
           "Sometimes the wine is sound and the guest is simply disappointed: the vintage differs from the list, the style is not what they imagined, or the price was misread. Listen fully before answering. Acknowledge the gap between expectation and glass, then offer real options: a taste of something else, a different bottle, or the same wine with food that flatters it. Options restore the guest's sense of control. Brief colleagues discreetly when a table needs extra care, so help arrives coordinated rather than as a crowd of apologies.",
-          "Money deserves discretion. Point to prices on the list rather than announcing them to the table, and confirm expensive choices with the host quietly. If a guest has clearly had enough to drink, slow service, offer water and food, and involve a manager as house policy requires. Protecting a guest from themselves is also service, done without judgement or spectacle."
+          "Money deserves discretion. Point to prices on the list rather than announcing them to the table, and confirm expensive choices with the host quietly. If a guest has clearly had enough to drink, slow service, offer water and food, and involve a manager as house policy requires. Protecting a guest from themselves is also service, done without judgment or spectacle."
         ]
       },
       {
@@ -675,11 +675,11 @@ export const tablesideContent = {
       }
     ],
     "takeaways": [
-      "Apologise once, act immediately, and never blame colleagues at the table.",
+      "Apologize once, act immediately, and never blame colleagues at the table.",
       "Listen fully when expectations collide, then offer real options, not arguments.",
       "Handle money discreetly and slow service kindly when a guest has had enough."
     ],
-    "tasteThis": "Role-play three recoveries: a broken cork, a spilled glass, and a guest who dislikes a sound wine. Practise the first sentence of each until it sounds calm and natural.",
+    "tasteThis": "Role-play three recoveries: a broken cork, a spilled glass, and a guest who dislikes a sound wine. Practice the first sentence of each until it sounds calm and natural.",
     "image": "assets/lessons/tableside-service-l13.jpg",
     "audio": "audio/tableside-service/tableside-service-l13.mp3"
   },
@@ -773,7 +773,7 @@ export const tablesideContent = {
       "The second bottle is sold by the service given to the first.",
       "Time your offers, give two honest options, then let the guest choose."
     ],
-    "tasteThis": "Plan a full table service from presentation to second bottle, scripting your offers at each stage. Practise until the words sound like care, because that is what they are.",
+    "tasteThis": "Plan a full table service from presentation to second bottle, scripting your offers at each stage. Practice until the words sound like care, because that is what they are.",
     "image": "assets/lessons/tableside-service-l15.jpg",
     "audio": "audio/tableside-service/tableside-service-l15.mp3"
   }

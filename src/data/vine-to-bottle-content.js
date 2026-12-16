@@ -1,5 +1,5 @@
 // Real content for Winemaking, commissioned by Elias 2026-12-15.
-// Seventeen lessons, cellar-focused from the winery door to bottle ageing;
+// Seventeen lessons, cellar-focused from the winery door to bottle aging;
 // red/white/rosé each its own episode. Viticulture split to The Grapevine
 // 2026-12-15, with the handoff at harvest. Freeman documentary house voice.
 // Narrator G (voices.js); audio at
@@ -13,7 +13,7 @@ export const vineToBottleContent = {
       {
         "heading": "Where this story begins",
         "paragraphs": [
-          "This course begins at the winery door. The grapes have been picked, and a truck is backing in with the harvest. What happened in the vineyard matters enormously, and it has its own course. Here, we follow what happens next: the cellar decisions that turn fruit into wine. Sorting. Pressing. Fermenting. Ageing. Blending. Bottling. Each choice narrows, or widens, what the glass can become.",
+          "This course begins at the winery door. The grapes have been picked, and a truck is backing in with the harvest. What happened in the vineyard matters enormously, and it has its own course. Here, we follow what happens next: the cellar decisions that turn fruit into wine. Sorting. Pressing. Fermenting. Aging. Blending. Bottling. Each choice narrows, or widens, what the glass can become.",
           "Think of it as a handoff. The vineyard delivers potential: sugar, acid, flavor, and tannin. The cellar decides what to protect, what to extract, and what to soften. Good fruit can be wasted by careless handling. It can also be lifted by patient, precise work. That is the quiet drama of winemaking. Nothing here is automatic. Every tank asks a question, and someone has to answer it."
         ]
       },
@@ -345,7 +345,7 @@ export const vineToBottleContent = {
     "image": "assets/lessons/from-vine-to-bottle-l17.jpg",
     "audio": "audio/from-vine-to-bottle/from-vine-to-bottle-l7.mp3"
   },
-  "Malolactic & Lees Ageing": {
+  "Malolactic & Lees Aging": {
     "minutes": 5,
     "sections": [
       {
@@ -378,12 +378,12 @@ export const vineToBottleContent = {
     "takeaways": [
       "Malolactic conversion turns sharp malic acid into softer lactic acid.",
       "Diacetyl can add butter, while blocking conversion preserves freshness and bite.",
-      "Lees ageing and bâtonnage build creamy texture and savory depth over time."
+      "Lees aging and bâtonnage build creamy texture and savory depth over time."
     ],
     "image": "assets/lessons/from-vine-to-bottle-l4.jpg",
     "audio": "audio/from-vine-to-bottle/from-vine-to-bottle-l8.mp3"
   },
-  "Oak & Barrel Ageing": {
+  "Oak & Barrel Aging": {
     "minutes": 5,
     "sections": [
       {
@@ -403,14 +403,14 @@ export const vineToBottleContent = {
       {
         "heading": "Alternatives, honestly considered",
         "paragraphs": [
-          "Oak chips, staves, and inserts can add oak flavor without a full barrel. They cost less and work faster. They do not, however, replicate the slow oxygen exchange of barrel ageing. Used honestly, they suit approachable wines. Used to imitate prestige, they usually taste like a shortcut. Guests can tell. The honest question is whether the method suits the wine, the price, and the promise made.",
+          "Oak chips, staves, and inserts can add oak flavor without a full barrel. They cost less and work faster. They do not, however, replicate the slow oxygen exchange of barrel aging. Used honestly, they suit approachable wines. Used to imitate prestige, they usually taste like a shortcut. Guests can tell. The honest question is whether the method suits the wine, the price, and the promise made.",
           "At the table, translate oak into pleasure, not lumber. Mention vanilla, warm spice, and a smoother finish. Pair fuller oaked wines with grilled meats, mushrooms, or rich sauces. Then make it inviting: “The oak gives it vanilla and spice, with a finish that feels warm and polished.” That language sells the experience without asking the guest to admire the furniture it rested in."
         ]
       }
     ],
     "callout": {
       "label": "Worth knowing",
-      "text": "A barrel can lose wine through evaporation during ageing, a share traditionally called the angels' share. The wine left behind becomes more concentrated, and the cellar smells wonderful."
+      "text": "A barrel can lose wine through evaporation during aging, a share traditionally called the angels' share. The wine left behind becomes more concentrated, and the cellar smells wonderful."
     },
     "tasteThis": "Taste an unoaked wine beside an oaked wine of a similar style. Smell for vanilla, toast, and spice. Then notice texture. The oaked wine should feel rounder and smoother, while the unoaked wine should feel fresher and more direct.",
     "takeaways": [
@@ -522,7 +522,7 @@ export const vineToBottleContent = {
     ],
     "callout": {
       "label": "Worth knowing",
-      "text": "Noble rot and grey rot are the same fungus in different weather. Dry afternoons concentrate the grape; persistent damp simply spoils it."
+      "text": "Noble rot and gray rot are the same fungus in different weather. Dry afternoons concentrate the grape; persistent damp simply spoils it."
     },
     "tasteThis": "Taste a botrytis-affected sweet wine beside a glass of Port. Notice honeyed, marmalade-like concentration and bright acidity in the first, and warmer alcohol with dark fruit in the second. Both are sweet. They arrived there by completely different roads.",
     "takeaways": [
@@ -571,13 +571,13 @@ export const vineToBottleContent = {
     "image": "assets/lessons/from-vine-to-bottle-l14.jpg",
     "audio": "audio/from-vine-to-bottle/from-vine-to-bottle-l12.mp3"
   },
-  "Closures & Bottle Ageing": {
+  "Closures & Bottle Aging": {
     "minutes": 5,
     "sections": [
       {
         "heading": "The last decision is the seal",
         "paragraphs": [
-          "A closure is not decoration. It controls how much oxygen enters the bottle. That tiny exchange shapes ageing. Natural cork is traditional, elastic, and variable. It allows very slow oxygen ingress. For wines meant to age for years, that can be part of the design. But cork carries a risk. TCA, a compound sometimes in cork, can make wine smell musty, like wet cardboard. Cork quality varies, which is why careful producers test, sort, and pay for better corks when a wine is built to age.",
+          "A closure is not decoration. It controls how much oxygen enters the bottle. That tiny exchange shapes aging. Natural cork is traditional, elastic, and variable. It allows very slow oxygen ingress. For wines meant to age for years, that can be part of the design. But cork carries a risk. TCA, a compound sometimes in cork, can make wine smell musty, like wet cardboard. Cork quality varies, which is why careful producers test, sort, and pay for better corks when a wine is built to age.",
           "Screw caps are precise. They seal tightly and consistently. Modern liners can allow a chosen, tiny amount of oxygen. They also remove the risk of cork taint. Glass closures, with a seal, offer another clean, reusable option, though they are less common. None of these is automatically cheap or noble. The question is fit. What does this wine need, and for how long? Screw caps also help by-the-glass service. They reseal cleanly."
         ],
         "visual": {
@@ -599,8 +599,8 @@ export const vineToBottleContent = {
               "b": "Reduction if sealed too tight"
             },
             {
-              "label": "Ageing",
-              "a": "Traditional for long ageing",
+              "label": "Aging",
+              "a": "Traditional for long aging",
               "b": "Keeps freshness, ages too"
             },
             {
@@ -615,14 +615,14 @@ export const vineToBottleContent = {
       {
         "heading": "What time does inside",
         "paragraphs": [
-          "Bottle ageing is slow chemistry. Primary aromas of fresh fruit fade. Secondary notes from winemaking, like oak or lees, integrate. Then tertiary aromas emerge. Dried fruit. Leather. Tobacco. Forest floor. Honey in white wines. Tannins soften and link together. Acidity keeps the wine alive while all this happens. Without acidity, structure, or concentration, age does not improve wine. It merely makes it older. Sweetness, tannin, acidity, and concentration are the savings account. Ageing spends from it slowly. It cannot create wealth from nothing.",
+          "Bottle aging is slow chemistry. Primary aromas of fresh fruit fade. Secondary notes from winemaking, like oak or lees, integrate. Then tertiary aromas emerge. Dried fruit. Leather. Tobacco. Forest floor. Honey in white wines. Tannins soften and link together. Acidity keeps the wine alive while all this happens. Without acidity, structure, or concentration, age does not improve wine. It merely makes it older. Sweetness, tannin, acidity, and concentration are the savings account. Aging spends from it slowly. It cannot create wealth from nothing.",
           "That distinction matters. Most wines are made to drink young, while fruit is bright. Age-worthy wines have the raw materials to change well. Red wines often rely on tannin and acidity. Great white wines may rely on acidity and extract. Sweet wines can age because sugar and acidity preserve them. Time is not magic. It is an editor. It can only work with what is on the page. Serving older wine needs gentleness. Stand it up, decant off sediment if needed, and do not expect youthful fruit to perform."
         ]
       },
       {
         "heading": "Storage, and serving the story",
         "paragraphs": [
-          "Storage decides whether ageing is graceful or accidental. Keep bottles cool, dark, and steady. Avoid heat, sunlight, and vibration. Cork-sealed wines are often stored on their side, so the cork stays moist. Screw-capped wines are less fussy about position. Humidity helps corks too. A warm kitchen rack may look lovely. For wine, it is a slow punishment, delivered daily. Temperature swings are the real villain.",
+          "Storage decides whether aging is graceful or accidental. Keep bottles cool, dark, and steady. Avoid heat, sunlight, and vibration. Cork-sealed wines are often stored on their side, so the cork stays moist. Screw-capped wines are less fussy about position. Humidity helps corks too. A warm kitchen rack may look lovely. For wine, it is a slow punishment, delivered daily. Temperature swings are the real villain.",
           "When a guest doubts a screw cap, do not get defensive. Explain the choice. Say, “This producer chose a screw cap to protect the fresh fruit and avoid cork taint, so what you taste is the wine as intended.” That reframes the closure as care. The best seal is not the oldest one. It is the one that delivers the wine honestly. Respect the guest who loves cork ritual. Offer the story, pour the wine, and let the glass settle the argument."
         ]
       }
@@ -633,7 +633,7 @@ export const vineToBottleContent = {
     },
     "tasteThis": "Taste a young wine beside an older bottle of a similar style. Track fruit becoming dried, savory, and complex.",
     "takeaways": [
-      "A closure controls oxygen, and oxygen controls ageing.",
+      "A closure controls oxygen, and oxygen controls aging.",
       "Primary fruit becomes tertiary complexity only if structure supports it.",
       "Cool, dark, steady storage protects what time is trying to build."
     ],
@@ -646,7 +646,7 @@ export const vineToBottleContent = {
       {
         "heading": "Start with what you see",
         "paragraphs": [
-          "Reading a wine is not guessing. It is collecting clues. Color comes first. Deep color in a red may suggest thick skins, ripe fruit, or firm extraction. Pale color may mean a thin-skinned grape, gentle handling, or age. White wines deepen with oak, age, or oxidation. Young reds lean purple. Older reds move toward garnet and brick. The rim tells a story before the nose does. Bubbles, if present, add clues too. Fine, persistent bubbles often suggest careful sparkling production and time spent ageing on lees.",
+          "Reading a wine is not guessing. It is collecting clues. Color comes first. Deep color in a red may suggest thick skins, ripe fruit, or firm extraction. Pale color may mean a thin-skinned grape, gentle handling, or age. White wines deepen with oak, age, or oxidation. Young reds lean purple. Older reds move toward garnet and brick. The rim tells a story before the nose does. Bubbles, if present, add clues too. Fine, persistent bubbles often suggest careful sparkling production and time spent aging on lees.",
           "Then look at the legs, or tears, on the glass. They hint at alcohol and viscosity. They do not prove quality. A rich, slow tear may come with higher alcohol or sugar. Keep that in proportion. Appearance sets a hypothesis. Aroma and palate test it. Good tasters hold their first theory lightly. Wine enjoys embarrassing people who speak too soon. A watery rim and pale color in a young red may simply be the grape."
         ]
       },
@@ -654,7 +654,7 @@ export const vineToBottleContent = {
         "heading": "Oak, butter, and texture",
         "paragraphs": [
           "Oak leaves fingerprints. Vanilla, toast, smoke, cedar, and sweet spice may come from barrels. New oak speaks louder. Used oak whispers. American oak often gives coconut and dill notes. French oak tends toward subtler spice and toast. But grape and place also speak. Do not blame the barrel for every vanilla note. Ask how much is seasoning, and how much is the dish. Carbonic maceration can bring bright, candied fruit. Whole-cluster fermentation may add spice, stem, and a savory lift to the aroma.",
-          "Malolactic conversion can bring butter, cream, and softness, especially in Chardonnay. Lees ageing can add bread, biscuit, and a rounder texture. Skin contact can bring grip and savory depth. Extraction shows in tannin and color. Firm, drying tannins suggest longer maceration or firmer pressing. Silky tannins may reflect gentle extraction, ripe fruit, or time. Texture is evidence you can feel. Pressing matters as well. Gentle pressing gives cleaner juice. Hard pressing can pull bitterness from skins, seeds, and stems."
+          "Malolactic conversion can bring butter, cream, and softness, especially in Chardonnay. Lees aging can add bread, biscuit, and a rounder texture. Skin contact can bring grip and savory depth. Extraction shows in tannin and color. Firm, drying tannins suggest longer maceration or firmer pressing. Silky tannins may reflect gentle extraction, ripe fruit, or time. Texture is evidence you can feel. Pressing matters as well. Gentle pressing gives cleaner juice. Hard pressing can pull bitterness from skins, seeds, and stems."
         ],
         "visual": {
           "type": "structure",
@@ -673,7 +673,7 @@ export const vineToBottleContent = {
             {
               "label": "Bread, texture",
               "value": 3.5,
-              "descriptor": "Lees ageing likely"
+              "descriptor": "Lees aging likely"
             },
             {
               "label": "Deep color, firm tannin",
@@ -688,7 +688,7 @@ export const vineToBottleContent = {
         "heading": "Ripeness, alcohol, and better questions",
         "paragraphs": [
           "Alcohol gives clues about ripeness. Higher alcohol often means riper grapes and warmer conditions, or a later pick. It brings warmth and body. Lower alcohol may mean a cooler site, earlier picking, or a style built on freshness. Acidity tells its own story. Bright acidity suggests cool climate, early harvest, or careful protection. Soft acidity may reflect warmth, malolactic conversion, or age. Residual sugar can soften acidity and lift fruit. Dryness is a balance you taste, not merely a number on a technical sheet.",
-          "Use clues to ask better questions. Was this aged in new oak, or neutral vessels? Did it go through malolactic conversion? Was it aged on lees? How long was maceration? At the table, turn clues into guidance. Say, “The creamy texture suggests lees ageing and some oak, so expect richness with the fruit.” That helps the guest choose with confidence. Do not turn tasting into an interrogation. Two good clues, spoken warmly, beat ten clever terms delivered like a weather report."
+          "Use clues to ask better questions. Was this aged in new oak, or neutral vessels? Did it go through malolactic conversion? Was it aged on lees? How long was maceration? At the table, turn clues into guidance. Say, “The creamy texture suggests lees aging and some oak, so expect richness with the fruit.” That helps the guest choose with confidence. Do not turn tasting into an interrogation. Two good clues, spoken warmly, beat ten clever terms delivered like a weather report."
         ]
       }
     ],
@@ -787,7 +787,7 @@ export const vineToBottleContent = {
         "options": [
           "Whole berries ferment from the inside, giving candied red fruit and low tannin",
           "The wine is sweetened after fermentation to hide the tannin",
-          "Long oak ageing removes all fruit and leaves only softness"
+          "Long oak aging removes all fruit and leaves only softness"
         ],
         "answer": 0,
         "why": "Carbonic maceration ferments intact berries without oxygen, building bright, candied fruit and a soft texture. Serve it lightly chilled and young."
@@ -826,7 +826,7 @@ export const vineToBottleContent = {
         "q": "A guest asks why a bottle costs more. Which answer sells without apologizing?",
         "options": [
           "It is expensive because expensive wines are better",
-          "Time in barrel, hand sorting, low yields, and ageing all add cost before release",
+          "Time in barrel, hand sorting, low yields, and aging all add cost before release",
           "The screw cap alone explains the whole price"
         ],
         "answer": 1,
@@ -841,14 +841,14 @@ export const vineToBottleContent = {
       {
         "heading": "Translate process into pleasure",
         "paragraphs": [
-          "Guests rarely buy a process. They buy a feeling they can trust. Your job is translation. Do not recite cellar steps like a manual. Connect each step to a benefit in the glass. Lees ageing becomes creaminess. Gentle extraction becomes silky tannins. Careful blending becomes balance. A screw cap becomes freshness, protected. The guest does not need your lecture. They need a reason to relax and enjoy. Listen for the word underneath the word. Smooth may mean low tannin. Dry may mean not sweet. Rich may mean texture, not alcohol.",
+          "Guests rarely buy a process. They buy a feeling they can trust. Your job is translation. Do not recite cellar steps like a manual. Connect each step to a benefit in the glass. Lees aging becomes creaminess. Gentle extraction becomes silky tannins. Careful blending becomes balance. A screw cap becomes freshness, protected. The guest does not need your lecture. They need a reason to relax and enjoy. Listen for the word underneath the word. Smooth may mean low tannin. Dry may mean not sweet. Rich may mean texture, not alcohol.",
           "Start with what they like. Ask one good question. Do they want bright or rich? Smooth or structured? Then use winemaking as evidence. If they love texture, talk about lees or oak. If they fear heaviness, talk about acidity, early picking, or stainless steel. Process is not trivia. It is a map from their preference to the right bottle, drawn in plain language. Food gives you another bridge. Acidity cuts fat. Tannin loves protein. A little sweetness can calm heat. Process explains why the pairing works."
         ]
       },
       {
         "heading": "Explaining price without apologizing",
         "paragraphs": [
-          "Price questions are rarely only about money. They are about fairness. Explain time, oak, and hand work. Barrels cost money, and they must be replaced. Ageing ties up cellar space and cash. Sorting fruit by hand takes people and hours. Low yields mean fewer bottles from the same land. Blending trials, careful bottling, and longer rest all add cost before the wine reaches your list. If they hesitate, narrow the choice.",
+          "Price questions are rarely only about money. They are about fairness. Explain time, oak, and hand work. Barrels cost money, and they must be replaced. Aging ties up cellar space and cash. Sorting fruit by hand takes people and hours. Low yields mean fewer bottles from the same land. Blending trials, careful bottling, and longer rest all add cost before the wine reaches your list. If they hesitate, narrow the choice.",
           "Say it calmly. No apology. No pressure. Offer a step down as well as a step up. That builds trust. A guest who feels cornered will remember the corner, not the wine. A guest who understands the work may choose the bottle gladly. Or choose another, happily. Either way, you have served them. That is the sale that brings people back. Mention yields with care. Fewer grapes per vine can mean concentration, but it is not a guarantee of greatness in every glass."
         ]
       },

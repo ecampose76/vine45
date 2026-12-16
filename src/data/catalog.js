@@ -354,7 +354,7 @@ export const courses = [
     synopsis:
       'Why does your wine taste like that? Follow the cellar choices from crush to bottle and spot quality before you pay.',
     outcomes: [
-      'Follow every cellar choice from crushing to bottle ageing',
+      'Follow every cellar choice from crushing to bottle aging',
       'Read oak, lees, and extraction in the glass',
       'Turn winemaking facts into stories guests love',
     ],
@@ -370,12 +370,12 @@ export const courses = [
           'Making Red Wine',
           'Making Rosé',
           'Carbonic & Whole-Bunch Fermentation',
-          'Malolactic & Lees Ageing',
-          'Oak & Barrel Ageing',
+          'Malolactic & Lees Aging',
+          'Oak & Barrel Aging',
           'Blending: The Winemaker\'s Signature',
           'Sweet & Fortified Wines',
           'Fining, Filtering & Bottling',
-          'Closures & Bottle Ageing',
+          'Closures & Bottle Aging',
         ],
       ],
       [

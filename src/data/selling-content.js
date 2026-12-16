@@ -27,20 +27,20 @@ export const sellingContent = {
         "heading": "Knowledge must become useful",
         "paragraphs": [
           "Knowledge matters, of course. You should know your list, your vintages, and which bottles are drinking well tonight rather than in some theoretical future. But knowledge left in its original packaging helps nobody. Translate it. Acidity becomes freshness that cuts through richness. Tannin becomes grip that loves fat and protein. Oak becomes warmth and spice, not a lecture on cooperage delivered beside the bread.",
-          "Use flavour words a guest can picture. Lemon peel, black cherry, fresh herbs, warm stone after rain. Avoid a parade of obscure fruit that sounds invented under pressure. If a wine is lean, say so kindly and explain who will love it. Honesty builds the trust that makes the next recommendation easier, and the next visit more likely. A bottle that fits the people will almost always outsell a famous bottle that fits only the occasion on paper."
+          "Use flavor words a guest can picture. Lemon peel, black cherry, fresh herbs, warm stone after rain. Avoid a parade of obscure fruit that sounds invented under pressure. If a wine is lean, say so kindly and explain who will love it. Honesty builds the trust that makes the next recommendation easier, and the next visit more likely. A bottle that fits the people will almost always outsell a famous bottle that fits only the occasion on paper."
         ]
       },
       {
         "heading": "Service closes the sale",
         "paragraphs": [
-          "A recommendation is a promise, and service is how you keep it. Present the bottle clearly, open it without theatre taking over the table, and pour a taste for the host. Watch the first sip. If delight arrives, step back. If doubt arrives, do not argue with a palate. Ask what feels off, offer a remedy, and protect the evening before protecting your pride. Notice, too, how the host relaxes when the choice is praised. That small relief is part of what they came for.",
+          "A recommendation is a promise, and service is how you keep it. Present the bottle clearly, open it without theater taking over the table, and pour a taste for the host. Watch the first sip. If delight arrives, step back. If doubt arrives, do not argue with a palate. Ask what feels off, offer a remedy, and protect the evening before protecting your pride. Notice, too, how the host relaxes when the choice is praised. That small relief is part of what they came for.",
           "Then return at the right moments. Top up before glasses sit empty, notice when food changes the mood, and let the bottle become part of the meal rather than a trophy beside it. Good selling ends with a guest feeling well looked after, not well sold to. At the table, begin simply and Say: \"Tell me what you usually enjoy, and I will find you something in that spirit tonight.\""
         ]
       }
     ],
     "takeaways": [
       "Guests buy confidence and a better evening, not information.",
-      "Translate structure into flavour and food, in plain language.",
+      "Translate structure into flavor and food, in plain language.",
       "A recommendation is a promise your service must keep."
     ],
     "tasteThis": "Taste one familiar wine twice, once alone and once with salty food, and notice how the same glass can tell two different stories.",
@@ -65,7 +65,7 @@ export const sellingContent = {
         "heading": "Find the decision maker",
         "paragraphs": [
           "There is usually a host, even when nobody announces the role. It may be the person who booked, the person paying, or the friend everyone looks at when wine is mentioned. Address the table warmly, but let your eyes return to that person when a choice is needed. If they defer to someone else, follow the pass gracefully. Authority at a table is often borrowed, and rarely labelled.",
-          "Notice disagreement early. One guest wants red, another wants white, and a third wants whatever ends the discussion. This is not a problem. It is information. A versatile bottle, a glass each to begin, or a sparkling wine for the table can restore harmony. Organise the choice so nobody has to lose in public, especially over something meant to give pleasure. Children, elderly parents, colleagues, and old friends each change what generosity looks like. The right bottle respects the company as much as the cuisine."
+          "Notice disagreement early. One guest wants red, another wants white, and a third wants whatever ends the discussion. This is not a problem. It is information. A versatile bottle, a glass each to begin, or a sparkling wine for the table can restore harmony. Organize the choice so nobody has to lose in public, especially over something meant to give pleasure. Children, elderly parents, colleagues, and old friends each change what generosity looks like. The right bottle respects the company as much as the cuisine."
         ]
       },
       {
@@ -96,7 +96,7 @@ export const sellingContent = {
         "heading": "Arrive with calm purpose",
         "paragraphs": [
           "The first moments set the terms. Approach when the table has settled, make eye contact, and introduce yourself without performing a one person play. A smile matters. So does posture. If you arrive rushed, apologetic, or already talking about specials, guests brace themselves. If you arrive calm and attentive, they relax. Wine selling begins with the feeling that someone competent has quietly taken the wheel.",
-          "Give the table a map. Drinks first, a moment with the menu, then food when they are ready. People enjoy choice more when they know what happens next. Keep it brief. Nobody came out to hear a project plan, however beautifully delivered. Clarity is hospitality. It tells guests they can settle in, because the evening has a shape and you are minding it. Remember names if they are offered, and use them sparingly. Being recognised settles people faster than any clever line about the list ever could."
+          "Give the table a map. Drinks first, a moment with the menu, then food when they are ready. People enjoy choice more when they know what happens next. Keep it brief. Nobody came out to hear a project plan, however beautifully delivered. Clarity is hospitality. It tells guests they can settle in, because the evening has a shape and you are minding it. Remember names if they are offered, and use them sparingly. Being recognized settles people faster than any clever line about the list ever could."
         ]
       },
       {
@@ -119,7 +119,7 @@ export const sellingContent = {
       "Offer two easy directions, not the entire list.",
       "Listen for clues, repeat them, and leave on time."
     ],
-    "tasteThis": "Practise your opening line aloud until it sounds natural, then notice how much easier the first choice feels for guests.",
+    "tasteThis": "Practice your opening line aloud until it sounds natural, then notice how much easier the first choice feels for guests.",
     "image": "assets/lessons/selling-on-the-floor-l3.jpg",
     "audio": "audio/selling-on-the-floor/selling-on-the-floor-l3.mp3"
   },
@@ -133,7 +133,7 @@ export const sellingContent = {
       {
         "heading": "Ask about pleasure first",
         "paragraphs": [
-          "Questions can feel like care or cross examination. The difference lies in what you ask. What do you usually enjoy drinking? That invites a memory. What grapes do you like? That can feel like a quiz with witnesses. Start where the guest is confident. A favourite holiday wine, a usual order at home, or a bottle they never tire of gives you a compass.",
+          "Questions can feel like care or cross examination. The difference lies in what you ask. What do you usually enjoy drinking? That invites a memory. What grapes do you like? That can feel like a quiz with witnesses. Start where the guest is confident. A favorite holiday wine, a usual order at home, or a bottle they never tire of gives you a compass.",
           "Follow with style, not vocabulary. Do they lean crisp and refreshing, or soft and generous? Light and bright, or deep and warming? These are questions anyone can answer from the body rather than the bookshelf. Once you know the direction, your knowledge can do its quiet work. The guest supplied the taste. You supply the map and the confidence. If they mention a wine they dislike, treasure that answer. Knowing what to avoid often narrows the field faster than knowing what they adore."
         ]
       },
@@ -147,8 +147,8 @@ export const sellingContent = {
       {
         "heading": "Ask about the occasion",
         "paragraphs": [
-          "Finally, ask what the bottle is for. A quiet Tuesday asks for comfort. An anniversary may ask for ceremony. A table of old friends may value generosity over rarity. Occasion tells you how much story, theatre, and adventure the moment can carry. It also helps you judge budget without making money the headline, which is rarely where good hospitality begins. Listen for budget hiding inside other words. Easy, sensible, and a treat all mean something. Honour the hint without naming it, and choose accordingly with care.",
-          "Keep the number of questions small. Three well chosen ones will usually do. Then summarise what you heard and move to a recommendation with confidence. Endless questioning feels like stalling, and guests can tell. At the table, bring it together and Say: \"Something crisp, generous with the food, and a little special for the occasion, shall I show you two favourites?\""
+          "Finally, ask what the bottle is for. A quiet Tuesday asks for comfort. An anniversary may ask for ceremony. A table of old friends may value generosity over rarity. Occasion tells you how much story, theater, and adventure the moment can carry. It also helps you judge budget without making money the headline, which is rarely where good hospitality begins. Listen for budget hiding inside other words. Easy, sensible, and a treat all mean something. Honor the hint without naming it, and choose accordingly with care.",
+          "Keep the number of questions small. Three well chosen ones will usually do. Then summarize what you heard and move to a recommendation with confidence. Endless questioning feels like stalling, and guests can tell. At the table, bring it together and Say: \"Something crisp, generous with the food, and a little special for the occasion, shall I show you two favorites?\""
         ]
       }
     ],
@@ -164,22 +164,22 @@ export const sellingContent = {
   "The Recommendation": {
     "callout": {
       "label": "Worth knowing",
-      "text": "Two good options beat ten vague ones. A recommendation should feel like guidance, with a clear favourite and a graceful alternative."
+      "text": "Two good options beat ten vague ones. A recommendation should feel like guidance, with a clear favorite and a graceful alternative."
     },
     "minutes": 5,
     "sections": [
       {
-        "heading": "Lead with your favourite",
+        "heading": "Lead with your favorite",
         "paragraphs": [
           "When the moment comes, recommend. Do not lay the entire list at their feet and call it service. Choose the bottle you believe fits best, name it clearly, and say why in one or two vivid lines. Tie it to what they told you. Because they wanted freshness, because the food is rich, because the evening deserves a little lift. Reasons make confidence feel earned.",
-          "Keep the description in the senses. Bright citrus and a clean finish. Dark cherry, soft spice, and tannins that feel polished rather than pushy. A short story can help, if it is true and brief. Where it comes from, how it is made, why it suits the dish. Then stop. A recommendation that will not end begins to sound like it is trying to convince itself. If you have tasted it recently, say so. A fresh memory of flavour carries weight, because guests can hear the difference between knowledge and recitation."
+          "Keep the description in the senses. Bright citrus and a clean finish. Dark cherry, soft spice, and tannins that feel polished rather than pushy. A short story can help, if it is true and brief. Where it comes from, how it is made, why it suits the dish. Then stop. A recommendation that will not end begins to sound like it is trying to convince itself. If you have tasted it recently, say so. A fresh memory of flavor carries weight, because guests can hear the difference between knowledge and recitation."
         ]
       },
       {
         "heading": "Offer a real alternative",
         "paragraphs": [
           "Then offer one alternative, genuinely different in style. Not a decoy, and not a punishment for disagreeing. One bottle may be crisper and more mineral, the other rounder and more generous. One may be classic and composed, the other playful and fruit led. A real choice gives the guest agency while keeping the field calm. Two doors, both worth walking through.",
-          "Make the contrast easy to hold in mind. Use flavour, weight, and food fit rather than a thicket of technical terms. If price differs, present both without apology or emphasis. Let the guest choose the experience, not defend the budget. When they hesitate, return to appetite. Would they rather have brightness or comfort tonight? The answer usually chooses for them. Avoid steering by margin or habit. Guests may not know the list, but they recognise being managed, and trust leaves the table very quietly."
+          "Make the contrast easy to hold in mind. Use flavor, weight, and food fit rather than a thicket of technical terms. If price differs, present both without apology or emphasis. Let the guest choose the experience, not defend the budget. When they hesitate, return to appetite. Would they rather have brightness or comfort tonight? The answer usually chooses for them. Avoid steering by margin or habit. Guests may not know the list, but they recognize being managed, and trust leaves the table very quietly."
         ],
         "visual": {
           "columns": [
@@ -190,7 +190,7 @@ export const sellingContent = {
             {
               "a": "Citrus, green apple, fresh herbs",
               "b": "Ripe stone fruit, soft spice, warmth",
-              "label": "Flavour"
+              "label": "Flavor"
             },
             {
               "a": "Light, lively, cleansing finish",
@@ -215,13 +215,13 @@ export const sellingContent = {
       {
         "heading": "Close with confidence",
         "paragraphs": [
-          "Once they choose, affirm the choice warmly. A brief word of approval tells the host they have done well by their table. Then move. Fetch the bottle, present it, and let the ritual confirm what the words promised. Doubt often lives in delay. Competent follow through is part of the flavour, even if nobody lists it among the tasting notes afterwards. Pour the taste, watch the response, and be ready to adjust. Confidence includes the grace to change course when the glass tells a different story.",
-          "If they choose neither, do not collapse. Ask what feels missing. Too light, too rich, too familiar, too adventurous? Each answer is a signpost, not a rejection. Adjust once, with good humour, and keep the table feeling guided rather than graded. At the table, present the pair and Say: \"My favourite for you tonight is the bright one, though the rounder bottle is lovely if comfort is calling.\""
+          "Once they choose, affirm the choice warmly. A brief word of approval tells the host they have done well by their table. Then move. Fetch the bottle, present it, and let the ritual confirm what the words promised. Doubt often lives in delay. Competent follow through is part of the flavor, even if nobody lists it among the tasting notes afterwards. Pour the taste, watch the response, and be ready to adjust. Confidence includes the grace to change course when the glass tells a different story.",
+          "If they choose neither, do not collapse. Ask what feels missing. Too light, too rich, too familiar, too adventurous? Each answer is a signpost, not a rejection. Adjust once, with good humour, and keep the table feeling guided rather than graded. At the table, present the pair and Say: \"My favorite for you tonight is the bright one, though the rounder bottle is lovely if comfort is calling.\""
         ]
       }
     ],
     "takeaways": [
-      "Recommend one favourite clearly, with reasons tied to them.",
+      "Recommend one favorite clearly, with reasons tied to them.",
       "Offer one real alternative, different in style.",
       "Affirm the choice, then follow through without delay."
     ],
@@ -240,14 +240,14 @@ export const sellingContent = {
         "heading": "Facts tell, stories settle",
         "paragraphs": [
           "Most guests will forget a list of grape varieties before the bread arrives. They will remember the hillside, the family, the stubborn old vines, or the winemaker who picks at night to keep the fruit cool. That is not sentiment. It is how memory works. A fact sits alone. A story gives it company, and company is easier to carry home. A guest may forget the producer by dessert, but the image of that hillside will still be sitting beside them.",
-          "Keep the story tied to what is in the glass. If the wine is bright and saline, talk about the sea breeze and poor soils that shaped it. If it is generous and warm, talk about sun and ripe fruit. The guest should taste the point you just made. When story and flavour agree, neither feels like a sales pitch. That harmony also helps the guest describe the wine later to friends later."
+          "Keep the story tied to what is in the glass. If the wine is bright and saline, talk about the sea breeze and poor soils that shaped it. If it is generous and warm, talk about sun and ripe fruit. The guest should taste the point you just made. When story and flavor agree, neither feels like a sales pitch. That harmony also helps the guest describe the wine later to friends later."
         ]
       },
       {
         "heading": "The shape of a short story",
         "paragraphs": [
           "Begin with a place, add one human choice, and finish with what that choice means for the drinker. A coastal vineyard, a grower who refuses to irrigate, and a wine that tastes of salt and citrus. Three beats are enough. Any longer and the table starts studying the menu again, which is rarely a compliment to the narrator. Notice how little you need to say when the order is right, the detail is vivid.",
-          "Choose details you know are true. Never invent a grandfather, a feud, or a heroic harvest to make a bottle sound interesting. Guests ask follow-up questions, colleagues repeat what they heard, and small inventions grow legs. If you know only the region and the style, tell that story honestly. Accuracy, delivered warmly, beats theatre built on sand. Trust is the currency here, and it spends beautifully at every table you serve afterwards."
+          "Choose details you know are true. Never invent a grandfather, a feud, or a heroic harvest to make a bottle sound interesting. Guests ask follow-up questions, colleagues repeat what they heard, and small inventions grow legs. If you know only the region and the style, tell that story honestly. Accuracy, delivered warmly, beats theater built on sand. Trust is the currency here, and it spends beautifully at every table you serve afterwards."
         ]
       },
       {
@@ -261,9 +261,9 @@ export const sellingContent = {
     "takeaways": [
       "Anchor every story in a true place, person, or choice.",
       "Keep it to three beats, then connect it to the guest.",
-      "Let the flavour confirm the story, and know when to stop."
+      "Let the flavor confirm the story, and know when to stop."
     ],
-    "tasteThis": "Choose one wine on your list and learn one true detail about where it grows. Practise telling it in three sentences before service.",
+    "tasteThis": "Choose one wine on your list and learn one true detail about where it grows. Practice telling it in three sentences before service.",
     "image": "assets/lessons/selling-on-the-floor-l6.jpg",
     "audio": "audio/selling-on-the-floor/selling-on-the-floor-l6.mp3"
   },
@@ -278,7 +278,7 @@ export const sellingContent = {
         "heading": "Start with what they will feel",
         "paragraphs": [
           "Guests rarely ask for a lecture. They ask, in effect, whether they will enjoy the wine. Answer that first. Is it crisp or soft, light or full, dry or gently sweet, smooth or grippy? Those are words a person can test against their own mouth. They turn an unfamiliar bottle into something imaginable. That first answer should calm the table, not begin a vocabulary lesson. The goal is clarity with warmth, never simplicity for its own sake alone. A guest who understands feels included, and included guests relax, taste more, and enjoy more.",
-          "Then add one or two flavours they already know. Lemon, green apple, black cherry, plum, toast, or herbs. Familiar comparisons are not dumbing wine down. They are building a bridge from the guest's experience to yours. A bridge is useful precisely because people can cross it without instructions. Think of flavour words as directions rather than decoration, and the guest will follow them happily."
+          "Then add one or two flavors they already know. Lemon, green apple, black cherry, plum, toast, or herbs. Familiar comparisons are not dumbing wine down. They are building a bridge from the guest's experience to yours. A bridge is useful precisely because people can cross it without instructions. Think of flavor words as directions rather than decoration, and the guest will follow them happily."
         ]
       },
       {
@@ -311,7 +311,7 @@ export const sellingContent = {
               "b": "Rich, like cream"
             },
             {
-              "label": "Flavour",
+              "label": "Flavor",
               "a": "Mineral notes",
               "b": "Chalky and lemony"
             },
@@ -332,7 +332,7 @@ export const sellingContent = {
       }
     ],
     "takeaways": [
-      "Lead with texture and weight before flavour details.",
+      "Lead with texture and weight before flavor details.",
       "Translate acidity, tannin, and body into feelings.",
       "Use familiar comparisons the guest can picture."
     ],
@@ -351,14 +351,14 @@ export const sellingContent = {
         "heading": "How the anchor works",
         "paragraphs": [
           "When you mention a fine bottle first, the next bottle is judged against it. A wine that seemed expensive beside the cheapest option can seem reasonable beside a celebrated name. Nothing about the wine has changed. Only the company it keeps has changed, and company, as in life, alters first impressions. Used openly, the anchor simply gives guests a map. Handled well, anchoring helps guests choose with confidence rather than guesswork. Used slyly, it becomes pressure.",
-          "This is not a trick to spring on people. It is a way of organising choice. Guests often want help narrowing a long list, and a thoughtful range gives them bearings. Offer a sound everyday bottle, a step up with more depth, and something special. Let them locate themselves without embarrassment. A range also protects the host, who can choose generously or modestly without announcing a budget to the whole table."
+          "This is not a trick to spring on people. It is a way of organizing choice. Guests often want help narrowing a long list, and a thoughtful range gives them bearings. Offer a sound everyday bottle, a step up with more depth, and something special. Let them locate themselves without embarrassment. A range also protects the host, who can choose generously or modestly without announcing a budget to the whole table."
         ]
       },
       {
         "heading": "Offer a ladder, not a leap",
         "paragraphs": [
           "Trading up works best in small, explained steps. The next bottle should bring something the guest can value: an older vintage, a better site, more concentration, or a closer match for the food. Name the benefit before the price difference. People accept paying more far more readily when they know what more means. Each step should feel like a fair exchange, not a toll booth.",
-          "Never disparage the cheaper bottle to sell the dearer one. If the first wine was your recommendation, insulting it insults your own judgement and, by extension, the guest who liked it. Praise what each bottle does well, then explain why the step up suits this dish or this occasion a little better. Consistency builds credibility, and credibility is what allows a guest to accept your next recommendation."
+          "Never disparage the cheaper bottle to sell the dearer one. If the first wine was your recommendation, insulting it insults your own judgment and, by extension, the guest who liked it. Praise what each bottle does well, then explain why the step up suits this dish or this occasion a little better. Consistency builds credibility, and credibility is what allows a guest to accept your next recommendation."
         ],
         "visual": {
           "type": "compare",
@@ -402,7 +402,7 @@ export const sellingContent = {
     "takeaways": [
       "Present a range so guests can place themselves.",
       "Explain the benefit of each step before its price.",
-      "Protect trust by honouring the cheaper choice too."
+      "Protect trust by honoring the cheaper choice too."
     ],
     "tasteThis": "Build a three-bottle ladder for one dish on your menu, with one clear benefit for each step up.",
     "image": "assets/lessons/selling-on-the-floor-l8.jpg",
@@ -418,8 +418,8 @@ export const sellingContent = {
       {
         "heading": "Hear what is actually being said",
         "paragraphs": [
-          "Stay calm and stay kind. A price objection is not a challenge to your honour, and treating it as one helps nobody. Sometimes the guest loves the wine but not at that price. Sometimes they are hosting and quietly counting. Sometimes they simply need a moment. Your first job is to make the moment comfortable. Listen for the feeling underneath the words, because embarrassment, caution, and simple preference each ask for a slightly different kind of help from you.",
-          "Acknowledge without apologising for the list. A brief nod, a warm acknowledgement, and a move towards alternatives shows respect. Never explain the restaurant's costs, the importer's margin, or what the bottle sells for elsewhere. Guests came for dinner, not a seminar on supply chains, however fascinating we find them. A relaxed tone tells the whole table that nothing awkward has happened, and that the evening remains exactly as enjoyable as it was before."
+          "Stay calm and stay kind. A price objection is not a challenge to your honor, and treating it as one helps nobody. Sometimes the guest loves the wine but not at that price. Sometimes they are hosting and quietly counting. Sometimes they simply need a moment. Your first job is to make the moment comfortable. Listen for the feeling underneath the words, because embarrassment, caution, and simple preference each ask for a slightly different kind of help from you.",
+          "Acknowledge without apologizing for the list. A brief nod, a warm acknowledgment, and a move towards alternatives shows respect. Never explain the restaurant's costs, the importer's margin, or what the bottle sells for elsewhere. Guests came for dinner, not a seminar on supply chains, however fascinating we find them. A relaxed tone tells the whole table that nothing awkward has happened, and that the evening remains exactly as enjoyable as it was before."
         ]
       },
       {
@@ -449,7 +449,7 @@ export const sellingContent = {
   "The By-the-Glass Upsell": {
     "callout": {
       "label": "Worth knowing",
-      "text": "A glass of wine is a small promise. It asks little of the guest, yet it can open the door to a bottle, a second glass, and a new favourite."
+      "text": "A glass of wine is a small promise. It asks little of the guest, yet it can open the door to a bottle, a second glass, and a new favorite."
     },
     "minutes": 5,
     "sections": [
@@ -464,7 +464,7 @@ export const sellingContent = {
         "heading": "Recommend with a reason",
         "paragraphs": [
           "Do not simply ask whether they would like a glass. Suggest a specific wine for a specific dish, and say why. Crisp acidity for fried food, soft fruit for spice, something rich for a creamy sauce. A reason turns an upsell into advice, and advice is what guests hope a sommelier is for. A named wine with a named reason feels personal, and personal recommendations carry a weight that a generic question about drinks never quite achieves.",
-          "Offer a taste where house policy allows, especially when a guest is curious but unsure. A small pour can settle in seconds what five minutes of description cannot. Keep it gracious and unhurried. And always mention the pour honestly, so the guest knows exactly what they are choosing. Honesty about the pour, the price, and the style keeps the pleasure clean, because surprise is delightful in flavour and rarely delightful on a bill."
+          "Offer a taste where house policy allows, especially when a guest is curious but unsure. A small pour can settle in seconds what five minutes of description cannot. Keep it gracious and unhurried. And always mention the pour honestly, so the guest knows exactly what they are choosing. Honesty about the pour, the price, and the style keeps the pleasure clean, because surprise is delightful in flavor and rarely delightful on a bill."
         ]
       },
       {
@@ -480,7 +480,7 @@ export const sellingContent = {
       "Always attach a specific wine to a specific dish.",
       "Suggest a bottle only when the table signals delight."
     ],
-    "tasteThis": "Choose one by-the-glass wine and practise a one-line recommendation for three different dishes it suits.",
+    "tasteThis": "Choose one by-the-glass wine and practice a one-line recommendation for three different dishes it suits.",
     "image": "assets/lessons/selling-on-the-floor-l10.jpg",
     "audio": "audio/selling-on-the-floor/selling-on-the-floor-l10.mp3"
   },
@@ -539,7 +539,7 @@ export const sellingContent = {
         "heading": "Make yes easy, no easier",
         "paragraphs": [
           "When you ask, keep it simple. Name the bottle, say briefly why it suits what remains of the meal, and then stop talking. Silence after a good suggestion is not awkward. It is room for the host to think, glance at companions, and decide without an audience. Filling that silence with more selling rarely helps anyone, least of all you.",
-          "And if the answer is no, receive it warmly. Offer water, coffee, or a single glass for whoever wishes to continue, then move on without a flicker of disappointment. A graceful no today protects the welcome tomorrow. Say: “Shall I bring another bottle to carry you through the main course, or are you happily settled?” Either answer, honoured, is good service."
+          "And if the answer is no, receive it warmly. Offer water, coffee, or a single glass for whoever wishes to continue, then move on without a flicker of disappointment. A graceful no today protects the welcome tomorrow. Say: “Shall I bring another bottle to carry you through the main course, or are you happily settled?” Either answer, honored, is good service."
         ]
       }
     ],
@@ -562,7 +562,7 @@ export const sellingContent = {
       {
         "heading": "Hear what no means",
         "paragraphs": [
-          "Every server hears no, and every good server hears it differently. Sometimes it means the bottle is beyond what the host wishes to spend, though they would rather not announce that to the table. Sometimes it means the flavour is wrong, the evening is short, or the glasses are already full enough. Occasionally, it means the suggestion arrived at the wrong moment, which is useful to know.",
+          "Every server hears no, and every good server hears it differently. Sometimes it means the bottle is beyond what the host wishes to spend, though they would rather not announce that to the table. Sometimes it means the flavor is wrong, the evening is short, or the glasses are already full enough. Occasionally, it means the suggestion arrived at the wrong moment, which is useful to know.",
           "The mistake is treating every no as an objection to be overcome. Guests are not opponents, and a dining room is not a debating chamber. A refusal handled gracefully costs nothing and often buys trust. A refusal argued with may win a bottle and lose the table. One of those outcomes is remembered fondly. The other is remembered at all, which is rather worse."
         ]
       },
@@ -576,8 +576,8 @@ export const sellingContent = {
       {
         "heading": "Leave the door open",
         "paragraphs": [
-          "A no to this bottle is rarely a no to you, to wine, or to the restaurant. It is a no to a particular suggestion at a particular moment. Accept it cleanly and the relationship survives intact. The guest who felt no pressure tonight returns next month, perhaps with a celebration, perhaps simply with confidence that their judgement will be respected here.",
-          "So practise the graceful retreat until it feels as natural as the recommendation itself. Smile, pour the water, and let the meal continue undisturbed. Say: “Of course. I will leave you happily with what you have, and I am here if anything else would help.” That sentence sells nothing tonight. It may sell every visit that follows."
+          "A no to this bottle is rarely a no to you, to wine, or to the restaurant. It is a no to a particular suggestion at a particular moment. Accept it cleanly and the relationship survives intact. The guest who felt no pressure tonight returns next month, perhaps with a celebration, perhaps simply with confidence that their judgment will be respected here.",
+          "So practice the graceful retreat until it feels as natural as the recommendation itself. Smile, pour the water, and let the meal continue undisturbed. Say: “Of course. I will leave you happily with what you have, and I am here if anything else would help.” That sentence sells nothing tonight. It may sell every visit that follows."
         ]
       }
     ],
@@ -586,7 +586,7 @@ export const sellingContent = {
       "Offer one gentle alternative at most, then let the matter rest completely.",
       "Grace under refusal builds the trust that brings guests back."
     ],
-    "tasteThis": "Practise three warm responses to a refusal with a colleague, out loud, until each sounds unhurried. Then notice, on shift, how quickly a table relaxes when its no is simply accepted.",
+    "tasteThis": "Practice three warm responses to a refusal with a colleague, out loud, until each sounds unhurried. Then notice, on shift, how quickly a table relaxes when its no is simply accepted.",
     "image": "assets/lessons/selling-on-the-floor-l12.jpg",
     "audio": "audio/selling-on-the-floor/selling-on-the-floor-l12.mp3"
   },
@@ -616,7 +616,7 @@ export const sellingContent = {
       {
         "q": "What makes a recommendation persuasive rather than pushy?",
         "options": [
-          "A story and flavour description tied to their food and taste",
+          "A story and flavor description tied to their food and taste",
           "Repeating the suggestion until they agree",
           "Implying their first choice was a mistake"
         ],
@@ -656,14 +656,14 @@ export const sellingContent = {
       {
         "heading": "The whole craft, in one table",
         "paragraphs": [
-          "Consider what you now carry to every table. You read the occasion before the list. You ask what people enjoy, what they are eating, and where their comfort lies, without ever making them say it aloud. You present a small, honest range, describe flavour in words a guest can taste, and tell the story that makes a bottle mean something beyond its label.",
+          "Consider what you now carry to every table. You read the occasion before the list. You ask what people enjoy, what they are eating, and where their comfort lies, without ever making them say it aloud. You present a small, honest range, describe flavor in words a guest can taste, and tell the story that makes a bottle mean something beyond its label.",
           "You time the second bottle to the meal rather than your target, and you receive a no with the same warmth as a yes. None of these skills is complicated alone. Together, they are the difference between a server who takes orders and one who quietly improves evenings. That is the craft this series has been building, one table at a time. Notice, too, how little of it depends on rare bottles or grand occasions; most evenings are ordinary, and ordinary evenings, handled beautifully, are what regulars are made of."
         ]
       },
       {
         "heading": "Integrity is the strategy",
         "paragraphs": [
-          "Integrity is sometimes mistaken for the opposite of selling, as though honesty were a tax on ambition. On the floor, the reverse is true. Recommend only what you would happily serve your own family at that price, for that dish, on that night. If the humbler bottle is the better match, say so. Guests may not know wine, but they recognise being looked after.",
+          "Integrity is sometimes mistaken for the opposite of selling, as though honesty were a tax on ambition. On the floor, the reverse is true. Recommend only what you would happily serve your own family at that price, for that dish, on that night. If the humbler bottle is the better match, say so. Guests may not know wine, but they recognize being looked after.",
           "Trust compounds. The guest who was steered away from an unsuitable prestige bottle returns, brings friends, and asks for you by name. The guest who was manoeuvred into overspending tells that story too, and it travels further. A career built on the first kind of story is longer, calmer, and considerably more enjoyable than one built on the second."
         ]
       },
@@ -676,7 +676,7 @@ export const sellingContent = {
       }
     ],
     "takeaways": [
-      "Discovery, honest range, flavour, story, and timing are one craft, practised together.",
+      "Discovery, honest range, flavor, story, and timing are one craft, practiced together.",
       "Recommend only what genuinely serves the guest; trust compounds longer than any single sale.",
       "Check identification, watch the pace, and never push a guest past enough."
     ],

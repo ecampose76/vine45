@@ -94,7 +94,7 @@ export const grapevineContent = {
         "heading": "Aspect, altitude, and cold air",
         "paragraphs": [
           "Aspect is the direction a slope faces. In the Northern Hemisphere, south-facing slopes catch more sun and ripen earlier. In the Southern Hemisphere, the logic reverses, and north-facing slopes are the sunny ones. East-facing sites take gentle morning light. West-facing sites take hotter afternoon sun. On the margin of ripeness, that difference can decide whether a vintage succeeds or merely survives. Wind deserves its own respect, because moving air dries canopies and limits disease, while fierce wind can damage shoots and shut leaves down. Shelter, row direction, and trellis height are all quiet answers to that daily pressure.",
-          "Altitude cools the air as you climb, roughly two degrees Fahrenheit (one degree Celsius) for every three hundred thirty feet (one hundred metres) or so, and it often brings a wider swing between warm days and cold nights. That swing helps retain acidity and aroma. Slope also lets cold air drain downhill, away from tender spring buds. A flat valley floor, by contrast, can collect frost like a bowl collects water."
+          "Altitude cools the air as you climb, roughly two degrees Fahrenheit (one degree Celsius) for every three hundred thirty feet (one hundred meters) or so, and it often brings a wider swing between warm days and cold nights. That swing helps retain acidity and aroma. Slope also lets cold air drain downhill, away from tender spring buds. A flat valley floor, by contrast, can collect frost like a bowl collects water."
         ]
       },
       {
@@ -426,14 +426,14 @@ export const grapevineContent = {
       {
         "heading": "Two mildews, often confused",
         "paragraphs": [
-          "Powdery mildew and downy mildew are different diseases, and confusing them leads to wrong treatment. Powdery mildew, caused by a true fungus, coats leaves and berries in a grey-white powder. It thrives in warm, shaded, humid canopies and does not need free water on the leaf to infect. It can split berries, taint flavors, and ruin a crop quietly, from the inside of the canopy outward. Resistance management matters, because fungi evolve quickly when the same chemistry is used repeatedly without rotation. Alternating modes of action, spraying only when risk justifies it, and keeping canopies open preserve the tools growers still have.",
-          "Downy mildew is caused by a water mould, an oomycete, and it needs wet leaves and splashing rain to spread. It shows as oily yellow spots on leaves, with white growth underneath in humid conditions. Severe attacks strip leaves, stall ripening, and weaken the vine. Prevention, airflow, and well-timed protective treatments matter for both. Once established, mildew is a tenant that does not leave politely."
+          "Powdery mildew and downy mildew are different diseases, and confusing them leads to wrong treatment. Powdery mildew, caused by a true fungus, coats leaves and berries in a gray-white powder. It thrives in warm, shaded, humid canopies and does not need free water on the leaf to infect. It can split berries, taint flavors, and ruin a crop quietly, from the inside of the canopy outward. Resistance management matters, because fungi evolve quickly when the same chemistry is used repeatedly without rotation. Alternating modes of action, spraying only when risk justifies it, and keeping canopies open preserve the tools growers still have.",
+          "Downy mildew is caused by a water mold, an oomycete, and it needs wet leaves and splashing rain to spread. It shows as oily yellow spots on leaves, with white growth underneath in humid conditions. Severe attacks strip leaves, stall ripening, and weaken the vine. Prevention, airflow, and well-timed protective treatments matter for both. Once established, mildew is a tenant that does not leave politely."
         ]
       },
       {
         "heading": "Botrytis, viruses, and trunk disease",
         "paragraphs": [
-          "Botrytis bunch rot is the grey mould that attacks ripening berries, especially where clusters are tight, skins are damaged, or autumn stays wet. In this course, treat it as an enemy: it destroys fruit, oxidizes juice, and forces heavy sorting. The same mould, under rare alternating mist and dry afternoons, can concentrate grapes for great sweet wines. That exception belongs to another lesson. In most vineyards, most years, botrytis is loss. Sanitation is unglamorous and effective, since removing mummified clusters and infected wood reduces the spores waiting for spring. A tidy vineyard is not vanity. It is disease pressure lowered before the season even begins.",
+          "Botrytis bunch rot is the gray mold that attacks ripening berries, especially where clusters are tight, skins are damaged, or autumn stays wet. In this course, treat it as an enemy: it destroys fruit, oxidizes juice, and forces heavy sorting. The same mold, under rare alternating mist and dry afternoons, can concentrate grapes for great sweet wines. That exception belongs to another lesson. In most vineyards, most years, botrytis is loss. Sanitation is unglamorous and effective, since removing mummified clusters and infected wood reduces the spores waiting for spring. A tidy vineyard is not vanity. It is disease pressure lowered before the season even begins.",
           "Viruses work more slowly. Leafroll virus reddens or yellows leaves, delays ripening, and cuts sugar and color; it spreads through infected planting material and mealybug insects. Fanleaf virus deforms leaves and shoots and spreads through dagger nematodes in soil. Trunk diseases enter through pruning wounds and slowly kill parts of the vine. Clean nursery material, vector control, wound protection, and removing infected vines are the unglamorous defenses."
         ]
       },
@@ -449,7 +449,7 @@ export const grapevineContent = {
       "label": "Worth knowing",
       "text": "Powdery mildew does not need wet leaves to infect; downy mildew does. That single difference changes when and how growers protect the vine."
     },
-    "tasteThis": "Taste a clean, precise wine and think about what is absent: no mouldy, dusty, or oxidized edges. Then recall any faulty bottle you have met. Vine health is often tasted as purity.",
+    "tasteThis": "Taste a clean, precise wine and think about what is absent: no moldy, dusty, or oxidized edges. Then recall any faulty bottle you have met. Vine health is often tasted as purity.",
     "takeaways": [
       "Powdery and downy mildew differ in cause, weather needs, and treatment timing.",
       "Botrytis is usually an enemy here; viruses and trunk diseases work slowly.",
@@ -687,7 +687,7 @@ export const grapevineContent = {
           "Both mildews are the same disease with two names"
         ],
         "answer": 1,
-        "why": "Downy mildew is a water mould spread by splashing rain on wet leaves. Powdery mildew thrives in warm, shaded, humid canopies without free water."
+        "why": "Downy mildew is a water mold spread by splashing rain on wet leaves. Powdery mildew thrives in warm, shaded, humid canopies without free water."
       },
       {
         "q": "A guest loves a biodynamic wine but asks if the label guarantees it tastes better. Best answer?",

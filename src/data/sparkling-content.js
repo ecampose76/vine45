@@ -18,7 +18,7 @@ export const sparklingContent = {
         "heading": "Gas with somewhere to go",
         "paragraphs": [
           "Wine sparkles for one simple reason. Carbon dioxide is dissolved in the liquid, and it wants out. Yeast makes that gas when it ferments sugar into alcohol. Trap the gas in a sealed bottle or tank, and pressure builds. Open the bottle, the pressure drops, and the gas escapes as bubbles. That is the whole trick. Everything else is how carefully you do it.",
-          "In a traditional-method sparkling wine, that pressure reaches about five to six atmospheres. That is roughly two to three times the pressure in a car tyre. It is why the cork leaves with intent, and why you keep a thumb on it and point it away from people. The pop is theatre. The pressure behind it deserves respect."
+          "In a traditional-method sparkling wine, that pressure reaches about five to six atmospheres. That is roughly two to three times the pressure in a car tire. It is why the cork leaves with intent, and why you keep a thumb on it and point it away from people. The pop is theater. The pressure behind it deserves respect."
         ]
       },
       {
@@ -48,7 +48,7 @@ export const sparklingContent = {
   "The Traditional Method": {
     "callout": {
       "label": "Worth knowing",
-      "text": "The crown cap is not a shortcut. It is the working seal for the second fermentation and lees ageing. The cork and muselet only arrive at the end, after disgorgement and dosage."
+      "text": "The crown cap is not a shortcut. It is the working seal for the second fermentation and lees aging. The cork and muselet only arrive at the end, after disgorgement and dosage."
     },
     "minutes": 5,
     "sections": [
@@ -62,7 +62,7 @@ export const sparklingContent = {
       {
         "heading": "Time on lees",
         "paragraphs": [
-          "When the second fermentation ends, the yeast dies and settles as sediment, called lees. The wine then rests on those lees, sometimes for months, sometimes for years. As the yeast cells break down, a process called autolysis, they release compounds that add texture and flavours of bread, biscuit, and toast. Time is an ingredient here. It cannot be rushed. That slow breakdown is also why these wines can feel broader and more savoury than their fruit alone would suggest.",
+          "When the second fermentation ends, the yeast dies and settles as sediment, called lees. The wine then rests on those lees, sometimes for months, sometimes for years. As the yeast cells break down, a process called autolysis, they release compounds that add texture and flavors of bread, biscuit, and toast. Time is an ingredient here. It cannot be rushed. That slow breakdown is also why these wines can feel broader and more savoury than their fruit alone would suggest.",
           "Eventually the sediment must leave. Bottles are gradually tilted and turned, a process called riddling, or remuage, so the lees slide into the neck. Then comes disgorgement: the neck is chilled, the crown cap is removed, and pressure ejects the frozen plug of sediment. It is precise work. Lose too much wine, and the whole exercise gets expensive."
         ]
       },
@@ -70,16 +70,16 @@ export const sparklingContent = {
         "heading": "Dosage and the final cork",
         "paragraphs": [
           "After disgorgement, the bottle is topped up with a dosage, a small amount of wine, often with sugar dissolved in it. That dosage sets the final sweetness and balance. Then the real cork goes in, held down by a wire cage called a muselet. The wine rests a little longer to settle, and only then is it ready to leave.",
-          "At the table, do not recite the process. Translate it. Say: \"This spent years ageing on its lees in the bottle, so you get that fine texture and a touch of toast under the fruit.\" One sentence. The guest hears patience, craft, and flavour. That is what they are paying for."
+          "At the table, do not recite the process. Translate it. Say: \"This spent years aging on its lees in the bottle, so you get that fine texture and a touch of toast under the fruit.\" One sentence. The guest hears patience, craft, and flavor. That is what they are paying for."
         ]
       }
     ],
     "takeaways": [
       "The traditional method makes its bubbles through a second fermentation inside the bottle you buy.",
-      "Lees ageing and autolysis build the bread, biscuit, and creamy texture guests love.",
+      "Lees aging and autolysis build the bread, biscuit, and creamy texture guests love.",
       "Riddling, disgorgement, and dosage finish the wine before the cork and muselet go on."
     ],
-    "tasteThis": "Taste a young traditional-method wine beside one with longer lees ageing. Look for bread, biscuit, and creamier texture in the older wine, and fresher, simpler fruit in the younger one.",
+    "tasteThis": "Taste a young traditional-method wine beside one with longer lees aging. Look for bread, biscuit, and creamier texture in the older wine, and fresher, simpler fruit in the younger one.",
     "image": "assets/lessons/sparkling-wines-l2.jpg",
     "audio": "audio/sparkling-wines/sparkling-wines-l2.mp3"
   },
@@ -94,13 +94,13 @@ export const sparklingContent = {
         "heading": "Second fermentation, bigger vessel",
         "paragraphs": [
           "The tank method does the same basic job as the traditional method, but in a different place. The second fermentation happens not in each individual bottle, but in a large pressurised tank. It is also called the Charmat method, after Eugène Charmat, or the Martinotti method, after Federico Martinotti, who developed an early version in Italy. Two names, one idea: scale with control.",
-          "The base wine goes into the tank with sugar and yeast. The tank is sealed, fermentation creates carbon dioxide, and pressure builds just as it would in a bottle. The difference is that one tank can hold the equivalent of thousands of bottles. What the method gives up in individual bottle ageing, it gains in consistency and speed. It also means the winemaker can respond to demand without tying up a cellar full of individual bottles for years at a time."
+          "The base wine goes into the tank with sugar and yeast. The tank is sealed, fermentation creates carbon dioxide, and pressure builds just as it would in a bottle. The difference is that one tank can hold the equivalent of thousands of bottles. What the method gives up in individual bottle aging, it gains in consistency and speed. It also means the winemaker can respond to demand without tying up a cellar full of individual bottles for years at a time."
         ]
       },
       {
         "heading": "Built for freshness",
         "paragraphs": [
-          "Because the wine spends little time on lees, it keeps its primary fruit and floral aromas front and centre. That suits aromatic grapes beautifully. Think of the bright, grapey, peachy character that makes Prosecco so easy to love. The tank method is not a lesser trick. It is the right tool when freshness is the whole point of the wine.",
+          "Because the wine spends little time on lees, it keeps its primary fruit and floral aromas front and center. That suits aromatic grapes beautifully. Think of the bright, grapey, peachy character that makes Prosecco so easy to love. The tank method is not a lesser trick. It is the right tool when freshness is the whole point of the wine.",
           "When fermentation is done, the wine is chilled and filtered under pressure, so the carbon dioxide stays dissolved instead of escaping. Then it is bottled under pressure as well. Every step protects the bubbles the tank just made. It is clean, efficient winemaking, and it keeps the wine tasting like the grape it came from."
         ],
         "visual": {
@@ -143,7 +143,7 @@ export const sparklingContent = {
       {
         "heading": "Selling freshness honestly",
         "paragraphs": [
-          "Never apologise for a tank-method wine, and never dress it up as something it is not. It will not show the toast and biscuit of long lees ageing, and it should not. What it offers is vivid fruit, soft bubbles, and immediate pleasure, usually at a friendlier price. For an aperitif, a brunch, or a guest who wants something light, that is exactly right.",
+          "Never apologize for a tank-method wine, and never dress it up as something it is not. It will not show the toast and biscuit of long lees aging, and it should not. What it offers is vivid fruit, soft bubbles, and immediate pleasure, usually at a friendlier price. For an aperitif, a brunch, or a guest who wants something light, that is exactly right.",
           "Say it plainly: \"This one is made for freshness, bright fruit, gentle bubbles, nothing heavy.\" Guests trust a server who knows why a wine tastes the way it does. Honesty about method is not a weakness in the sale. It is the sale."
         ]
       }
@@ -168,13 +168,13 @@ export const sparklingContent = {
         "heading": "The oldest trick in the book",
         "paragraphs": [
           "The ancestral method is the oldest way to make sparkling wine, and the simplest to describe. The wine is bottled before its first and only fermentation has finished. There is still sugar left, still yeast at work. Sealed in the bottle, that single fermentation finishes there, and the carbon dioxide it makes becomes the sparkle. No second fermentation. No added sugar. Just timing.",
-          "Today you will often see it labelled pét-nat, short for pétillant naturel. These wines can be cloudy, lightly sparkling, and wonderfully unpredictable. Some producers disgorge them to remove sediment; many do not. Bottles vary, sometimes charmingly, sometimes less so. That variability is part of the style, and guests should hear about it before the cork comes out. A little sediment, a softer bead, and flavours that lean toward fresh cider and orchard fruit are all common, and none of them is a fault."
+          "Today you will often see it labelled pét-nat, short for pétillant naturel. These wines can be cloudy, lightly sparkling, and wonderfully unpredictable. Some producers disgorge them to remove sediment; many do not. Bottles vary, sometimes charmingly, sometimes less so. That variability is part of the style, and guests should hear about it before the cork comes out. A little sediment, a softer bead, and flavors that lean toward fresh cider and orchard fruit are all common, and none of them is a fault."
         ]
       },
       {
         "heading": "Transfer and carbonation",
         "paragraphs": [
-          "The transfer method sits between bottle and tank. The second fermentation and lees ageing happen in bottle, as in the traditional method. Then, instead of riddling and disgorging each bottle, the wine is transferred under pressure into a tank, filtered, given its dosage, and bottled again. It keeps much of the bottle-aged character while avoiding the most labour-intensive steps.",
+          "The transfer method sits between bottle and tank. The second fermentation and lees aging happen in bottle, as in the traditional method. Then, instead of riddling and disgorging each bottle, the wine is transferred under pressure into a tank, filtered, given its dosage, and bottled again. It keeps much of the bottle-aged character while avoiding the most labor-intensive steps.",
           "Carbonation is the most direct route of all. Carbon dioxide is simply injected into a still wine, the way soda is made. The bubbles tend to be larger and shorter-lived, and there is no fermentation character added. It produces inexpensive, cheerful fizz. There is no shame in it, as long as nobody pretends it is something grander."
         ]
       },
@@ -198,19 +198,19 @@ export const sparklingContent = {
   "Reading the Label": {
     "callout": {
       "label": "Worth knowing",
-      "text": "Extra dry is sweeter than brut. Brut is under 12 grams of sugar per litre; extra dry is 12 to 17. The name has misled guests for generations. Do not let it mislead yours."
+      "text": "Extra dry is sweeter than brut. Brut is under 12 grams of sugar per liter; extra dry is 12 to 17. The name has misled guests for generations. Do not let it mislead yours."
     },
     "minutes": 5,
     "sections": [
       {
         "heading": "Sweetness, decoded",
         "paragraphs": [
-          "The most confusing words on a sparkling label describe sweetness, and they do not mean what you think. The scale measures residual sugar in grams per litre. Brut nature is 0 to 3 grams, with no added sugar. Extra brut is 0 to 6. Brut, the most common style, is under 12. Those three are dry wines, whatever the names suggest.",
+          "The most confusing words on a sparkling label describe sweetness, and they do not mean what you think. The scale measures residual sugar in grams per liter. Brut nature is 0 to 3 grams, with no added sugar. Extra brut is 0 to 6. Brut, the most common style, is under 12. Those three are dry wines, whatever the names suggest.",
           "Then it climbs. Extra dry is 12 to 17 grams, which is not especially dry at all. Sec is 17 to 32. Demi-sec is 32 to 50, clearly sweet. Doux is over 50, fully dessert territory. The dosage added after disgorgement is what sets this number. Learn the ladder, and you will never promise a dry wine and pour a sweet one."
         ],
         "visual": {
           "type": "structure",
-          "title": "Dosage, decoded (grams per litre)",
+          "title": "Dosage, decoded (grams per liter)",
           "items": [
             {
               "label": "Brut nature",
@@ -247,7 +247,7 @@ export const sparklingContent = {
         }
       },
       {
-        "heading": "Vintage, grapes, and colour",
+        "heading": "Vintage, grapes, and color",
         "paragraphs": [
           "Non-vintage, or NV, means the wine is blended across years to keep a consistent house style. Vintage means the grapes come from a single year, usually a good one, and the wine often ages longer. Blanc de blancs is made only from white grapes. Blanc de noirs is a white wine made only from black grapes, pressed gently so the juice stays pale.",
           "Rosé sparkling wine is usually made by blending a little red wine into the base, which is permitted for sparkling wine even in Champagne. The other route is brief skin contact during pressing, called saignée. A prestige cuvée is a producer's top bottling, made from the best fruit and aged longest. Grower wines come from the farmer who grew the grapes; house wines come from a larger producer buying fruit in."
@@ -257,14 +257,14 @@ export const sparklingContent = {
         "heading": "Turning words into a sale",
         "paragraphs": [
           "A label is a list of clues, not a script. Your job is to pick the two clues that matter to this guest. Dry or soft? Fresh or toasty? White grapes for finesse, black grapes for body? A vintage for a special occasion, an NV for reliable pleasure tonight? Answer those, and the label has done its work.",
-          "Put it together in one breath: \"This is a brut blanc de blancs, dry, all white grapes, so expect citrus, chalk, and a clean finish.\" The guest hears flavour, not vocabulary. That is the whole skill. Read the label so the guest does not have to."
+          "Put it together in one breath: \"This is a brut blanc de blancs, dry, all white grapes, so expect citrus, chalk, and a clean finish.\" The guest hears flavor, not vocabulary. That is the whole skill. Read the label so the guest does not have to."
         ]
       }
     ],
     "takeaways": [
       "The sweetness scale runs from brut nature to doux, and extra dry is sweeter than brut.",
       "NV blends years for consistency; vintage, blanc de blancs, and blanc de noirs tell you the grapes and the year.",
-      "Translate two label clues into flavour, and the guest never has to decode the bottle."
+      "Translate two label clues into flavor, and the guest never has to decode the bottle."
     ],
     "tasteThis": "Taste a brut beside a demi-sec from a similar style. Notice how the sugar softens acidity and changes the finish. Then decide which one you would pour with dessert, and which with oysters.",
     "image": "assets/lessons/sparkling-wines-l18.jpg",
@@ -310,7 +310,7 @@ export const sparklingContent = {
     "takeaways": [
       "Champagne is a cool-climate wine first and a celebration second.",
       "Chardonnay, Pinot Noir, and Meunier each play a distinct role in the blend.",
-      "Lees ageing and reserve wines build its brioche depth and consistency."
+      "Lees aging and reserve wines build its brioche depth and consistency."
     ],
     "tasteThis": "Taste a non-vintage brut beside a blanc de blancs. Notice how the Chardonnay wine leans toward lemon and chalk, while the blend feels broader, rounder, and more forgiving at the table.",
     "image": "assets/lessons/sparkling-wines-l5.jpg",
@@ -340,7 +340,7 @@ export const sparklingContent = {
       {
         "heading": "The value argument",
         "paragraphs": [
-          "Here is the commercial truth, stated plainly. Crémant delivers bottle-fermented complexity, fine bubbles, and real regional character, usually for considerably less than Champagne. The land costs less, the name carries less theatre, and the guest pays for wine rather than mythology. For a by-the-glass program, that arithmetic is difficult to argue with.",
+          "Here is the commercial truth, stated plainly. Crémant delivers bottle-fermented complexity, fine bubbles, and real regional character, usually for considerably less than Champagne. The land costs less, the name carries less theater, and the guest pays for wine rather than mythology. For a by-the-glass program, that arithmetic is difficult to argue with.",
           "Sell it on its own terms, not as a substitute. When a guest wants something sparkling and smart, say: “This is made exactly the way Champagne is made, from grapes grown in its own region, you get the craft and the character, without paying for the famous postcode.” Most guests, given that choice honestly, will take it."
         ]
       }
@@ -348,7 +348,7 @@ export const sparklingContent = {
     "takeaways": [
       "Crémant is Champagne's method with a local accent, and usually a friendlier price.",
       "Alsace, Loire, Burgundy, and Limoux each use their own grapes and style.",
-      "Expect at least twelve months' ageing, nine on lees, and a fresher profile."
+      "Expect at least twelve months' aging, nine on lees, and a fresher profile."
     ],
     "tasteThis": "Pour a Crémant d'Alsace next to a Crémant de Loire. The first should feel rounder and more floral; the second, tighter, with green apple and a chalky, Chenin-driven finish.",
     "image": "assets/lessons/sparkling-wines-l7.jpg",
@@ -357,14 +357,14 @@ export const sparklingContent = {
   "Cava": {
     "callout": {
       "label": "Worth knowing",
-      "text": "The words Reserva and Gran Reserva on a Cava label are legal ageing claims, eighteen and thirty months on lees, not marketing decoration. They predict richness reliably."
+      "text": "The words Reserva and Gran Reserva on a Cava label are legal aging claims, eighteen and thirty months on lees, not marketing decoration. They predict richness reliably."
     },
     "minutes": 5,
     "sections": [
       {
         "heading": "Catalonia's bottle-fermented wine",
         "paragraphs": [
-          "Cava comes principally from Penedès, in Catalonia, south-west of Barcelona, where Mediterranean sun does what Champagne's climate cannot: it ripens grapes fully and reliably. The result is a sparkling wine that is warmer in fruit, softer in acidity, and altogether more relaxed. It does not apologise for that. It was never trying to be northern. Vineyards climb from the coastal plain into higher, cooler sites, and that altitude matters, because it preserves freshness in a climate generous enough to threaten softness in the finished wine.",
+          "Cava comes principally from Penedès, in Catalonia, south-west of Barcelona, where Mediterranean sun does what Champagne's climate cannot: it ripens grapes fully and reliably. The result is a sparkling wine that is warmer in fruit, softer in acidity, and altogether more relaxed. It does not apologize for that. It was never trying to be northern. Vineyards climb from the coastal plain into higher, cooler sites, and that altitude matters, because it preserves freshness in a climate generous enough to threaten softness in the finished wine.",
           "Three native grapes form the classic blend. Macabeo brings floral, apple-like freshness. Xarel·lo brings structure, herbs, and the ability to age. Parellada brings delicacy and lift. Chardonnay and Pinot Noir now appear as well, particularly in longer-aged wines, but the traditional trio remains the soul of the region."
         ]
       },
@@ -378,7 +378,7 @@ export const sparklingContent = {
       {
         "heading": "Selling sunshine with structure",
         "paragraphs": [
-          "Cava's great virtue is generosity. It offers traditional-method craft, real ageing, and food-friendly balance at prices that still surprise guests who know what bottle fermentation costs elsewhere. Served well chilled, its citrus, white flowers, and gentle toast make it one of the easiest sparkling wines to place at a table. It is, in short, difficult to dislike and easy to place.",
+          "Cava's great virtue is generosity. It offers traditional-method craft, real aging, and food-friendly balance at prices that still surprise guests who know what bottle fermentation costs elsewhere. Served well chilled, its citrus, white flowers, and gentle toast make it one of the easiest sparkling wines to place at a table. It is, in short, difficult to dislike and easy to place.",
           "Do not sell it as a cheap alternative to anything. Sell it as itself. Say: “This is bottle-fermented like Champagne, but from sunny Catalonia, riper fruit, softer edges, and it loves food, especially anything fried, salty, or from the sea.” A guest who hears that rarely needs a second argument."
         ]
       }
@@ -402,8 +402,8 @@ export const sparklingContent = {
       {
         "heading": "Lombardy's quiet ambition",
         "paragraphs": [
-          "Franciacorta lies in Lombardy, in northern Italy, on gentle hills south of Lake Iseo. The lake softens the climate, the Alps stand in the distance, and the vineyards sit on glacial soils of sand, silt, and stone. It is a small region with large intentions, and it has pursued them with unusual discipline. The name comes from the medieval curtes francae, tax-free courts granted to Benedictine monks, a reminder that this land has been organised, farmed, and argued over for a very long time.",
-          "Where much Italian sparkling wine is built for freshness, Franciacorta is built for time. It uses the traditional method, second fermentation in bottle, and ageing rules among the strictest anywhere. This is Italy's most Champagne-like wine in structure, though it would prefer you noticed its own name first."
+          "Franciacorta lies in Lombardy, in northern Italy, on gentle hills south of Lake Iseo. The lake softens the climate, the Alps stand in the distance, and the vineyards sit on glacial soils of sand, silt, and stone. It is a small region with large intentions, and it has pursued them with unusual discipline. The name comes from the medieval curtes francae, tax-free courts granted to Benedictine monks, a reminder that this land has been organized, farmed, and argued over for a very long time.",
+          "Where much Italian sparkling wine is built for freshness, Franciacorta is built for time. It uses the traditional method, second fermentation in bottle, and aging rules among the strictest anywhere. This is Italy's most Champagne-like wine in structure, though it would prefer you noticed its own name first."
         ]
       },
       {
@@ -426,7 +426,7 @@ export const sparklingContent = {
       "Chardonnay leads, with at least eighteen months on lees for non-vintage.",
       "Satèn, the blanc de blancs, trades pressure for silk."
     ],
-    "tasteThis": "Compare a standard Franciacorta brut with a Satèn. Notice the Satèn's softer bubbles and creamier texture, then check how both carry brioche and hazelnut from long lees ageing.",
+    "tasteThis": "Compare a standard Franciacorta brut with a Satèn. Notice the Satèn's softer bubbles and creamier texture, then check how both carry brioche and hazelnut from long lees aging.",
     "image": "assets/lessons/sparkling-wines-l9.jpg",
     "audio": "audio/sparkling-wines/sparkling-wines-l9.mp3"
   },
@@ -441,13 +441,13 @@ export const sparklingContent = {
         "heading": "Freshness, engineered in a tank",
         "paragraphs": [
           "Prosecco comes from north-eastern Italy, built on the Glera grape and a method designed to protect exactly what Glera does best. The second fermentation happens not in bottle but in a sealed tank, the Charmat method. The wine is then bottled under pressure, young and vivid, with its pear, white flower, and citrus aromas intact. The name Prosecco now refers to the wine and its protected territory, while Glera is the grape, a distinction made to protect the region from imitations made far from these hills.",
-          "This is not a shortcut around quality. It is a choice about style. Tank fermentation preserves primary fruit that bottle ageing would transform into toast and nuts. Prosecco does not want to taste aged. It wants to taste like the grape, recently picked, in a glass that is still cold."
+          "This is not a shortcut around quality. It is a choice about style. Tank fermentation preserves primary fruit that bottle aging would transform into toast and nuts. Prosecco does not want to taste aged. It wants to taste like the grape, recently picked, in a glass that is still cold."
         ]
       },
       {
         "heading": "A large DOC, and two hill DOCGs",
         "paragraphs": [
-          "The broad Prosecco DOC covers a wide area across Veneto and Friuli, much of it flat, productive land. The finer wines come from the hills. Conegliano Valdobbiadene DOCG, between those two towns, is steep, hand-worked vineyard country where yields fall and flavour concentrates. Asolo DOCG, nearby, is smaller and similarly hill-based. On those slopes, machines give up and people take over, which raises costs but also explains why the best bottles carry a precision the flat-land wines rarely attempt to match.",
+          "The broad Prosecco DOC covers a wide area across Veneto and Friuli, much of it flat, productive land. The finer wines come from the hills. Conegliano Valdobbiadene DOCG, between those two towns, is steep, hand-worked vineyard country where yields fall and flavor concentrates. Asolo DOCG, nearby, is smaller and similarly hill-based. On those slopes, machines give up and people take over, which raises costs but also explains why the best bottles carry a precision the flat-land wines rarely attempt to match.",
           "Within Conegliano Valdobbiadene sits Cartizze, a single celebrated hillside, long regarded as the region's finest site. The hierarchy is worth knowing because the wines genuinely differ: DOC Prosecco is soft and simple; the DOCG hills give tension, minerality, and length. Geography, as usual, is destiny."
         ]
       },
@@ -492,7 +492,7 @@ export const sparklingContent = {
       {
         "heading": "Sweetness with a purpose",
         "paragraphs": [
-          "These wines suffer from being sold carelessly, as cheap sweetness. Poured well chilled, in the right moment, they are precise instruments: with fruit desserts, panettone, soft cheeses, or spicy food where sweetness calms heat. Their low alcohol also makes them the kindest glass on the list for a guest who wants flavour without weight. At brunch, with pastry, it is close to unbeatable. The bubbles are gentle enough to refresh without scrubbing the palate clean.",
+          "These wines suffer from being sold carelessly, as cheap sweetness. Poured well chilled, in the right moment, they are precise instruments: with fruit desserts, panettone, soft cheeses, or spicy food where sweetness calms heat. Their low alcohol also makes them the kindest glass on the list for a guest who wants flavor without weight. At brunch, with pastry, it is close to unbeatable. The bubbles are gentle enough to refresh without scrubbing the palate clean.",
           "Offer them without apology and with a clear picture. Say: “This is Moscato d'Asti, lightly sparkling, naturally sweet, all peach and orange blossom, and only about five percent alcohol, so it refreshes instead of overwhelming.” For the right guest, that sentence is not a compromise. It is the best news of the meal."
         ]
       }
@@ -709,7 +709,7 @@ export const sparklingContent = {
       {
         "heading": "Opening and pouring without drama",
         "paragraphs": [
-          "Opening a bottle well is a small piece of theatre, and it should be quiet. Chill the bottle first; warm wine under pressure is what causes gushing. Remove the foil and cage while keeping a thumb firmly on the cork. Then hold the cork still and twist the bottle, not the cork, easing it out at an angle until you hear a soft sigh rather than a pop. That sigh is the sound of control, and guests notice it.",
+          "Opening a bottle well is a small piece of theater, and it should be quiet. Chill the bottle first; warm wine under pressure is what causes gushing. Remove the foil and cage while keeping a thumb firmly on the cork. Then hold the cork still and twist the bottle, not the cork, easing it out at an angle until you hear a soft sigh rather than a pop. That sigh is the sound of control, and guests notice it.",
           "Pouring deserves the same care. Tilt the glass and pour gently down its side, as you would a beer, letting the foam settle before topping up. A straight, fast pour into an upright glass wastes wine, loses bubbles, and can overflow onto the table. Pour in two stages if needed, fill to about two-thirds, and never fill to the brim. A modest pour stays cold, keeps its sparkle, and invites a fresh top-up."
         ]
       },
@@ -834,7 +834,7 @@ export const sparklingContent = {
         "heading": "Celebration is only the beginning",
         "paragraphs": [
           "Most guests file sparkling wine under one occasion: celebration. A toast, a birthday, an anniversary, and then the bottle is done. That single idea quietly limits every list it touches. The server’s opportunity is to widen the frame. Sparkling wine is also one of the most food-friendly wines ever made, with acidity and bubbles that refresh the palate between bites. When guests understand that, a bottle stops being a ceremony and starts being dinner.",
-          "Start by listening for the occasion behind the order. A celebration table wants theatre, a fine bottle, and a story worth toasting. A food table wants guidance: something dry, bright, and matched to what they have ordered. The same list serves both, but the conversation differs. Ask what they are eating, ask what they usually enjoy, and let the answer, not your favorite bottle, lead the recommendation. Guests can tell the difference between being guided and being steered, and they reward the former."
+          "Start by listening for the occasion behind the order. A celebration table wants theater, a fine bottle, and a story worth toasting. A food table wants guidance: something dry, bright, and matched to what they have ordered. The same list serves both, but the conversation differs. Ask what they are eating, ask what they usually enjoy, and let the answer, not your favorite bottle, lead the recommendation. Guests can tell the difference between being guided and being steered, and they reward the former."
         ]
       },
       {
