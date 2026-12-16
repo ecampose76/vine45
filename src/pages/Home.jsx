@@ -127,8 +127,13 @@ export default function Home() {
           <div className="row-scroll">
             {trending.map((c, i) => (
               <Link key={c.id} to={`/course/${c.id}/detail`} className="top5-item" title={c.title}>
-                <span className="top5-num">{i + 1}</span>
-                <img src={c.artwork} alt={c.title} loading="lazy" />
+                <span className="top5-main">
+                  <svg className="top5-num" viewBox="0 0 60 92" aria-hidden="true">
+                    <text x="30" y="84" textAnchor="middle">{i + 1}</text>
+                  </svg>
+                  <img src={c.artwork} alt="" loading="lazy" />
+                </span>
+                <span className="top5-title">{c.title}</span>
               </Link>
             ))}
           </div>
