@@ -194,7 +194,7 @@ const SPEEDS = [1, 1.25, 1.5];
 // Calm "Listen" bar under the lesson title, only when the lesson has
 // narration. One accent (the play disc); everything else stays quiet.
 // Keyed by lesson id by the caller, so changing lessons stops playback.
-function AudioBar({ lesson, onPlayback, seekRef }) {
+function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, onToggleFollow }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -291,6 +291,23 @@ function AudioBar({ lesson, onPlayback, seekRef }) {
       >
         {SPEEDS[speedIdx]}x
       </button>
+      {showFollowToggle && (
+        <button
+          type="button"
+          className={`audio-follow${followAlong ? ' is-on' : ''}`}
+          onClick={onToggleFollow}
+          aria-pressed={followAlong}
+          aria-label="Follow along with the narration"
+          title="Follow along"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 6h16" />
+            <path d="M4 12h10" />
+            <path d="M4 18h13" />
+          </svg>
+          <span>Follow</span>
+        </button>
+      )}
     </div>
   );
 }
@@ -433,6 +450,18 @@ export default function CoursePage() {
   const [karaokeSentences, setKaraokeSentences] = useState(null);
   const [karaokeActive, setKaraokeActive] = useState(-1);
   const [karaokePlaying, setKaraokePlaying] = useState(false);
+  // Follow along is optional. Default on; the choice is remembered.
+  const [followAlong, setFollowAlong] = useState(() => {
+    try { return window.localStorage.getItem('vine45-follow-along') !== 'off'; }
+    catch { return true; }
+  });
+  const toggleFollowAlong = () => {
+    setFollowAlong((prev) => {
+      const next = !prev;
+      try { window.localStorage.setItem('vine45-follow-along', next ? 'on' : 'off'); } catch { /* private mode */ }
+      return next;
+    });
+  };
   const seekRef = useRef(null);
   const sentenceRefs = useRef(new Map());
   const autoScrollUntilRef = useRef(0); // manual scroll pauses follow
@@ -459,7 +488,7 @@ export default function CoursePage() {
   // viewport while playing. Manual scrolling suspends it for 8 seconds;
   // pausing stops it entirely; reduced motion scrolls instantly.
   useEffect(() => {
-    if (!karaokePlaying || karaokeActive < 0) return;
+    if (!followAlong || !karaokePlaying || karaokeActive < 0) return;
     if (Date.now() < autoScrollUntilRef.current) return;
     const el = sentenceRefs.current.get(karaokeActive);
     if (!el) return;
@@ -468,7 +497,7 @@ export default function CoursePage() {
     if (rect.top > vh * 0.25 && rect.bottom < vh * 0.72) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-  }, [karaokeActive, karaokePlaying]);
+  }, [karaokeActive, karaokePlaying, followAlong]);
 
   useEffect(() => {
     if (!karaokePlaying) return undefined;
@@ -482,7 +511,8 @@ export default function CoursePage() {
   }, [karaokePlaying]);
 
   const karaoke = useMemo(() => {
-    if (!karaokeSentences) return null;
+    // Off means a normal book page: no dimming, no tap to seek.
+    if (!followAlong || !karaokeSentences) return null;
     const byText = new Map();
     karaokeSentences.forEach((s, i) => {
       const key = normSentence(s.text);
@@ -502,7 +532,7 @@ export default function CoursePage() {
         seekRef.current?.(secs);
       },
     };
-  }, [karaokeSentences, karaokeActive, karaokePlaying]);
+  }, [karaokeSentences, karaokeActive, karaokePlaying, followAlong]);
 
   useEffect(() => {
     setCourse(null);
@@ -716,7 +746,17 @@ export default function CoursePage() {
             </div>
           ) : (
             <>
-              {!isQuiz && current.audio && <AudioBar key={current.id} lesson={current} onPlayback={onPlayback} seekRef={seekRef} />}
+              {!isQuiz && current.audio && (
+                <AudioBar
+                  key={current.id}
+                  lesson={current}
+                  onPlayback={onPlayback}
+                  seekRef={seekRef}
+                  showFollowToggle={Boolean(KARAOKE_TIMINGS[current.audio])}
+                  followAlong={followAlong}
+                  onToggleFollow={toggleFollowAlong}
+                />
+              )}
 
               {isQuiz ? (
             <>
