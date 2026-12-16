@@ -549,6 +549,36 @@ img { -webkit-user-drag: none; user-select: none; }
 .order-row + .order-row { border-top: 1px solid var(--line); }
 .muted-row { color: var(--muted); font-weight: 500; font-size: 13.5px; }
 .order-total { font-family: var(--font-display); font-size: 17px; font-weight: 900; }
+.plan-toggle {
+  display: flex; gap: 4px; padding: 4px; margin-bottom: 16px;
+  border-radius: 999px; background: rgba(255,255,255,.07);
+  border: 1px solid var(--line);
+}
+.price-card .plan-toggle { margin-bottom: 0; }
+.plan-toggle button {
+  flex: 1; min-height: 44px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted);
+  font-size: 14px; font-weight: 700; padding: 6px 10px;
+}
+.plan-toggle button.on { background: rgba(255,255,255,.15); color: #fff; }
+.billing-banner {
+  border: 1px solid rgba(139,92,246,.45); border-radius: 12px;
+  background: rgba(139,92,246,.14); padding: 12px 14px;
+  font-size: 14.5px; line-height: 1.55; margin: 0 0 16px;
+}
+.price-card .billing-banner { margin-bottom: 0; }
+.billing-tax-note { margin: -6px 0 18px; line-height: 1.55; }
+.billing-settings-note { padding: 10px 0 2px; line-height: 1.55; }
+.terms-check {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 14.5px; line-height: 1.5; cursor: pointer;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(255,255,255,.04);
+}
+.terms-check input {
+  width: 20px; height: 20px; flex: 0 0 auto; margin-top: 1px;
+  accent-color: var(--violet);
+}
 
 /* Settings + My Vine45 menu */
 .settings-block { margin-top: 8px; }
