@@ -175,7 +175,7 @@ export default function CourseDetail() {
               <span className="avatar">V</span>
               <div>
                 <div className="step-title">Learn from people who pour for a living</div>
-                <p>Working sommeliers and hospitality trainers, teaching in plain language, the way they’d explain it across the bar. (Placeholder bio.)</p>
+                <p>Working sommeliers and hospitality trainers, teaching in plain language, the way they’d explain it across the bar.</p>
               </div>
             </div>
           </section>
