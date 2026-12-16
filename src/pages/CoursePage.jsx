@@ -320,9 +320,28 @@ const CALLOUT_AT_END_COURSES = new Set(['cabernet-sauvignon', 'napa-valley', 'th
 // read and dim the rest, Spotify-lyrics style, inside the unchanged
 // book layout. No timings: plain text, exactly as before.
 function normSentence(s) {
+  // British spellings in older narration scripts/timings match the
+  // American spellings now on the page, so Follow along still lines up.
+  const british = {
+    flavour: 'flavor', flavours: 'flavors', ageing: 'aging',
+    judgement: 'judgment', judgements: 'judgments', practise: 'practice',
+    practised: 'practiced', honour: 'honor', honours: 'honors',
+    honoured: 'honored', honouring: 'honoring', theatre: 'theater',
+    apologise: 'apologize', apologised: 'apologized', apologising: 'apologizing',
+    favourite: 'favorite', favourites: 'favorites', recognise: 'recognize',
+    recognised: 'recognized', colour: 'color', colours: 'colors',
+    centre: 'center', centres: 'centers', litre: 'liter', litres: 'liters',
+    mould: 'mold', mouldy: 'moldy', defence: 'defense',
+    millilitre: 'milliliter', millilitres: 'milliliters',
+    metre: 'meter', metres: 'meters', organise: 'organize',
+    organised: 'organized', organising: 'organizing', grey: 'gray',
+    behaviour: 'behavior', tyre: 'tire', tyres: 'tires',
+    summarise: 'summarize', sulphur: 'sulfur', programme: 'program',
+    labour: 'labor', acknowledgement: 'acknowledgment',
+  };
   return s
     .toLowerCase()
-    .replace(/flavour/g, 'flavor')
+    .replace(/\b[a-z]+\b/g, (w) => british[w] ?? w)
     .replace(/[^a-z0-9']+/g, ' ')
     .trim();
 }
