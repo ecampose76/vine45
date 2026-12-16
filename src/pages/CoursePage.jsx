@@ -534,9 +534,24 @@ export default function CoursePage() {
             )}
           </div>
 
-          {!isQuiz && current.audio && <AudioBar key={current.id} lesson={current} />}
+          {locked ? (
+            <div className="premium-teaser">
+              <div>
+                <div className="step-title">This lesson is part of Premium</div>
+                <p>
+                  Browse every series free. Premium opens all {lessons.length} lessons in{' '}
+                  {course.title}, with narration, quizzes, and progress that follows you.
+                </p>
+              </div>
+              <Link to="/premium" className="btn btn-primary">
+                See Premium
+              </Link>
+            </div>
+          ) : (
+            <>
+              {!isQuiz && current.audio && <AudioBar key={current.id} lesson={current} />}
 
-          {isQuiz ? (
+              {isQuiz ? (
             <>
               <p className="lesson-intro">
                 Quick check, no grades. Wrong answers teach; that’s the point.
@@ -550,9 +565,11 @@ export default function CoursePage() {
             </>
           ) : (
             <LessonBody lesson={current} courseId={course.id} />
+              )}
+            </>
           )}
 
-          {seriesComplete && (
+          {!locked && seriesComplete && (
             <div className="series-complete" ref={completionRef}>
               <span className="series-complete-icon">
                 <IconAward />
@@ -580,7 +597,11 @@ export default function CoursePage() {
               </span>
             )}
 
-            {isQuiz ? (
+            {locked ? (
+              <Link to="/premium" className="btn btn-ghost ab-btn ab-complete">
+                Premium
+              </Link>
+            ) : isQuiz ? (
               <span className="ab-center-label">Series check</span>
             ) : (
               <button
