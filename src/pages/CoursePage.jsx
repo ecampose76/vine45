@@ -18,6 +18,7 @@ import { getCourse, getRelated, courseLessons } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 import { resolveAudioUrl } from '../lib/supabase.js';
+import { KARAOKE_TIMINGS } from '../data/karaoke.js';
 
 // The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -193,7 +194,7 @@ const SPEEDS = [1, 1.25, 1.5];
 // Calm "Listen" bar under the lesson title, only when the lesson has
 // narration. One accent (the play disc); everything else stays quiet.
 // Keyed by lesson id by the caller, so changing lessons stops playback.
-function AudioBar({ lesson }) {
+function AudioBar({ lesson, onPlayback, seekRef }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -207,6 +208,22 @@ function AudioBar({ lesson }) {
     return () => el?.pause();
   }, []);
 
+  // Karaoke: tapping a sentence seeks (and plays) from there.
+  useEffect(() => {
+    if (!seekRef) return undefined;
+    seekRef.current = (secs) => {
+      const el = audioRef.current;
+      if (!el) return;
+      el.currentTime = secs;
+      setTime(secs);
+      onPlayback?.({ playing: true, time: secs });
+      el.play().catch(() => {});
+    };
+    return () => { seekRef.current = null; };
+  }, [seekRef, onPlayback]);
+
+  const report = (patch) => onPlayback?.(patch);
+
   const toggle = () => {
     const el = audioRef.current;
     if (!el) return;
@@ -219,6 +236,7 @@ function AudioBar({ lesson }) {
     if (!el || !duration) return;
     el.currentTime = Number(e.target.value);
     setTime(el.currentTime);
+    report({ time: el.currentTime });
   };
 
   const cycleSpeed = () => {
@@ -233,10 +251,10 @@ function AudioBar({ lesson }) {
         ref={audioRef}
         src={src}
         preload="metadata"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onPlay={(e) => { setPlaying(true); report({ playing: true, time: e.currentTarget.currentTime }); }}
+        onPause={(e) => { setPlaying(false); report({ playing: false, time: e.currentTarget.currentTime }); }}
+        onEnded={() => { setPlaying(false); report({ playing: false }); }}
+        onTimeUpdate={(e) => { setTime(e.currentTarget.currentTime); report({ time: e.currentTarget.currentTime }); }}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
       />
       <button
@@ -280,7 +298,57 @@ function AudioBar({ lesson }) {
 // Courses narrated before 2026-12-15 read the callout after all sections;
 // their page matches the audio. New courses: callout after section 1 in both.
 const CALLOUT_AT_END_COURSES = new Set(['cabernet-sauvignon', 'napa-valley', 'the-grapevine', 'from-vine-to-bottle']);
-function LessonBody({ lesson, courseId }) {
+// ---- Karaoke follow-along -------------------------------------------
+// Sentence timings (when a lesson has them) light the sentence being
+// read and dim the rest, Spotify-lyrics style, inside the unchanged
+// book layout. No timings: plain text, exactly as before.
+function normSentence(s) {
+  return s
+    .toLowerCase()
+    .replace(/flavour/g, 'flavor')
+    .replace(/[^a-z0-9']+/g, ' ')
+    .trim();
+}
+
+function splitSentences(text) {
+  return text
+    .split(/(?<=[.?!])\s+(?=[A-Z“"'])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+// Renders one block of text as tappable sentences when karaoke data
+// covers it; otherwise renders the text untouched.
+function KaraokeText({ text, karaoke }) {
+  if (!karaoke?.byText || !text) return text ?? null;
+  const sentences = splitSentences(text);
+  const covered = sentences.some((s) => karaoke.byText.has(normSentence(s)));
+  if (!covered) return text;
+  return sentences.map((sentence, i) => {
+    const idx = karaoke.byText.get(normSentence(sentence));
+    if (idx === undefined) return <span key={i}>{sentence} </span>;
+    const timing = karaoke.sentences[idx];
+    const cls =
+      'karaoke-sentence' +
+      (karaoke.playing ? ' karaoke-dim' : '') +
+      (idx === karaoke.active ? ' karaoke-active' : '');
+    return (
+      <span
+        key={i}
+        ref={(el) => karaoke.registerRef(idx, el)}
+        className={cls}
+        role="button"
+        tabIndex={-1}
+        title="Play from here"
+        onClick={() => karaoke.seek(timing.start + 0.01)}
+      >
+        {sentence}{' '}
+      </span>
+    );
+  });
+}
+
+function LessonBody({ lesson, courseId, karaoke }) {
   const calloutAtEnd = CALLOUT_AT_END_COURSES.has(courseId);
   const sections = lesson.sections?.length
     ? lesson.sections
@@ -291,17 +359,21 @@ function LessonBody({ lesson, courseId }) {
           the lesson is a read with the Listen bar above. */}
       {sections.map((section, si) => (
         <div key={si}>
-          {section.heading && <h3 className="lesson-heading">{section.heading}</h3>}
+          {section.heading && (
+            <h3 className="lesson-heading">
+              <KaraokeText text={section.heading} karaoke={karaoke} />
+            </h3>
+          )}
           <div className="lesson-body">
             {section.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i}><KaraokeText text={p} karaoke={karaoke} /></p>
             ))}
           </div>
           <LessonVisual visual={section.visual} />
           {si === 0 && !calloutAtEnd && lesson.callout && (
             <blockquote className="lesson-callout">
-              <span className="lesson-callout-label">{lesson.callout.label}</span>
-              {lesson.callout.text}
+              <span className="lesson-callout-label"><KaraokeText text={lesson.callout.label} karaoke={karaoke} /></span>
+              <KaraokeText text={lesson.callout.text} karaoke={karaoke} />
             </blockquote>
           )}
         </div>
@@ -309,8 +381,8 @@ function LessonBody({ lesson, courseId }) {
 
       {calloutAtEnd && lesson.callout && (
         <blockquote className="lesson-callout">
-          <span className="lesson-callout-label">{lesson.callout.label}</span>
-          {lesson.callout.text}
+          <span className="lesson-callout-label"><KaraokeText text={lesson.callout.label} karaoke={karaoke} /></span>
+          <KaraokeText text={lesson.callout.text} karaoke={karaoke} />
         </blockquote>
       )}
 
@@ -320,22 +392,22 @@ function LessonBody({ lesson, courseId }) {
             <IconGlass />
           </span>
           <div>
-            <div className="taste-this-label">Taste this</div>
-            <p className="taste-this-text">{lesson.tasteThis}</p>
+            <div className="taste-this-label"><KaraokeText text="Taste this" karaoke={karaoke} /></div>
+            <p className="taste-this-text"><KaraokeText text={lesson.tasteThis} karaoke={karaoke} /></p>
           </div>
         </div>
       )}
 
       {lesson.takeaways?.length > 0 && (
         <div className="takeaways">
-          <div className="label">Key takeaways</div>
+          <div className="label"><KaraokeText text="Key takeaways" karaoke={karaoke} /></div>
           <ul className="takeaways-list">
             {lesson.takeaways.map((t) => (
               <li key={t}>
                 <span className="outcome-check">
                   <IconCheck />
                 </span>
-                {t}
+                <span><KaraokeText text={t} karaoke={karaoke} /></span>
               </li>
             ))}
           </ul>
@@ -356,6 +428,81 @@ export default function CoursePage() {
     useProgress();
   const { isPremium } = useAuth();
   const completionRef = useRef(null);
+
+  // Karaoke follow-along state for the current lesson.
+  const [karaokeSentences, setKaraokeSentences] = useState(null);
+  const [karaokeActive, setKaraokeActive] = useState(-1);
+  const [karaokePlaying, setKaraokePlaying] = useState(false);
+  const seekRef = useRef(null);
+  const sentenceRefs = useRef(new Map());
+  const autoScrollUntilRef = useRef(0); // manual scroll pauses follow
+  const karaokeSentencesRef = useRef(null);
+  karaokeSentencesRef.current = karaokeSentences;
+
+  const onPlayback = useMemo(
+    () =>
+      ({ playing, time }) => {
+        if (playing !== undefined) setKaraokePlaying(playing);
+        const sentences = karaokeSentencesRef.current;
+        if (!sentences || time === undefined) return;
+        let idx = -1;
+        for (let i = 0; i < sentences.length; i += 1) {
+          if (time >= sentences[i].start && time < sentences[i].end) { idx = i; break; }
+          if (time >= sentences[i].start) idx = i;
+        }
+        setKaraokeActive((prev) => (prev === idx ? prev : idx));
+      },
+    [],
+  );
+
+  // Gentle follow: keep the active sentence in the middle band of the
+  // viewport while playing. Manual scrolling suspends it for 8 seconds;
+  // pausing stops it entirely; reduced motion scrolls instantly.
+  useEffect(() => {
+    if (!karaokePlaying || karaokeActive < 0) return;
+    if (Date.now() < autoScrollUntilRef.current) return;
+    const el = sentenceRefs.current.get(karaokeActive);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (rect.top > vh * 0.25 && rect.bottom < vh * 0.72) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }, [karaokeActive, karaokePlaying]);
+
+  useEffect(() => {
+    if (!karaokePlaying) return undefined;
+    const suspend = () => { autoScrollUntilRef.current = Date.now() + 8000; };
+    window.addEventListener('wheel', suspend, { passive: true });
+    window.addEventListener('touchmove', suspend, { passive: true });
+    return () => {
+      window.removeEventListener('wheel', suspend);
+      window.removeEventListener('touchmove', suspend);
+    };
+  }, [karaokePlaying]);
+
+  const karaoke = useMemo(() => {
+    if (!karaokeSentences) return null;
+    const byText = new Map();
+    karaokeSentences.forEach((s, i) => {
+      const key = normSentence(s.text);
+      if (!byText.has(key)) byText.set(key, i);
+    });
+    return {
+      sentences: karaokeSentences,
+      byText,
+      active: karaokeActive,
+      playing: karaokePlaying,
+      registerRef: (idx, el) => {
+        if (el) sentenceRefs.current.set(idx, el);
+        else sentenceRefs.current.delete(idx);
+      },
+      seek: (secs) => {
+        autoScrollUntilRef.current = 0;
+        seekRef.current?.(secs);
+      },
+    };
+  }, [karaokeSentences, karaokeActive, karaokePlaying]);
 
   useEffect(() => {
     setCourse(null);
@@ -395,6 +542,25 @@ export default function CoursePage() {
 
   const readFrac = useReadingProgress([current?.id, view]);
 
+  const currentAudio = current?.audio;
+  useEffect(() => {
+    setKaraokeSentences(null);
+    setKaraokeActive(-1);
+    setKaraokePlaying(false);
+    sentenceRefs.current.clear();
+    const path = currentAudio ? KARAOKE_TIMINGS[currentAudio] : null;
+    if (!path) return undefined;
+    let on = true;
+    fetch(path)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (on && data?.sentences?.length) setKaraokeSentences(data.sentences);
+      })
+      .catch(() => {});
+    return () => { on = false; };
+  }, [currentAudio]);
+
+
   if (notFound) {
     return (
       <main className="course-header">
@@ -417,6 +583,7 @@ export default function CoursePage() {
   const capstone = lessons.find((l) => l.capstone);
   const moduleOfCurrent = course.modules.find((m) => m.lessons.some((l) => l.id === current.id));
   const lessonNumber = currentIndex + 1;
+
   const lessonPath = (l) => `/course/${course.id}/lesson/${l.id}`;
 
   const onMarkComplete = () => {
@@ -522,7 +689,7 @@ export default function CoursePage() {
               <IconTarget /> Capstone · Sell it
             </div>
           )}
-          <h2 className="lesson-title">{current.title}</h2>
+          <h2 className="lesson-title"><KaraokeText text={current.title} karaoke={karaoke} /></h2>
           <div className="lesson-meta-row">
             <span className="chip chip-type">{TYPE_LABEL[current.type]}</span>
             <span>{current.minutes} min</span>
@@ -549,7 +716,7 @@ export default function CoursePage() {
             </div>
           ) : (
             <>
-              {!isQuiz && current.audio && <AudioBar key={current.id} lesson={current} />}
+              {!isQuiz && current.audio && <AudioBar key={current.id} lesson={current} onPlayback={onPlayback} seekRef={seekRef} />}
 
               {isQuiz ? (
             <>
@@ -564,7 +731,7 @@ export default function CoursePage() {
               />
             </>
           ) : (
-            <LessonBody lesson={current} courseId={course.id} />
+            <LessonBody lesson={current} courseId={course.id} karaoke={karaoke} />
               )}
             </>
           )}
