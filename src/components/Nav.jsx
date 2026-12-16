@@ -13,7 +13,9 @@ const LABELS = [
   [/^\/onboarding/, 'Getting started'],
   [/^\/courses/, 'Courses'],
   [/^\/search/, 'Search'],
-  [/^\/my/, 'My Vine45'],
+  // No label on My Vine45: wordmark + avatar + tab bar already say it,
+  // and "Vine45 My Vine45" truncated on phones.
+  [/^\/my/, ''],
   [/^\/course\/[^/]+\/detail/, 'Series'],
   [/^\/course\//, 'Series'],
   [/^\/premium/, 'Premium'],
@@ -33,7 +35,7 @@ export default function Nav() {
   return (
     <header className="topbar">
       <Link to="/" className="wordmark" aria-label="Vine45 home">Vine45</Link>
-      <span className="page-label">{label}</span>
+      {label && <span className="page-label">{label}</span>}
       <nav className="desk-links" aria-label="Primary">
         <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>Home</NavLink>
         <NavLink to="/courses" className={({ isActive }) => (isActive ? 'active' : '')}>Courses</NavLink>
