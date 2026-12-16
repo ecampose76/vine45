@@ -51,7 +51,7 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .topbar .wordmark { font-size: 25px; font-weight: 900; color: var(--violet); letter-spacing: 0.2px; line-height: 1; white-space: nowrap; flex: 0 0 auto; }
 .topbar .page-label {
-  font-size: 21px; font-weight: 800; line-height: 1;
+  font-size: 17px; font-weight: 800; line-height: 1;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
 }
 .topbar .spacer { flex: 1 1 auto; min-width: 0; }
@@ -1275,4 +1275,135 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .karaoke-sentence { transition: none; }
+}
+
+/* ---------- My Vine45 redesign (2026-12-16) ---------- */
+.my-page { max-width: 920px; margin: 0 auto; }
+.my-head { padding-top: 12px; padding-bottom: 2px; }
+.profile-card {
+  border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(135deg, rgba(139,92,246,.22), rgba(255,255,255,.03) 55%);
+  padding: 14px 16px 12px;
+}
+.profile-main { display: flex; align-items: center; gap: 13px; }
+.profile-main .avatar { width: 50px; height: 50px; border-radius: 14px; font-size: 22px; }
+.profile-id { flex: 1; min-width: 0; }
+.profile-id .name {
+  font-family: var(--font-display); font-size: 20px; font-weight: 800; line-height: 1.15;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.plan-badge {
+  display: inline-flex; margin-top: 5px; padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase;
+  color: var(--periwinkle); border: 1px solid rgba(185,198,245,.45);
+}
+.plan-badge.is-premium { color: #000; background: var(--yellow); border-color: transparent; }
+.stat-ring { position: relative; width: 64px; height: 64px; flex: 0 0 auto; }
+.stat-ring svg { transform: rotate(-90deg); display: block; }
+.stat-ring circle { fill: none; stroke-width: 6; }
+.stat-ring .ring-track { stroke: rgba(255,255,255,.14); }
+.stat-ring .ring-fill { stroke: var(--yellow); stroke-linecap: round; }
+.ring-pct {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 15px; font-weight: 800;
+}
+.stat-row {
+  display: flex; margin-top: 13px; padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.stat { flex: 1; text-align: center; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat-num { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 900; }
+.stat-label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+
+.resume-list { display: flex; flex-direction: column; gap: 10px; padding: 10px var(--pad) 4px; }
+.resume-card {
+  position: relative; display: block; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.18); min-height: 118px;
+}
+.resume-card img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 30%; display: block;
+}
+.resume-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.62) 58%, rgba(0,0,0,.12) 100%);
+}
+.resume-body {
+  position: relative; display: flex; flex-direction: column; gap: 3px;
+  padding: 13px 14px 12px; max-width: 82%;
+}
+.resume-course { font-family: var(--font-display); font-size: 18px; font-weight: 900; line-height: 1.15; }
+.resume-lesson {
+  font-size: 13px; color: rgba(255,255,255,.85); line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.resume-foot { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+.resume-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--yellow); color: #000; font-weight: 800; font-size: 13.5px;
+  padding: 8px 14px; border-radius: 999px; min-height: 36px;
+}
+.resume-btn svg { width: 15px; height: 15px; }
+.resume-pct { font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.85); }
+.resume-body .progress-track { display: block; margin-top: 9px; height: 4px; background: rgba(255,255,255,.28); }
+.resume-body .progress-fill { display: block; }
+
+.my-empty-wrap { padding-top: 10px; padding-bottom: 4px; }
+.empty-card {
+  display: flex; align-items: center; gap: 12px;
+  border: 1px dashed rgba(255,255,255,.28); border-radius: 14px;
+  padding: 13px 14px; background: rgba(255,255,255,.03);
+}
+.empty-card p { flex: 1; margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.empty-btn { min-height: 44px; padding: 10px 16px; font-size: 14px; flex: 0 0 auto; border-radius: 999px; }
+.finished-check { display: inline-flex; margin-left: 7px; color: var(--yellow); vertical-align: -3px; }
+.finished-check svg { width: 17px; height: 17px; }
+.my-menu-wrap { padding-top: 14px; }
+.menu-compact .menu-row { min-height: 48px; padding: 8px 14px; font-size: 14.5px; }
+.menu-compact .menu-icon svg { width: 20px; height: 20px; }
+
+/* Badges, coming soon: locked outline placeholders, quiet on purpose. */
+.coming-soon-pill {
+  display: inline-flex; vertical-align: 2px; margin-left: 8px;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase;
+  color: var(--periwinkle); border: 1px solid rgba(185,198,245,.45);
+}
+.badge-row {
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 10px var(--pad) 4px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.badge-row::-webkit-scrollbar { display: none; }
+.badge-card {
+  flex: 0 0 118px; display: flex; flex-direction: column; align-items: center;
+  text-align: center; gap: 3px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: rgba(255,255,255,.03); padding: 14px 10px 12px;
+}
+.badge-medal {
+  position: relative; width: 54px; height: 54px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px dashed rgba(185,198,245,.5);
+  color: rgba(185,198,245,.75); background: rgba(139,92,246,.08);
+  margin-bottom: 5px;
+}
+.badge-medal > svg { width: 25px; height: 25px; }
+.badge-lock {
+  position: absolute; right: -3px; bottom: -3px;
+  width: 19px; height: 19px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #141414; border: 1px solid var(--line); color: var(--muted);
+}
+.badge-lock svg { width: 10.5px; height: 10.5px; }
+.badge-name { font-size: 13px; font-weight: 800; line-height: 1.2; color: rgba(255,255,255,.88); }
+.badge-hint { font-size: 11.5px; line-height: 1.35; color: var(--muted); }
+.badge-note { margin: 6px 0 0; padding: 0 var(--pad); font-size: 12.5px; color: var(--muted); }
+@media (min-width: 700px) {
+  .badge-card { flex-basis: 132px; }
+}
+@media (min-width: 700px) {
+  .resume-body { max-width: 62%; }
+  .resume-card { min-height: 132px; }
 }
