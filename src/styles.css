@@ -72,7 +72,10 @@ img { -webkit-user-drag: none; user-select: none; }
 /* ---------- Category chips ---------- */
 .chips {
   position: sticky; top: var(--topbar-h); z-index: 39;
-  display: flex; gap: 8px; overflow-x: auto;
+  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
   padding: 6px var(--pad) 10px;
   scrollbar-width: none;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
@@ -639,7 +642,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .menu-chev { color: var(--muted); font-size: 20px; line-height: 1; }
 
 /* Search popular chips */
-.search-chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 2px; scrollbar-width: none; }
+.search-chips { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; overscroll-behavior-x: contain; overscroll-behavior-y: auto; padding: 12px 0 2px; scrollbar-width: none; }
 .search-chips::-webkit-scrollbar { display: none; }
 
 /* Prose (about, legal) + 404 */
@@ -1396,7 +1399,10 @@ img { -webkit-user-drag: none; user-select: none; }
   color: var(--periwinkle); border: 1px solid rgba(185,198,245,.45);
 }
 .badge-row {
-  display: flex; gap: 8px; overflow-x: auto;
+  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
   padding: 10px var(--pad) 4px;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
