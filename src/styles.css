@@ -156,10 +156,15 @@ img { -webkit-user-drag: none; user-select: none; }
 .row-title .accent-y { color: var(--yellow); }
 .row-title .sub { font-size: 12.5px; font-weight: 600; opacity: 0.68; }
 .row-scroll {
-  display: flex; gap: 8px; overflow-x: auto;
+  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
   padding: 8px var(--pad) 4px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  /* No nested scroll trap (Elias, 2026-12-16): horizontal swipes
+     scroll the row, vertical swipes scroll the page. */
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
 }
 .row-scroll::-webkit-scrollbar { display: none; }
 
@@ -202,16 +207,36 @@ img { -webkit-user-drag: none; user-select: none; }
   font-size: 17px; font-weight: 800; padding: 18px 0 0;
 }
 
-/* Top 5 */
-.top5-item { display: flex; align-items: flex-end; flex: 0 0 auto; }
+/* Top 5: Netflix-style number overlapping the poster edge (Elias
+   likes the overlap, 2026-12-16). Numerals are SVG text with a real
+   stroke: CSS -webkit-text-stroke on transparent fill mangled the
+   "4" glyph outline. Title under each card. */
+.top5-item {
+  display: flex; flex-direction: column; gap: 8px;
+  flex: 0 0 auto; text-decoration: none; color: inherit;
+}
+.top5-main { display: flex; align-items: flex-end; }
 .top5-num {
-  font-size: 96px; font-weight: 900; line-height: 0.76;
-  color: transparent; -webkit-text-stroke: 3px var(--violet);
-  margin-right: -10px;
+  width: 58px; height: 92px; flex: 0 0 auto;
+  margin-right: -14px; position: relative; z-index: 1;
+  overflow: visible;
+}
+.top5-num text {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: 96px; font-weight: 900;
+  fill: #0a0a0a; stroke: var(--violet); stroke-width: 2.5;
+  paint-order: stroke fill; stroke-linejoin: round;
 }
 .top5-item img {
   width: 94px; height: 141px; object-fit: cover;
   border-radius: 8px; display: block; background: #16161c;
+  flex: 0 0 auto;
+}
+.top5-title {
+  font-size: 13px; font-weight: 700; line-height: 1.25;
+  max-width: 148px;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
 }
 
 /* ---------- Floating pill tab bar (mobile) ---------- */
@@ -364,7 +389,7 @@ img { -webkit-user-drag: none; user-select: none; }
   .card { flex-basis: 190px; max-width: 190px; transition: transform .18s ease; }
   .card:hover, .top5-item:hover { transform: scale(1.04); }
   .top5-item { transition: transform .18s ease; }
-  .top5-num { font-size: 118px; }
+  .top5-num { width: 66px; height: 104px; }
   .top5-item img { width: 104px; height: 156px; }
   .poster-grid { grid-template-columns: repeat(6, 1fr); }
   .course-body { flex-direction: row; align-items: flex-start; }
