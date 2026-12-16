@@ -141,7 +141,7 @@ export const tablesideContent = {
         "heading": "The worm and the lever",
         "paragraphs": [
           "Centre the tip of the worm in the middle of the cork and twist it in straight, keeping the spiral aligned with the bottle's neck. An off-centre worm can tear through the side of the cork and break it. Drive it deep enough to grip firmly, but not so far that it pierces the bottom and drops cork fragments into the wine. Then set the lever on the lip and lift in controlled stages.",
-          "Use the two-step lever as it was designed: first step to start the cork moving, second to draw it most of the way out. For the final centimetres, ease the cork out by hand with a gentle rocking motion, so it leaves with a soft sigh rather than a pop. Still wine should be opened quietly. Control here is not showmanship. It protects the cork, the wine, and the table."
+          "Use the two-step lever as it was designed: first step to start the cork moving, second to draw it most of the way out. For the final inch or so, ease the cork out by hand with a gentle rocking motion, so it leaves with a soft sigh rather than a pop. Still wine should be opened quietly. Control here is not showmanship. It protects the cork, the wine, and the table."
         ]
       },
       {
@@ -209,7 +209,7 @@ export const tablesideContent = {
       {
         "heading": "A small pour with a purpose",
         "paragraphs": [
-          "After opening, pour a small taste, roughly thirty millilitres or one ounce, into the host's glass. That is enough to smell and sip, and no more. Present the cork nearby if your house style requires it, but do not insist the host sniff it. The wine in the glass tells the truth; the cork, at best, offers a hint. Then step back slightly and give the moment room.",
+          "After opening, pour a small taste, roughly one ounce (thirty millilitres), into the host's glass. That is enough to smell and sip, and no more. Present the cork nearby if your house style requires it, but do not insist the host sniff it. The wine in the glass tells the truth; the cork, at best, offers a hint. Then step back slightly and give the moment room.",
           "Watch without hovering. The host may swirl, smell, taste, or simply nod. Some guests feel self-conscious performing expertise they do not claim, so make the ritual easy. Your calm expression tells them there is no examination here, only a check that the bottle is as it should be. Silence, briefly held, is part of good service. If the host asks you to taste instead, accept graciously, check for faults, and report simply, without turning their generosity into a performance."
         ]
       },
@@ -229,7 +229,7 @@ export const tablesideContent = {
       }
     ],
     "takeaways": [
-      "The taste pour, about 30 ml, checks the bottle is sound, not the host's palate.",
+      "The taste pour, about 1 oz (30 ml), checks the bottle is sound, not the host's palate.",
       "After approval, serve guests first and the host last, from the right where possible.",
       "Replace faulty bottles without argument; handle dislike with grace, never debate."
     ],
@@ -240,14 +240,14 @@ export const tablesideContent = {
   "Pouring & Portion Control": {
     "callout": {
       "label": "Worth knowing",
-      "text": "A standard pour is 150 millilitres, five ounces, and a 750-millilitre bottle holds five of them. Knowing that arithmetic lets you pour generously and fairly, without emptying the bottle on the first round."
+      "text": "A standard pour is five ounces (150 millilitres), and a 750-millilitre bottle holds five of them. Knowing that arithmetic lets you pour generously and fairly, without emptying the bottle on the first round."
     },
     "minutes": 5,
     "sections": [
       {
         "heading": "The measure in your eye",
         "paragraphs": [
-          "Portion control begins with a calibrated eye. Pour water into your house glasses until 150 millilitres looks familiar at every angle: roughly one-third of a large wine glass, a little more in a smaller one. Glasses differ, so learn each shape your restaurant uses. Guessing is how one guest receives a double measure while another watches the bottle run dry.",
+          "Portion control begins with a calibrated eye. Pour water into your house glasses until five ounces (150 millilitres) looks familiar at every angle: roughly one-third of a large wine glass, a little more in a smaller one. Glasses differ, so learn each shape your restaurant uses. Guessing is how one guest receives a double measure while another watches the bottle run dry.",
           "For by-the-glass service, accuracy is fairness and margin at once. Overpouring quietly gives away the bottle; underpouring makes guests feel short-changed. Neither builds a business or a reputation. A measured pour, delivered consistently, looks generous because the glass is right, the wine has room to breathe, and the guest can swirl without fear of spilling. Watch the level in each glass as the meal unfolds, because equal pours at the start can become unequal through appetite, conversation, and time."
         ]
       },
@@ -267,22 +267,22 @@ export const tablesideContent = {
           "rows": [
             {
               "label": "Taste pour",
-              "a": "30 ml / 1 oz",
+              "a": "1 oz / 30 ml",
               "b": "Approval check only"
             },
             {
               "label": "Small pour",
-              "a": "125 ml / about 4 oz",
+              "a": "About 4 oz / 125 ml",
               "b": "6 glasses"
             },
             {
               "label": "Standard pour",
-              "a": "150 ml / 5 oz",
+              "a": "5 oz / 150 ml",
               "b": "5 glasses"
             },
             {
               "label": "Generous pour",
-              "a": "175 ml / about 6 oz",
+              "a": "About 6 oz / 175 ml",
               "b": "Just over 4 glasses"
             },
             {
@@ -303,11 +303,11 @@ export const tablesideContent = {
       }
     ],
     "takeaways": [
-      "A standard pour is 150 ml, 5 oz; a 750 ml bottle holds five pours.",
+      "A standard pour is 5 oz (150 ml); a 750 ml bottle holds five pours.",
       "Calibrate your eye to each house glass; accuracy is fairness and margin together.",
       "Fill glasses about one-third, pour cleanly, and plan the bottle across the meal."
     ],
-    "tasteThis": "Pour 150 millilitres of water into each house glass shape, checking against a measure until your eye is reliable. Then divide a bottle among four, five, and six imaginary guests.",
+    "tasteThis": "Pour five ounces (150 millilitres) of water into each house glass shape, checking against a measure until your eye is reliable. Then divide a bottle among four, five, and six imaginary guests.",
     "image": "assets/lessons/tableside-service-l7.jpg",
     "audio": "audio/tableside-service/tableside-service-l7.mp3"
   },
@@ -697,7 +697,7 @@ export const tablesideContent = {
         "why": "Sparkling wine holds roughly six atmospheres of pressure. Cold wine is calmer and safer, and your thumb stays on the cork until it eases out with a sigh."
       },
       {
-        "q": "How many standard 150 ml pours does a 750 ml bottle hold?",
+        "q": "How many standard 5 oz (150 ml) pours does a 750 ml bottle hold?",
         "options": [
           "Four",
           "Five",

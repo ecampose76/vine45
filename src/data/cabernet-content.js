@@ -323,7 +323,7 @@ export const cabernetContent = {
       {
         heading: 'Altitude is the climate',
         paragraphs: [
-          'Argentina’s vineyards sit in desert, at the foot of the Andes. Mendoza’s best sites climb from nine hundred meters to well past fourteen hundred. Up there, the sun is fierce, and the nights are cold. The air is thin, and dry. Rain is scarce; the vines drink snowmelt, carried down from the mountains in channels older than the wineries.',
+          'Argentina’s vineyards sit in desert, at the foot of the Andes. Mendoza’s best sites climb from about three thousand feet (nine hundred metres) to well past forty-six hundred feet (fourteen hundred metres). Up there, the sun is fierce, and the nights are cold. The air is thin, and dry. Rain is scarce; the vines drink snowmelt, carried down from the mountains in channels older than the wineries.',
           'Altitude does for Argentina what the ocean does for Bordeaux. It moderates. It preserves acidity. It gives Cabernet ripe black fruit with a freshness you would not expect from so much sun. In the stony, limestone-flecked soils of Gualtallary, in the Uco Valley, the wines turn taut and mineral. In warmer Luján de Cuyo and Agrelo, they turn rounder, richer, more generous. Same grape. The mountain decides.',
           'There is a hazard, too. Hail. Mendoza’s summer storms can shred a vineyard in minutes, which is why you will see nets over the vines. Farming here is not gentle. It is negotiated, every season, with the mountain.',
         ],
@@ -413,7 +413,7 @@ export const cabernetContent = {
       {
         heading: 'Altitude, sun, and patience',
         paragraphs: [
-          'Spanish Cabernet tastes of its landscape. In Ribera del Duero, vineyards sit seven hundred to a thousand meters up. Continental climate. Hot days. Cold nights. Winters that bite. The wines are dark, structured, and slow to unfold. In the Penedès, the Mediterranean softens things. Riper fruit. A warmer embrace.',
+          'Spanish Cabernet tastes of its landscape. In Ribera del Duero, vineyards sit about twenty-three hundred to thirty-three hundred feet up (seven hundred to a thousand metres). Continental climate. Hot days. Cold nights. Winters that bite. The wines are dark, structured, and slow to unfold. In the Penedès, the Mediterranean softens things. Riper fruit. A warmer embrace.',
           'Then there is the Spanish relationship with oak, and with time. Spain ages its wines longer than almost anyone, traditionally in American oak, which lends vanilla, coconut, and sweet spice. A mature Spanish Cabernet blend is a savory thing. Tobacco. Leather. Dried herbs. Fruit that has stepped back, to let the years speak. Guests who love old Bordeaux often fall for it, the moment they taste it.',
           'Cabernet has older homes in Europe, too. Bulgaria and Moldova planted it widely. Hungary’s Villány region makes serious, structured bottles. Romania, as well. Eastern Europe’s Cabernet is still underpriced, and still largely undiscovered at American tables. Remember it, when a curious guest asks what else you have.',
         ],
