@@ -31,10 +31,12 @@ export default function About() {
           stomach.
         </p>
         <p>
-          Placeholder, the founder’s note lands here. The short version: Vine45 is built by
-          working hospitality people who believe wine knowledge should feel like an invitation,
-          never a gate.
+          I built Vine45 after fifteen years on restaurant floors, watching good servers
+          freeze when a guest asked one question too many. Nobody taught us wine in a way
+          that fit the job. So this is the training I always wanted: short, practical, and
+          built for the table, not the exam room.
         </p>
+        <p className="founder-signoff">Elias Campos, founder</p>
         <div className="detail-cta">
           <Link to="/signup" className="btn btn-primary">
             <IconPlay /> Start learning
