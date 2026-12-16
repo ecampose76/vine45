@@ -582,7 +582,7 @@ export const cabernetContent = {
         paragraphs: [
           'Tannin is the drying grip on your gums. It comes from the skins, the seeds, the oak. In youth, it can feel coarse. But given years in bottle, those tannin molecules link together. They soften. In time, they fall away as sediment. That is why old Cabernet pours smoother, and why decanting an aged bottle is about the sediment, not the air. Young Cabernet is the opposite. An hour or two in a decanter genuinely helps it open. The edges soften. The fruit steps forward.',
           'Acidity is the freshness that keeps all that power from feeling heavy. At the table, it is Cabernet’s gift. Acid cuts fat. It refreshes the palate. It makes the next bite taste better than the last.',
-          'Temperature matters more than most people think. Aim for a cool room, roughly 16 to 18 degrees Celsius, 60 to 65 Fahrenheit. Too warm, and the alcohol shouts. Too cold, and the tannins turn harsh, and the fruit goes quiet. Ten minutes in an ice bucket will rescue a warm bottle faster than any apology.',
+          'Temperature matters more than most people think. Aim for a cool room, roughly 61 to 64 degrees Fahrenheit (16 to 18 degrees Celsius). Too warm, and the alcohol shouts. Too cold, and the tannins turn harsh, and the fruit goes quiet. Ten minutes in an ice bucket will rescue a warm bottle faster than any apology.',
         ],
       },
       {
@@ -596,7 +596,7 @@ export const cabernetContent = {
     ],
     callout: {
       label: 'Worth knowing',
-      text: 'Serve Cabernet at 16 to 18 degrees. Too warm, the alcohol shouts. Too cold, the tannins turn harsh.',
+      text: 'Serve Cabernet at 61 to 64°F (16 to 18°C). Too warm, the alcohol shouts. Too cold, the tannins turn harsh.',
     },
     tasteThis:
       'Take one Cabernet, and taste it three times. Straight from the bottle. After thirty minutes in a decanter. After an hour. Follow the tannin as it softens, and the fruit as it opens. That arc is what you are selling, when you recommend a decant.',

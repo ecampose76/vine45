@@ -94,7 +94,7 @@ export const grapevineContent = {
         "heading": "Aspect, altitude, and cold air",
         "paragraphs": [
           "Aspect is the direction a slope faces. In the Northern Hemisphere, south-facing slopes catch more sun and ripen earlier. In the Southern Hemisphere, the logic reverses, and north-facing slopes are the sunny ones. East-facing sites take gentle morning light. West-facing sites take hotter afternoon sun. On the margin of ripeness, that difference can decide whether a vintage succeeds or merely survives. Wind deserves its own respect, because moving air dries canopies and limits disease, while fierce wind can damage shoots and shut leaves down. Shelter, row direction, and trellis height are all quiet answers to that daily pressure.",
-          "Altitude cools the air as you climb, roughly a degree Celsius for every hundred metres or so, and it often brings a wider swing between warm days and cold nights. That swing helps retain acidity and aroma. Slope also lets cold air drain downhill, away from tender spring buds. A flat valley floor, by contrast, can collect frost like a bowl collects water."
+          "Altitude cools the air as you climb, roughly two degrees Fahrenheit (one degree Celsius) for every three hundred thirty feet (one hundred metres) or so, and it often brings a wider swing between warm days and cold nights. That swing helps retain acidity and aroma. Slope also lets cold air drain downhill, away from tender spring buds. A flat valley floor, by contrast, can collect frost like a bowl collects water."
         ]
       },
       {

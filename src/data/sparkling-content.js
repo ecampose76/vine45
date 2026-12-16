@@ -10,7 +10,7 @@ export const sparklingContent = {
   "Why Wine Sparkles": {
     "callout": {
       "label": "Worth knowing",
-      "text": "Serve sparkling wine well chilled, around 6 to 8 degrees Celsius. Too warm, and the gas rushes out, the foam turns coarse, and the wine tastes flabby. Cold keeps the bubbles fine and the acidity bright."
+      "text": "Serve sparkling wine well chilled, around 43 to 46°F (6 to 8°C). Too warm, and the gas rushes out, the foam turns coarse, and the wine tastes flabby. Cold keeps the bubbles fine and the acidity bright."
     },
     "minutes": 5,
     "sections": [
@@ -702,7 +702,7 @@ export const sparklingContent = {
       {
         "heading": "Cold enough, in the right glass",
         "paragraphs": [
-          "Sparkling wine is forgiving in many ways, but temperature is not one of them. Served too warm, it foams, loses its freshness, and tastes flabby. Served ice-cold, its aromas close down and all you taste is acid and bubbles. The working range is roughly six to ten degrees Celsius, adjusted by style. Light, fruity wines like Prosecco and Lambrusco shine at the colder end. Complex traditional-method wines deserve the warmer end, where their toast and fruit can actually speak.",
+          "Sparkling wine is forgiving in many ways, but temperature is not one of them. Served too warm, it foams, loses its freshness, and tastes flabby. Served ice-cold, its aromas close down and all you taste is acid and bubbles. The working range is roughly forty-three to fifty degrees Fahrenheit (six to ten degrees Celsius), adjusted by style. Light, fruity wines like Prosecco and Lambrusco shine at the colder end. Complex traditional-method wines deserve the warmer end, where their toast and fruit can actually speak.",
           "The glass matters just as much. A narrow flute preserves bubbles and looks festive, but it restricts aroma, and aroma is where quality lives. A white wine glass, with a wider bowl, lets a fine sparkling wine open up and show its layers, at the cost of slightly faster bubble loss. For serious bottles, that trade is worth it. Reserve flutes for simple, celebratory pours, and give great wine room to breathe."
         ]
       },
@@ -764,7 +764,7 @@ export const sparklingContent = {
     },
     "tasteThis": "Pour one wine into a flute and a white wine glass; compare aroma and bubbles.",
     "takeaways": [
-      "Six to ten degrees, colder for simple wines, warmer for complex ones.",
+      "Forty-three to fifty degrees Fahrenheit (six to ten Celsius), colder for simple wines, warmer for complex ones.",
       "Twist the bottle, not the cork, and listen for a sigh, not a pop.",
       "A white wine glass shows aroma; a clamp stopper and fridge keep it fresh."
     ],
@@ -812,7 +812,7 @@ export const sparklingContent = {
           "Shake it lightly, remove the cage early, fill the glass to the brim"
         ],
         "answer": 1,
-        "why": "A chilled bottle, a controlled twist of the bottle, and a gentle angled pour preserve bubbles and wine. Serve roughly six to ten degrees Celsius depending on style."
+        "why": "A chilled bottle, a controlled twist of the bottle, and a gentle angled pour preserve bubbles and wine. Serve roughly forty-three to fifty degrees Fahrenheit (six to ten degrees Celsius) depending on style."
       },
       {
         "q": "A guest ordering fried appetizers asks for “just a Prosecco.” What is the best trade-up approach?",

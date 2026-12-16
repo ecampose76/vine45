@@ -171,7 +171,7 @@ export const tablesideContent = {
       {
         "heading": "Cold, calm, and controlled",
         "paragraphs": [
-          "Begin with a properly chilled bottle, ideally six to eight degrees Celsius, about forty-three to forty-six degrees Fahrenheit. Cold wine holds its gas more calmly, pours with a finer bead, and tastes fresher. Warm sparkling wine is volatile, foams aggressively, and can eject its cork with real force. Temperature, here, is not a preference. It is the first and most important safety measure you control.",
+          "Begin with a properly chilled bottle, ideally forty-three to forty-six degrees Fahrenheit, about six to eight degrees Celsius. Cold wine holds its gas more calmly, pours with a finer bead, and tastes fresher. Warm sparkling wine is volatile, foams aggressively, and can eject its cork with real force. Temperature, here, is not a preference. It is the first and most important safety measure you control.",
           "Remove the foil, then loosen the wire cage while keeping your thumb firmly over the cork. Never take your hand away once the cage is loose, and never point the neck at a guest, a colleague, or yourself. A cork leaving under pressure can travel fast enough to injure an eye. Treat every bottle as loaded, because in a very real sense, it is. Keep a cloth over the cork as it emerges if you wish, catching any spray and giving your hand a surer grip on the cage."
         ]
       },
@@ -191,7 +191,7 @@ export const tablesideContent = {
       }
     ],
     "takeaways": [
-      "Chill sparkling wine to 6 to 8°C, 43 to 46°F; cold wine is calmer, safer, and fresher.",
+      "Chill sparkling wine to 43 to 46°F (6 to 8°C); cold wine is calmer, safer, and fresher.",
       "Thumb on the cork once the cage loosens, bottle at 45 degrees, pointed away.",
       "Twist the bottle, hold the cork, and aim for a sigh, never a pop."
     ],
@@ -328,41 +328,41 @@ export const tablesideContent = {
       {
         "heading": "The ranges that work",
         "paragraphs": [
-          "Sparkling wines want six to eight degrees Celsius, forty-three to forty-six Fahrenheit, cold enough for a fine bead and bright freshness. Light, crisp whites suit seven to ten Celsius, forty-five to fifty Fahrenheit. Fuller, oaked whites show best at ten to thirteen Celsius, fifty to fifty-five Fahrenheit, where their texture and aroma can speak. Overchilling a great white silences exactly what the guest paid for. Check temperature by touch and by taste, not by assumption, because cellars, buckets, and dining rooms all drift through a busy service.",
-          "Light reds, served slightly cool, shine at thirteen to fifteen Celsius, fifty-five to fifty-nine Fahrenheit. Fuller reds belong at fifteen to eighteen Celsius, fifty-nine to sixty-four Fahrenheit. Room temperature is a relic of unheated houses; a modern dining room is usually too warm. When in doubt, err cooler. Wine can warm in the glass. It cannot cool itself."
+          "Sparkling wines want forty-three to forty-six degrees Fahrenheit, six to eight degrees Celsius, cold enough for a fine bead and bright freshness. Light, crisp whites suit forty-five to fifty degrees Fahrenheit, seven to ten Celsius. Fuller, oaked whites show best at fifty to fifty-five degrees Fahrenheit, ten to thirteen Celsius, where their texture and aroma can speak. Overchilling a great white silences exactly what the guest paid for. Check temperature by touch and by taste, not by assumption, because cellars, buckets, and dining rooms all drift through a busy service.",
+          "Light reds, served slightly cool, shine at fifty-five to fifty-nine degrees Fahrenheit, thirteen to fifteen Celsius. Fuller reds belong at fifty-nine to sixty-four degrees Fahrenheit, fifteen to eighteen Celsius. Room temperature is a relic of unheated houses; a modern dining room is usually too warm. When in doubt, err cooler. Wine can warm in the glass. It cannot cool itself."
         ],
         "visual": {
           "type": "compare",
           "title": "Serving temperatures",
           "columns": [
-            "Celsius",
-            "Fahrenheit"
+            "Fahrenheit",
+            "Celsius"
           ],
           "rows": [
             {
               "label": "Sparkling",
-              "a": "6-8°C",
-              "b": "43-46°F"
+              "a": "43-46°F",
+              "b": "6-8°C"
             },
             {
               "label": "Light, crisp white",
-              "a": "7-10°C",
-              "b": "45-50°F"
+              "a": "45-50°F",
+              "b": "7-10°C"
             },
             {
               "label": "Full, oaked white",
-              "a": "10-13°C",
-              "b": "50-55°F"
+              "a": "50-55°F",
+              "b": "10-13°C"
             },
             {
               "label": "Light red",
-              "a": "13-15°C",
-              "b": "55-59°F"
+              "a": "55-59°F",
+              "b": "13-15°C"
             },
             {
               "label": "Full red",
-              "a": "15-18°C",
-              "b": "59-64°F"
+              "a": "59-64°F",
+              "b": "15-18°C"
             }
           ],
           "caption": "Room temperature is usually too warm. Err cooler; the glass will do the rest."
@@ -378,7 +378,7 @@ export const tablesideContent = {
     ],
     "takeaways": [
       "Cold mutes aroma and sweetness; warmth exaggerates alcohol and blurs flavour.",
-      "Sparkling 6 to 8°C, light whites 7 to 10°C, full whites 10 to 13°C, reds 13 to 18°C.",
+      "Sparkling 43 to 46°F (6 to 8°C), light whites 45 to 50°F (7 to 10°C), full whites 50 to 55°F (10 to 13°C), reds 55 to 64°F (13 to 18°C).",
       "Serve at the cool end of the range; wine warms in the glass, never cools."
     ],
     "tasteThis": "Taste the same white wine at fridge temperature and again after fifteen minutes in the glass. Then taste a red warm and slightly cooled, noting alcohol, aroma, and freshness.",
@@ -709,12 +709,12 @@ export const tablesideContent = {
       {
         "q": "A full, oaked white is served ice-cold and tastes muted. What went wrong?",
         "options": [
-          "It should be served at 10 to 13°C, 50 to 55°F, so aroma and texture can show",
+          "It should be served at 50 to 55°F (10 to 13°C), so aroma and texture can show",
           "White wine must always be as cold as possible",
           "The glass is too large"
         ],
         "answer": 0,
-        "why": "Cold suppresses aroma. Fuller whites need 10 to 13°C, while light, crisp whites suit 7 to 10°C and sparkling wines 6 to 8°C."
+        "why": "Cold suppresses aroma. Fuller whites need 50 to 55°F (10 to 13°C), while light, crisp whites suit 45 to 50°F (7 to 10°C) and sparkling wines 43 to 46°F (6 to 8°C)."
       },
       {
         "q": "An old red has heavy sediment. How do you decant it?",

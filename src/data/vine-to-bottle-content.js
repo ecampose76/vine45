@@ -96,7 +96,7 @@ export const vineToBottleContent = {
       {
         "heading": "Temperature is steering",
         "paragraphs": [
-          "Temperature control is how the winemaker steers fermentation. White wines are usually fermented cool, roughly twelve to eighteen degrees Celsius, to preserve delicate floral and fruit aromas. Red wines are often fermented warmer, roughly twenty-four to thirty-two degrees, to extract color and tannin from skins. Too hot, and yeast can struggle and aromas can turn coarse. Too cold, and fermentation may slow or stop.",
+          "Temperature control is how the winemaker steers fermentation. White wines are usually fermented cool, roughly fifty-four to sixty-four degrees Fahrenheit (twelve to eighteen degrees Celsius), to preserve delicate floral and fruit aromas. Red wines are often fermented warmer, roughly seventy-five to ninety degrees Fahrenheit (twenty-four to thirty-two Celsius), to extract color and tannin from skins. Too hot, and yeast can struggle and aromas can turn coarse. Too cold, and fermentation may slow or stop.",
           "Yeast also needs nutrition, especially nitrogen, to finish the job. If nutrients run low, yeast can produce off-odors, like rotten egg, or stop before sugar is gone. That is a stuck fermentation: sweet, unstable, and vulnerable. Winemakers monitor sugar daily, manage temperature, add nutrients when needed, and keep oxygen and hygiene in careful balance. A healthy ferment smells fruity and alive, not stressed."
         ]
       },

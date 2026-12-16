@@ -879,7 +879,7 @@ export const napaContent = {
       {
         "heading": "Serve it like you mean it",
         "paragraphs": [
-          "Temperature matters more than most guests know. Serve Napa Cabernet at sixteen to eighteen degrees Celsius, cool to the touch, never warm from the room. Too warm and the alcohol shouts. Too cold and the tannin turns hard and the fruit goes quiet. A young, firm bottle benefits from decanting, thirty minutes to an hour of air to soften its edges. An older bottle asks for gentler handling. Decant it to leave sediment behind, then pour without delay.",
+          "Temperature matters more than most guests know. Serve Napa Cabernet at sixty-one to sixty-four degrees Fahrenheit, sixteen to eighteen Celsius, cool to the touch, never warm from the room. Too warm and the alcohol shouts. Too cold and the tannin turns hard and the fruit goes quiet. A young, firm bottle benefits from decanting, thirty minutes to an hour of air to soften its edges. An older bottle asks for gentler handling. Decant it to leave sediment behind, then pour without delay.",
           "At the table, give the guest one clear instruction and one clear reason: “I would like to decant this for about forty minutes. It is young and firm, and the air will let the fruit open up before your steak arrives.” Guests rarely refuse a plan that sounds like care. Because it is."
         ]
       }
@@ -892,7 +892,7 @@ export const napaContent = {
     "takeaways": [
       "Napa Cabernet shows deep color, ripe black fruit, and a savory layer of cedar, cocoa, or herb.",
       "Full body, ripe firm tannin, and middle acidity place it blind between Bordeaux and softer warm-climate reds.",
-      "Serve at sixteen to eighteen degrees, and decant young, firm bottles for thirty minutes to an hour."
+      "Serve at sixty-one to sixty-four degrees Fahrenheit (sixteen to eighteen Celsius), and decant young, firm bottles for thirty minutes to an hour."
     ],
     "audio": "audio/napa-valley/napa-valley-l21.mp3",
     "image": "assets/lessons/napa-valley-l6.jpg"
@@ -945,8 +945,8 @@ export const napaContent = {
         "q": "A young, firm Napa Cabernet is ordered with steak. Your best service move?",
         "options": [
           "Serve it warm so the tannin melts faster",
-          "Chill it well below sixteen degrees to tame the alcohol",
-          "Decant it for thirty minutes to an hour and serve at sixteen to eighteen degrees"
+          "Chill it well below sixty-one degrees Fahrenheit (sixteen Celsius) to tame the alcohol",
+          "Decant it for thirty minutes to an hour and serve at sixty-one to sixty-four degrees Fahrenheit (sixteen to eighteen Celsius)"
         ],
         "answer": 2,
         "why": "Air softens a young wine’s edges, and a cool serving temperature keeps alcohol in check and fruit clear. The steak’s fat and protein will do the rest with the tannin."
