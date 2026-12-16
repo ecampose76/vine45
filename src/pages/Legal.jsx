@@ -4,7 +4,7 @@ const TERMS = [
   ['1. The service', 'Vine45 provides online wine education courses and quizzes. Course content is for your personal learning; it does not replace formal qualifications.'],
   ['2. Accounts', 'You are responsible for your account and password. Tell us promptly about any unauthorized use. You must be of legal drinking age in your jurisdiction to use Vine45.'],
   ['3. Free and Premium plans', 'A free account can browse the catalog. Premium is a recurring subscription that unlocks the full catalog while active. Prices are shown before purchase and may change with notice.'],
-  ['4. Billing and cancellation', 'Premium renews automatically until cancelled. Cancel anytime in Settings; access continues until the end of the paid period. Refunds follow applicable law and our posted policy.'],
+  ['4. Billing and cancellation', 'Premium is $9.99 per month or $84.99 per year after a 7 day free trial, and renews automatically until cancelled. Cancel anytime in Settings; access continues until the end of the paid period. Payments are non-refundable except where required by law.'],
   ['5. Acceptable use', 'Do not copy, redistribute, or resell course content, scrape the catalog, or interfere with the service. Accounts that do may be suspended.'],
   ['6. Content and liability', 'We work to keep course material accurate but cannot guarantee it. Wine is alcohol: please drink responsibly. Vine45 is not liable for decisions made from course content.'],
   ['7. Changes', 'We may update these terms. Material changes will be announced in the app or by email before they take effect.'],

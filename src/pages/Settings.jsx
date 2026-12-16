@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../state/auth.js';
-import { PREMIUM_PRICE } from '../data/content.js';
+import { openBillingPortal, portalFailureMessage } from '../lib/billing.js';
 
 // Account settings, visual state with working toggles. Supabase seam:
 // profile fields and notification prefs persist to the profile row;
@@ -27,13 +27,50 @@ function Toggle({ label, sub, value, onChange }) {
   );
 }
 
+function planSubline(isPremium, billing) {
+  if (!isPremium) return 'Browse free, Premium unlocks every lesson';
+  const parts = ['Every series is open'];
+  if (billing?.subscriptionStatus && billing.subscriptionStatus !== 'active') {
+    parts.push(`status: ${billing.subscriptionStatus.replaceAll('_', ' ')}`);
+  }
+  if (billing?.currentPeriodEnd) {
+    const date = new Date(billing.currentPeriodEnd);
+    if (!Number.isNaN(date.getTime())) {
+      const label = date.toLocaleDateString(undefined, {
+        month: 'short', day: 'numeric', year: 'numeric',
+      });
+      parts.push(billing.cancelAtPeriodEnd ? `access until ${label}` : `renews ${label}`);
+    }
+  }
+  return parts.join(' · ');
+}
+
 export default function Settings() {
-  const { user, isPremium, signOut } = useAuth();
+  const { user, isPremium, billing, session, signOut } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState(user.name);
-  const [email, setEmail] = useState('you@example.com');
+  const [email, setEmail] = useState(user.email || '');
   const [saved, setSaved] = useState(false);
   const [prefs, setPrefs] = useState({ reminders: true, newCourses: true, offers: false });
+  const [portalBusy, setPortalBusy] = useState(false);
+  const [portalNote, setPortalNote] = useState('');
+
+  // Auth loads after first paint, so sync the fields once it lands.
+  useEffect(() => { setName(user.name); }, [user.name]);
+  useEffect(() => { if (user.email) setEmail(user.email); }, [user.email]);
+
+  const manageBilling = async () => {
+    if (portalBusy) return;
+    setPortalBusy(true);
+    setPortalNote('');
+    const result = await openBillingPortal();
+    if (result.ok) {
+      window.location.assign(result.url);
+      return;
+    }
+    setPortalNote(portalFailureMessage(result));
+    setPortalBusy(false);
+  };
 
   const save = (e) => {
     e.preventDefault();
@@ -68,14 +105,31 @@ export default function Settings() {
         <div className="setting-row">
           <div>
             <div className="setting-label">{isPremium ? 'V45 Premium' : 'Free plan'}</div>
-            <div className="setting-sub">
-              {isPremium ? `${PREMIUM_PRICE}/month · renews monthly` : 'Browse free, Premium unlocks every lesson'}
-            </div>
+            <div className="setting-sub">{planSubline(isPremium, billing)}</div>
           </div>
-          <Link to="/premium" className="btn btn-ghost btn-small">
-            {isPremium ? 'Manage' : 'Go Premium'}
-          </Link>
+          {isPremium ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-small"
+              onClick={manageBilling}
+              disabled={portalBusy}
+            >
+              {portalBusy ? 'Opening…' : 'Manage billing'}
+            </button>
+          ) : (
+            <Link to={session ? '/premium' : '/signup'} className="btn btn-ghost btn-small">
+              Go Premium
+            </Link>
+          )}
         </div>
+        {isPremium && (
+          <p className="setting-sub billing-settings-note">
+            Manage billing opens Stripe, where you can update your card, switch between
+            monthly and yearly, download invoices, or cancel. Cancelling keeps access
+            until the period you paid for ends.
+          </p>
+        )}
+        {portalNote && <p className="billing-banner" role="status">{portalNote}</p>}
       </section>
 
       <section className="settings-block">
