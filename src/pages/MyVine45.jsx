@@ -51,7 +51,7 @@ function ProgressRing({ pct }) {
 export default function MyVine45() {
   const [courses, setCourses] = useState([]);
   const { completed, myList, lastLesson } = useProgress();
-  const { user, isPremium, signOut, session } = useAuth();
+  const { user, isPremium, signOut, session, loading: authLoading } = useAuth();
 
   useEffect(() => {
     getAllCourses().then(setCourses);
@@ -70,6 +70,8 @@ export default function MyVine45() {
     (n, c) => n + c.modules.flatMap((m) => m.lessons).length, 0,
   );
   const overallPct = totalLessons ? Math.round((completed.size / totalLessons) * 100) : 0;
+
+  if (authLoading) return <main className="my-page"><p className="meta">Loading…</p></main>;
 
   return (
     <main className="my-page">

@@ -24,7 +24,7 @@ function Cell({ value }) {
 }
 
 export default function Premium() {
-  const { isPremium, session, refreshProfile } = useAuth();
+  const { isPremium, session, refreshProfile, loading: authLoading } = useAuth();
   const location = useLocation();
   const [openFaq, setOpenFaq] = useState(null);
   const [plan, setPlan] = useState(() =>
@@ -58,6 +58,8 @@ export default function Premium() {
     setPortalNote(portalFailureMessage(result));
     setPortalBusy(false);
   };
+
+  if (authLoading) return <main className="page"><p className="meta">Loading…</p></main>;
 
   return (
     <main className="page">
@@ -139,7 +141,7 @@ export default function Premium() {
             </Link>
             <p className="meta auth-fine">
               Premium attaches to your account, so it follows your progress.
-              Already have one? <Link to="/signin" className="text-link">Sign in</Link>.
+              Already have one? <Link to="/signin" state={{ from: '/premium' }} className="text-link">Sign in</Link>.
             </p>
           </>
         )}

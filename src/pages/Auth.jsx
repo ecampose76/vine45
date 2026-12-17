@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { IconEye, IconEyeOff } from '../components/icons.jsx';
 import { useAuth } from '../state/auth.js';
 import { supabase } from '../lib/supabase.js';
@@ -9,6 +9,8 @@ import { supabase } from '../lib/supabase.js';
 // the auth error message; "continue as guest" stays a plain route to Home.
 function AuthForm({ mode }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = location.state?.from || '/';
   const { signIn, signUp } = useAuth();
   const [busy, setBusy] = useState(false);
   const [name, setName] = useState('');
@@ -38,7 +40,7 @@ function AuthForm({ mode }) {
         setError('Check your email to confirm your account, then sign in.');
         return;
       }
-      navigate(isSignup ? '/onboarding' : '/');
+      navigate(isSignup ? '/onboarding' : returnTo);
     } catch {
       setError('Something went wrong. Try again.');
     } finally { setBusy(false); }
@@ -157,10 +159,13 @@ export function ForgotPassword() {
     e.preventDefault();
     if (!emailOk || busy) return;
     setBusy(true); setError('');
-    const { error: err } = await requestPasswordReset(email.trim());
-    setBusy(false);
-    if (err) { setError(err.message); return; }
-    setSent(true);
+    try {
+      const { error: err } = await requestPasswordReset(email.trim());
+      if (err) { setError(err.message); return; }
+      setSent(true);
+    } catch {
+      setError('Something went wrong. Check your connection and try again.');
+    } finally { setBusy(false); }
   };
 
   return (
@@ -216,10 +221,13 @@ export function ResetPassword() {
     e.preventDefault();
     if (!pwOk || busy) return;
     setBusy(true); setError('');
-    const { error: err } = await setNewPassword(password);
-    setBusy(false);
-    if (err) { setError(err.message); return; }
-    navigate('/my');
+    try {
+      const { error: err } = await setNewPassword(password);
+      if (err) { setError(err.message); return; }
+      navigate('/my');
+    } catch {
+      setError('Something went wrong. Check your connection and try again.');
+    } finally { setBusy(false); }
   };
 
   return (
@@ -228,6 +236,7 @@ export function ResetPassword() {
       <p className="meta auth-sub">
         {session ? 'Choose a new password for your account.' : 'Open the reset link from your email to set a new password.'}
       </p>
+      {error && !session && <p className="form-error" role="alert">{error}</p>}
       {session && (
         <form className="form" onSubmit={submit} noValidate>
           <label className="field">

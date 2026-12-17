@@ -167,7 +167,7 @@ export default function Checkout() {
           </Link>
           <p className="meta auth-fine">
             Premium attaches to your account, so it follows your progress.
-            Already have one? <Link to="/signin" className="text-link">Sign in</Link>, then
+            Already have one? <Link to="/signin" state={{ from: '/checkout' }} className="text-link">Sign in</Link>, then
             come back here.
           </p>
         </>

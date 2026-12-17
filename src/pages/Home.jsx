@@ -13,12 +13,7 @@ const ACCENTS = {
 
 // Category chips (Netflix-mobile pattern) scroll to their library row.
 // Only categories with finished courses (Elias, 2026-12-15).
-const CHIPS = [
-  'Grape Varieties',
-  'Wine Regions',
-  'Winemaking',
-  'Wine Styles',
-];
+// Chips derive from the live rows so every category gets a shortcut.
 
 const rowId = (name) => `row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
@@ -64,7 +59,7 @@ export default function Home() {
   return (
     <main>
       <div className="chips" role="navigation" aria-label="Categories">
-        {CHIPS.map((label) => (
+        {rows.map((r) => r.name).map((label) => (
           <button
             key={label}
             type="button"
