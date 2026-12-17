@@ -143,21 +143,26 @@ export default function Checkout() {
           <span>{selected.price}/{selected.per}</span>
         </div>
         <div className="order-row muted-row">
-          <span>Every course, every lesson</span>
+          <span>7-day free trial, full Premium</span>
           <span>Cancel anytime</span>
         </div>
         <div className="order-row order-total">
           <span>Due today</span>
-          <span>{selected.price}</span>
+          <span>$0</span>
+        </div>
+        <div className="order-row muted-row">
+          <span>After 7 days</span>
+          <span>{selected.price}/{selected.per}</span>
         </div>
       </div>
       <p className="meta billing-tax-note">
         {selected.isPlaceholder
           ? 'This is a placeholder price while final pricing is set. '
           : ''}
-        Taxes may be added at checkout depending on where you live. Your plan renews
-        automatically each {selected.per} until you cancel, and you keep access until the
-        period you paid for ends.
+        Your card is collected now and charged when the trial ends. Cancel before
+        day 7 and you pay nothing. Taxes may be added depending on where you live.
+        Your plan renews automatically each {selected.per} until you cancel, and you
+        keep access until the period you paid for ends.
       </p>
 
       {!session ? (

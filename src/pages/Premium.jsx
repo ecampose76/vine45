@@ -106,6 +106,7 @@ export default function Premium() {
           </span>
         </div>
         <ul className="outcome-list">
+          <li><span className="outcome-check"><IconCheck /></span>7 days free, full Premium, cancel before day 7 and pay nothing</li>
           <li><span className="outcome-check"><IconCheck /></span>Every series, grapes, regions, winemaking, sparkling</li>
           <li><span className="outcome-check"><IconCheck /></span>A selling capstone at the end of every series</li>
           <li><span className="outcome-check"><IconCheck /></span>Cancel anytime, no calls, no guilt trips</li>
@@ -130,7 +131,7 @@ export default function Premium() {
         ) : session ? (
           <>
             <Link to={`/checkout?plan=${plan}`} className="btn btn-primary form-submit">
-              Unlock every series
+              Start 7-day free trial
             </Link>
             <p className="meta auth-fine">Not ready? Browse the library first, Premium will wait.</p>
           </>
