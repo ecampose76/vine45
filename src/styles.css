@@ -201,6 +201,17 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .card .thumb .progress-fill { border-radius: 0; }
 
+/* Finished course: quiet check badge on the poster, word in the meta line */
+.card-badge-done {
+  position: absolute; top: 6px; left: 6px;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72); color: var(--yellow);
+  font-size: 11px; font-weight: 600;
+}
+.card-badge-done svg { width: 11px; height: 11px; }
+.card-finished { color: var(--yellow); font-weight: 600; }
+
 /* Episode cards (single lessons): same portrait anatomy as series cards;
    the extra meta line names the home series, clamped to one line. */
 .episode-from {
