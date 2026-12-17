@@ -99,6 +99,14 @@ export function AuthProvider({ children }) {
       redirectTo: `${window.location.origin}${window.location.pathname}#/reset-password`,
     }),
     setNewPassword: (password) => supabase.auth.updateUser({ password }),
+    updateDisplayName: async (displayName) => {
+      const userId = userIdRef.current;
+      if (!userId) return { error: { message: 'Sign in first.' } };
+      const result = await supabase.from('profiles')
+        .update({ display_name: displayName }).eq('id', userId);
+      if (!result.error) await refreshProfile();
+      return result;
+    },
   };
   return createElement(AuthContext.Provider, { value }, children);
 }
