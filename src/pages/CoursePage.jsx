@@ -14,11 +14,16 @@ import {
   IconPlay,
   IconTarget,
 } from '../components/icons.jsx';
-import { getCourse, getRelated, courseLessons } from '../data/service.js';
+import {
+  getCourse,
+  getRelated,
+  courseLessons,
+  getLessonContent,
+  gradeQuizQuestion,
+} from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 import { resolveAudioUrl } from '../lib/supabase.js';
-import { hasKaraoke, loadKaraoke } from '../data/karaoke.js';
 
 // The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -58,22 +63,42 @@ function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [finished, setFinished] = useState(false);
+  const [grading, setGrading] = useState(false);
+  const [gradeError, setGradeError] = useState(false);
 
   useEffect(() => {
     setIndex(0);
     setAnswers({});
     setFinished(false);
+    setGrading(false);
+    setGradeError(false);
   }, [lesson.id]);
 
-  const score = questions.filter((q, i) => answers[i] === q.answer).length;
+  const score = questions.filter((q, i) => answers[i]?.correct).length;
   const question = questions[index];
-  const picked = answers[index];
-  const revealed = picked !== undefined;
+  const answer = answers[index];
+  const picked = answer?.choice;
+  const revealed = answer !== undefined;
   const perfect = score === questions.length;
 
-  const pick = (oi) => {
-    if (revealed) return;
-    setAnswers((a) => ({ ...a, [index]: oi }));
+  // Answers live only in the database; each pick is graded server-side
+  // and returns correctness plus the explanation, never the answer index.
+  const pick = async (oi) => {
+    if (revealed || grading) return;
+    setGrading(true);
+    setGradeError(false);
+    try {
+      const result = await gradeQuizQuestion(question.id, oi);
+      if (!result) throw new Error('grading unavailable');
+      setAnswers((a) => ({
+        ...a,
+        [index]: { choice: oi, correct: result.correct, why: result.explanation },
+      }));
+    } catch {
+      setGradeError(true);
+    } finally {
+      setGrading(false);
+    }
   };
 
   const advance = () => {
@@ -145,8 +170,7 @@ function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
         <div className="quiz-options">
           {question.options.map((opt, oi) => {
             let cls = 'quiz-option';
-            if (revealed && oi === question.answer) cls += ' correct';
-            else if (revealed && picked === oi) cls += ' wrong';
+            if (revealed && picked === oi) cls += answer.correct ? ' correct' : ' wrong';
             return (
               <button
                 key={oi}
@@ -157,7 +181,7 @@ function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
               >
                 <span className="quiz-letter">{LETTERS[oi]}</span>
                 <span className="quiz-option-text">{opt}</span>
-                {revealed && oi === question.answer && (
+                {revealed && picked === oi && answer.correct && (
                   <span className="quiz-option-mark">
                     <IconCheck />
                   </span>
@@ -166,12 +190,17 @@ function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
             );
           })}
         </div>
+        {gradeError && (
+          <p className="quiz-why" role="alert">
+            That answer could not be checked. Check your connection and tap again.
+          </p>
+        )}
         {revealed && (
-          <div className={`quiz-feedback${picked === question.answer ? ' good' : ''}`}>
+          <div className={`quiz-feedback${answer.correct ? ' good' : ''}`}>
             <div className="quiz-feedback-head">
-              {picked === question.answer ? 'Exactly right.' : 'Not quite, here’s the thing.'}
+              {answer.correct ? 'Exactly right.' : 'Not quite, here’s the thing.'}
             </div>
-            <p className="quiz-why">{question.why}</p>
+            <p className="quiz-why">{answer.why}</p>
             <button type="button" className="btn btn-primary quiz-continue" onClick={advance}>
               {index + 1 < questions.length ? 'Next question' : 'See my score'} <IconArrowRight />
             </button>
@@ -516,7 +545,7 @@ export default function CoursePage() {
   const [listTab, setListTab] = useState('lessons'); // Lessons | More Like This
   const { completed, toggle, markComplete, myList, toggleMyList, lastLesson, setLastLesson } =
     useProgress();
-  const { isPremium } = useAuth();
+  const { isPremium, loading: authLoading } = useAuth();
   const completionRef = useRef(null);
 
   // Karaoke follow-along state for the current lesson.
@@ -671,6 +700,38 @@ export default function CoursePage() {
   const prev = lessons[currentIndex - 1];
   const next = lessons[currentIndex + 1];
 
+  // Protected content: fetched from Supabase only when this visitor may
+  // read it. RLS is the real gate; `locked` just avoids a pointless fetch
+  // and shows the Premium panel. A null result (RLS hid the row) is also
+  // treated as locked, never as an empty lesson.
+  const [contentState, setContentState] = useState({ status: 'idle', data: null, lessonId: null });
+  const [contentRetry, setContentRetry] = useState(0);
+  const mayRead = Boolean(course && current && (course.tier !== 'premium' || isPremium));
+  useEffect(() => {
+    if (!mayRead || !current) {
+      setContentState({ status: 'idle', data: null, lessonId: current?.id ?? null });
+      return undefined;
+    }
+    let on = true;
+    setContentState({ status: 'loading', data: null, lessonId: current.id });
+    getLessonContent(current)
+      .then((data) => {
+        if (!on) return;
+        setContentState({
+          status: data ? 'ready' : 'locked',
+          data,
+          lessonId: current.id,
+        });
+      })
+      .catch(() => {
+        if (on) setContentState({ status: 'error', data: null, lessonId: current.id });
+      });
+    return () => { on = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mayRead, current?.id, contentRetry]);
+  const contentReady = contentState.status === 'ready' && contentState.lessonId === current?.id;
+  const currentLesson = contentReady ? { ...current, ...contentState.data } : current;
+
   useEffect(() => {
     if (course && current) setLastLesson(course.id, current.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -678,22 +739,14 @@ export default function CoursePage() {
 
   const readFrac = useReadingProgress([current?.id, view]);
 
-  const currentAudio = current?.audio;
+  const fetchedSentences = contentReady ? contentState.data.karaokeSentences : null;
   useEffect(() => {
-    setKaraokeSentences(null);
     setKaraokeActive(-1);
     setKaraokePlaying(false);
     karaokePlayingRef.current = false;
     sentenceRefs.current.clear();
-    if (!hasKaraoke(currentAudio)) return undefined;
-    let on = true;
-    loadKaraoke(currentAudio)
-      .then((data) => {
-        if (on && data?.sentences?.length) setKaraokeSentences(data.sentences);
-      })
-      .catch(() => {});
-    return () => { on = false; };
-  }, [currentAudio]);
+    setKaraokeSentences(fetchedSentences?.length ? fetchedSentences : null);
+  }, [current?.id, fetchedSentences]);
 
 
   if (notFound) {
@@ -713,7 +766,8 @@ export default function CoursePage() {
   const totalMinutes = lessons.reduce((sum, l) => sum + l.minutes, 0);
   const isDone = completed.has(current.id);
   const isQuiz = current.type === 'quiz';
-  const locked = course.tier === 'premium' && !isPremium;
+  const locked = course.tier === 'premium' && !isPremium && !authLoading;
+  const contentLocked = locked || contentState.status === 'locked';
   const seriesComplete = pct === 100;
   const capstone = lessons.find((l) => l.capstone);
   const moduleOfCurrent = course.modules.find((m) => m.lessons.some((l) => l.id === current.id));
@@ -838,7 +892,7 @@ export default function CoursePage() {
             )}
           </div>
 
-          {locked ? (
+          {contentLocked ? (
             <div className="premium-teaser">
               <div>
                 <div className="step-title">This lesson is part of Premium</div>
@@ -851,39 +905,61 @@ export default function CoursePage() {
                 See Premium
               </Link>
             </div>
+          ) : !contentReady ? (
+            <div className="premium-teaser" aria-live="polite">
+              <div>
+                <div className="step-title">
+                  {contentState.status === 'error' ? 'This lesson could not load' : 'Loading lesson…'}
+                </div>
+                <p>
+                  {contentState.status === 'error'
+                    ? 'Check your connection and try again. Your progress is safe.'
+                    : 'Pouring the good stuff.'}
+                </p>
+              </div>
+              {contentState.status === 'error' && (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setContentRetry((n) => n + 1)}
+                >
+                  Try again
+                </button>
+              )}
+            </div>
           ) : (
             <>
-              {!isQuiz && current.audio && (
+              {!isQuiz && currentLesson.audio && (
                 <AudioBar
                   key={current.id}
-                  lesson={current}
+                  lesson={currentLesson}
                   onPlayback={onPlayback}
                   seekRef={seekRef}
-                  showFollowToggle={hasKaraoke(current.audio)}
+                  showFollowToggle={Boolean(fetchedSentences?.length)}
                   followAlong={followAlong}
                   onToggleFollow={toggleFollowAlong}
                 />
               )}
 
               {isQuiz ? (
-            <>
-              <p className="lesson-intro">
-                Quick check, no grades. Wrong answers teach; that’s the point.
-              </p>
-              <QuizBlock
-                lesson={current}
-                onPass={() => markComplete(current.id)}
-                nextTo={next ? lessonPath(next) : undefined}
-                nextLabel={next?.capstone ? 'The capstone' : 'Next lesson'}
-              />
-            </>
-          ) : (
-            <LessonBody lesson={current} courseId={course.id} karaoke={karaoke} />
+                <>
+                  <p className="lesson-intro">
+                    Quick check, no grades. Wrong answers teach; that’s the point.
+                  </p>
+                  <QuizBlock
+                    lesson={currentLesson}
+                    onPass={() => markComplete(current.id)}
+                    nextTo={next ? lessonPath(next) : undefined}
+                    nextLabel={next?.capstone ? 'The capstone' : 'Next lesson'}
+                  />
+                </>
+              ) : (
+                <LessonBody lesson={currentLesson} courseId={course.id} karaoke={karaoke} />
               )}
             </>
           )}
 
-          {!locked && seriesComplete && (
+          {!contentLocked && seriesComplete && (
             <div className="series-complete" ref={completionRef}>
               <span className="series-complete-icon">
                 <IconAward />
@@ -911,7 +987,7 @@ export default function CoursePage() {
               </span>
             )}
 
-            {locked ? (
+            {contentLocked ? (
               <Link to="/premium" className="btn btn-ghost ab-btn ab-complete">
                 Premium
               </Link>
