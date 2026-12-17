@@ -15,8 +15,7 @@ const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'READ' };
 // One-line hook under the title: the lesson's first takeaway when it's real
 // copy (Cabernet), otherwise quiet type/module meta, never placeholder text.
 function hookFor(lesson, moduleTitle) {
-  const t = lesson.takeaways?.[0];
-  if (t && !t.startsWith('Placeholder')) return t;
+  if (lesson.hook) return lesson.hook;
   return `${TYPE_LABEL[lesson.type]} · ${moduleTitle}`;
 }
 
