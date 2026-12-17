@@ -319,6 +319,32 @@ const CALLOUT_AT_END_COURSES = new Set(['cabernet-sauvignon', 'napa-valley', 'th
 // Sentence timings (when a lesson has them) light the sentence being
 // read and dim the rest, Spotify-lyrics style, inside the unchanged
 // book layout. No timings: plain text, exactly as before.
+const ONES = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function cardinal(n) {
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? ` ${ONES[n % 10]}` : '');
+  if (n < 1000) return `${ONES[Math.floor(n / 100)]} hundred${n % 100 ? ` ${cardinal(n % 100)}` : ''}`;
+  if (n < 10000) return `${cardinal(Math.floor(n / 1000))} thousand${n % 1000 ? ` ${cardinal(n % 1000)}` : ''}`;
+  return String(n);
+}
+function spokenNumber(raw) {
+  // Page digits vs narration words: 1999 is read "nineteen ninety-nine",
+  // 2009 "twenty oh nine", 43 "forty-three", 12.5 "twelve point five".
+  if (raw.includes('.')) {
+    const [whole, frac] = raw.split('.');
+    return `${cardinal(Number(whole))} point ${[...frac].map((d) => ONES[Number(d)]).join(' ')}`;
+  }
+  const n = Number(raw);
+  if (n >= 1000 && n <= 2099) {
+    const hi = Math.floor(n / 100); const lo = n % 100;
+    if (lo === 0) return `${cardinal(hi)} hundred`;
+    if (lo < 10) return `${cardinal(hi)} oh ${ONES[lo]}`;
+    return `${cardinal(hi)} ${cardinal(lo)}`;
+  }
+  return cardinal(n);
+}
+
 function normSentence(s) {
   // British spellings in older narration scripts/timings match the
   // American spellings now on the page, so Follow along still lines up.
@@ -341,8 +367,35 @@ function normSentence(s) {
   };
   return s
     .toLowerCase()
+    .replace(/°\s*f\b/g, ' fahrenheit ')
+    .replace(/°\s*c\b/g, ' celsius ')
+    .replace(/&/g, ' and ')
+    .replace(/(\d+(?:\.\d+)?)\s*%/g, '$1 percent')
+    .replace(/\b(\d+)s\b/g, (m, y) => {
+      const decade = { twenty: 'twenties', thirty: 'thirties', forty: 'forties', fifty: 'fifties', sixty: 'sixties', seventy: 'seventies', eighty: 'eighties', ninety: 'nineties' };
+      const words = spokenNumber(y).split(' ');
+      const last = words[words.length - 1];
+      if (decade[last]) words[words.length - 1] = decade[last];
+      else words[words.length - 1] = `${last}s`;
+      return words.join(' ');
+    })
+    .replace(/\b(\d+)(?:st|nd|rd|th)\b/g, (m, n) => {
+      const ord = { 1: 'first', 2: 'second', 3: 'third', 5: 'fifth', 8: 'eighth', 9: 'ninth', 12: 'twelfth' };
+      const num = Number(n);
+      return ord[num] ?? `${cardinal(num)}th`;
+    })
+    .replace(/\b(\d+)\/(\d+)\b/g, (m, a, b) => {
+      const den = { 2: 'half', 3: 'third', 4: 'quarter' }[Number(b)] ?? `${cardinal(Number(b))}th`;
+      return `${cardinal(Number(a))} ${den}`;
+    })
+    .replace(/\d+(?:\.\d+)?/g, (m) => spokenNumber(m))
     .replace(/\b[a-z]+\b/g, (w) => british[w] ?? w)
+    .replace(/\bavas\b/g, 'a v as')
+    .replace(/\bava\b/g, 'a v a')
+    .replace(/\ba (hundred|thousand)\b/g, 'one $1')
     .replace(/[^a-z0-9']+/g, ' ')
+    .replace(/\bdegrees?\b/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
@@ -353,21 +406,22 @@ function splitSentences(text) {
     .filter(Boolean);
 }
 
-// Renders one block of text as tappable sentences when karaoke data
-// covers it; otherwise renders the text untouched.
+// Renders one block of text as sentences. Timed sentences are tappable
+// and light up when read; untimed text (labels, headings the narration
+// skips, sentences the script reworded) still dims while playing, so
+// nothing stays bright by accident. Matching is sequential in page
+// order (karaoke.match consumes timings), so a sentence repeated in
+// takeaways lights its own occurrence, not the first one.
 function KaraokeText({ text, karaoke }) {
-  if (!karaoke?.byText || !text) return text ?? null;
-  const sentences = splitSentences(text);
-  const covered = sentences.some((s) => karaoke.byText.has(normSentence(s)));
-  if (!covered) return text;
-  return sentences.map((sentence, i) => {
-    const idx = karaoke.byText.get(normSentence(sentence));
-    if (idx === undefined) return <span key={i}>{sentence} </span>;
-    const timing = karaoke.sentences[idx];
+  if (!karaoke?.match || !text) return text ?? null;
+  return splitSentences(text).map((sentence, i) => {
+    const idx = karaoke.match(sentence);
     const cls =
       'karaoke-sentence' +
       (karaoke.playing ? ' karaoke-dim' : '') +
-      (idx === karaoke.active ? ' karaoke-active' : '');
+      (karaoke.playing && idx >= 0 && idx === karaoke.active ? ' karaoke-active' : '');
+    if (idx < 0) return <span key={i} className={cls}>{sentence} </span>;
+    const timing = karaoke.sentences[idx];
     return (
       <span
         key={i}
@@ -487,17 +541,25 @@ export default function CoursePage() {
   const karaokeSentencesRef = useRef(null);
   karaokeSentencesRef.current = karaokeSentences;
 
+  const karaokePlayingRef = useRef(false);
   const onPlayback = useMemo(
     () =>
       ({ playing, time }) => {
-        if (playing !== undefined) setKaraokePlaying(playing);
-        const sentences = karaokeSentencesRef.current;
-        if (!sentences || time === undefined) return;
-        let idx = -1;
-        for (let i = 0; i < sentences.length; i += 1) {
-          if (time >= sentences[i].start && time < sentences[i].end) { idx = i; break; }
-          if (time >= sentences[i].start) idx = i;
+        if (playing !== undefined) {
+          karaokePlayingRef.current = playing;
+          setKaraokePlaying(playing);
+          // Pause/end clears the highlight; nothing stays lit at rest.
+          if (!playing) { setKaraokeActive(-1); return; }
         }
+        if (!karaokePlayingRef.current || time === undefined) {
+          if (!karaokePlayingRef.current) setKaraokeActive(-1);
+          return;
+        }
+        const sentences = karaokeSentencesRef.current;
+        if (!sentences) return;
+        // Only the sentence whose window contains the playhead lights;
+        // gaps and seeks land on no highlight rather than a stale one.
+        const idx = sentences.findIndex((s) => time >= s.start && time < s.end);
         setKaraokeActive((prev) => (prev === idx ? prev : idx));
       },
     [],
@@ -532,14 +594,39 @@ export default function CoursePage() {
   const karaoke = useMemo(() => {
     // Off means a normal book page: no dimming, no tap to seek.
     if (!followAlong || !karaokeSentences) return null;
-    const byText = new Map();
-    karaokeSentences.forEach((s, i) => {
-      const key = normSentence(s.text);
-      if (!byText.has(key)) byText.set(key, i);
-    });
+    const norms = karaokeSentences.map((s) => normSentence(s.text));
+    const tokenSets = norms.map((n) => new Set(n.split(' ')));
+    // Sequential cursor, reset by beginRender() at the top of each
+    // render pass; KaraokeText consumes timings in page order, which
+    // matches narration order, so duplicates get their own occurrence
+    // and each timing lights at most one spot on the page.
+    const cursor = { used: new Set(), last: -1 };
+    const match = (sentence) => {
+      const key = normSentence(sentence);
+      let idx = norms.findIndex((n, i) => n === key && !cursor.used.has(i) && i > cursor.last);
+      if (idx < 0) idx = norms.findIndex((n, i) => n === key && !cursor.used.has(i));
+      if (idx < 0) {
+        // Script reworded it slightly (dates, parentheticals): accept a
+        // strong token overlap ahead of the cursor, never behind it.
+        const tokens = new Set(key.split(' '));
+        let best = -1; let bestScore = 0.75;
+        for (let i = cursor.last + 1; i < norms.length; i += 1) {
+          if (cursor.used.has(i)) continue;
+          const other = tokenSets[i];
+          let hit = 0;
+          tokens.forEach((t) => { if (other.has(t)) hit += 1; });
+          const score = hit / Math.max(tokens.size, other.size);
+          if (score > bestScore) { bestScore = score; best = i; }
+        }
+        idx = best;
+      }
+      if (idx >= 0) { cursor.used.add(idx); cursor.last = Math.max(cursor.last, idx); }
+      return idx;
+    };
     return {
       sentences: karaokeSentences,
-      byText,
+      match,
+      beginRender: () => { cursor.used = new Set(); cursor.last = -1; },
       active: karaokeActive,
       playing: karaokePlaying,
       registerRef: (idx, el) => {
@@ -596,6 +683,7 @@ export default function CoursePage() {
     setKaraokeSentences(null);
     setKaraokeActive(-1);
     setKaraokePlaying(false);
+    karaokePlayingRef.current = false;
     sentenceRefs.current.clear();
     if (!hasKaraoke(currentAudio)) return undefined;
     let on = true;
@@ -632,6 +720,8 @@ export default function CoursePage() {
   const lessonNumber = currentIndex + 1;
 
   const lessonPath = (l) => `/course/${course.id}/lesson/${l.id}`;
+  // Fresh sequential match for this render pass (see karaoke.match).
+  karaoke?.beginRender();
 
   const onMarkComplete = () => {
     const finishing = !isDone && !next;
@@ -727,7 +817,7 @@ export default function CoursePage() {
           )}
         </aside>
 
-        <section className="lesson-pane">
+        <section className={`lesson-pane${karaoke?.playing ? ' karaoke-playing' : ''}`}>
           <div className="lesson-kicker">
             {course.title} · Lesson {lessonNumber} of {lessons.length}
           </div>
