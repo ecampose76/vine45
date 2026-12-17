@@ -15,7 +15,7 @@ export default function TabBar() {
   // Focused flows (auth, onboarding, checkout) keep the screen clean.
   // The lesson player replaces the tab bar with its own action bar
   // (Prev / Mark complete / Next), one thumb zone, one job.
-  if (['/signin', '/signup', '/onboarding', '/checkout'].some((p) => pathname.startsWith(p))) {
+  if (['/signin', '/signup', '/onboarding', '/checkout', '/forgot-password', '/reset-password'].some((p) => pathname.startsWith(p))) {
     return null;
   }
   if (/^\/course\/[^/]+(\/lesson\/[^/]+)?$/.test(pathname)) return null;

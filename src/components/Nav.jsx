@@ -1,6 +1,6 @@
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../state/auth.js';
-import { IconSearch, IconBell } from './icons.jsx';
+import { IconSearch } from './icons.jsx';
 
 // Mobile-first top bar (Netflix pattern): wordmark + page label left,
 // search / notifications / avatar right. Text links appear on desktop,
@@ -10,6 +10,8 @@ const LABELS = [
   [/^\/welcome/, 'Welcome'],
   [/^\/signin/, 'Sign in'],
   [/^\/signup/, 'Sign up'],
+  [/^\/forgot-password/, 'Reset password'],
+  [/^\/reset-password/, 'New password'],
   [/^\/onboarding/, 'Getting started'],
   [/^\/courses/, 'Courses'],
   [/^\/search/, 'Search'],
@@ -28,7 +30,7 @@ const LABELS = [
 ];
 
 export default function Nav() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const { pathname } = useLocation();
   const label = LABELS.find(([re]) => re.test(pathname))?.[1] ?? 'Home';
 
@@ -46,11 +48,8 @@ export default function Nav() {
       <Link to="/search" className="icon-btn" aria-label="Search courses">
         <IconSearch />
       </Link>
-      <button type="button" className="icon-btn" aria-label="Notifications">
-        <IconBell />
-      </button>
       <Link to="/my" className="avatar" title={user.name} aria-label="My Vine45">
-        {user.initial}
+        {loading ? '·' : user.initial}
       </Link>
     </header>
   );
