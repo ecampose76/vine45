@@ -7,28 +7,16 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_TZ4QkP
 
 export const supabase = createClient(url, anonKey);
 
-// Audio lives in the private 'audio' bucket at <course-id>/<file>.mp3.
-// Lesson metadata carries the same path prefixed with 'audio/' (the
-// public fallback copy under public/audio/). Strip that prefix for
-// storage, and rebuild an absolute, base-aware URL for the fallback:
-// a bare relative 'audio/...' resolves against the document path, so
-// it 404s whenever the page URL lacks a trailing slash (GitHub Pages
-// project subpath /vine45 vs /vine45/). Hash routing means the
-// pathname is always the app directory, never a lesson path.
+// Audio lives only in the private 'audio' bucket at
+// <course-id>/<file>.mp3, served through signed URLs to Premium
+// accounts. Lesson metadata carries the same path prefixed with
+// 'audio/'; that prefix is stripped to derive the storage path.
+// There is no public copy and no public fallback URL: narration is
+// part of the paid content, same as the lesson text.
 export function audioStoragePath(lesson) {
-  const local = lesson?.audio;
-  if (!local) return null;
-  return local.replace(/^\.?\/?audio\//, '');
-}
-
-export function audioFallbackUrl(lesson) {
-  const path = audioStoragePath(lesson);
-  if (!path) return null;
-  if (typeof window === 'undefined') return `audio/${path}`;
-  const dir = window.location.pathname.endsWith('/')
-    ? window.location.pathname
-    : `${window.location.pathname}/`;
-  return `${window.location.origin}${dir}audio/${path}`;
+  const meta = lesson?.audio;
+  if (!meta) return null;
+  return meta.replace(/^\.?\/?audio\//, '');
 }
 
 // Signed URLs are cached per storage path for the session: minting a
@@ -38,18 +26,39 @@ export function audioFallbackUrl(lesson) {
 // every parent render).
 const signedUrlCache = new Map();
 
-// Prefer a signed URL; fall back to the public local copy so playback
-// keeps working before/without storage access.
-export async function resolveAudioUrl(lesson) {
+export function invalidateAudioUrl(lesson) {
   const path = audioStoragePath(lesson);
-  if (!path) return null;
-  if (signedUrlCache.has(path)) return signedUrlCache.get(path);
-  try {
-    const { data, error } = await supabase.storage.from('audio').createSignedUrl(path, 60 * 60 * 6);
-    if (!error && data?.signedUrl) {
-      signedUrlCache.set(path, data.signedUrl);
-      return data.signedUrl;
+  if (path) signedUrlCache.delete(path);
+}
+
+const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+// Mint a signed URL, retrying transient failures (network blip,
+// storage hiccup) with a short backoff. Throws after the last
+// attempt so the player can show a clear error state instead of
+// silently pointing at a dead src. Pass { force: true } to bypass
+// and replace the cached URL, e.g. after the element errors on an
+// expired or revoked token.
+export async function resolveAudioUrl(lesson, { force = false } = {}) {
+  const path = audioStoragePath(lesson);
+  if (!path) throw new Error('This lesson has no narration file.');
+  if (!force && signedUrlCache.has(path)) return signedUrlCache.get(path);
+  let lastError = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    if (attempt > 0) await sleep(attempt * 600);
+    try {
+      const { data, error } = await supabase.storage
+        .from('audio')
+        .createSignedUrl(path, 60 * 60 * 6);
+      if (!error && data?.signedUrl) {
+        signedUrlCache.set(path, data.signedUrl);
+        return data.signedUrl;
+      }
+      lastError = error || new Error('No signed URL returned.');
+    } catch (err) {
+      lastError = err;
     }
-  } catch { /* fall through to local */ }
-  return audioFallbackUrl(lesson);
+  }
+  signedUrlCache.delete(path);
+  throw lastError || new Error('Could not load narration.');
 }
