@@ -126,9 +126,8 @@ export default function Home() {
                   <svg className="top5-num" viewBox="0 0 60 92" aria-hidden="true">
                     <text x="30" y="84" textAnchor="middle">{i + 1}</text>
                   </svg>
-                  <img src={c.artwork} alt="" loading="lazy" />
+                  <img src={c.poster ?? c.artwork} alt="" loading="lazy" />
                 </span>
-                <span className="top5-title">{c.title}</span>
               </Link>
             ))}
           </div>
