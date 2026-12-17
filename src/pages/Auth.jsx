@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { IconEye, IconEyeOff } from '../components/icons.jsx';
 import { useAuth } from '../state/auth.js';
+import { supabase } from '../lib/supabase.js';
 
 // Sign in / sign up, visual only. Supabase seam: onSubmit becomes
 // supabase.auth.signInWithPassword / signUp; the error state below maps to
@@ -197,6 +198,19 @@ export function ResetPassword() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const pwOk = password.length >= 8;
+
+  useEffect(() => {
+    const raw = sessionStorage.getItem('vine45-recovery-hash');
+    if (!raw) return;
+    sessionStorage.removeItem('vine45-recovery-hash');
+    const params = new URLSearchParams(raw);
+    const access_token = params.get('access_token');
+    const refresh_token = params.get('refresh_token');
+    if (access_token && refresh_token) {
+      supabase.auth.setSession({ access_token, refresh_token })
+        .then(({ error: err }) => { if (err) setError('That reset link expired. Send a new one below.'); });
+    }
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();
