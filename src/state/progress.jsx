@@ -9,6 +9,13 @@ const KEY = 'vine45-progress-v1';
 const LIST_KEY = 'vine45-mylist-v1';
 const LAST_KEY = 'vine45-last-lesson-v1';
 
+// Local progress is scoped per account (2026-12-17 audit): the bare keys
+// are the guest scope, a signed-in user's scope appends their user id.
+// Without this, whoever signed in next on a shared browser inherited the
+// previous person's completed lessons, My List, and resume points, and
+// that inherited progress then merged into their account.
+const keyFor = (base, scope) => (scope ? `${base}:${scope}` : base);
+
 // Only finished courses exist (2026-12-15); prune any saved ids from
 // removed placeholder series so counts and My List stay honest.
 // Derived from the catalog so new courses keep their progress.
@@ -60,9 +67,9 @@ function markNapaTrimDone() {
 
 const ProgressContext = createContext(null);
 
-function load() {
+function loadCompleted(scope) {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(keyFor(KEY, scope));
     if (raw) {
       let ids = JSON.parse(raw).filter(keepLesson);
       if (napaTrimPending()) ids = ids.map(remapNapaId).filter(Boolean);
@@ -74,37 +81,44 @@ function load() {
   return new Set();
 }
 
-export function ProgressProvider({ children }) {
-  const [completed, setCompleted] = useState(load);
-  const [myList, setMyList] = useState(() => {
-    try {
-      const raw = localStorage.getItem(LIST_KEY);
-      if (raw) return new Set(JSON.parse(raw).filter((id) => KEEP_COURSES.has(id)));
-    } catch {
-      /* storage unavailable */
+function loadList(scope) {
+  try {
+    const raw = localStorage.getItem(keyFor(LIST_KEY, scope));
+    if (raw) return new Set(JSON.parse(raw).filter((id) => KEEP_COURSES.has(id)));
+  } catch {
+    /* storage unavailable */
+  }
+  return new Set();
+}
+
+function loadLast(scope) {
+  try {
+    const raw = localStorage.getItem(keyFor(LAST_KEY, scope));
+    if (raw) {
+      const entries = Object.entries(JSON.parse(raw)).filter(([id]) => KEEP_COURSES.has(id));
+      if (!napaTrimPending()) return Object.fromEntries(entries);
+      return Object.fromEntries(
+        entries
+          .map(([id, lessonId]) => [id, id === 'napa-valley' ? remapNapaId(lessonId) : lessonId])
+          .filter(([, lessonId]) => lessonId),
+      );
     }
-    return new Set();
-  });
+  } catch {
+    /* storage unavailable */
+  }
+  return {};
+}
+
+export function ProgressProvider({ children }) {
+  // Which account the in-memory state belongs to: null = guest. Starts as
+  // guest until the session resolves, then switches to that user's scope.
+  const scopeRef = useRef(null);
+  const [completed, setCompleted] = useState(() => loadCompleted(null));
+  const [myList, setMyList] = useState(() => loadList(null));
 
   // Last lesson opened per series, so Continue Learning resumes where the
   // learner actually stopped, not just at the first incomplete lesson.
-  const [lastLesson, setLastLessonMap] = useState(() => {
-    try {
-      const raw = localStorage.getItem(LAST_KEY);
-      if (raw) {
-        const entries = Object.entries(JSON.parse(raw)).filter(([id]) => KEEP_COURSES.has(id));
-        if (!napaTrimPending()) return Object.fromEntries(entries);
-        return Object.fromEntries(
-          entries
-            .map(([id, lessonId]) => [id, id === 'napa-valley' ? remapNapaId(lessonId) : lessonId])
-            .filter(([, lessonId]) => lessonId),
-        );
-      }
-    } catch {
-      /* storage unavailable */
-    }
-    return {};
-  });
+  const [lastLesson, setLastLessonMap] = useState(() => loadLast(null));
 
   // Supabase sync when signed in: merge remote progress/my-list into local
   // state on login; writes below upsert/delete. Guest = localStorage only.
@@ -119,6 +133,14 @@ export function ProgressProvider({ children }) {
     let alive = true;
     const pull = async (uid) => {
       userIdRef.current = uid;
+      if (scopeRef.current !== uid) {
+        // Different person (or sign-out): swap in only their own local
+        // scope before any remote merge, so nothing carries across.
+        scopeRef.current = uid;
+        setCompleted(loadCompleted(uid));
+        setMyList(loadList(uid));
+        setLastLessonMap(loadLast(uid));
+      }
       if (!uid) return;
       try {
         const [{ data: prog }, { data: list }] = await Promise.all([
@@ -137,7 +159,7 @@ export function ProgressProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify([...completed]));
+      localStorage.setItem(keyFor(KEY, scopeRef.current), JSON.stringify([...completed]));
     } catch {
       /* storage unavailable */
     }
@@ -145,7 +167,7 @@ export function ProgressProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(LIST_KEY, JSON.stringify([...myList]));
+      localStorage.setItem(keyFor(LIST_KEY, scopeRef.current), JSON.stringify([...myList]));
     } catch {
       /* storage unavailable */
     }
@@ -153,7 +175,7 @@ export function ProgressProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(LAST_KEY, JSON.stringify(lastLesson));
+      localStorage.setItem(keyFor(LAST_KEY, scopeRef.current), JSON.stringify(lastLesson));
     } catch {
       /* storage unavailable */
     }
