@@ -1,5 +1,5 @@
 // Catalog, finished courses only (Elias, 2026-12-15: no placeholders).
-// Ten series across nine categories, each with real lesson content and
+// Eleven series across nine categories, each with real lesson content and
 // narration, ending in a "Sell it" capstone. New series are added here
 // only when built. Components never import this file directly; they go
 // through src/data/service.js. Local stand-in for Supabase tables:
@@ -7,6 +7,7 @@
 
 import { cabernetContent } from './cabernet-content.js';
 import { napaContent } from './napa-content.js';
+import { sonomaContent } from './sonoma-content.js';
 import { vineToBottleContent } from './vine-to-bottle-content.js';
 import { grapevineContent } from './grapevine-content.js';
 import { sparklingContent } from './sparkling-content.js';
@@ -296,6 +297,40 @@ export const courses = [
         ],
       ],
       ['At the table', ['Taste & Structure', 'QUIZ:Series check', 'Selling Napa Valley']],
+    ],
+  }),
+  series({
+    id: 'sonoma-county',
+    title: 'Sonoma County',
+    titleParts: ['Sonoma', 'County'],
+    row: 'Wine Regions',
+    level: 'Intermediate',
+    tier: 'premium',
+    synopsis:
+      'Nine core appellations, one county, every style from fog-cooled Pinot Noir to benchland Zinfandel. Know which Sonoma is in the glass.',
+    outcomes: [
+      'Know the 9 core AVAs apart in the glass',
+      'Read coast versus inland in any Sonoma bottle',
+      'Sell Sonoma range and value beside Napa with confidence',
+    ],
+    content: sonomaContent,
+    modules: [
+      ['Understand it', ['Understanding Sonoma County', 'Coast vs Inland']],
+      [
+        'The appellations',
+        [
+          'Los Carneros',
+          'Petaluma Gap',
+          'Sonoma Valley',
+          'Sonoma Coast',
+          'West Sonoma Coast',
+          'Fort Ross-Seaview',
+          'Russian River Valley',
+          'Alexander Valley',
+          'Dry Creek Valley',
+        ],
+      ],
+      ['At the table', ['Taste & Structure', 'QUIZ:Series check', 'Selling Sonoma County']],
     ],
   }),
 
