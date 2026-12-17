@@ -1303,6 +1303,17 @@ img { -webkit-user-drag: none; user-select: none; }
   color: #fff;
   text-shadow: 0 0 18px rgba(255,255,255,.35);
 }
+/* Non-timed blocks dim with the rest while Follow along plays, so only
+   the sentence being read stays bright. */
+.karaoke-playing .lesson-kicker,
+.karaoke-playing .lesson-meta-row,
+.karaoke-playing .capstone-badge,
+.karaoke-playing .lv,
+.karaoke-playing .taste-this-icon,
+.karaoke-playing .outcome-check {
+  opacity: .38;
+  transition: opacity .45s ease;
+}
 @media (prefers-reduced-motion: reduce) {
   .karaoke-sentence { transition: none; }
 }
