@@ -1,5 +1,5 @@
 // Real content for the Napa Valley series, Wine Regions standard-setter,
-// commissioned by Elias 2026-12-15. All 17 sub-AVAs, each its own episode.
+// commissioned by Elias 2026-12-15. Trimmed 2026-12-16 to the 10 core sub-AVAs, each its own episode.
 // Freeman documentary house voice. Narrator G (voices.js); audio at
 // public/audio/napa-valley/napa-valley-l<N>.mp3, quiz has none.
 // Shape mirrors cabernet-content.js.
@@ -23,17 +23,17 @@ export const napaContent = {
         ],
         "visual": {
           "type": "map",
-          "src": "assets/maps/napa-17-avas.jpg",
-          "title": "All 17 sub-AVAs",
-          "alt": "Map of Napa Valley showing all 17 sub-AVAs: valley floor Los Carneros, Oak Knoll, Stags Leap, Yountville, Oakville, Rutherford, St. Helena, Calistoga and Coombsville; mountain and hillside Wild Horse Valley, Mount Veeder, Spring Mountain, Diamond Mountain, Crystal Springs, Howell Mountain, Atlas Peak and Chiles Valley, between the Mayacamas and Vaca ranges above San Pablo Bay.",
-          "caption": "Seventeen districts in one small valley. The floor pours round. The mountains pour firm.",
+          "src": "assets/maps/napa-10-avas.jpg",
+          "title": "The 10 core sub-AVAs",
+          "alt": "Map of Napa Valley showing the 10 core sub-AVAs: valley floor Los Carneros, Stags Leap, Yountville, Oakville, Rutherford, St. Helena and Calistoga; mountain Mount Veeder, Spring Mountain and Howell Mountain, between the Mayacamas and Vaca ranges above San Pablo Bay.",
+          "caption": "Ten core districts in one small valley. The floor pours round. The mountains pour firm.",
           "credit": "Map: Esri, HERE, Garmin, © OpenStreetMap contributors"
         }
       },
       {
-        "heading": "One name, seventeen neighborhoods",
+        "heading": "One name, ten names that matter most",
         "paragraphs": [
-          "The Napa Valley AVA was established in 1981, and inside it sit seventeen smaller sub-AVAs, each with its own claim about soil, altitude, and air. That is the thing to hold on to. Napa is not a single flavor. It is a family of places sharing one famous last name.",
+          "The Napa Valley AVA was established in 1981, and inside it sit seventeen smaller sub-AVAs, each with its own claim about soil, altitude, and air. This course covers the ten that matter most, the names you will meet on wine lists and in guests’ heads. That is the thing to hold on to. Napa is not a single flavor. It is a family of places sharing one famous last name.",
           "Cabernet Sauvignon leads, as you would expect. But Chardonnay thrives in the cooler south. Sauvignon Blanc keeps its snap. Merlot, Cabernet Franc, and a little Pinot Noir in the coldest corners all find room. When a guest says they love Napa, your first job is a gentle question. Which Napa? The answer tells you where to pour. Try it at the table: “Napa runs cool in the south and warm in the north, do you like your reds bright and firm, or rich and round? That tells me exactly where in the valley to look.”"
         ]
       }
@@ -46,11 +46,10 @@ export const napaContent = {
     "takeaways": [
       "Napa runs about thirty miles, cool and foggy in the south, warmer in the north.",
       "The Mayacamas and Vaca ranges frame it, and the Napa River built its varied soils.",
-      "Seventeen sub-AVAs live inside the 1981 Napa Valley AVA. Ask guests which Napa they love."
+      "Seventeen sub-AVAs live inside the 1981 Napa Valley AVA. This course covers the core ten. Ask guests which Napa they love."
     ],
     "audio": "audio/napa-valley/napa-valley-l1.mp3"
   },
-
   "Valley Floor vs Mountain Fruit": {
     "minutes": 5,
     "sections": [
@@ -124,7 +123,6 @@ export const napaContent = {
     ],
     "audio": "audio/napa-valley/napa-valley-l2.mp3"
   },
-
   "The 1976 Judgment of Paris": {
     "minutes": 5,
     "sections": [
@@ -161,12 +159,11 @@ export const napaContent = {
       "Paris gave Napa permission to be taken seriously. Tell it as confidence earned, not France beaten."
     ],
     "audio": "audio/napa-valley/napa-valley-l3.mp3",
-    "image": "assets/lessons/napa-valley-l5.jpg"
+    "image": "assets/lessons/napa-valley-l3.jpg"
   },
-
   "Los Carneros": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l3.jpg",
+    "image": "assets/lessons/napa-valley-l4.jpg",
     "sections": [
       {
         "heading": "Where Napa meets the bay",
@@ -202,127 +199,9 @@ export const napaContent = {
     ],
     "audio": "audio/napa-valley/napa-valley-l4.mp3"
   },
-
-  "Wild Horse Valley": {
-    "minutes": 5,
-    "image": "assets/lessons/napa-valley-l4.jpg",
-    "sections": [
-      {
-        "heading": "A small place, high up",
-        "paragraphs": [
-          "Some appellations are famous. Wild Horse Valley is nearly a rumor. Approved in 1988, it sits on the eastern rim of the valley, in the hills above the town of Napa, and it is one of the smallest wine districts in the region. You could drive past its vineyards and never know you had missed anything. Most people do.",
-          "What the place lacks in size, it makes up in weather. The vineyards sit high, exposed, and the wind up there does not ask permission. Days can be bright, but the air stays cool, and ripening moves at its own unhurried pace. It is a hard address for a grape. Which, as usual, is precisely the point."
-        ]
-      },
-      {
-        "heading": "Few vines, cool grapes",
-        "paragraphs": [
-          "Only a handful of vineyards are planted here, and the plantings tell you what the climate allows. Pinot Noir. Chardonnay. The cool-weather grapes, again, because Cabernet would look at those windy heights and quietly decline. There is no crowd of producers to memorize. There is barely a crowd at all.",
-          "What reaches the glass is lean and lifted. Chardonnay with citrus and stone rather than butter. Pinot Noir that favors perfume over power. These are wines of altitude and exposure, made in small quantities by people who chose a difficult hillside on purpose. You will not see the name on a list every week. When you do, it means somebody went looking for it, and that somebody probably had strong opinions about cool-climate wine."
-        ]
-      },
-      {
-        "heading": "Selling the rarity, honestly",
-        "paragraphs": [
-          "Rarity is a selling tool, but only when it is true. Here, it is. Wild Horse Valley suits the guest who collects appellations the way others collect stamps, and the guest who simply enjoys drinking something their friends have never heard of. Both guests exist. Both tip their curiosity toward you.",
-          "Keep the pitch short. “Almost nobody grows grapes up there, it is high, windy, and cold, so the Chardonnay stays bright and lean.” Then stop talking. A wine this scarce does not need decoration. It needs a server who knows why it tastes the way it does, and now you are that server."
-        ]
-      }
-    ],
-    "callout": {
-      "label": "Worth knowing",
-      "text": "Wild Horse Valley is among Napa’s tiniest appellations, with only a few vineyards planted on its high, windy eastern hills. Scarcity here is geography, not marketing."
-    },
-    "tasteThis": "If a bottle ever crosses your path, taste it beside a valley-floor Chardonnay. The difference is the lesson, less weight, more line, and a finish that feels like cool air.",
-    "takeaways": [
-      "Wild Horse Valley, approved in 1988, is a tiny district on the eastern rim above Napa town.",
-      "High, windy, and cool, it grows mainly Pinot Noir and Chardonnay in very few vineyards.",
-      "Its rarity is real, so sell the story briefly and let the scarcity speak."
-    ],
-    "audio": "audio/napa-valley/napa-valley-l5.mp3"
-  },
-
-  "Coombsville": {
-    "minutes": 5,
-    "image": "assets/lessons/napa-valley-l9.jpg",
-    "sections": [
-      {
-        "heading": "An amphitheater of old volcanoes",
-        "paragraphs": [
-          "East of the town of Napa, the hills fold around a quiet bowl of vineyards. That bowl is Coombsville, and it was once a volcano. The ridges that ring it are the remains of ancient eruptions, and the soils inside carry that volcanic inheritance, rocky, free-draining, and stingy enough to keep vines honest.",
-          "The appellation was approved in 2011, which makes it one of Napa’s youngest. The place itself is old. Cool air drifts in from San Pablo Bay and settles into the amphitheater, so mornings start cold and the season stretches long. Grapes here get time. In wine, time is the one ingredient nobody can buy later."
-        ]
-      },
-      {
-        "heading": "Cabernet with its freshness kept",
-        "paragraphs": [
-          "Coombsville grows Cabernet Sauvignon and Merlot, but it grows them cooler than the valley’s famous middle. The result is a Cabernet that surprises people who think they know Napa. Dark fruit, yes. But also lift. Acidity that keeps the wine standing upright. Tannins that feel fine-grained rather than upholstered.",
-          "Think of it as elegance with a backbone. The Merlot, too, stays composed, plush without going soft, the way Merlot behaves when a cool site refuses to let it lounge. These are wines that develop slowly and reward a guest who pays attention across the whole meal, not just the first sip. There is a savory side as well, a hint of dried herb and dark earth that keeps the fruit from ever feeling simple. Coombsville does not chase the loudest voice in the room. It trusts the listener to lean in."
-        ]
-      },
-      {
-        "heading": "For the guest who wants finesse",
-        "paragraphs": [
-          "Every list needs a Napa Cabernet for the guest who says the others are too big. Coombsville is that bottle. It flatters food instead of competing with it, roast lamb, a properly cooked steak, anything with herbs, because its freshness resets the palate between bites instead of coating it.",
-          "Your line writes itself. “This is Coombsville, east of Napa town, a volcanic bowl cooled by the bay, so the Cabernet stays fresh and elegant.” Guests hear a place they have not tried and a style they already like. That combination sells itself, politely, all evening long."
-        ]
-      }
-    ],
-    "callout": {
-      "label": "Worth knowing",
-      "text": "Coombsville joined the map in 2011, among Napa’s newest appellations, yet its volcanic amphitheater and bay-cooled air give it one of the valley’s longest, slowest seasons."
-    },
-    "tasteThis": "Taste a Coombsville Cabernet and watch the finish. The fruit arrives dark, but the last impression is freshness. That final lift is the cool air settling into the bowl at night.",
-    "takeaways": [
-      "Coombsville, approved in 2011, sits east of Napa town inside a volcanic amphitheater.",
-      "Bay-cooled air and rocky volcanic soils produce fresher, more elegant Cabernet and Merlot.",
-      "Offer it to guests who want Napa Cabernet with finesse rather than sheer weight."
-    ],
-    "audio": "audio/napa-valley/napa-valley-l6.mp3"
-  },
-
-  "Oak Knoll District": {
-    "minutes": 5,
-    "image": "assets/lessons/napa-valley-l10.jpg",
-    "sections": [
-      {
-        "heading": "The cool southern floor",
-        "paragraphs": [
-          "Travel north from the town of Napa and the valley floor opens up. This is the Oak Knoll District, named for the oak-dotted knolls that rise from the flat land, and approved as an appellation in 2004. It is southern Napa, which in this valley means one thing above all. Cooler.",
-          "Fog reaches here. Bay air reaches here. The afternoons warm up, but rarely to the generosity found farther north. The soils are alluvial, gravel, sand, and loam carried down from the hills over ages and laid across the floor. Good drainage. Moderate vigor. A vine can ripen its fruit here without being pushed."
-        ]
-      },
-      {
-        "heading": "Brightness is the signature",
-        "paragraphs": [
-          "Oak Knoll makes Cabernet Sauvignon, and fine Cabernet at that, but listen to how it speaks. The fruit is ripe without turning jammy. The acidity is brighter, more present, than in the warmer districts up the road. Structure arrives with a certain crispness, like a sentence with its punctuation intact.",
-          "The district also grows white grapes well, which tells you about the climate more honestly than any brochure. Chardonnay and other whites keep their freshness here, and that versatility is rare on the Napa floor. Oak Knoll is a transition zone, too cool to be plush, too warm to be severe, and transition zones often make the most balanced wine. Nothing in the glass feels exaggerated. The fruit, the acidity, and the tannin seem to have reached an agreement, and agreements like that are what sommeliers mean by harmony."
-        ]
-      },
-      {
-        "heading": "Balance, poured by the glass",
-        "paragraphs": [
-          "At the table, balance is the easiest virtue to sell and the hardest to fake. An Oak Knoll Cabernet suits the guest who wants Napa character without Napa heft, and it behaves beautifully with food because its acidity does the quiet work of a good host. It refreshes. It invites another bite.",
-          "Try this. “Oak Knoll is the cool southern floor, the Cabernet keeps brighter acidity, so it stays lively with food.” You have explained geography, style, and benefit in one breath. The guest hears confidence. The kitchen hears a pairing that will not bully the plate. Everybody wins, which is the point of the exercise."
-        ]
-      }
-    ],
-    "callout": {
-      "label": "Worth knowing",
-      "text": "Oak Knoll District, approved in 2004, is a cool transition zone on the southern valley floor. That it grows fine whites alongside Cabernet reveals its climate."
-    },
-    "tasteThis": "Compare an Oak Knoll Cabernet with one from farther north. Look past the fruit to the acidity. The southern wine should feel brighter, as if someone opened a window in the glass.",
-    "takeaways": [
-      "Oak Knoll District, approved in 2004, covers the cool southern valley floor on alluvial soils.",
-      "Its Cabernet keeps brighter acidity, and the district also grows quality white wines.",
-      "Sell balance, Napa character that stays lively and food-friendly."
-    ],
-    "audio": "audio/napa-valley/napa-valley-l7.mp3"
-  },
-
   "Stags Leap District": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l11.jpg",
+    "image": "assets/lessons/napa-valley-l5.jpg",
     "sections": [
       {
         "heading": "Cliffs that hold the heat",
@@ -356,12 +235,11 @@ export const napaContent = {
       "Reflected afternoon heat and cool nights yield Cabernet with famously soft, silky tannins.",
       "Sell the texture, power and grace together, the iron fist in a velvet glove."
     ],
-    "audio": "audio/napa-valley/napa-valley-l8.mp3"
+    "audio": "audio/napa-valley/napa-valley-l5.mp3"
   },
-
   "Yountville": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l12.jpg",
+    "image": "assets/lessons/napa-valley-l6.jpg",
     "sections": [
       {
         "heading": "The middle of the valley",
@@ -395,12 +273,11 @@ export const napaContent = {
       "Its Cabernet and Merlot are restrained, and its Sauvignon Blanc keeps a crisp edge.",
       "Sell it as Napa composed for dinner, food-friendly reds and a bright white option."
     ],
-    "audio": "audio/napa-valley/napa-valley-l9.mp3"
+    "audio": "audio/napa-valley/napa-valley-l6.mp3"
   },
-
   "Oakville": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l13.jpg",
+    "image": "assets/lessons/napa-valley-l7.jpg",
     "sections": [
       {
         "heading": "The heart of the valley floor",
@@ -434,12 +311,11 @@ export const napaContent = {
       "Gravel in the west and alluvial soil in the east shape two classic styles.",
       "Sell it as quintessential Napa Cabernet: ripe, structured, and balanced."
     ],
-    "audio": "audio/napa-valley/napa-valley-l10.mp3"
+    "audio": "audio/napa-valley/napa-valley-l7.mp3"
   },
-
   "Rutherford": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l14.jpg",
+    "image": "assets/lessons/napa-valley-l8.jpg",
     "sections": [
       {
         "heading": "Where the dust got its name",
@@ -473,12 +349,11 @@ export const napaContent = {
       "Its Cabernet combines ripe dark fruit with firm, fine-grained, dusty tannin.",
       "Sell the phrase guests can verify: “Rutherford dust” on the finish."
     ],
-    "audio": "audio/napa-valley/napa-valley-l11.mp3"
+    "audio": "audio/napa-valley/napa-valley-l8.mp3"
   },
-
   "St. Helena": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l15.jpg",
+    "image": "assets/lessons/napa-valley-l9.jpg",
     "sections": [
       {
         "heading": "A narrow valley, a long memory",
@@ -512,12 +387,11 @@ export const napaContent = {
       "Its Cabernet is ripe and generous, with dark fruit and polished tannin.",
       "Sell heritage plus richness to guests who want classic, full Napa flavor."
     ],
-    "audio": "audio/napa-valley/napa-valley-l12.mp3"
+    "audio": "audio/napa-valley/napa-valley-l9.mp3"
   },
-
   "Calistoga": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l16.jpg",
+    "image": "assets/lessons/napa-valley-l10.jpg",
     "sections": [
       {
         "heading": "Heat at the north end",
@@ -551,12 +425,11 @@ export const napaContent = {
       "Cabernet, Zinfandel, and Petite Sirah all ripen into bold, full-bodied wines.",
       "Sell it confidently for steak, smoke, and guests who want power."
     ],
-    "audio": "audio/napa-valley/napa-valley-l13.mp3"
+    "audio": "audio/napa-valley/napa-valley-l10.mp3"
   },
-
   "Mount Veeder": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l17.jpg",
+    "image": "assets/lessons/napa-valley-l11.jpg",
     "sections": [
       {
         "heading": "Above the fog, on the wild side",
@@ -590,12 +463,11 @@ export const napaContent = {
       "Low yields and rocky soils give Cabernet firm tannin, acidity, and wild depth.",
       "Sell it as Napa’s structured mountain alternative, built for hearty food and age."
     ],
-    "audio": "audio/napa-valley/napa-valley-l14.mp3"
+    "audio": "audio/napa-valley/napa-valley-l11.mp3"
   },
-
   "Spring Mountain District": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l18.jpg",
+    "image": "assets/lessons/napa-valley-l12.jpg",
     "sections": [
       {
         "heading": "A forested mountain above St. Helena",
@@ -629,92 +501,11 @@ export const napaContent = {
       "Its Cabernet is restrained and elegant, with firm but refined mountain tannin.",
       "Sell quiet confidence to guests who want Napa structure without heaviness."
     ],
-    "audio": "audio/napa-valley/napa-valley-l15.mp3"
+    "audio": "audio/napa-valley/napa-valley-l12.mp3"
   },
-
-  "Diamond Mountain District": {
-    "minutes": 5,
-    "image": "assets/lessons/napa-valley-l19.jpg",
-    "sections": [
-      {
-        "heading": "A mountain that keeps its secrets",
-        "paragraphs": [
-          "In the northwest corner of Napa Valley, above the town of Calistoga, the Mayacamas range rises steep and quiet. This is Diamond Mountain District, recognized as an appellation in 2001. The name sounds like a promise of jewels. The truth is more interesting. The mountain is named for the volcanic glass that glitters in its soils, sharp little shards of obsidian left behind by eruptions older than any vineyard.",
-          "The slopes here face east and southeast, catching the morning sun and turning away from the hard afternoon heat. Vineyards sit between roughly four hundred and two thousand two hundred feet, carved into forest and rock. The soils are thin, poor, and volcanic, a mix of ash, pumice, and glass that holds little water. A vine planted here does not get comfortable. It gets honest. And honesty, in a grape, is a fine beginning."
-        ]
-      },
-      {
-        "heading": "What the glass tells you",
-        "paragraphs": [
-          "Cabernet Sauvignon is the grape that made this mountain’s reputation, and it speaks in a firm voice. Diamond Mountain Cabernet is known for its structure first and its charm second. The tannins are real. They arrive with intention. Beneath them you will find red fruit rather than black, cranberry and red cherry and plum, with a mineral edge that feels like wet stone after rain.",
-          "These are not wines built to flatter you in the first thirty seconds. They ask for a little patience, and they repay it. With air, the fruit deepens and the tannins soften into something almost silky. With years in the cellar, they can become genuinely graceful. The mountain does not rush, and neither should the person pouring it.",
-          "There is also the matter of scale. Diamond Mountain is a small district, and much of its land is too steep or too wild to plant at all. What vineyards exist sit in clearings among the trees, each one a small negotiation with the slope. Production is limited, and many bottles never travel far from the valley. That scarcity is not manufactured. It is simply what happens when a mountain decides how much wine it is willing to make, and the mountain, as usual, decides conservatively."
-        ]
-      },
-      {
-        "heading": "At the table",
-        "paragraphs": [
-          "At the table, that firm structure earns its keep. Diamond Mountain Cabernet stands up to food with fat and char, a ribeye with a hard sear, lamb with rosemary, short ribs cooked until they surrender. The tannins cut through richness the way a good story cuts through a quiet room. Decant it if you can. Give it an hour. Let the mountain finish its sentence.",
-          "When you sell this wine, sell the patience. Tell your guest this is Cabernet with a spine, grown in volcanic glass above Calistoga, made to unfold over the course of a meal rather than shout over it. Some wines are fireworks. This one is a slow fire, and it warms the whole evening."
-        ]
-      }
-    ],
-    "callout": {
-      "label": "Worth knowing",
-      "text": "Diamond Mountain’s sparkle is literal. The district takes its name from volcanic glass in the soil, fragments of obsidian that catch the light on the vineyard floor."
-    },
-    "tasteThis": "Pour a Diamond Mountain Cabernet beside a valley floor Cabernet and taste for the difference in tannin. The mountain wine will feel firmer, redder in fruit, and slower to open.",
-    "takeaways": [
-      "Diamond Mountain District, established in 2001, sits on steep volcanic slopes above Calistoga in the Mayacamas range.",
-      "Thin soils of ash and volcanic glass produce Cabernet Sauvignon with firm tannins and red fruit character.",
-      "Sell it as a structured, age-worthy Cabernet that rewards decanting and rich, charred food."
-    ],
-    "audio": "audio/napa-valley/napa-valley-l16.mp3"
-  },
-
-  "Crystal Springs of Napa Valley": {
-    "minutes": 5,
-    "image": "assets/lessons/napa-valley-l20.jpg",
-    "sections": [
-      {
-        "heading": "The newest name on the map",
-        "paragraphs": [
-          "Every map has a blank space that was never really blank. For decades, the hillsides between Saint Helena and Calistoga, below Howell Mountain, grew grapes that went into respected Napa Valley wines. The fruit had a home. It simply did not have a name of its own. In 2024, that changed. Crystal Springs of Napa Valley became the valley’s seventeenth sub-appellation, and its newest.",
-          "The district climbs the western face of the Vaca range, with vineyards between about four hundred and one thousand four hundred feet. That elevation matters. These slopes sit above the cold air that pools on the valley floor, yet below the higher, drier plateau of Howell Mountain above them. It is a middle country, and middle countries often have the most interesting stories to tell."
-        ]
-      },
-      {
-        "heading": "What the glass tells you",
-        "paragraphs": [
-          "Cabernet Sauvignon leads here, as it does across much of Napa, but the hillside gives it a particular posture. Crystal Springs Cabernet tends toward structure and definition, with dark fruit held in a firm frame and acidity that keeps the wine standing upright. The slopes drain well, the soils are volcanic in origin, and the vines work for what they get. The result is concentration without heaviness.",
-          "Because the name is new, the wines may still be unfamiliar, even to guests who know Napa well. That is not a weakness. That is an invitation. Many of these vineyards supplied fruit to other labels for years, quietly doing the work while someone else took the bow. Now the hillside signs its own name, and the wines have something to prove. Wines with something to prove are rarely boring.",
-          "The name itself comes from the springs that rise in these hills, clear water moving through volcanic rock. It is a fitting name for a district defined by freshness. Cool air slides down from the ridge at night, mornings arrive bright, and the growing season stretches long enough for flavor to develop without sugar racing ahead of it. That balance, ripe fruit held in check by cool nights, is exactly what a sommelier hopes to find, and exactly what these slopes deliver."
-        ]
-      },
-      {
-        "heading": "At the table",
-        "paragraphs": [
-          "At the table, Crystal Springs Cabernet behaves like the hillside wine it is. It has the structure for grilled meats, for mushroom dishes with depth, for aged cheeses that need a partner with some backbone. The acidity refreshes the palate between bites, so the wine works through a long meal rather than tiring halfway through it.",
-          "When you sell this wine, sell the discovery. Tell your guest this is Napa’s newest appellation, hillside fruit that spent years hiding inside other people’s blends, finally bottled under its own name. Guests love being early to something good. Give them that pleasure, and they will remember who handed it to them."
-        ]
-      }
-    ],
-    "callout": {
-      "label": "Worth knowing",
-      "text": "Crystal Springs, approved in 2024, is Napa Valley’s seventeenth and newest sub-AVA, covering hillsides between Saint Helena and Calistoga below Howell Mountain."
-    },
-    "tasteThis": "Taste a Crystal Springs Cabernet and look for the balance of firm structure and fresh acidity. Then compare it with a Howell Mountain wine from the plateau above.",
-    "takeaways": [
-      "Crystal Springs of Napa Valley, established in 2024, is the valley’s newest and seventeenth sub-appellation.",
-      "Hillside vineyards at four hundred to one thousand four hundred feet produce structured Cabernet with lively acidity.",
-      "Sell it as a discovery: long-unlabeled hillside fruit finally bottled under its own name."
-    ],
-    "audio": "audio/napa-valley/napa-valley-l17.mp3"
-  },
-
   "Howell Mountain": {
     "minutes": 5,
-    "image": "assets/lessons/napa-valley-l21.jpg",
+    "image": "assets/lessons/napa-valley-l13.jpg",
     "sections": [
       {
         "heading": "Above the fog, on its own terms",
@@ -749,89 +540,8 @@ export const napaContent = {
       "Dry air above the fog and red volcanic soils produce structured, age-worthy Cabernet and historic Zinfandel.",
       "Sell it on altitude and longevity, with decanting for young bottles and rich food alongside."
     ],
-    "audio": "audio/napa-valley/napa-valley-l18.mp3"
+    "audio": "audio/napa-valley/napa-valley-l13.mp3"
   },
-
-  "Atlas Peak": {
-    "minutes": 5,
-    "image": "assets/lessons/napa-valley-l22.jpg",
-    "sections": [
-      {
-        "heading": "A ridge at the edge of the sky",
-        "paragraphs": [
-          "East of the town of Napa, the Vaca range climbs to a long, rugged ridge, and the vineyards climb with it. This is Atlas Peak, recognized as an appellation in 1992. The plantings here run from about seven hundred sixty feet up to roughly two thousand six hundred, among the highest in Napa Valley. The name suggests a giant holding up the sky. On a clear morning, standing on that ridge, the suggestion does not seem far-fetched.",
-          "Height brings cool air, and cool air brings a long, slow ripening season. The soils are volcanic, thin and rocky, the remnants of ancient eruptions. Water drains away quickly, winds move across the ridge, and the vines respond by growing small berries with thick skins. Everything about this place asks the grape to concentrate. The grape, sensibly, agrees."
-        ]
-      },
-      {
-        "heading": "What the glass tells you",
-        "paragraphs": [
-          "Cabernet Sauvignon from Atlas Peak is firm and composed, with dark fruit, a mineral backbone, and tannins that give the wine a long, steady finish. The cool elevation preserves acidity, so even in warm vintages the wines tend to stay fresh rather than heavy. These are mountain wines in the truest sense, structured first, generous second, and built to age with dignity.",
-          "Atlas Peak also carries a Tuscan accent. Sangiovese found a home on this ridge, planted by families who saw something of their own hills in these volcanic slopes. The resulting wines bring red cherry, herbs, and bright acidity to a valley better known for Cabernet. It is a reminder that Napa’s story has more than one narrator, and some of them speak Italian.",
-          "The ridge also grows Chardonnay and other varieties that appreciate the cool air, and on many mornings the vineyards sit in full sun while fog covers everything below. From up here, the valley looks like a quiet sea. It is a beautiful place to make wine, and a demanding one. Thin soils and cold nights keep yields modest, but they give the wines a clarity of flavor that flatter, warmer ground rarely achieves. It is freshness with a backbone, and it lasts."
-        ]
-      },
-      {
-        "heading": "At the table",
-        "paragraphs": [
-          "At the table, Atlas Peak Cabernet pairs naturally with grilled and roasted meats, with hard cheeses, and with dishes that carry a little smoke. The Sangiovese, meanwhile, belongs beside tomato-based sauces, grilled sausages, and anything that benefits from acidity cutting through richness. Two grapes, one ridge, and a table that is better for both of them.",
-          "When you sell these wines, sell the height. Tell your guest this fruit grows on a cool volcanic ridge high above the valley, where ripening is slow and the wines come out firm, fresh, and patient. Altitude is easy to say and hard to fake. In the glass, your guest will taste exactly what you described."
-        ]
-      }
-    ],
-    "callout": {
-      "label": "Worth knowing",
-      "text": "Atlas Peak’s vineyards reach roughly two thousand six hundred feet, and the ridge is known for Sangiovese alongside its firm Cabernet Sauvignon."
-    },
-    "tasteThis": "Pour an Atlas Peak Cabernet next to an Atlas Peak Sangiovese. Same volcanic ridge, two very different voices, one dark and firm, one bright and herbal.",
-    "takeaways": [
-      "Atlas Peak, established in 1992, is a high, cool volcanic ridge in the eastern Vaca range.",
-      "Thin rocky soils and slow ripening produce firm Cabernet with fresh acidity, plus notable Sangiovese.",
-      "Sell the altitude: slow-ripened mountain fruit with structure, freshness, and aging potential."
-    ],
-    "audio": "audio/napa-valley/napa-valley-l19.mp3"
-  },
-
-  "Chiles Valley": {
-    "minutes": 5,
-    "image": "assets/lessons/napa-valley-l23.jpg",
-    "sections": [
-      {
-        "heading": "The quiet valley over the ridge",
-        "paragraphs": [
-          "Drive east from Saint Helena, over the ridge of the Vaca range, and the Napa Valley you know falls away behind you. In its place is a small, sheltered upland pocket called Chiles Valley, recognized as an appellation in 1999. There are no tasting room crowds here, no tour buses idling at the curb. There are ranch roads, oak trees, family farms, and vineyards that seem in no hurry to impress anyone.",
-          "The valley floor sits between roughly six hundred and one thousand two hundred feet, ringed by hills that shape its weather. Chiles Valley is cooler than the main valley floor, and its growing season runs long. Grapes ripen late here, sometimes weeks behind their cousins over the ridge. In a region that can ripen fruit almost too easily, a place that takes its time is a gift."
-        ]
-      },
-      {
-        "heading": "What the glass tells you",
-        "paragraphs": [
-          "Cabernet Sauvignon from Chiles Valley tends toward elegance rather than power. The cooler climate preserves acidity and keeps the fruit bright, with red and black berries, a touch of herb, and tannins that feel polished rather than heavy. These wines reward attention. They do not raise their voices, but they have plenty to say to anyone willing to listen at a normal volume.",
-          "Zinfandel has deep roots here as well, planted by farming families who worked this valley long before appellations had paperwork. Chiles Valley Zinfandel can be spicy, brambly, and fresh, with the acidity that cool nights provide. Much of the valley’s fruit still goes into wines bottled under the broader Napa Valley name, which means this quiet place has been contributing to famous wines without asking for credit.",
-          "The valley carries the name of the Chiles family, who settled here in the nineteenth century, when this was ranch country at the edge of the known map. In some ways, it still is. Vineyards share the landscape with cattle, walnut trees, and long views of empty hills. That unhurried character finds its way into the wines. Nothing here tastes rushed, because nothing here is."
-        ]
-      },
-      {
-        "heading": "At the table",
-        "paragraphs": [
-          "At the table, Chiles Valley wines are versatile companions. The Cabernet suits roast chicken with herbs, pork, mushroom dishes, and grilled meats that do not need a tannic heavyweight beside them. The Zinfandel handles barbecue, sausages, and spiced dishes with good humor. These are wines for a long dinner with people you like, which is, when you think about it, the highest calling a wine can have.",
-          "When you sell this wine, sell the quiet. Tell your guest this comes from a hidden upland valley over the ridge, farmed by families, ripening late in cool air, far from the crowds. In a valley famous for being famous, Chiles Valley offers something rarer. It offers a secret worth sharing."
-        ]
-      }
-    ],
-    "callout": {
-      "label": "Worth knowing",
-      "text": "Chiles Valley, approved in 1999, is a remote upland pocket in the Vaca range where cooler air makes grapes ripen late."
-    },
-    "tasteThis": "Taste a Chiles Valley Cabernet beside a warmer valley floor Cabernet and compare the acidity. The upland wine should feel brighter, fresher, and more lifted.",
-    "takeaways": [
-      "Chiles Valley, established in 1999, is a quiet, cooler upland pocket east of the main Napa Valley.",
-      "Late ripening gives Cabernet elegance and acidity, while Zinfandel keeps spice and freshness.",
-      "Sell it as Napa’s hidden valley: family farming, cool air, and wines built for the table."
-    ],
-    "audio": "audio/napa-valley/napa-valley-l20.mp3"
-  },
-
   "Taste & Structure": {
     "minutes": 5,
     "sections": [
@@ -894,10 +604,9 @@ export const napaContent = {
       "Full body, ripe firm tannin, and middle acidity place it blind between Bordeaux and softer warm-climate reds.",
       "Serve at sixty-one to sixty-four degrees Fahrenheit (sixteen to eighteen Celsius), and decant young, firm bottles for thirty minutes to an hour."
     ],
-    "audio": "audio/napa-valley/napa-valley-l21.mp3",
-    "image": "assets/lessons/napa-valley-l6.jpg"
+    "audio": "audio/napa-valley/napa-valley-l14.mp3",
+    "image": "assets/lessons/napa-valley-l14.jpg"
   },
-
   "Series check": {
     "minutes": 4,
     "quiz": [
@@ -952,9 +661,8 @@ export const napaContent = {
         "why": "Air softens a young wine’s edges, and a cool serving temperature keeps alcohol in check and fruit clear. The steak’s fat and protein will do the rest with the tannin."
       }
     ],
-    "image": "assets/lessons/napa-valley-l7.jpg"
+    "image": "assets/lessons/napa-valley-l15.jpg"
   },
-
   "Selling Napa Valley": {
     "minutes": 5,
     "sections": [
@@ -990,7 +698,7 @@ export const napaContent = {
       "Steer by taste: floor for generous, mountain for firm, south for bright, north for ripe.",
       "Keep alternatives ready, so a guest who declines Napa still leaves trusting your judgment."
     ],
-    "audio": "audio/napa-valley/napa-valley-l23.mp3",
-    "image": "assets/lessons/napa-valley-l8.jpg"
-  },
+    "audio": "audio/napa-valley/napa-valley-l16.mp3",
+    "image": "assets/lessons/napa-valley-l16.jpg"
+  }
 };

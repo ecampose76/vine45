@@ -264,7 +264,7 @@ export const courses = [
     synopsis:
       'How a small valley became Cabernet’s second capital, and which bottles actually earn their price.',
     outcomes: [
-      'Know all 17 sub-AVAs apart in the glass',
+      'Know the 10 core sub-AVAs apart in the glass',
       'Taste the valley, district by district',
       'Sell Napa without apologizing for the price tag',
     ],
@@ -278,9 +278,6 @@ export const courses = [
         'The districts',
         [
           'Los Carneros',
-          'Wild Horse Valley',
-          'Coombsville',
-          'Oak Knoll District',
           'Stags Leap District',
           'Yountville',
           'Oakville',
@@ -289,11 +286,7 @@ export const courses = [
           'Calistoga',
           'Mount Veeder',
           'Spring Mountain District',
-          'Diamond Mountain District',
-          'Crystal Springs of Napa Valley',
           'Howell Mountain',
-          'Atlas Peak',
-          'Chiles Valley',
         ],
       ],
       ['At the table', ['Taste & Structure', 'QUIZ:Series check', 'Selling Napa Valley']],
