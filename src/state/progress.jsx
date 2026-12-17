@@ -15,12 +15,59 @@ const LAST_KEY = 'vine45-last-lesson-v1';
 const KEEP_COURSES = new Set(courses.map((c) => c.id));
 const keepLesson = (id) => [...KEEP_COURSES].some((c) => id.startsWith(`${c}-l`));
 
+// One-time remap (2026-12-16): Napa Valley trimmed from 23 lessons to 16,
+// so lesson ids shifted. Old id -> new id for kept lessons; deleted AVA
+// lessons (old l5-l7, l16, l17, l19, l20) drop out. Flagged so it runs
+// exactly once per browser; the database side is remapped by
+// supabase/migrations/20261216_napa_trim.sql.
+const NAPA_TRIM_FLAG = 'vine45-napa-trim-v1';
+const NAPA_OLD_TO_NEW = {
+  'napa-valley-l1': 'napa-valley-l1',
+  'napa-valley-l2': 'napa-valley-l2',
+  'napa-valley-l3': 'napa-valley-l3',
+  'napa-valley-l4': 'napa-valley-l4',
+  'napa-valley-l8': 'napa-valley-l5',
+  'napa-valley-l9': 'napa-valley-l6',
+  'napa-valley-l10': 'napa-valley-l7',
+  'napa-valley-l11': 'napa-valley-l8',
+  'napa-valley-l12': 'napa-valley-l9',
+  'napa-valley-l13': 'napa-valley-l10',
+  'napa-valley-l14': 'napa-valley-l11',
+  'napa-valley-l15': 'napa-valley-l12',
+  'napa-valley-l18': 'napa-valley-l13',
+  'napa-valley-l21': 'napa-valley-l14',
+  'napa-valley-l22': 'napa-valley-l15',
+  'napa-valley-l23': 'napa-valley-l16',
+};
+function remapNapaId(id) {
+  if (!id.startsWith('napa-valley-l')) return id;
+  return NAPA_OLD_TO_NEW[id] ?? null;
+}
+function napaTrimPending() {
+  try {
+    return !localStorage.getItem(NAPA_TRIM_FLAG);
+  } catch {
+    return false;
+  }
+}
+function markNapaTrimDone() {
+  try {
+    localStorage.setItem(NAPA_TRIM_FLAG, '1');
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 const ProgressContext = createContext(null);
 
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return new Set(JSON.parse(raw).filter(keepLesson));
+    if (raw) {
+      let ids = JSON.parse(raw).filter(keepLesson);
+      if (napaTrimPending()) ids = ids.map(remapNapaId).filter(Boolean);
+      return new Set(ids);
+    }
   } catch {
     /* storage unavailable */
   }
@@ -44,7 +91,15 @@ export function ProgressProvider({ children }) {
   const [lastLesson, setLastLessonMap] = useState(() => {
     try {
       const raw = localStorage.getItem(LAST_KEY);
-      if (raw) return Object.fromEntries(Object.entries(JSON.parse(raw)).filter(([id]) => KEEP_COURSES.has(id)));
+      if (raw) {
+        const entries = Object.entries(JSON.parse(raw)).filter(([id]) => KEEP_COURSES.has(id));
+        if (!napaTrimPending()) return Object.fromEntries(entries);
+        return Object.fromEntries(
+          entries
+            .map(([id, lessonId]) => [id, id === 'napa-valley' ? remapNapaId(lessonId) : lessonId])
+            .filter(([, lessonId]) => lessonId),
+        );
+      }
     } catch {
       /* storage unavailable */
     }
@@ -53,6 +108,12 @@ export function ProgressProvider({ children }) {
 
   // Supabase sync when signed in: merge remote progress/my-list into local
   // state on login; writes below upsert/delete. Guest = localStorage only.
+  // Napa trim remap ran during initial load above; flag it so the new
+  // ids are never remapped a second time.
+  useEffect(() => {
+    markNapaTrimDone();
+  }, []);
+
   const userIdRef = useRef(null);
   useEffect(() => {
     let alive = true;
