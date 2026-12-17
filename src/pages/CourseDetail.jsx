@@ -13,6 +13,22 @@ import NotFound from './NotFound.jsx';
 // user starts a premium course (quiet paywall, no shame copy).
 const FALLBACK_OUTCOMES = ['Knowledge you’ll actually use at the table', 'Short lessons that respect your time', 'Confidence you can use on your next shift'];
 
+// Five founder notes, one per course, picked deterministically by course id
+// hash so a course always shows the same card and the set spreads evenly.
+const FOUNDER_NOTES = [
+  'I built Vine45 because wine training never fit the job. Too long, too academic, nothing you could use on tonight’s shift. So we made lessons short, practical, and ready for the floor.',
+  '15 years in hospitality taught me this: guests do not need a lecture, they need confidence. Every Vine45 lesson ends with what to say at the table, because that is where wine gets sold.',
+  'Wine has a language problem. Vine45 teaches it the way I explain it across the bar, plain words first, fancy terms only when they earn their place.',
+  'Vine45 is built for people who sell wine for a living, servers, bartenders, sommeliers, reps. If it does not help you on your next shift, it does not make the cut.',
+  'Four minutes a lesson. That is the deal. Learn one thing well, use it tonight, come back tomorrow for the next. Small lessons, real confidence.',
+];
+
+function founderNote(courseId) {
+  let h = 7;
+  for (let i = 0; i < courseId.length; i += 1) h = ((h * 19) ^ courseId.charCodeAt(i)) >>> 0;
+  return FOUNDER_NOTES[h % FOUNDER_NOTES.length];
+}
+
 // Sequencing nudges (quiet, never gates, see design/DESIGN-SYSTEM.md):
 // a course may carry startWith { courseId?, title, note } ("take that one
 // first") and/or recommendedBefore { title, note } ("this one sets up that
@@ -176,7 +192,7 @@ export default function CourseDetail() {
               <div>
                 <div className="step-title">Elias Campos</div>
                 <p className="founder-role">Founder of Vine45</p>
-                <p>WSET Level 3 sommelier and Houston floor manager with 15 years in hospitality. Elias built Vine45 to give you the wine training that fits the job: short, practical, and ready for your next shift.</p>
+                <p>{founderNote(course.id)}</p>
               </div>
             </div>
           </section>
