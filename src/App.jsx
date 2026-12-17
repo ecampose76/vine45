@@ -9,7 +9,7 @@ import Search from './pages/Search.jsx';
 import MyVine45 from './pages/MyVine45.jsx';
 import CoursePage from './pages/CoursePage.jsx';
 import Landing from './pages/Landing.jsx';
-import { SignIn, SignUp } from './pages/Auth.jsx';
+import { SignIn, SignUp, ForgotPassword, ResetPassword } from './pages/Auth.jsx';
 import Onboarding from './pages/Onboarding.jsx';
 import CourseDetail from './pages/CourseDetail.jsx';
 import Premium from './pages/Premium.jsx';
@@ -46,6 +46,8 @@ export default function App() {
           <Route path="/welcome" element={<Landing />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/signup" element={<SignUp />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/search" element={<Search />} />
