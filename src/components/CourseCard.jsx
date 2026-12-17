@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom';
-import { IconLock } from './icons.jsx';
+import { IconCheck, IconLock } from './icons.jsx';
 import { coursePercent, useProgress } from '../state/progress.jsx';
+import { useAuth } from '../state/auth.js';
 
 // Quiet tier indicator under the title (Prime Video style): poster stays
-// clean, no bright PREMIUM/FREE pills on artwork.
+// clean, no bright PREMIUM/FREE pills on artwork. Premium members see no
+// lock at all (Elias, 2026-12-17): the lock is a paywall cue, not a label.
 export function TierNote({ tier }) {
-  return tier === 'free' ? (
-    <span className="tier-note tier-free">Free</span>
-  ) : (
+  const { isPremium } = useAuth();
+  if (tier === 'free') return <span className="tier-note tier-free">Free</span>;
+  if (isPremium) return null;
+  return (
     <span className="tier-note">
       <IconLock /> Premium
     </span>
@@ -16,15 +19,24 @@ export function TierNote({ tier }) {
 
 // One portrait card everywhere: poster + title + one muted meta line.
 // Taps land on the course detail (sell/overview) page; Continue learning
-// cards pass `to` to go straight back into the lesson.
+// cards pass `to` to go straight back into the lesson. Finished courses
+// carry a check badge on the poster and "Finished" in the meta line, and
+// any started course shows its progress bar (Elias, 2026-12-17).
 export default function CourseCard({ course, showProgress = false, to }) {
   const { completed } = useProgress();
   const pct = coursePercent(course, completed);
+  const finished = pct >= 100;
+  const started = pct > 0;
   return (
     <Link to={to ?? `/course/${course.id}/detail`} className="card">
       <div className="thumb">
         <img src={course.artwork} alt="" loading="lazy" />
-        {showProgress && (
+        {finished && (
+          <span className="card-badge-done">
+            <IconCheck /> Finished
+          </span>
+        )}
+        {(showProgress || started) && !finished && (
           <div className="progress-track" aria-label={`${pct}% complete`}>
             <div className="progress-fill" style={{ width: `${pct}%` }} />
           </div>
@@ -33,7 +45,11 @@ export default function CourseCard({ course, showProgress = false, to }) {
       <div className="card-title">{course.title}</div>
       <div className="card-meta">
         <TierNote tier={course.tier} />
-        {showProgress ? <span>· {pct}% complete</span> : null}
+        {finished ? (
+          <span className="card-finished">Finished</span>
+        ) : showProgress || started ? (
+          <span>{pct}% complete</span>
+        ) : null}
       </div>
     </Link>
   );
