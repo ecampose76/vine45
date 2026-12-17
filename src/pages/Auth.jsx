@@ -110,6 +110,11 @@ function AuthForm({ mode }) {
         </button>
       </form>
 
+      {!isSignup && (
+        <p className="meta auth-switch">
+          <Link to="/forgot-password" className="text-link">Forgot your password?</Link>
+        </p>
+      )}
       <p className="meta auth-switch">
         {isSignup ? (
           <>Already have an account? <Link to="/signin" className="text-link">Sign in</Link></>
@@ -136,4 +141,95 @@ export function SignIn() {
 
 export function SignUp() {
   return <AuthForm mode="signup" />;
+}
+
+
+export function ForgotPassword() {
+  const { requestPasswordReset } = useAuth();
+  const [email, setEmail] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!emailOk || busy) return;
+    setBusy(true); setError('');
+    const { error: err } = await requestPasswordReset(email.trim());
+    setBusy(false);
+    if (err) { setError(err.message); return; }
+    setSent(true);
+  };
+
+  return (
+    <main className="page auth-page">
+      <h1 className="page-title"><span className="a">Reset</span> <span className="b">password</span></h1>
+      <p className="meta auth-sub">
+        {sent
+          ? 'Check your email. The reset link signs you in so you can set a new password.'
+          : 'Enter your account email and we will send you a reset link.'}
+      </p>
+      {!sent && (
+        <form className="form" onSubmit={submit} noValidate>
+          <label className="field">
+            <span>Email</span>
+            <input type="email" autoComplete="email" value={email}
+              onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          </label>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <button type="submit" className="btn btn-primary form-submit" disabled={busy || !emailOk}>
+            {busy ? 'Sending…' : 'Send reset link'}
+          </button>
+        </form>
+      )}
+      <p className="meta auth-switch">
+        <Link to="/signin" className="text-link">Back to sign in</Link>
+      </p>
+    </main>
+  );
+}
+
+export function ResetPassword() {
+  const navigate = useNavigate();
+  const { session, setNewPassword } = useAuth();
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const pwOk = password.length >= 8;
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!pwOk || busy) return;
+    setBusy(true); setError('');
+    const { error: err } = await setNewPassword(password);
+    setBusy(false);
+    if (err) { setError(err.message); return; }
+    navigate('/my');
+  };
+
+  return (
+    <main className="page auth-page">
+      <h1 className="page-title"><span className="a">New</span> <span className="b">password</span></h1>
+      <p className="meta auth-sub">
+        {session ? 'Choose a new password for your account.' : 'Open the reset link from your email to set a new password.'}
+      </p>
+      {session && (
+        <form className="form" onSubmit={submit} noValidate>
+          <label className="field">
+            <span>New password</span>
+            <input type="password" autoComplete="new-password" value={password}
+              onChange={(e) => setPassword(e.target.value)} placeholder="8+ characters" />
+          </label>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <button type="submit" className="btn btn-primary form-submit" disabled={busy || !pwOk}>
+            {busy ? 'Saving…' : 'Save new password'}
+          </button>
+        </form>
+      )}
+      <p className="meta auth-switch">
+        <Link to="/forgot-password" className="text-link">Send a new reset link</Link>
+      </p>
+    </main>
+  );
 }
