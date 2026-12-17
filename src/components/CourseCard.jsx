@@ -28,9 +28,9 @@ export default function CourseCard({ course, showProgress = false, to }) {
   const finished = pct >= 100;
   const started = pct > 0;
   return (
-    <Link to={to ?? `/course/${course.id}/detail`} className="card">
+    <Link to={to ?? `/course/${course.id}/detail`} className="card" aria-label={course.title}>
       <div className="thumb">
-        <img src={course.artwork} alt="" loading="lazy" />
+        <img src={course.poster ?? course.artwork} alt="" loading="lazy" />
         {finished && (
           <span className="card-badge-done">
             <IconCheck /> Finished
@@ -42,7 +42,7 @@ export default function CourseCard({ course, showProgress = false, to }) {
           </div>
         )}
       </div>
-      <div className="card-title">{course.title}</div>
+      {/* Title lives in the poster art; meta line only underneath. */}
       <div className="card-meta">
         <TierNote tier={course.tier} />
         {finished ? (
