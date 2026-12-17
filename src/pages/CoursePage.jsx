@@ -23,7 +23,7 @@ import {
 } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
-import { resolveAudioUrl, audioFallbackUrl } from '../lib/supabase.js';
+import { resolveAudioUrl, invalidateAudioUrl } from '../lib/supabase.js';
 
 // The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -229,26 +229,35 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speedIdx, setSpeedIdx] = useState(0);
-  // Start on the absolute public fallback so the element always has a
-  // playable src, then upgrade to the signed Supabase URL. The effect
-  // keys on the lesson id + audio path strings, never the lesson
-  // object: since content protection, the parent merges fetched
-  // content into a fresh object on every render, and re-resolving on
-  // object identity swapped in a newly minted signed URL mid-play,
-  // reloading the element and stopping narration (2026-12-16).
-  const fallbackSrc = audioFallbackUrl(lesson);
-  const [src, setSrc] = useState(fallbackSrc);
+  // Narration is Premium content: the only src this element ever
+  // gets is a signed Supabase URL. There is no public fallback copy.
+  // The effect keys on the lesson id + audio path strings, never the
+  // lesson object: since content protection, the parent merges
+  // fetched content into a fresh object on every render, and
+  // re-resolving on object identity swapped in a newly minted
+  // signed URL mid-play, reloading the element and stopping
+  // narration (2026-12-16).
+  const [src, setSrc] = useState(null);
+  const [status, setStatus] = useState('loading'); // loading | ready | error
   const wantPlayRef = useRef(false);
   const startedRef = useRef(false);
+  const retriedRef = useRef(false);
+  const pendingSeekRef = useRef(null);
+  const resumeAtRef = useRef(0);
+
+  const load = (force = false) => {
+    setStatus('loading');
+    return resolveAudioUrl(lesson, { force })
+      .then((u) => { setSrc(u); setStatus('ready'); })
+      .catch(() => { setSrc(null); setStatus('error'); setPlaying(false); });
+  };
+
   useEffect(() => {
     let on = true;
-    resolveAudioUrl(lesson).then((u) => {
-      if (!on || !u) return;
-      // Only swap before playback has started; swapping src on a
-      // playing or part-played element resets it to 0 and pauses.
-      // The fallback copy is the same file, so finishing on it is fine.
-      if (!startedRef.current) setSrc(u);
-    });
+    setStatus('loading');
+    resolveAudioUrl(lesson)
+      .then((u) => { if (on) { setSrc(u); setStatus('ready'); } })
+      .catch(() => { if (on) { setSrc(null); setStatus('error'); } });
     return () => { on = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id, lesson.audio]);
@@ -258,27 +267,46 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
     return () => el?.pause();
   }, []);
 
-  // Karaoke: tapping a sentence seeks (and plays) from there.
+  // Karaoke: tapping a sentence seeks (and plays) from there. If the
+  // signed URL has not landed yet, hold the seek and apply it as
+  // soon as the element can play.
   useEffect(() => {
     if (!seekRef) return undefined;
     seekRef.current = (secs) => {
       const el = audioRef.current;
-      if (!el) return;
       wantPlayRef.current = true;
       startedRef.current = true;
-      el.currentTime = secs;
       setTime(secs);
       onPlayback?.({ playing: true, time: secs });
-      el.play().catch(() => {});
+      if (el && src) {
+        el.currentTime = secs;
+        el.play().catch(() => {});
+      } else {
+        pendingSeekRef.current = secs;
+        if (status === 'error') load(true);
+      }
     };
     return () => { seekRef.current = null; };
-  }, [seekRef, onPlayback]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seekRef, onPlayback, src, status]);
 
   const report = (patch) => onPlayback?.(patch);
 
   const toggle = () => {
     const el = audioRef.current;
-    if (!el) return;
+    if (status === 'error') {
+      // Play button doubles as retry when narration failed to load.
+      wantPlayRef.current = true;
+      startedRef.current = true;
+      retriedRef.current = false;
+      load(true);
+      return;
+    }
+    if (!el || !src) {
+      wantPlayRef.current = true;
+      startedRef.current = true;
+      return;
+    }
     if (el.paused) {
       wantPlayRef.current = true;
       startedRef.current = true;
@@ -289,10 +317,36 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
     }
   };
 
-  // Signed URL expired, blocked, or storage hiccup: drop to the public
-  // fallback copy automatically and resume if the user had pressed play.
+  // The element errored on a signed URL (expired, revoked, storage
+  // hiccup): evict it, mint a fresh one once, restore position, and
+  // resume if the user had pressed play. A second failure lands in
+  // the clear error state with a retry, never a public path.
   const handleError = () => {
-    if (fallbackSrc && src !== fallbackSrc) setSrc(fallbackSrc);
+    if (!src) return;
+    if (retriedRef.current) {
+      setSrc(null);
+      setStatus('error');
+      setPlaying(false);
+      report({ playing: false });
+      return;
+    }
+    retriedRef.current = true;
+    resumeAtRef.current = audioRef.current?.currentTime || time || 0;
+    invalidateAudioUrl(lesson);
+    load(true);
+  };
+
+  const handleCanPlay = (e) => {
+    const el = e.currentTarget;
+    if (resumeAtRef.current > 0) {
+      el.currentTime = resumeAtRef.current;
+      resumeAtRef.current = 0;
+    }
+    if (pendingSeekRef.current != null) {
+      el.currentTime = pendingSeekRef.current;
+      pendingSeekRef.current = null;
+    }
+    if (wantPlayRef.current && el.paused) el.play().catch(() => {});
   };
 
   const scrub = (e) => {
@@ -313,41 +367,51 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
     <div className="audio-bar">
       <audio
         ref={audioRef}
-        src={src}
+        src={src || undefined}
         preload="metadata"
         onPlay={(e) => { startedRef.current = true; setPlaying(true); report({ playing: true, time: e.currentTarget.currentTime }); }}
         onPause={(e) => { setPlaying(false); report({ playing: false, time: e.currentTarget.currentTime }); }}
         onEnded={() => { wantPlayRef.current = false; setPlaying(false); report({ playing: false }); }}
         onTimeUpdate={(e) => { setTime(e.currentTarget.currentTime); report({ time: e.currentTarget.currentTime }); }}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onCanPlay={(e) => { if (wantPlayRef.current && e.currentTarget.paused) e.currentTarget.play().catch(() => {}); }}
+        onCanPlay={handleCanPlay}
         onError={handleError}
       />
       <button
         type="button"
         className="audio-play"
         onClick={toggle}
-        aria-label={playing ? 'Pause narration' : 'Listen to this lesson'}
+        aria-label={status === 'error' ? 'Retry loading narration' : playing ? 'Pause narration' : 'Listen to this lesson'}
       >
         {playing ? <IconPause /> : <IconPlay />}
       </button>
       <div className="audio-main">
         <div className="audio-label-row">
-          <span className="audio-label">Listen</span>
+          <span className="audio-label">
+            {status === 'error' ? 'Audio unavailable' : status === 'loading' ? 'Loading audio' : 'Listen'}
+          </span>
           <span className="audio-time">
             {formatTime(time)} / {formatTime(duration)}
           </span>
         </div>
-        <input
-          type="range"
-          className="audio-scrub"
-          min="0"
-          max={duration || 0}
-          step="0.1"
-          value={Math.min(time, duration || 0)}
-          onChange={scrub}
-          aria-label="Narration progress"
-        />
+        {status === 'error' ? (
+          <p className="audio-error" role="alert">
+            Narration could not load. Check your connection, then{' '}
+            <button type="button" className="audio-retry" onClick={toggle}>try again</button>.
+          </p>
+        ) : (
+          <input
+            type="range"
+            className="audio-scrub"
+            min="0"
+            max={duration || 0}
+            step="0.1"
+            value={Math.min(time, duration || 0)}
+            onChange={scrub}
+            disabled={!src}
+            aria-label="Narration progress"
+          />
+        )}
       </div>
       <button
         type="button"
