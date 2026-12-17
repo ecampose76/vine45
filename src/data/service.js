@@ -6,11 +6,12 @@ import { courses as bundled, rowOrder, trendingIds } from './catalog.js';
 import { collections } from './collections.js';
 import { supabase } from '../lib/supabase.js';
 
-// Catalog source: bundled catalog is the fallback and carries lesson
-// content for now. When Supabase tables are seeded, course metadata
-// (title/tier/level/synopsis/artwork) overlays from the DB by id; empty
-// tables or any error leave the bundled catalog untouched, so guest/demo
-// never breaks. Premium bodies move behind RLS in a later step.
+// Catalog source: the bundled catalog is public metadata only (titles,
+// descriptions, tags, artwork, durations, hooks). Course metadata may
+// overlay from Supabase by id; empty tables or any error leave the
+// bundled metadata untouched. Lesson bodies and quizzes are never
+// bundled: getLessonContent() below fetches them from Supabase, where
+// RLS returns rows only to premium profiles.
 let courses = bundled;
 let overlayPromise = null;
 function overlayFromSupabase() {
@@ -113,8 +114,7 @@ export function courseLessons(course) {
 const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'READ' };
 
 function hookFor(lesson, moduleTitle) {
-  const t = lesson.takeaways?.[0];
-  if (t && !t.startsWith('Placeholder')) return t;
+  if (lesson.hook) return lesson.hook;
   return `${TYPE_LABEL[lesson.type] ?? 'READ'} · ${moduleTitle}`;
 }
 
@@ -201,4 +201,79 @@ export async function searchLessons(query, limit = 24) {
 
 export function courseQuizCount(course) {
   return courseLessons(course).filter((l) => l.type === 'quiz').length;
+}
+
+// ---- Premium lesson content ----------------------------------------------
+// Bodies, callouts, takeaways, Follow along sentences, and quiz questions
+// live in Supabase (lesson_content / quiz_questions) behind premium-only
+// RLS. Free and signed-out visitors get zero rows, which the lesson page
+// renders as the Premium panel. Answers never reach the client at all:
+// grading goes through the grade_quiz_question() RPC.
+//
+// Session cache: one fetch per lesson per signed-in identity. The cache
+// clears on any auth change so a free attempt can never mask content
+// after upgrading, and premium content never lingers after sign-out.
+const contentCache = new Map();
+supabase.auth.onAuthStateChange(() => contentCache.clear());
+
+export function clearLessonContentCache() {
+  contentCache.clear();
+}
+
+async function fetchLessonContent(lesson) {
+  if (lesson.type === 'quiz') {
+    const { data, error } = await supabase
+      .from('quiz_questions')
+      .select('id,question,options,sort_order')
+      .eq('lesson_id', lesson.id)
+      .order('sort_order');
+    if (error) throw error;
+    if (!data?.length) return null; // RLS hid it: not premium
+    return {
+      quiz: data.map((q) => ({ id: q.id, q: q.question, options: q.options ?? [] })),
+    };
+  }
+  const { data, error } = await supabase
+    .from('lesson_content')
+    .select('body,sections,callout,taste_this,takeaways,audio_path,karaoke_sentences')
+    .eq('lesson_id', lesson.id)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null; // RLS hid it: not premium
+  return {
+    body: data.body ?? [],
+    sections: data.sections ?? [],
+    callout: data.callout ?? null,
+    tasteThis: data.taste_this ?? null,
+    takeaways: data.takeaways ?? [],
+    audio: data.audio_path ? `audio/${data.audio_path}` : lesson.audio,
+    karaokeSentences: data.karaoke_sentences ?? null,
+  };
+}
+
+// Returns the protected fields for a lesson, or null when RLS hides them
+// (free / signed-out). Throws on network/server errors so the page can
+// show a retry state instead of a misleading paywall.
+export function getLessonContent(lesson) {
+  if (!lesson?.id) return Promise.resolve(null);
+  if (!contentCache.has(lesson.id)) {
+    const promise = fetchLessonContent(lesson).catch((err) => {
+      contentCache.delete(lesson.id); // errors are not cached; retry refetches
+      throw err;
+    });
+    contentCache.set(lesson.id, promise);
+  }
+  return contentCache.get(lesson.id);
+}
+
+// Server-side grading: returns { correct, explanation } or null when the
+// caller may not read the lesson. The answer index itself never leaves
+// the database.
+export async function gradeQuizQuestion(questionId, choice) {
+  const { data, error } = await supabase.rpc('grade_quiz_question', {
+    p_question_id: questionId,
+    p_choice: choice,
+  });
+  if (error) throw error;
+  return data?.[0] ?? null;
 }

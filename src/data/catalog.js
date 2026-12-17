@@ -1,107 +1,29 @@
 // Catalog, finished courses only (Elias, 2026-12-15: no placeholders).
-// Eleven series across nine categories, each with real lesson content and
-// narration, ending in a "Sell it" capstone. New series are added here
-// only when built. Components never import this file directly; they go
-// through src/data/service.js. Local stand-in for Supabase tables:
-// courses / modules / lessons / quizzes.
+// Eleven series across nine categories, each ending in a "Sell it"
+// capstone. New series are added here only when built. Components never
+// import this file directly; they go through src/data/service.js.
+// Public metadata only: lesson bodies, quizzes, and Follow along
+// sentences live in Supabase behind premium RLS (authoring sources are
+// kept outside the app in content/authoring/).
 
-import { cabernetContent } from './cabernet-content.js';
-import { napaContent } from './napa-content.js';
-import { sonomaContent } from './sonoma-content.js';
-import { vineToBottleContent } from './vine-to-bottle-content.js';
-import { grapevineContent } from './grapevine-content.js';
-import { sparklingContent } from './sparkling-content.js';
-import { structureContent } from './structure-content.js';
-import { pairingContent } from './pairing-content.js';
-import { tablesideContent } from './tableside-content.js';
-import { sellingContent } from './selling-content.js';
-import { hospitalityGuestExperienceContent } from './hospitality-guest-experience-content.js';
 import { narratorForSeries } from './voices.js';
+import { lessonMetadata } from './lesson-metadata.js';
 import { lessonTags } from './tags.js';
 
-const PLACEHOLDER_BODY = [
-  'This lesson is still being written. When it lands, it’ll be a short, focused read, the kind you finish with a coffee and remember at the table.',
-  'Every Vine45 lesson earns its place: plain language, key takeaways, and a voice in your ear when you’d rather listen than read.',
-];
-
-// Placeholder lesson structure: real headings/labels, placeholder prose.
-// Real content replaces these fields lesson by lesson when drafting is
-// commissioned; the player renders whatever structure a lesson carries.
-const PLACEHOLDER_SECTIONS = [
-  {
-    heading: 'The short version',
-    paragraphs: [
-      'Placeholder opening, the one idea this lesson teaches, in plain language, before any detail. Short enough to remember at the table.',
-      'Placeholder depth, the why behind it, with an example a guest would actually understand.',
-    ],
-  },
-  {
-    heading: 'Why it matters at the table',
-    paragraphs: [
-      'Placeholder application, how this turns into a better recommendation, a better pour, or a better conversation with the guest in front of you.',
-    ],
-  },
-];
-
-const PLACEHOLDER_CALLOUT = {
-  label: 'Worth knowing',
-  text: 'Placeholder pull-quote, the one line from this lesson worth repeating to a guest.',
-};
-
-const PLACEHOLDER_TASTE_THIS =
-  'Placeholder: a two-minute thing to try with a real glass will live here, pour, compare, notice.';
-
-const PLACEHOLDER_TAKEAWAYS = [
-  'Placeholder takeaway one, the headline idea.',
-  'Placeholder takeaway two, what to say at the table.',
-  'Placeholder takeaway three, what to watch for in the glass.',
-];
-
 function lesson(courseId, n, title, type = 'read', extra = {}) {
+  const id = `${courseId}-l${n}`;
+  const meta = lessonMetadata[id] ?? {};
   return {
-    id: `${courseId}-l${n}`,
+    id,
     title,
     type, // 'read' | 'quiz' | 'video'
-    // Placeholder durations, 4-8 min: short lessons that respect a shift.
-    minutes: type === 'quiz' ? 4 : type === 'video' ? 5 + (n % 3) : 5 + (n % 4),
-    body: PLACEHOLDER_BODY,
-    sections: PLACEHOLDER_SECTIONS,
-    callout: PLACEHOLDER_CALLOUT,
-    tasteThis: PLACEHOLDER_TASTE_THIS,
-    takeaways: PLACEHOLDER_TAKEAWAYS,
+    minutes: meta.minutes ?? (type === 'quiz' ? 4 : 5),
+    hook: meta.hook ?? null,
+    image: meta.image ?? `assets/lessons/${id}.jpg`,
+    ...(type === 'quiz' ? {} : { audio: meta.audio ?? `audio/${courseId}/${id}.mp3` }),
     capstone: false, // series builder flags the final "Sell it" lesson
     ...extra,
   };
-}
-
-function moduleQuiz(courseId, n, label) {
-  return lesson(courseId, n, label, 'quiz', {
-    body: [],
-    sections: [],
-    callout: null,
-    tasteThis: null,
-    takeaways: [],
-    quiz: [
-      {
-        q: 'Placeholder question one?',
-        options: ['Option A', 'Option B', 'Option C'],
-        answer: 0,
-        why: 'Placeholder explanation.',
-      },
-      {
-        q: 'Placeholder question two?',
-        options: ['Option A', 'Option B', 'Option C'],
-        answer: 1,
-        why: 'Placeholder explanation.',
-      },
-      {
-        q: 'Placeholder question three?',
-        options: ['Option A', 'Option B', 'Option C'],
-        answer: 2,
-        why: 'Placeholder explanation.',
-      },
-    ],
-  });
 }
 
 // Artwork (2026-12-14): every series has its own poster and every lesson
@@ -125,11 +47,10 @@ function tagsFor(course, moduleTitle, title) {
 }
 
 // Compact series builder. `modules` is [[moduleTitle, [lessonTitles]], ...];
-// a title starting with "QUIZ:" becomes a placeholder quiz lesson. Every
-// series ends with its "Sell it" capstone as the final lesson. `content`
-// optionally maps lesson titles to real fields (sections, callout,
-// tasteThis, takeaways, minutes, quiz) overriding the placeholders.
-function series({ modules, videos = {}, content = {}, ...rest }) {
+// a title starting with "QUIZ:" becomes a quiz lesson. Every series ends
+// with its "Sell it" capstone as the final lesson. This catalog is public
+// metadata only; bodies and quizzes are fetched from Supabase by service.js.
+function series({ modules, videos = {}, ...rest }) {
   const total = modules.reduce((sum, [, titles]) => sum + titles.length, 0);
   let n = 0;
   return {
@@ -143,21 +64,15 @@ function series({ modules, videos = {}, content = {}, ...rest }) {
       title,
       lessons: titles.map((t) => {
         n += 1;
-        // Distinct thumbnail per lesson (see artwork note above).
-        const thumb = { image: `assets/lessons/${rest.id}-l${n}.jpg` };
         if (t.startsWith('QUIZ:')) {
           const label = t.slice(5);
-          const quizLesson = moduleQuiz(rest.id, n, label);
-          return { ...quizLesson, ...thumb, ...(content[label] ?? {}), tags: tagsFor(rest, title, label) };
+          return { ...lesson(rest.id, n, label, 'quiz'), tags: tagsFor(rest, title, label) };
         }
-        // Final lesson of every series is the "Sell it" capstone; a lesson
         // No video in the MVP: a legacy video field stays in the data but
         // renders as a READ lesson with audio (see DESIGN-SYSTEM.md).
         return lesson(rest.id, n, t, videos[t] ? 'video' : 'read', {
           ...(videos[t] ? { video: videos[t] } : {}),
           capstone: n === total,
-          ...thumb,
-          ...(content[t] ?? {}),
           tags: tagsFor(rest, title, t),
         });
       }),
@@ -189,7 +104,6 @@ export const courses = [
       title: 'Wine & Food Pairing',
       note: 'Pairing is structure meeting food. Learn the architecture first and every pairing rule that follows will make sense.',
     },
-    content: structureContent,
     modules: [
       ['Understand it', ['Understanding Structure']],
       ['The components', ['Sweetness', 'Acidity', 'Tannin', 'Alcohol', 'Body']],
@@ -224,7 +138,6 @@ export const courses = [
         artwork: 'assets/napa.jpg',
       },
     },
-    content: cabernetContent,
     modules: [
       ['Understand it', ['Understanding Cabernet Sauvignon', 'Growing Cabernet Sauvignon']],
       [
@@ -268,7 +181,6 @@ export const courses = [
       'Taste the valley, district by district',
       'Sell Napa without apologizing for the price tag',
     ],
-    content: napaContent,
     modules: [
       [
         'Understand it',
@@ -306,7 +218,6 @@ export const courses = [
       'Read coast versus inland in any Sonoma bottle',
       'Sell Sonoma range and value beside Napa with confidence',
     ],
-    content: sonomaContent,
     modules: [
       ['Understand it', ['Understanding Sonoma County', 'Coast vs Inland']],
       [
@@ -342,7 +253,6 @@ export const courses = [
       'Follow the vine from dormancy to harvest',
       'Sell terroir in words a guest can taste',
     ],
-    content: grapevineContent,
     modules: [
       [
         'Understand it',
@@ -386,7 +296,6 @@ export const courses = [
       'Read oak, lees, and extraction in the glass',
       'Turn winemaking facts into stories guests love',
     ],
-    content: vineToBottleContent,
     modules: [
       ['Understand it', ['Understanding Winemaking']],
       [
@@ -433,7 +342,6 @@ export const courses = [
       'Tell eleven sparkling homes apart, and read any label',
       'Sell bubbles beyond birthdays and New Year’s',
     ],
-    content: sparklingContent,
     modules: [
       [
         'Understand it',
@@ -486,7 +394,6 @@ export const courses = [
       title: 'The Structure of Wine',
       note: 'Pairing is structure meeting food. An hour with sweetness, acidity, tannin, alcohol, and body first, and every lever in this course will feel obvious.',
     },
-    content: pairingContent,
     modules: [
       ['Understand it', ['Why Pairing Works', 'Reading a Dish', 'Weight & Intensity']],
       [
@@ -521,7 +428,6 @@ export const courses = [
       'Pour, portion, and temperature-control like a sommelier',
       'Handle a corked bottle or a difficult moment without losing the table',
     ],
-    content: tablesideContent,
     modules: [
       ['Understand it', ['Understanding Wine Service', 'Mise en Place & Station']],
       [
@@ -564,7 +470,6 @@ export const courses = [
       'Recommend two bottles at two prices and let the guest choose',
       'Trade up, answer objections, and sell the second bottle with integrity',
     ],
-    content: sellingContent,
     modules: [
       ['Understand it', ['Understanding Wine Sales', 'Reading the Table', 'The First Thirty Seconds']],
       [
@@ -606,7 +511,6 @@ export const courses = [
       'Handle the nervous guest, the expert, and the quiet table with ease',
       'Own a mistake before the guest has to name it, and recover the evening',
     ],
-    content: hospitalityGuestExperienceContent,
     modules: [
       ['Understand it', ['Understanding Hospitality', 'Reading the Table', 'Occasions & Moods']],
       [
