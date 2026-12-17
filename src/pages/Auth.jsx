@@ -203,7 +203,7 @@ export function ResetPassword() {
     const raw = sessionStorage.getItem('vine45-recovery-hash');
     if (!raw) return;
     sessionStorage.removeItem('vine45-recovery-hash');
-    const params = new URLSearchParams(raw);
+    const params = new URLSearchParams(raw.slice(raw.indexOf('access_token=')));
     const access_token = params.get('access_token');
     const refresh_token = params.get('refresh_token');
     if (access_token && refresh_token) {
