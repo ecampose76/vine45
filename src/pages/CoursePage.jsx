@@ -23,7 +23,7 @@ import {
 } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
-import { resolveAudioUrl } from '../lib/supabase.js';
+import { resolveAudioUrl, audioFallbackUrl } from '../lib/supabase.js';
 
 // The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -229,8 +229,29 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speedIdx, setSpeedIdx] = useState(0);
-  const [src, setSrc] = useState(lesson.audio);
-  useEffect(() => { let on = true; resolveAudioUrl(lesson).then((u) => { if (on && u) setSrc(u); }); return () => { on = false; }; }, [lesson]);
+  // Start on the absolute public fallback so the element always has a
+  // playable src, then upgrade to the signed Supabase URL. The effect
+  // keys on the lesson id + audio path strings, never the lesson
+  // object: since content protection, the parent merges fetched
+  // content into a fresh object on every render, and re-resolving on
+  // object identity swapped in a newly minted signed URL mid-play,
+  // reloading the element and stopping narration (2026-12-16).
+  const fallbackSrc = audioFallbackUrl(lesson);
+  const [src, setSrc] = useState(fallbackSrc);
+  const wantPlayRef = useRef(false);
+  const startedRef = useRef(false);
+  useEffect(() => {
+    let on = true;
+    resolveAudioUrl(lesson).then((u) => {
+      if (!on || !u) return;
+      // Only swap before playback has started; swapping src on a
+      // playing or part-played element resets it to 0 and pauses.
+      // The fallback copy is the same file, so finishing on it is fine.
+      if (!startedRef.current) setSrc(u);
+    });
+    return () => { on = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson.id, lesson.audio]);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -243,6 +264,8 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
     seekRef.current = (secs) => {
       const el = audioRef.current;
       if (!el) return;
+      wantPlayRef.current = true;
+      startedRef.current = true;
       el.currentTime = secs;
       setTime(secs);
       onPlayback?.({ playing: true, time: secs });
@@ -256,8 +279,20 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
   const toggle = () => {
     const el = audioRef.current;
     if (!el) return;
-    if (el.paused) el.play().catch(() => {});
-    else el.pause();
+    if (el.paused) {
+      wantPlayRef.current = true;
+      startedRef.current = true;
+      el.play().catch(() => {});
+    } else {
+      wantPlayRef.current = false;
+      el.pause();
+    }
+  };
+
+  // Signed URL expired, blocked, or storage hiccup: drop to the public
+  // fallback copy automatically and resume if the user had pressed play.
+  const handleError = () => {
+    if (fallbackSrc && src !== fallbackSrc) setSrc(fallbackSrc);
   };
 
   const scrub = (e) => {
@@ -280,11 +315,13 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
         ref={audioRef}
         src={src}
         preload="metadata"
-        onPlay={(e) => { setPlaying(true); report({ playing: true, time: e.currentTarget.currentTime }); }}
+        onPlay={(e) => { startedRef.current = true; setPlaying(true); report({ playing: true, time: e.currentTarget.currentTime }); }}
         onPause={(e) => { setPlaying(false); report({ playing: false, time: e.currentTarget.currentTime }); }}
-        onEnded={() => { setPlaying(false); report({ playing: false }); }}
+        onEnded={() => { wantPlayRef.current = false; setPlaying(false); report({ playing: false }); }}
         onTimeUpdate={(e) => { setTime(e.currentTarget.currentTime); report({ time: e.currentTarget.currentTime }); }}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+        onCanPlay={(e) => { if (wantPlayRef.current && e.currentTarget.paused) e.currentTarget.play().catch(() => {}); }}
+        onError={handleError}
       />
       <button
         type="button"
@@ -730,7 +767,12 @@ export default function CoursePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mayRead, current?.id, contentRetry]);
   const contentReady = contentState.status === 'ready' && contentState.lessonId === current?.id;
-  const currentLesson = contentReady ? { ...current, ...contentState.data } : current;
+  // Memoized: a fresh merged object every render retriggered the
+  // AudioBar's signed-URL effect and killed playback (2026-12-16).
+  const currentLesson = useMemo(
+    () => (contentReady ? { ...current, ...contentState.data } : current),
+    [current, contentReady, contentState.data],
+  );
 
   useEffect(() => {
     if (course && current) setLastLesson(course.id, current.id);
