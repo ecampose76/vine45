@@ -171,11 +171,12 @@ export default function CourseDetail() {
           </section>
 
           <section className="page" style={{ paddingTop: 0 }}>
-            <div className="instructor-card">
-              <span className="avatar">V</span>
+            <div className="instructor-card founder-card">
+              <img className="avatar founder-photo" src="assets/elias-campos.jpg" alt="Elias Campos" />
               <div>
-                <div className="step-title">Learn from people who pour for a living</div>
-                <p>Working sommeliers and hospitality trainers, teaching in plain language, the way they’d explain it across the bar.</p>
+                <div className="step-title">Elias Campos</div>
+                <p className="founder-role">Founder of Vine45</p>
+                <p>WSET Level 3 sommelier and Houston floor manager with 15 years in hospitality. Elias built Vine45 to give you the wine training that fits the job: short, practical, and ready for your next shift.</p>
               </div>
             </div>
           </section>
