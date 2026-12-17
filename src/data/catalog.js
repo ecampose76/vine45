@@ -56,6 +56,9 @@ function series({ modules, videos = {}, ...rest }) {
   return {
     ...rest,
     artwork: `assets/series/${rest.id}.jpg`,
+    // Title-in-art poster for cards (Elias, 2026-12-17); heroes keep the
+    // clean artwork so the title never repeats.
+    poster: `assets/posters/${rest.id}.jpg`,
     // One narrator per series from the four-voice roster (voices.js):
     // deterministic pseudo-random rotation by series id, Elias overrides win.
     narrator: narratorForSeries(rest.id),
