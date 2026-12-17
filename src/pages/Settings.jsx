@@ -3,30 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../state/auth.js';
 import { openBillingPortal, portalFailureMessage } from '../lib/billing.js';
 
-// Account settings, visual state with working toggles. Supabase seam:
-// profile fields and notification prefs persist to the profile row;
-// password change and sign-out go through supabase.auth.
-function Toggle({ label, sub, value, onChange }) {
-  return (
-    <div className="setting-row">
-      <div>
-        <div className="setting-label">{label}</div>
-        {sub && <div className="setting-sub">{sub}</div>}
-      </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={value}
-        aria-label={label}
-        className={`toggle${value ? ' on' : ''}`}
-        onClick={() => onChange(!value)}
-      >
-        <span className="toggle-knob" />
-      </button>
-    </div>
-  );
-}
-
+// Account settings. Everything here does what it says: name persists to
+// the profile row, email is read-only (changing it goes through support
+// until a verified email-change flow exists), password change sends a
+// reset link, and there are no notification toggles because there is no
+// notification system yet (audit 2026-12-17).
 function planSubline(isPremium, billing) {
   if (!isPremium) return 'Browse free, Premium unlocks every lesson';
   const parts = ['Every series is open'];
@@ -46,18 +27,19 @@ function planSubline(isPremium, billing) {
 }
 
 export default function Settings() {
-  const { user, isPremium, billing, session, signOut } = useAuth();
+  const {
+    user, isPremium, billing, session, signOut, loading: authLoading,
+    updateDisplayName, requestPasswordReset,
+  } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState(user.name);
-  const [email, setEmail] = useState(user.email || '');
-  const [saved, setSaved] = useState(false);
-  const [prefs, setPrefs] = useState({ reminders: true, newCourses: true, offers: false });
+  const [saveState, setSaveState] = useState('idle'); // idle|saving|saved|error
+  const [saveError, setSaveError] = useState('');
+  const [resetState, setResetState] = useState('idle'); // idle|sending|sent|error
   const [portalBusy, setPortalBusy] = useState(false);
   const [portalNote, setPortalNote] = useState('');
 
-  // Auth loads after first paint, so sync the fields once it lands.
   useEffect(() => { setName(user.name); }, [user.name]);
-  useEffect(() => { if (user.email) setEmail(user.email); }, [user.email]);
 
   const manageBilling = async () => {
     if (portalBusy) return;
@@ -72,10 +54,59 @@ export default function Settings() {
     setPortalBusy(false);
   };
 
-  const save = (e) => {
+  const save = async (e) => {
     e.preventDefault();
-    setSaved(true);
+    const trimmed = name.trim();
+    if (!trimmed || saveState === 'saving') return;
+    setSaveState('saving');
+    setSaveError('');
+    try {
+      const { error } = await updateDisplayName(trimmed);
+      if (error) {
+        setSaveState('error');
+        setSaveError(error.message || 'Could not save. Try again.');
+        return;
+      }
+      setSaveState('saved');
+    } catch {
+      setSaveState('error');
+      setSaveError('Something went wrong. Check your connection and try again.');
+    }
   };
+
+  const sendReset = async () => {
+    if (!user.email || resetState === 'sending') return;
+    setResetState('sending');
+    try {
+      const { error } = await requestPasswordReset(user.email);
+      setResetState(error ? 'error' : 'sent');
+    } catch {
+      setResetState('error');
+    }
+  };
+
+  if (authLoading) {
+    return <main className="page"><p className="meta">Loading…</p></main>;
+  }
+
+  if (!session) {
+    return (
+      <main className="page">
+        <h1 className="page-title">
+          <span className="a">Account</span> <span className="b">settings</span>
+        </h1>
+        <p className="meta auth-sub">Sign in to manage your account.</p>
+        <p>
+          <Link to="/signin" state={{ from: '/settings' }} className="btn btn-primary">
+            Sign in
+          </Link>
+        </p>
+        <p className="meta auth-switch">
+          New to Vine45? <Link to="/signup" className="text-link">Create account</Link>
+        </p>
+      </main>
+    );
+  }
 
   return (
     <main className="page">
@@ -88,14 +119,24 @@ export default function Settings() {
         <form className="form" onSubmit={save}>
           <label className="field">
             <span>Name</span>
-            <input type="text" value={name} onChange={(e) => { setName(e.target.value); setSaved(false); }} />
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => { setName(e.target.value); setSaveState('idle'); }}
+            />
           </label>
           <label className="field">
             <span>Email</span>
-            <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setSaved(false); }} />
+            <input type="email" value={user.email || ''} readOnly aria-readonly="true" />
           </label>
-          <button type="submit" className="btn btn-violet">
-            {saved ? 'Saved' : 'Save changes'}
+          <p className="setting-sub">
+            To change your email, write to{' '}
+            <a href="mailto:support@vine45.co" className="text-link">support@vine45.co</a>{' '}
+            from your current address.
+          </p>
+          {saveError && <p className="form-error" role="alert">{saveError}</p>}
+          <button type="submit" className="btn btn-violet" disabled={saveState === 'saving' || !name.trim()}>
+            {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? 'Saved' : 'Save changes'}
           </button>
         </form>
       </section>
@@ -117,7 +158,7 @@ export default function Settings() {
               {portalBusy ? 'Opening…' : 'Manage billing'}
             </button>
           ) : (
-            <Link to={session ? '/premium' : '/signup'} className="btn btn-ghost btn-small">
+            <Link to="/premium" className="btn btn-ghost btn-small">
               Go Premium
             </Link>
           )}
@@ -133,35 +174,26 @@ export default function Settings() {
       </section>
 
       <section className="settings-block">
-        <h2 className="section-title">Notifications</h2>
-        <Toggle
-          label="Learning reminders"
-          sub="A gentle nudge to keep your streak"
-          value={prefs.reminders}
-          onChange={(v) => setPrefs({ ...prefs, reminders: v })}
-        />
-        <Toggle
-          label="New courses"
-          sub="First taste of every new course"
-          value={prefs.newCourses}
-          onChange={(v) => setPrefs({ ...prefs, newCourses: v })}
-        />
-        <Toggle
-          label="Offers"
-          sub="Premium deals, rarely"
-          value={prefs.offers}
-          onChange={(v) => setPrefs({ ...prefs, offers: v })}
-        />
-      </section>
-
-      <section className="settings-block">
         <h2 className="section-title">Security</h2>
         <div className="setting-row">
           <div>
             <div className="setting-label">Password</div>
-            <div className="setting-sub">Managed by your Vine45 account</div>
+            <div className="setting-sub">
+              {resetState === 'sent'
+                ? `Reset link sent to ${user.email}.`
+                : resetState === 'error'
+                  ? 'Could not send the link. Try again in a moment.'
+                  : 'We email you a link to set a new one'}
+            </div>
           </div>
-          <button type="button" className="btn btn-ghost btn-small">Change</button>
+          <button
+            type="button"
+            className="btn btn-ghost btn-small"
+            onClick={sendReset}
+            disabled={resetState === 'sending'}
+          >
+            {resetState === 'sending' ? 'Sending…' : 'Change'}
+          </button>
         </div>
         <button
           type="button"
@@ -170,6 +202,15 @@ export default function Settings() {
         >
           Sign out
         </button>
+      </section>
+
+      <section className="settings-block">
+        <h2 className="section-title">Your data</h2>
+        <p className="setting-sub">
+          To export or delete your account and data, write to{' '}
+          <a href="mailto:support@vine45.co" className="text-link">support@vine45.co</a>{' '}
+          and we will handle it.
+        </p>
       </section>
     </main>
   );

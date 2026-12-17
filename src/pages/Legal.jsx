@@ -12,10 +12,10 @@ const TERMS = [
 
 const PRIVACY = [
   ['What we collect', 'Account details (name, email), learning progress, course completions, and basic device/usage data needed to run the service. Payment details are handled by our payment processor, never stored by Vine45.'],
-  ['How we use it', 'To run your account, track progress, process Premium billing, send the notifications you opt into, and improve courses.'],
+  ['How we use it', 'To run your account, track progress, process Premium billing, send account emails such as password resets, and improve courses.'],
   ['What we never do', 'We do not sell your personal data. We do not share your learning history with advertisers.'],
   ['Cookies and storage', 'We use essential storage to keep you signed in and remember progress on your device. Analytics, if enabled, are aggregate and privacy-respecting.'],
-  ['Your choices', 'You can update your profile, change notification preferences, cancel Premium, or request export or deletion of your data at any time via Settings or support@vine45.co.'],
+  ['Your choices', 'You can update your profile and cancel Premium in Settings, and request export or deletion of your data at any time via support@vine45.co.'],
   ['Security', 'Data is encrypted in transit, access is limited to people who need it, and passwords are hashed by our auth provider.'],
   ['Children', 'Vine45 is for adults of legal drinking age. We do not knowingly collect data from minors.'],
   ['Contact', 'Questions about privacy: support@vine45.co.'],

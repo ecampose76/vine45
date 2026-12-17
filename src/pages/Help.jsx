@@ -10,7 +10,7 @@ export default function Help() {
       <h1 className="page-title">
         <span className="a">Help</span> <span className="b">&amp; FAQ</span>
       </h1>
-      <p className="meta auth-sub">Quick answers, no runaround. Still stuck? A human reads support@vine45.co.</p>
+      <p className="meta auth-sub">Quick answers, no runaround. Still stuck? A human reads <a href="mailto:support@vine45.co" className="text-link">support@vine45.co</a>.</p>
       <div className="faq-list">
         {FAQS.map((f, i) => (
           <div className="faq-item" key={f.q}>
