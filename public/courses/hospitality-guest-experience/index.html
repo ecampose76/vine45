@@ -32,7 +32,7 @@ body{margin:0;background:#050505;color:#f5f5f2;font-family:Inter,system-ui,sans-
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em}
 .lede{font-size:20px;color:#d8d8d2;max-width:620px}
 .meta{color:#aaa;margin:18px 0}
-.cta{display:inline-block;background:#8b5cf6;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
+.cta{display:inline-block;background:#7c3aed;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
 .small{color:#aaa;font-size:14px;margin-top:10px}
 img.poster{width:100%;border-radius:18px;display:block}
 section{margin-top:44px}
@@ -50,16 +50,23 @@ a{color:#b9c6f5}
 .related img{width:100%;border-radius:14px;display:block;aspect-ratio:2/3;object-fit:cover}
 .related span{display:block;margin-top:8px;font-weight:700}
 .related small{color:#aaa}
-footer{margin-top:56px;color:#888;font-size:14px}
-.crumbs{color:#888;font-size:14px;margin-bottom:22px}
-.crumbs a{color:#b9c6f5;text-decoration:none}
-.kicker a{color:#b9c6f5;text-decoration:none}
+footer{color:#999;font-size:14px}
+.footwrap{padding-top:0}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:2px solid #b9c6f5;outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:12px;background:#f7f3c3;color:#000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
+.skip:focus{left:12px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.crumbs{color:#999;font-size:14px;margin-bottom:22px}
+.crumbs a{color:#b9c6f5;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.kicker a{color:#b9c6f5;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<main class="wrap" id="main">
 <div class="top"><a class="logo" href="https://vine45.co/">VINE<b>45</b></a><div class="tag">Wine education. Simplified.</div></div>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="https://vine45.co/">Home</a> &rsaquo; <a href="https://vine45.co/categories/hospitality-guest-experience/">Hospitality &amp; Guest Experience</a> &rsaquo; Hospitality &amp; Guest Experience</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://vine45.co/">Home</a> &rsaquo; <a href="https://vine45.co/categories/hospitality-guest-experience/">Hospitality &amp; Guest Experience</a> &rsaquo; <span aria-current="page">Hospitality &amp; Guest Experience</span></nav>
 <div class="hero">
 <div>
 <div class="kicker"><a href="https://vine45.co/categories/hospitality-guest-experience/">Hospitality &amp; Guest Experience</a> &middot; All levels &middot; 15 lessons</div>
@@ -110,8 +117,8 @@ footer{margin-top:56px;color:#888;font-size:14px}
 <p><strong>What does it cost?</strong><br>Free for 7 days with full Premium access to every course, then $9.99 a month or $84.99 a year. Cancel before day 7 and pay nothing. Cancel anytime after that and keep access until your period ends.</p>
 </section>
 <section class="note"><strong>One subscription, every course.</strong> Premium opens the full Vine45 library, not just Hospitality &amp; Guest Experience. Start with 7 days free, keep what helps you sell, cancel anytime. <a href="https://vine45.co/#/course/hospitality-guest-experience/detail">Open Hospitality &amp; Guest Experience in Vine45</a>.</section>
-<section><h2>Keep exploring</h2><div class="related"><a href="https://vine45.co/courses/selling-on-the-floor/"><img src="/assets/posters/selling-on-the-floor.jpg" alt="Selling on the Floor course poster" loading="lazy"><span>Selling on the Floor</span><small>Wine Sales Techniques &middot; 14 lessons</small></a><a href="https://vine45.co/courses/tableside-service/"><img src="/assets/posters/tableside-service.jpg" alt="Tableside Service course poster" loading="lazy"><span>Tableside Service</span><small>Wine Service &middot; 15 lessons</small></a><a href="https://vine45.co/courses/structure-of-wine/"><img src="/assets/posters/structure-of-wine.jpg" alt="The Structure of Wine course poster" loading="lazy"><span>The Structure of Wine</span><small>Wine Tasting &amp; Evaluation &middot; 14 lessons</small></a></div></section>
-<footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="https://vine45.co/">vine45.co</a></footer>
+<section><h2>Keep exploring</h2><div class="related"><a href="https://vine45.co/courses/selling-on-the-floor/"><img src="/assets/posters/selling-on-the-floor.jpg" alt="" loading="lazy"><span>Selling on the Floor</span><small>Wine Sales Techniques &middot; 14 lessons</small></a><a href="https://vine45.co/courses/tableside-service/"><img src="/assets/posters/tableside-service.jpg" alt="" loading="lazy"><span>Tableside Service</span><small>Wine Service &middot; 15 lessons</small></a><a href="https://vine45.co/courses/structure-of-wine/"><img src="/assets/posters/structure-of-wine.jpg" alt="" loading="lazy"><span>The Structure of Wine</span><small>Wine Tasting &amp; Evaluation &middot; 14 lessons</small></a></div></section>
 </main>
+<div class="wrap footwrap"><footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="https://vine45.co/">vine45.co</a></footer></div>
 </body>
 </html>
