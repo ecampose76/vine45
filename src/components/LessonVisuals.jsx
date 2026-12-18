@@ -26,7 +26,67 @@
 // Unknown types render nothing. No video type: the MVP has no video,
 // lessons are read + audio (see DESIGN-SYSTEM.md).
 
+import { Suspense, lazy, useState } from 'react';
 import SafeImage from './SafeImage.jsx';
+
+// Fullscreen viewer, loaded only when a lesson image is first tapped
+// so it adds nothing to the initial bundle (PageSpeed discipline).
+const Lightbox = lazy(() => import('./Lightbox.jsx'));
+
+// Lesson figure/map image that enlarges on tap (lightbox). The button
+// carries the accessible name; the img inside is decorative for AT so
+// the name is announced once. If the image failed to load, SafeImage
+// shows its fallback panel and the button disables itself.
+function ZoomableImage({ visual }) {
+  const [open, setOpen] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const label = visual.alt ?? visual.caption ?? visual.title ?? 'Lesson image';
+  return (
+    <>
+      <button
+        type="button"
+        className="lv-zoom"
+        onClick={() => setOpen(true)}
+        disabled={failed}
+        aria-label={failed ? label : `Enlarge image: ${label}`}
+        aria-haspopup="dialog"
+      >
+        <SafeImage
+          src={visual.src}
+          alt=""
+          fallbackTitle={visual.title ?? visual.alt ?? visual.caption}
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+        {!failed && (
+          <span className="lv-zoom-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        )}
+      </button>
+      {open && (
+        <Suspense fallback={null}>
+          <Lightbox
+            src={visual.src}
+            alt={visual.alt ?? visual.caption ?? ''}
+            caption={visual.caption}
+            credit={visual.credit}
+            onClose={() => setOpen(false)}
+          />
+        </Suspense>
+      )}
+    </>
+  );
+}
 
 function VisualShell({ title, caption, children, className = '' }) {
   return (
@@ -42,12 +102,7 @@ function FigureVisual({ visual }) {
   if (!visual.src) return null;
   return (
     <figure className="lv lv-figure">
-      <SafeImage
-        src={visual.src}
-        alt={visual.alt ?? visual.caption ?? ''}
-        fallbackTitle={visual.title ?? visual.alt ?? visual.caption}
-        loading="lazy"
-      />
+      <ZoomableImage visual={visual} />
       {(visual.caption || visual.credit) && (
         <figcaption className="lv-caption">
           {visual.caption}
@@ -95,12 +150,7 @@ function MapVisual({ visual }) {
   if (!visual.src) return null;
   return (
     <VisualShell title={visual.title} className="lv-map">
-      <SafeImage
-        src={visual.src}
-        alt={visual.alt ?? visual.caption ?? ''}
-        fallbackTitle={visual.title ?? visual.alt ?? visual.caption}
-        loading="lazy"
-      />
+      <ZoomableImage visual={visual} />
       {(visual.caption || visual.credit) && (
         <figcaption className="lv-caption">
           {visual.caption}
