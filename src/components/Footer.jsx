@@ -54,7 +54,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-brand">
-        <div className="wordmark">Vine45</div>
+        <div className="wordmark"><img src="assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125" /></div>
         <p>Wine Education, Simplified.<br />Bridging the gap between curiosity and mastery.</p>
       </div>
       <nav className="footer-cols" aria-label="Footer">

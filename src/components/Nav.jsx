@@ -36,7 +36,7 @@ export default function Nav() {
 
   return (
     <header className="topbar">
-      <Link to="/" className="wordmark" aria-label="Vine45 home">Vine45</Link>
+      <Link to="/" className="wordmark" aria-label="Vine45 home"><img src="assets/brand/vine45-wordmark-cream.png" alt="" width="560" height="125" /></Link>
       {label && <span className="page-label">{label}</span>}
       <nav className="desk-links" aria-label="Primary">
         <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>Home</NavLink>
