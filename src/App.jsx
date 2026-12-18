@@ -40,6 +40,16 @@ export default function App() {
     <ProgressProvider>
       <HashRouter>
         <ScrollToTop />
+        <button
+          type="button"
+          className="skip-to-content"
+          onClick={() => {
+            const main = document.querySelector('main');
+            if (main) { main.setAttribute('tabindex', '-1'); main.focus(); }
+          }}
+        >
+          Skip to content
+        </button>
         <Nav />
         <Routes>
           <Route path="/" element={<Home />} />
