@@ -1,5 +1,5 @@
 // Catalog, finished courses only (Elias, 2026-12-15: no placeholders).
-// Eleven series across nine categories, each ending in a "Sell it"
+// Series across nine categories, each ending in a "Sell it"
 // capstone. New series are added here only when built. Components never
 // import this file directly; they go through src/data/service.js.
 // Public metadata only: lesson bodies, quizzes, and Follow along
