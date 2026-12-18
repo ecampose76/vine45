@@ -1386,5 +1386,269 @@ export const lessonMetadata = {
  "reading-the-table-l15": {
   "minutes": 5,
   "hook": "The recommendation is the reading, spoken aloud."
+ },
+ "sauvignon-blanc-l1": {
+  "minutes": 6,
+  "hook": "Loud aroma, high acid, dry finish. That is the grape’s signature."
+ },
+ "sauvignon-blanc-l2": {
+  "minutes": 5,
+  "hook": "Vigorous vine, tight bunches, narrow picking window. Timing is style."
+ },
+ "sauvignon-blanc-l3": {
+  "minutes": 6,
+  "hook": "West bank of the Loire. Limestone hills, high acid, quiet perfume."
+ },
+ "sauvignon-blanc-l4": {
+  "minutes": 5,
+  "hook": "East bank of the Loire. Flint and marl, fuller and smokier."
+ },
+ "sauvignon-blanc-l5": {
+  "minutes": 6,
+  "hook": "Graves and Pessac-Léognan lead. Gravel, blend, barrel, age."
+ },
+ "sauvignon-blanc-l6": {
+  "minutes": 6,
+  "hook": "Sunny days, cold nights, stony soils. Tropical fruit, electric acid."
+ },
+ "sauvignon-blanc-l7": {
+  "minutes": 5,
+  "hook": "Warm North Island. Ripe fruit, round texture, less green edge."
+ },
+ "sauvignon-blanc-l8": {
+  "minutes": 6,
+  "hook": "Fumé Blanc means barrel influenced Sauvignon Blanc. Translate it kindly."
+ },
+ "sauvignon-blanc-l9": {
+  "minutes": 5,
+  "hook": "Casablanca bright, Leyda electric, Limarí stony."
+ },
+ "sauvignon-blanc-l10": {
+  "minutes": 5,
+  "hook": "Constantia refined, Elgin taut, Durbanville grassy and fig scented."
+ },
+ "sauvignon-blanc-l11": {
+  "minutes": 5,
+  "hook": "Margaret River blends with Sémillon. Adelaide Hills stays lean."
+ },
+ "sauvignon-blanc-l12": {
+  "minutes": 5,
+  "hook": "South Styria is the heartland. Steep hills, mineral wines."
+ },
+ "sauvignon-blanc-l13": {
+  "minutes": 6,
+  "hook": "Alto Adige precise, Friuli textured. Both fresh, both serious."
+ },
+ "sauvignon-blanc-l14": {
+  "minutes": 6,
+  "hook": "Citrus, green, tropical. Three registers. Know which your guest loves."
+ },
+ "sauvignon-blanc-l15": {
+  "minutes": 5,
+  "hook": "Acid loves salt and richness. Green loves green."
+ },
+ "sauvignon-blanc-l16": {
+  "minutes": 4
+ },
+ "sauvignon-blanc-l17": {
+  "minutes": 6,
+  "hook": "The desire already exists. Direct it to the right bottle."
+ },
+ "riesling-l1": {
+  "minutes": 6,
+  "hook": "Riesling is a style choice, not a sweet wine by nature."
+ },
+ "riesling-l2": {
+  "minutes": 6,
+  "hook": "Late ripening and cold nights keep Riesling acidity high."
+ },
+ "riesling-l3": {
+  "minutes": 6,
+  "hook": "Steep slate slopes and a winding river define the Mosel."
+ },
+ "riesling-l4": {
+  "minutes": 5,
+  "hook": "A bend in the Rhine gives the Rheingau sun and shelter."
+ },
+ "riesling-l5": {
+  "minutes": 5,
+  "hook": "The Pfalz is warm, dry, and sheltered by the Haardt hills."
+ },
+ "riesling-l6": {
+  "minutes": 5,
+  "hook": "The Nahe packs many soils into one small valley."
+ },
+ "riesling-l7": {
+  "minutes": 5,
+  "hook": "Rheinhessen moved from cheap and sweet to serious and dry."
+ },
+ "riesling-l8": {
+  "minutes": 5,
+  "hook": "Alsace is French, dry, sunny, and labels by grape."
+ },
+ "riesling-l9": {
+  "minutes": 5,
+  "hook": "Stone terraces above the Danube define the Wachau."
+ },
+ "riesling-l10": {
+  "minutes": 5,
+  "hook": "Altitude and cold nights keep Clare Riesling electric."
+ },
+ "riesling-l11": {
+  "minutes": 5,
+  "hook": "Seneca and Cayuga lakes make Riesling possible here."
+ },
+ "riesling-l12": {
+  "minutes": 5,
+  "hook": "Irrigated desert vineyards and cold nights define the style."
+ },
+ "riesling-l13": {
+  "minutes": 5,
+  "hook": "Waipara and Central Otago lead New Zealand Riesling."
+ },
+ "riesling-l14": {
+  "minutes": 5,
+  "hook": "Citrus, stone fruit, flowers, and stone define the flavor."
+ },
+ "riesling-l15": {
+  "minutes": 5,
+  "hook": "Acid cuts fat. Sweetness cools spice. Both refresh."
+ },
+ "riesling-l16": {
+  "minutes": 4
+ },
+ "riesling-l17": {
+  "minutes": 6,
+  "hook": "Acknowledge the fear, then show the dry to sweet range."
+ },
+ "pinot-noir-l1": {
+  "minutes": 6,
+  "hook": "Thin skins, pale color, high perfume. That is Pinot Noir."
+ },
+ "pinot-noir-l2": {
+  "minutes": 6,
+  "hook": "Early, thin skinned, and rot prone. Pinot Noir is risk in a cluster."
+ },
+ "pinot-noir-l3": {
+  "minutes": 6,
+  "hook": "The Côte de Nuits is Pinot Noir’s most famous slope."
+ },
+ "pinot-noir-l4": {
+  "minutes": 6,
+  "hook": "Côte de Beaune reds are softer, earlier, and often better value."
+ },
+ "pinot-noir-l5": {
+  "minutes": 5,
+  "hook": "Pinot Noir gives Champagne body and structure."
+ },
+ "pinot-noir-l6": {
+  "minutes": 6,
+  "hook": "Cool maritime valley. Cherry, rose, forest floor."
+ },
+ "pinot-noir-l7": {
+  "minutes": 6,
+  "hook": "True coast lean and savory. Russian River ripe and balanced."
+ },
+ "pinot-noir-l8": {
+  "minutes": 6,
+  "hook": "East to west valleys funnel Pacific wind inland."
+ },
+ "pinot-noir-l9": {
+  "minutes": 5,
+  "hook": "Southern, high, dry, continental. Dark fruit and structure."
+ },
+ "pinot-noir-l10": {
+  "minutes": 5,
+  "hook": "Dry, windy, gravel terraces. Savory and structured."
+ },
+ "pinot-noir-l11": {
+  "minutes": 6,
+  "hook": "Tasmania fine, Yarra balanced, Mornington plush."
+ },
+ "pinot-noir-l12": {
+  "minutes": 5,
+  "hook": "Spätburgunder is German Pinot Noir, dry and serious now."
+ },
+ "pinot-noir-l13": {
+  "minutes": 6,
+  "hook": "Cold ocean, clay and shale. Cherry, rose, earth."
+ },
+ "pinot-noir-l14": {
+  "minutes": 6,
+  "hook": "Fruit, flowers, earth, age. Four layers of perfume."
+ },
+ "pinot-noir-l15": {
+  "minutes": 5,
+  "hook": "Duck, mushrooms, salmon, roast chicken. The classics work."
+ },
+ "pinot-noir-l16": {
+  "minutes": 4
+ },
+ "pinot-noir-l17": {
+  "minutes": 6,
+  "hook": "Pale is normal. Sell perfume and silk."
+ },
+ "merlot-l1": {
+  "minutes": 6,
+  "hook": "Named for the blackbird. Born in Bordeaux, from Cabernet Franc."
+ },
+ "merlot-l2": {
+  "minutes": 5,
+  "hook": "Early ripening is the advantage and the temptation. Picking day decides."
+ },
+ "merlot-l3": {
+  "minutes": 6,
+  "hook": "A tiny clay plateau, no classification, giant reputation."
+ },
+ "merlot-l4": {
+  "minutes": 6,
+  "hook": "Plateau, slopes, sandy foot. Limestone gives Merlot a spine here."
+ },
+ "merlot-l5": {
+  "minutes": 5,
+  "hook": "Lalande lighter, Fronsac firmer, Castillon generous. Each its own wine."
+ },
+ "merlot-l6": {
+  "minutes": 6,
+  "hook": "Duckhorn, Shafer, Pahlmeyer. Napa Merlot has serious roots."
+ },
+ "merlot-l7": {
+  "minutes": 5,
+  "hook": "High desert, loess and basalt, irrigation. Merlot thrives here."
+ },
+ "merlot-l8": {
+  "minutes": 5,
+  "hook": "Maipo structured, Colchagua plush. Sunshine, kept honest."
+ },
+ "merlot-l9": {
+  "minutes": 6,
+  "hook": "Bolgheri’s coastal clay suits Merlot like Pomerol’s does."
+ },
+ "merlot-l10": {
+  "minutes": 5,
+  "hook": "Grave plain round and fruity. Collio hills structured and savory."
+ },
+ "merlot-l11": {
+  "minutes": 5,
+  "hook": "Stellenbosch structured, Elgin taut. The Cape range is wide."
+ },
+ "merlot-l12": {
+  "minutes": 5,
+  "hook": "Gimblett Gravels structure, Bridge Pa clay velvet."
+ },
+ "merlot-l13": {
+  "minutes": 6,
+  "hook": "Fruit, cellar, age. Three layers. Know which one your guest loves."
+ },
+ "merlot-l14": {
+  "minutes": 5,
+  "hook": "Lamb, duck, mushrooms, pork. Soft tannins, wide table."
+ },
+ "merlot-l15": {
+  "minutes": 4
+ },
+ "merlot-l16": {
+  "minutes": 6,
+  "hook": "Sideways named the objection. The objection is a style, not a grape."
  }
 };

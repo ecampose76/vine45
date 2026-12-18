@@ -55,6 +55,10 @@ const OVERRIDES = {
   'the-second-bottle': 'B', // split 2026-12-18
   'blind-tasting-method': 'I', // overnight 2026-12-18
   'reading-the-table': 'B', // overnight 2026-12-18
+  'sauvignon-blanc': 'G', // grapes 2026-12-18
+  'riesling': 'H', // grapes 2026-12-18
+  'pinot-noir': 'I', // grapes 2026-12-18
+  'merlot': 'B', // grapes 2026-12-18
 };
 
 // FNV-1a hash of the series id → stable pseudo-random rotation slot.

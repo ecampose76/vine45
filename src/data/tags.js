@@ -1238,4 +1238,442 @@ export const lessonTags = {
     "reading-the-guest"
    ]
   },
+  "sauvignon-blanc": {
+   "Understanding Sauvignon Blanc": [
+    "sauvignon-blanc",
+    "white-wine",
+    "loire"
+   ],
+   "Growing Sauvignon Blanc": [
+    "sauvignon-blanc",
+    "viticulture",
+    "thiols",
+    "pyrazines"
+   ],
+   "Sauvignon Blanc in Sancerre": [
+    "sauvignon-blanc",
+    "sancerre",
+    "loire",
+    "france",
+    "limestone",
+    "regions"
+   ],
+   "Sauvignon Blanc in Pouilly-Fumé": [
+    "sauvignon-blanc",
+    "pouilly-fume",
+    "loire",
+    "france",
+    "flint",
+    "regions"
+   ],
+   "Sauvignon Blanc in Bordeaux": [
+    "sauvignon-blanc",
+    "bordeaux",
+    "pessac-leognan",
+    "semillon",
+    "france",
+    "regions"
+   ],
+   "Sauvignon Blanc in Marlborough": [
+    "sauvignon-blanc",
+    "marlborough",
+    "new-zealand",
+    "regions"
+   ],
+   "Sauvignon Blanc in Hawke’s Bay": [
+    "sauvignon-blanc",
+    "hawkes-bay",
+    "new-zealand",
+    "oak",
+    "regions"
+   ],
+   "Sauvignon Blanc in California": [
+    "sauvignon-blanc",
+    "california",
+    "fume-blanc",
+    "napa-valley",
+    "regions"
+   ],
+   "Sauvignon Blanc in Chile": [
+    "sauvignon-blanc",
+    "chile",
+    "casablanca",
+    "leyda",
+    "regions"
+   ],
+   "Sauvignon Blanc in South Africa": [
+    "sauvignon-blanc",
+    "south-africa",
+    "constantia",
+    "elgin",
+    "regions"
+   ],
+   "Sauvignon Blanc in Australia": [
+    "sauvignon-blanc",
+    "australia",
+    "margaret-river",
+    "adelaide-hills",
+    "regions"
+   ],
+   "Sauvignon Blanc in Austria": [
+    "sauvignon-blanc",
+    "austria",
+    "styria",
+    "regions"
+   ],
+   "Sauvignon Blanc in Italy": [
+    "sauvignon-blanc",
+    "italy",
+    "alto-adige",
+    "friuli",
+    "regions"
+   ],
+   "Flavor Profile & Structure": [
+    "sauvignon-blanc",
+    "structure",
+    "tasting",
+    "acid"
+   ],
+   "Food Pairings": [
+    "sauvignon-blanc",
+    "food-pairing",
+    "seafood",
+    "goat-cheese"
+   ],
+   "Series check": [
+    "quiz",
+    "sauvignon-blanc"
+   ],
+   "Selling Sauvignon Blanc": [
+    "selling",
+    "capstone",
+    "sauvignon-blanc",
+    "objections"
+   ]
+  },
+  "riesling": {
+   "Understanding Riesling": [
+    "riesling",
+    "white-wine",
+    "germany"
+   ],
+   "Growing Riesling": [
+    "riesling",
+    "viticulture",
+    "pradikat",
+    "trocken",
+    "sweetness"
+   ],
+   "Riesling in the Mosel": [
+    "riesling",
+    "mosel",
+    "germany",
+    "slate",
+    "regions"
+   ],
+   "Riesling in the Rheingau": [
+    "riesling",
+    "rheingau",
+    "germany",
+    "rhine",
+    "regions"
+   ],
+   "Riesling in the Pfalz": [
+    "riesling",
+    "pfalz",
+    "germany",
+    "regions"
+   ],
+   "Riesling in the Nahe": [
+    "riesling",
+    "nahe",
+    "germany",
+    "volcanic",
+    "regions"
+   ],
+   "Riesling in Rheinhessen": [
+    "riesling",
+    "rheinhessen",
+    "germany",
+    "limestone",
+    "regions"
+   ],
+   "Riesling in Alsace": [
+    "riesling",
+    "alsace",
+    "france",
+    "grand-cru",
+    "regions"
+   ],
+   "Riesling in Austria": [
+    "riesling",
+    "austria",
+    "wachau",
+    "kamptal",
+    "regions"
+   ],
+   "Riesling in Clare Valley": [
+    "riesling",
+    "australia",
+    "clare-valley",
+    "eden-valley",
+    "regions"
+   ],
+   "Riesling in the Finger Lakes": [
+    "riesling",
+    "finger-lakes",
+    "new-york",
+    "regions"
+   ],
+   "Riesling in Washington State": [
+    "riesling",
+    "washington",
+    "columbia-valley",
+    "regions"
+   ],
+   "Riesling in New Zealand": [
+    "riesling",
+    "new-zealand",
+    "waipara",
+    "central-otago",
+    "regions"
+   ],
+   "Flavor Profile & Structure": [
+    "riesling",
+    "structure",
+    "tasting",
+    "acid"
+   ],
+   "Food Pairings": [
+    "riesling",
+    "food-pairing",
+    "spicy-food"
+   ],
+   "Series check": [
+    "quiz",
+    "riesling"
+   ],
+   "Selling Riesling": [
+    "selling",
+    "capstone",
+    "riesling",
+    "objections"
+   ]
+  },
+  "pinot-noir": {
+   "Understanding Pinot Noir": [
+    "pinot-noir",
+    "red-wine",
+    "burgundy"
+   ],
+   "Growing Pinot Noir": [
+    "pinot-noir",
+    "viticulture",
+    "clones",
+    "frost"
+   ],
+   "Pinot Noir on the Côte de Nuits": [
+    "pinot-noir",
+    "cote-de-nuits",
+    "burgundy",
+    "france",
+    "regions"
+   ],
+   "Pinot Noir on the Côte de Beaune": [
+    "pinot-noir",
+    "cote-de-beaune",
+    "burgundy",
+    "france",
+    "volnay",
+    "regions"
+   ],
+   "Pinot Noir in Champagne": [
+    "pinot-noir",
+    "champagne",
+    "blanc-de-noirs",
+    "sparkling",
+    "france",
+    "regions"
+   ],
+   "Pinot Noir in Oregon’s Willamette Valley": [
+    "pinot-noir",
+    "oregon",
+    "willamette-valley",
+    "regions"
+   ],
+   "Pinot Noir on the Sonoma Coast and Russian River Valley": [
+    "pinot-noir",
+    "california",
+    "sonoma-coast",
+    "russian-river-valley",
+    "regions"
+   ],
+   "Pinot Noir on California’s Central Coast": [
+    "pinot-noir",
+    "california",
+    "sta-rita-hills",
+    "santa-lucia-highlands",
+    "regions"
+   ],
+   "Pinot Noir in Central Otago": [
+    "pinot-noir",
+    "new-zealand",
+    "central-otago",
+    "regions"
+   ],
+   "Pinot Noir in Martinborough": [
+    "pinot-noir",
+    "new-zealand",
+    "martinborough",
+    "regions"
+   ],
+   "Pinot Noir in Australia": [
+    "pinot-noir",
+    "australia",
+    "tasmania",
+    "yarra-valley",
+    "regions"
+   ],
+   "Spätburgunder in Germany": [
+    "pinot-noir",
+    "spatburgunder",
+    "germany",
+    "ahr",
+    "baden",
+    "regions"
+   ],
+   "Pinot Noir in South Africa’s Hemel-en-Aarde": [
+    "pinot-noir",
+    "south-africa",
+    "walker-bay",
+    "hemel-en-aarde",
+    "regions"
+   ],
+   "Flavor Profile & Structure": [
+    "pinot-noir",
+    "structure",
+    "tasting",
+    "acid"
+   ],
+   "Food Pairings": [
+    "pinot-noir",
+    "food-pairing",
+    "duck"
+   ],
+   "Series check": [
+    "quiz",
+    "pinot-noir"
+   ],
+   "Selling Pinot Noir": [
+    "selling",
+    "capstone",
+    "pinot-noir",
+    "objections"
+   ]
+  },
+  "merlot": {
+   "Understanding Merlot": [
+    "merlot",
+    "red-wine",
+    "bordeaux"
+   ],
+   "Growing Merlot": [
+    "merlot",
+    "viticulture",
+    "coulure",
+    "clay"
+   ],
+   "Merlot in Pomerol": [
+    "merlot",
+    "pomerol",
+    "bordeaux",
+    "france",
+    "clay",
+    "regions"
+   ],
+   "Merlot in Saint-Émilion": [
+    "merlot",
+    "saint-emilion",
+    "bordeaux",
+    "france",
+    "limestone",
+    "regions"
+   ],
+   "Merlot in the Other Right Bank": [
+    "merlot",
+    "fronsac",
+    "lalande-de-pomerol",
+    "bordeaux",
+    "france",
+    "regions"
+   ],
+   "Merlot in Napa Valley": [
+    "merlot",
+    "napa-valley",
+    "california",
+    "regions"
+   ],
+   "Merlot in Washington’s Columbia Valley": [
+    "merlot",
+    "washington",
+    "columbia-valley",
+    "walla-walla",
+    "regions"
+   ],
+   "Merlot in Chile": [
+    "merlot",
+    "chile",
+    "colchagua",
+    "maipo",
+    "carmenere",
+    "regions"
+   ],
+   "Merlot in Tuscany": [
+    "merlot",
+    "tuscany",
+    "bolgheri",
+    "italy",
+    "regions"
+   ],
+   "Merlot in Friuli": [
+    "merlot",
+    "friuli",
+    "italy",
+    "regions"
+   ],
+   "Merlot in South Africa": [
+    "merlot",
+    "south-africa",
+    "stellenbosch",
+    "regions"
+   ],
+   "Merlot in Hawke’s Bay": [
+    "merlot",
+    "new-zealand",
+    "hawkes-bay",
+    "gimblett-gravels",
+    "regions"
+   ],
+   "Flavor Profile & Structure": [
+    "merlot",
+    "structure",
+    "tasting",
+    "tannin"
+   ],
+   "Food Pairings": [
+    "merlot",
+    "food-pairing",
+    "lamb"
+   ],
+   "Series check": [
+    "quiz",
+    "merlot"
+   ],
+   "Selling Merlot": [
+    "selling",
+    "capstone",
+    "merlot",
+    "objections"
+   ]
+  },
 };

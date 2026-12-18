@@ -1185,6 +1185,208 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Grape varieties 2026-12-18, built for Elias review, not deployed ----
+  series({
+   "id": "sauvignon-blanc",
+   "title": "Sauvignon Blanc",
+   "titleParts": [
+    "Sauvignon",
+    "Blanc"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The loudest perfume in white wine. Stony Sancerre to tropical Marlborough, and how to pour the right one for every table.",
+   "outcomes": [
+    "Place any Sauvignon Blanc on the crisp to tropical line, by region",
+    "Know Sancerre, Pouilly-Fumé, Bordeaux, and Marlborough apart in the glass",
+    "Turn too grassy and too sharp into the right bottle"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Sauvignon Blanc",
+      "Growing Sauvignon Blanc"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "Sauvignon Blanc in Sancerre",
+      "Sauvignon Blanc in Pouilly-Fumé",
+      "Sauvignon Blanc in Bordeaux",
+      "Sauvignon Blanc in Marlborough",
+      "Sauvignon Blanc in Hawke’s Bay",
+      "Sauvignon Blanc in California",
+      "Sauvignon Blanc in Chile",
+      "Sauvignon Blanc in South Africa",
+      "Sauvignon Blanc in Australia",
+      "Sauvignon Blanc in Austria",
+      "Sauvignon Blanc in Italy"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Flavor Profile & Structure",
+      "Food Pairings",
+      "QUIZ:Series check",
+      "Selling Sauvignon Blanc"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "riesling",
+   "title": "Riesling",
+   "titleParts": [
+    "Riesling"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Dry to sweet, slate to limestone. The most misunderstood great white grape, place by place, and how to sell it past the fear of sweetness.",
+   "outcomes": [
+    "Read a German label and place any Riesling on the dry to sweet line",
+    "Know Mosel, Rheingau, Pfalz, Nahe, Rheinhessen, Alsace, and Austria apart in the glass",
+    "Turn the fear of sweetness into the right bottle for the dish"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Riesling",
+      "Growing Riesling"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "Riesling in the Mosel",
+      "Riesling in the Rheingau",
+      "Riesling in the Pfalz",
+      "Riesling in the Nahe",
+      "Riesling in Rheinhessen",
+      "Riesling in Alsace",
+      "Riesling in Austria",
+      "Riesling in Clare Valley",
+      "Riesling in the Finger Lakes",
+      "Riesling in Washington State",
+      "Riesling in New Zealand"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Flavor Profile & Structure",
+      "Food Pairings",
+      "QUIZ:Series check",
+      "Selling Riesling"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "pinot-noir",
+   "title": "Pinot Noir",
+   "titleParts": [
+    "Pinot",
+    "Noir"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The heartbreak grape, home by home. Burgundy to Oregon to Central Otago, and how to sell perfume over power.",
+   "outcomes": [
+    "Place any Pinot Noir by home, from Côte de Nuits villages to Central Otago",
+    "Tell earthy and elegant from ripe and fruity, and match each to the guest",
+    "Answer the pale color and Burgundy price objections with the smart bottle"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Pinot Noir",
+      "Growing Pinot Noir"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "Pinot Noir on the Côte de Nuits",
+      "Pinot Noir on the Côte de Beaune",
+      "Pinot Noir in Champagne",
+      "Pinot Noir in Oregon’s Willamette Valley",
+      "Pinot Noir on the Sonoma Coast and Russian River Valley",
+      "Pinot Noir on California’s Central Coast",
+      "Pinot Noir in Central Otago",
+      "Pinot Noir in Martinborough",
+      "Pinot Noir in Australia",
+      "Spätburgunder in Germany",
+      "Pinot Noir in South Africa’s Hemel-en-Aarde"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Flavor Profile & Structure",
+      "Food Pairings",
+      "QUIZ:Series check",
+      "Selling Pinot Noir"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "merlot",
+   "title": "Merlot",
+   "titleParts": [
+    "Merlot"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The plush red grape the world loves, then pretends not to. Pomerol to Napa, velvet to fresh, and how to sell both to the same table.",
+   "outcomes": [
+    "Place any Merlot on the plush to fresh line, by region and soil",
+    "Know Pomerol, Saint-Émilion, and the other Right Bank apart in the glass",
+    "Turn the I do not like Merlot objection into the right bottle"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Merlot",
+      "Growing Merlot"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "Merlot in Pomerol",
+      "Merlot in Saint-Émilion",
+      "Merlot in the Other Right Bank",
+      "Merlot in Napa Valley",
+      "Merlot in Washington’s Columbia Valley",
+      "Merlot in Chile",
+      "Merlot in Tuscany",
+      "Merlot in Friuli",
+      "Merlot in South Africa",
+      "Merlot in Hawke’s Bay"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Flavor Profile & Structure",
+      "Food Pairings",
+      "QUIZ:Series check",
+      "Selling Merlot"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
