@@ -20,7 +20,7 @@ const rowId = (name) => `row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 function RowTitle({ name, sub }) {
   const accent = ACCENTS[name];
   return (
-    <div className="row-title">
+    <h2 className="row-title">
       {accent ? (
         <>
           {accent[0]} <span className={accent[2]}>{accent[1]}</span>
@@ -29,12 +29,13 @@ function RowTitle({ name, sub }) {
         name
       )}
       {sub ? <span className="sub"> · {sub}</span> : null}
-    </div>
+    </h2>
   );
 }
 
 function scrollToRow(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
 
 export default function Home() {
@@ -121,7 +122,7 @@ export default function Home() {
           <RowTitle name="Trending now" />
           <div className="row-scroll">
             {trending.map((c, i) => (
-              <Link key={c.id} to={`/course/${c.id}/detail`} className="top5-item" title={c.title}>
+              <Link key={c.id} to={`/course/${c.id}/detail`} className="top5-item" aria-label={`Number ${i + 1}: ${c.title}`}>
                 <span className="top5-main">
                   <svg className="top5-num" viewBox="0 0 60 92" aria-hidden="true">
                     <text x="30" y="84" textAnchor="middle">{i + 1}</text>

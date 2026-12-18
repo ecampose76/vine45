@@ -69,8 +69,10 @@ function AuthForm({ mode }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
+              aria-invalid={touched && !nameOk}
+              aria-describedby={touched && !nameOk ? 'name-error' : undefined}
             />
-            {touched && !nameOk && <span className="field-error">We need your name.</span>}
+            {touched && !nameOk && <span className="field-error" id="name-error">We need your name.</span>}
           </label>
         )}
         <label className="field">
@@ -81,8 +83,10 @@ function AuthForm({ mode }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
+            aria-invalid={touched && !emailOk}
+            aria-describedby={touched && !emailOk ? 'email-error' : undefined}
           />
-          {touched && !emailOk && <span className="field-error">That email doesn’t look right.</span>}
+          {touched && !emailOk && <span className="field-error" id="email-error">That email doesn’t look right.</span>}
         </label>
         <label className="field">
           <span>Password</span>
@@ -93,6 +97,8 @@ function AuthForm({ mode }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={isSignup ? '8+ characters' : 'Your password'}
+              aria-invalid={touched && !pwOk}
+              aria-describedby={touched && !pwOk ? 'password-error' : undefined}
             />
             <button
               type="button"
@@ -103,7 +109,7 @@ function AuthForm({ mode }) {
               {showPw ? <IconEyeOff /> : <IconEye />}
             </button>
           </span>
-          {touched && !pwOk && <span className="field-error">Password needs at least 8 characters.</span>}
+          {touched && !pwOk && <span className="field-error" id="password-error">Password needs at least 8 characters.</span>}
         </label>
 
         {error && <p className="form-error" role="alert">{error}</p>}

@@ -30,6 +30,7 @@ export default function Search() {
 
   return (
     <main className="page">
+      <h1 className="sr-only">Search</h1>
       <div className="search-box">
         <IconSearch />
         <input

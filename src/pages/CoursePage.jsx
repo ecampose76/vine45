@@ -186,6 +186,9 @@ function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
                     <IconCheck />
                   </span>
                 )}
+                {revealed && picked === oi && (
+                  <span className="sr-only">{answer.correct ? '(correct)' : '(incorrect)'}</span>
+                )}
               </button>
             );
           })}
@@ -889,7 +892,10 @@ export default function CoursePage() {
     if (finishing) {
       // Let the completion moment render, then bring it into view.
       setTimeout(
-        () => completionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+        () => completionRef.current?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'center',
+        }),
         80,
       );
     }

@@ -121,6 +121,7 @@ export default function Settings() {
             <span>Name</span>
             <input
               type="text"
+              autoComplete="name"
               value={name}
               onChange={(e) => { setName(e.target.value); setSaveState('idle'); }}
             />

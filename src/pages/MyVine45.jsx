@@ -75,6 +75,7 @@ export default function MyVine45() {
 
   return (
     <main className="my-page">
+      <h1 className="sr-only">My Vine45</h1>
       <section className="page my-head">
         <div className="profile-card">
           <div className="profile-main">
@@ -106,9 +107,9 @@ export default function MyVine45() {
 
       {inProgress.length > 0 && (
         <section className="row-section">
-          <div className="row-title">
+          <h2 className="row-title">
             Continue <span className="accent-v">learning</span>
-          </div>
+          </h2>
           <div className="resume-list">
             {inProgress.map((c) => {
               const pct = coursePercent(c, completed);
@@ -126,7 +127,7 @@ export default function MyVine45() {
                       <span className="resume-btn"><IconPlay /> Resume</span>
                       <span className="resume-pct">{pct}% complete</span>
                     </span>
-                    <span className="progress-track" aria-label={`${pct}% complete`}>
+                    <span className="progress-track" aria-hidden="true">
                       <span className="progress-fill" style={{ width: `${pct}%` }} />
                     </span>
                   </span>
@@ -138,9 +139,9 @@ export default function MyVine45() {
       )}
 
       <section className="row-section">
-        <div className="row-title">
+        <h2 className="row-title">
           My <span className="accent-y">List</span>
-        </div>
+        </h2>
         {saved.length > 0 ? (
           <div className="row-scroll">
             {saved.map((c) => (
@@ -159,10 +160,10 @@ export default function MyVine45() {
 
       {finished.length > 0 && (
         <section className="row-section">
-          <div className="row-title">
+          <h2 className="row-title">
             Finished <span className="accent-y">series</span>
             <span className="finished-check"><IconCheck /></span>
-          </div>
+          </h2>
           <div className="row-scroll">
             {finished.map((c) => (
               <CourseCard key={c.id} course={c} showProgress />
@@ -172,9 +173,9 @@ export default function MyVine45() {
       )}
 
       <section className="row-section" aria-label="Badges, coming soon">
-        <div className="row-title">
+        <h2 className="row-title">
           Badges <span className="coming-soon-pill">Coming soon</span>
-        </div>
+        </h2>
         <div className="badge-row">
           {COMING_BADGES.map(({ name, hint, Icon }) => (
             <div key={name} className="badge-card">
@@ -194,9 +195,9 @@ export default function MyVine45() {
 
       {notStarted.length > 0 && (
         <section className="row-section">
-          <div className="row-title">
+          <h2 className="row-title">
             Start something <span className="accent-v">new</span>
-          </div>
+          </h2>
           <div className="row-scroll">
             {notStarted.slice(0, 8).map((c) => (
               <CourseCard key={c.id} course={c} />
