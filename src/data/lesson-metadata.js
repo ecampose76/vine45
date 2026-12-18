@@ -718,5 +718,673 @@ export const lessonMetadata = {
  "hospitality-guest-experience-l15": {
   "minutes": 5,
   "hook": "See the person and occasion before the order."
+ },
+ "chardonnay-l1": {
+  "minutes": 6,
+  "hook": "Chardonnay changes accent by place. Lean in Chablis, rich in California."
+ },
+ "chardonnay-l2": {
+  "minutes": 5,
+  "hook": "Early budding, generous yields. Chardonnay needs discipline and frost protection."
+ },
+ "chardonnay-l3": {
+  "minutes": 6,
+  "hook": "Cold climate, limestone, little oak. Chablis is Chardonnay at its leanest."
+ },
+ "chardonnay-l4": {
+  "minutes": 6,
+  "hook": "The Côte de Beaune is Chardonnay’s most famous slope. Oak, lees, limestone."
+ },
+ "chardonnay-l5": {
+  "minutes": 5,
+  "hook": "Southern Burgundy is warmer. Ripe peach, melon, gentle oak."
+ },
+ "chardonnay-l6": {
+  "minutes": 5,
+  "hook": "Blanc de blancs is all Chardonnay. Citrus, chalk, finesse."
+ },
+ "chardonnay-l7": {
+  "minutes": 6,
+  "hook": "Sonoma Coast lean, Russian River balanced, Carneros fresh, Napa generous."
+ },
+ "chardonnay-l8": {
+  "minutes": 5,
+  "hook": "Cool valley, Dijon clones, citrus and hazelnut."
+ },
+ "chardonnay-l9": {
+  "minutes": 5,
+  "hook": "Margaret River elegant, Yarra Valley taut, Tasmania electric."
+ },
+ "chardonnay-l10": {
+  "minutes": 5,
+  "hook": "Hawke’s Bay generous, Marlborough lean, Waipara stony."
+ },
+ "chardonnay-l11": {
+  "minutes": 5,
+  "hook": "Walker Bay and Elgin are cool and fresh. Stellenbosch is richer."
+ },
+ "chardonnay-l12": {
+  "minutes": 5,
+  "hook": "Casablanca bright, Limarí stony, Leyda electric."
+ },
+ "chardonnay-l13": {
+  "minutes": 6,
+  "hook": "Fruit, cellar, age. Three layers. Know which one your guest loves."
+ },
+ "chardonnay-l14": {
+  "minutes": 5,
+  "hook": "Lean with the sea. Rich with butter and cream."
+ },
+ "chardonnay-l15": {
+  "minutes": 4
+ },
+ "chardonnay-l16": {
+  "minutes": 6,
+  "hook": "The objection is a style, not a grape. Ask what they disliked."
+ },
+ "paso-robles-l1": {
+  "minutes": 5,
+  "hook": "Paso Robles is a large Central Coast region where the west to east dial decides the style."
+ },
+ "paso-robles-l2": {
+  "minutes": 5,
+  "hook": "The Templeton Gap funnels cold Pacific air into western Paso Robles every afternoon."
+ },
+ "paso-robles-l3": {
+  "minutes": 5,
+  "hook": "Mission vines in 1797 and Zinfandel in the eighteen eighties began Paso Robles wine."
+ },
+ "paso-robles-l4": {
+  "minutes": 5,
+  "hook": "Adelaida is the high northwest district, 900 to 2,200 feet in the Santa Lucia Range."
+ },
+ "paso-robles-l5": {
+  "minutes": 5,
+  "hook": "Willow Creek, west of Highway 101, is first to catch Pacific fog through the gap."
+ },
+ "paso-robles-l6": {
+  "minutes": 5,
+  "hook": "Templeton Gap District is the ocean air corridor west and around Templeton."
+ },
+ "paso-robles-l7": {
+  "minutes": 5,
+  "hook": "Estrella is the large warm plain east of town along the Estrella River."
+ },
+ "paso-robles-l8": {
+  "minutes": 5,
+  "hook": "El Pomar is the central bridge district, cooled by gap breezes and marine fog."
+ },
+ "paso-robles-l9": {
+  "minutes": 5,
+  "hook": "Creston is the high southeastern plateau below the La Panza Range."
+ },
+ "paso-robles-l10": {
+  "minutes": 5,
+  "hook": "The Highlands is the high, dry far east, 1,160 to 2,086 feet below the La Panza Range."
+ },
+ "paso-robles-l11": {
+  "minutes": 5,
+  "hook": "Bordeaux and Rhone families grow on both sides; district sets style, family sets accent."
+ },
+ "paso-robles-l12": {
+  "minutes": 5,
+  "hook": "Paso structure is ripe, full fruit held fresh by cold nights and western limestone."
+ },
+ "paso-robles-l13": {
+  "minutes": 4
+ },
+ "paso-robles-l14": {
+  "minutes": 5,
+  "hook": "Sell the west to east dial: bright limestone west, generous warm east, composed center."
+ },
+ "oak-aging-and-the-cellar-l1": {
+  "minutes": 5,
+  "hook": "A barrel flavors wine, admits slow oxygen, and softens texture over time."
+ },
+ "oak-aging-and-the-cellar-l2": {
+  "minutes": 5,
+  "hook": "French oak tends toward tight grain, fine tannin, cedar, and dry spice."
+ },
+ "oak-aging-and-the-cellar-l3": {
+  "minutes": 5,
+  "hook": "Air seasoning mellows raw oak before the cooper ever lights a fire."
+ },
+ "oak-aging-and-the-cellar-l4": {
+  "minutes": 5,
+  "hook": "Small barrels flavor wine faster because wood touches more of the wine."
+ },
+ "oak-aging-and-the-cellar-l5": {
+  "minutes": 5,
+  "hook": "Staves and chips add oak flavor quickly and cheaply, with less oxygen effect."
+ },
+ "oak-aging-and-the-cellar-l6": {
+  "minutes": 5,
+  "hook": "Elevage covers every cellar step between fermentation and bottling."
+ },
+ "oak-aging-and-the-cellar-l7": {
+  "minutes": 5,
+  "hook": "Racking leaves sediment behind and adds a measured breath of oxygen."
+ },
+ "oak-aging-and-the-cellar-l8": {
+  "minutes": 5,
+  "hook": "Slow oxygen softens tannin, stabilizes color, and builds complexity."
+ },
+ "oak-aging-and-the-cellar-l9": {
+  "minutes": 5,
+  "hook": "Blending combines lots, varieties, and barrels into a more complete wine."
+ },
+ "oak-aging-and-the-cellar-l10": {
+  "minutes": 5,
+  "hook": "Fining binds haze and harsh tannin so wine settles clear and stable."
+ },
+ "oak-aging-and-the-cellar-l11": {
+  "minutes": 5,
+  "hook": "Bottle rest after bottling lets wine recover from bottle shock."
+ },
+ "oak-aging-and-the-cellar-l12": {
+  "minutes": 5,
+  "hook": "Bottle aging softens tannin and trades primary fruit for tertiary complexity."
+ },
+ "oak-aging-and-the-cellar-l13": {
+  "minutes": 5,
+  "hook": "Over oaked wine tastes of wood first, with fruit and acidity buried."
+ },
+ "oak-aging-and-the-cellar-l14": {
+  "minutes": 4
+ },
+ "oak-aging-and-the-cellar-l15": {
+  "minutes": 5,
+  "hook": "Ask about oak preference and readiness before naming any technique."
+ },
+ "rose-wines-l1": {
+  "minutes": 5,
+  "hook": "Direct press rosé is made from grapes picked for rosé and pressed with minimal skin contact."
+ },
+ "rose-wines-l2": {
+  "minutes": 5,
+  "hook": "Saignée means bleeding pink juice from a red fermentation and fermenting it as rosé."
+ },
+ "rose-wines-l3": {
+  "minutes": 5,
+  "hook": "Short maceration soaks juice on skins for hours, then presses it off before fermentation."
+ },
+ "rose-wines-l4": {
+  "minutes": 5,
+  "hook": "Blending red and white wine is allowed in some places, but generally not for classic European still rosé."
+ },
+ "rose-wines-l5": {
+  "minutes": 5,
+  "hook": "Pink pigment comes from grape skins, and extraction grows with time, warmth, and pressure."
+ },
+ "rose-wines-l6": {
+  "minutes": 5,
+  "hook": "Classic rosé from Provence, Tavel, and Sancerre is generally dry, which makes it food friendly."
+ },
+ "rose-wines-l7": {
+  "minutes": 5,
+  "hook": "Provence is the pale, dry benchmark, led by Grenache, Cinsault, Syrah, and Mourvèdre."
+ },
+ "rose-wines-l8": {
+  "minutes": 5,
+  "hook": "Tavel, in the southern Rhône, is an appellation devoted to rosé only."
+ },
+ "rose-wines-l9": {
+  "minutes": 5,
+  "hook": "Sancerre rosé is Pinot Noir pink: pale, acidic, redcurrant led, and chalky."
+ },
+ "rose-wines-l10": {
+  "minutes": 5,
+  "hook": "Navarra rosado, led by Garnacha, is traditionally deeper, dry, and generous with red fruit."
+ },
+ "rose-wines-l11": {
+  "minutes": 5,
+  "hook": "Cerasuolo d'Abruzzo is deep cherry pink, fuller, dry, and made from Montepulciano."
+ },
+ "rose-wines-l12": {
+  "minutes": 5,
+  "hook": "California rosé ranges from pale Pinot Noir to ripe Rhône variety styles."
+ },
+ "rose-wines-l13": {
+  "minutes": 5,
+  "hook": "Serve pale rosé at 45 to 50°F (7 to 10°C) and fuller rosé at 50 to 55°F (10 to 13°C)."
+ },
+ "rose-wines-l14": {
+  "minutes": 5,
+  "hook": "Acidity leads rosé structure, with low tannin and light to medium body."
+ },
+ "rose-wines-l15": {
+  "minutes": 4
+ },
+ "rose-wines-l16": {
+  "minutes": 5,
+  "hook": "Rosé is dry more often than guests think, and its structure works all year."
+ },
+ "pairing-at-the-steakhouse-l1": {
+  "minutes": 5,
+  "hook": "A steakhouse table holds several pairings at once, so the wine must travel."
+ },
+ "pairing-at-the-steakhouse-l2": {
+  "minutes": 5,
+  "hook": "Lean cuts have little fat to soften tannin, so firm young reds turn drying."
+ },
+ "pairing-at-the-steakhouse-l3": {
+  "minutes": 5,
+  "hook": "Ribeye marbling binds tannin, so structured reds show their fruit."
+ },
+ "pairing-at-the-steakhouse-l4": {
+  "minutes": 5,
+  "hook": "Dry aging concentrates flavor and adds umami, which hardens tannin."
+ },
+ "pairing-at-the-steakhouse-l5": {
+  "minutes": 5,
+  "hook": "Béarnaise adds fat that softens tannin and welcomes fuller reds."
+ },
+ "pairing-at-the-steakhouse-l6": {
+  "minutes": 5,
+  "hook": "Rich, salty sides soften tannin but can make soft wines taste heavy."
+ },
+ "pairing-at-the-steakhouse-l7": {
+  "minutes": 5,
+  "hook": "Raw bar starters want acidity and freshness, never tannin."
+ },
+ "pairing-at-the-steakhouse-l8": {
+  "minutes": 5,
+  "hook": "Sushi pairs by the same levers: fat, salt, acid, umami, and weight."
+ },
+ "pairing-at-the-steakhouse-l9": {
+  "minutes": 5,
+  "hook": "A wedge pairs like a cheese course: fat, salt, umami, and pungency."
+ },
+ "pairing-at-the-steakhouse-l10": {
+  "minutes": 5,
+  "hook": "The wine must be sweeter than the dessert, with acidity to stay fresh."
+ },
+ "pairing-at-the-steakhouse-l11": {
+  "minutes": 5,
+  "hook": "White with steak works when the wine has body and acidity, not delicacy."
+ },
+ "pairing-at-the-steakhouse-l12": {
+  "minutes": 5,
+  "hook": "By the glass lets each course and each guest get the right wine."
+ },
+ "pairing-at-the-steakhouse-l13": {
+  "minutes": 5,
+  "hook": "Build the list backward from cuts, sauces, sides, starters, and dessert."
+ },
+ "pairing-at-the-steakhouse-l14": {
+  "minutes": 4
+ },
+ "pairing-at-the-steakhouse-l15": {
+  "minutes": 5,
+  "hook": "Read the guests and the order, then narrow to two honest options."
+ },
+ "decanting-l1": {
+  "minutes": 5,
+  "hook": "Decanting has two jobs: separating sediment and managing air. Name the job first."
+ },
+ "decanting-l2": {
+  "minutes": 5,
+  "hook": "Young, dense, firm wines gain from air; taste first when you can."
+ },
+ "decanting-l3": {
+  "minutes": 5,
+  "hook": "Surface area is dosage: a wide base gives fast air, a narrow vessel protects perfume."
+ },
+ "decanting-l4": {
+  "minutes": 5,
+  "hook": "Taste first, then pour with energy into a wide decanter; surface area does the work."
+ },
+ "decanting-l5": {
+  "minutes": 5,
+  "hook": "Stand old bottles upright for hours, ideally a day, and carry them without shaking."
+ },
+ "decanting-l6": {
+  "minutes": 5,
+  "hook": "Double decanting aerates twice or removes sediment while keeping the labeled bottle on the table."
+ },
+ "decanting-l7": {
+  "minutes": 5,
+  "hook": "Rich, closed, oaked, or orange whites can gain from a brief, cold, narrow decant."
+ },
+ "decanting-l8": {
+  "minutes": 5,
+  "hook": "Time the decant backward from the dish: young reds early, old wines late."
+ },
+ "decanting-l9": {
+  "minutes": 5,
+  "hook": "Stage the decanter, cloth, and light first, and decide where the vessel will live."
+ },
+ "decanting-l10": {
+  "minutes": 5,
+  "hook": "A declined decanter is an instruction. Agree gracefully and never decant in secret."
+ },
+ "decanting-l11": {
+  "minutes": 5,
+  "hook": "Aerators open young reds fast but briefly; a decanter and time stay gentler and more controllable."
+ },
+ "decanting-l12": {
+  "minutes": 4
+ },
+ "decanting-l13": {
+  "minutes": 5,
+  "hook": "Sell the result in the glass, tied to food and timing, not the vessel or the ritual."
+ },
+ "glassware-l1": {
+  "minutes": 5,
+  "hook": "The bowl gathers aroma, the rim aims it, and the empty space above the wine does real work."
+ },
+ "glassware-l2": {
+  "minutes": 5,
+  "hook": "Bowl volume and rim width direct aroma; fill one-third and let the headspace work."
+ },
+ "glassware-l3": {
+  "minutes": 5,
+  "hook": "Tall Bordeaux bowls focus structured, tannic reds and give them swirl room."
+ },
+ "glassware-l4": {
+  "minutes": 5,
+  "hook": "Smaller white bowls keep modest pours cold and concentrate bright aroma."
+ },
+ "glassware-l5": {
+  "minutes": 5,
+  "hook": "Stemless trades temperature control for stability; the wine decides whether that trade is cheap or dear."
+ },
+ "glassware-l6": {
+  "minutes": 5,
+  "hook": "Shape families matter; a separate stem for every grape promises more than most rooms can taste."
+ },
+ "glassware-l7": {
+  "minutes": 5,
+  "hook": "Detergent residue kills foam and flavors wine; wash hot, dose lightly, rinse thoroughly."
+ },
+ "glassware-l8": {
+  "minutes": 5,
+  "hook": "Build from sales mix: deep stock where your list actually pours."
+ },
+ "glassware-l9": {
+  "minutes": 5,
+  "hook": "Station layout creates speed; force creates breakage. Grip the base, turn the bowl, inspect and smell."
+ },
+ "glassware-l10": {
+  "minutes": 5,
+  "hook": "Chips and cracks leave service at once; spacing in storage and racks prevents most of them."
+ },
+ "glassware-l11": {
+  "minutes": 4
+ },
+ "glassware-l12": {
+  "minutes": 5,
+  "hook": "The right glass is evidence of care before the first sip, and evidence sells."
+ },
+ "bottle-presentation-l1": {
+  "minutes": 5,
+  "hook": "Presentation confirms wine, vintage, format, and expected price before anything is opened."
+ },
+ "bottle-presentation-l2": {
+  "minutes": 5,
+  "hook": "Producer, wine or place, vintage, format: one fixed order prevents most stumbles."
+ },
+ "bottle-presentation-l3": {
+  "minutes": 5,
+  "hook": "Check the label against the order at the station; catch vintage, bottling, and format changes early."
+ },
+ "bottle-presentation-l4": {
+  "minutes": 5,
+  "hook": "Cut foil below the lip, wipe the cork and lip, and read corrosion or seepage as storage clues."
+ },
+ "bottle-presentation-l5": {
+  "minutes": 5,
+  "hook": "Foil below the lip, worm centered and straight, lever in stages, cork eased out quietly."
+ },
+ "bottle-presentation-l6": {
+  "minutes": 5,
+  "hook": "Chill to 43 to 46°F (6 to 8°C); cold wine is calmer, safer, and fresher."
+ },
+ "bottle-presentation-l7": {
+  "minutes": 5,
+  "hook": "Confirm volume and drinkers first; a magnum pours about ten glasses and needs a pacing plan."
+ },
+ "bottle-presentation-l8": {
+  "minutes": 5,
+  "hook": "Pour about one ounce for the person who ordered, then step back and give the pause room."
+ },
+ "bottle-presentation-l9": {
+  "minutes": 5,
+  "hook": "TCA smells musty and suppresses fruit even below naming threshold; sensitivity varies by person."
+ },
+ "bottle-presentation-l10": {
+  "minutes": 5,
+  "hook": "Serve at the cool end of the window and manage the drift; wine warms in glass and decanter."
+ },
+ "bottle-presentation-l11": {
+  "minutes": 5,
+  "hook": "Pour one-third full, finish cleanly, serve guests before the host, and watch levels all meal."
+ },
+ "bottle-presentation-l12": {
+  "minutes": 4
+ },
+ "bottle-presentation-l13": {
+  "minutes": 5,
+  "hook": "Visible competence at presentation builds the confidence wine is sold in."
+ },
+ "handling-objections-l1": {
+  "minutes": 5,
+  "hook": "Objections protect money, taste, or pride. Respect the protection."
+ },
+ "handling-objections-l2": {
+  "minutes": 5,
+  "hook": "Hear budget signals the first time, inside soft words like simple."
+ },
+ "handling-objections-l3": {
+  "minutes": 5,
+  "hook": "Grape prejudice is a memory of one style, not a verdict on a grape."
+ },
+ "handling-objections-l4": {
+  "minutes": 5,
+  "hook": "Cocktails and beer mean comfort and momentum, not anti-wine feeling."
+ },
+ "handling-objections-l5": {
+  "minutes": 5,
+  "hook": "Never ask why a guest is not drinking. Build both evenings well."
+ },
+ "handling-objections-l6": {
+  "minutes": 5,
+  "hook": "Ask which sensation they dislike. The answer points to a gentler glass, or to none."
+ },
+ "handling-objections-l7": {
+  "minutes": 5,
+  "hook": "A health boundary outranks the sale. Never diagnose, never promise a wine is safe."
+ },
+ "handling-objections-l8": {
+  "minutes": 5,
+  "hook": "A famous label provides certainty, status, or memory. Honor the job it does."
+ },
+ "handling-objections-l9": {
+  "minutes": 5,
+  "hook": "Vintage fear is fear of an expensive public mistake. Answer that fear."
+ },
+ "handling-objections-l10": {
+  "minutes": 5,
+  "hook": "Skepticism runs both ways, and both guests have met real bottles."
+ },
+ "handling-objections-l11": {
+  "minutes": 5,
+  "hook": "Notice quiet disappointment early. Tables rarely complain out loud."
+ },
+ "handling-objections-l12": {
+  "minutes": 4
+ },
+ "handling-objections-l13": {
+  "minutes": 5,
+  "hook": "Sequence the craft: hear, name, shrink the risk, offer once, then give space."
+ },
+ "the-second-bottle-l1": {
+  "minutes": 5,
+  "hook": "Pour to the bowl, not the brim, so the bottle follows the food."
+ },
+ "the-second-bottle-l2": {
+  "minutes": 5,
+  "hook": "Upsell only when the better bottle genuinely serves the guest."
+ },
+ "the-second-bottle-l3": {
+  "minutes": 5,
+  "hook": "Read levels, pace, and plates before you read faces."
+ },
+ "the-second-bottle-l4": {
+  "minutes": 5,
+  "hook": "Bottle enjoyed, food remaining, evening with room: all three, or hold back."
+ },
+ "the-second-bottle-l5": {
+  "minutes": 5,
+  "hook": "Time round two to the dish still coming, not the empty bottle."
+ },
+ "the-second-bottle-l6": {
+  "minutes": 5,
+  "hook": "Find the host by glances, and decide quietly at their shoulder."
+ },
+ "the-second-bottle-l7": {
+  "minutes": 5,
+  "hook": "Across keeps the budget and changes the view. Use it more."
+ },
+ "the-second-bottle-l8": {
+  "minutes": 5,
+  "hook": "Small formats solve one drinker, short lunches, and split tastes."
+ },
+ "the-second-bottle-l9": {
+  "minutes": 5,
+  "hook": "Short answers, closing lists, and fuller glasses all say enough."
+ },
+ "the-second-bottle-l10": {
+  "minutes": 5,
+  "hook": "Watch behavior, not just bottle levels, and act early."
+ },
+ "the-second-bottle-l11": {
+  "minutes": 5,
+  "hook": "The check request ends selling. Close the wine story gracefully."
+ },
+ "the-second-bottle-l12": {
+  "minutes": 4
+ },
+ "the-second-bottle-l13": {
+  "minutes": 5,
+  "hook": "The second bottle question is earned by an hour of pacing and care."
+ },
+ "blind-tasting-method-l1": {
+  "minutes": 5,
+  "hook": "Blind tasting removes label, price, and reputation so the wine must speak for itself."
+ },
+ "blind-tasting-method-l2": {
+  "minutes": 5,
+  "hook": "Hide bottle, capsule, and cork, because shape and print are clues too."
+ },
+ "blind-tasting-method-l3": {
+  "minutes": 5,
+  "hook": "Pale color suggests thin skins, cool climate, or gentle extraction; depth suggests the opposite."
+ },
+ "blind-tasting-method-l4": {
+  "minutes": 5,
+  "hook": "Sort aroma into fruit, non fruit, earth, and oak before naming details."
+ },
+ "blind-tasting-method-l5": {
+  "minutes": 5,
+  "hook": "Score sweetness and acidity first, before flavor takes over."
+ },
+ "blind-tasting-method-l6": {
+  "minutes": 5,
+  "hook": "Build the case from evidence before naming the wine."
+ },
+ "blind-tasting-method-l7": {
+  "minutes": 5,
+  "hook": "Old World tends toward acidity, earth, and restraint; New World toward ripe fruit and fullness."
+ },
+ "blind-tasting-method-l8": {
+  "minutes": 5,
+  "hook": "Cool climates give high acidity, moderate alcohol, and fresh, tart fruit."
+ },
+ "blind-tasting-method-l9": {
+  "minutes": 5,
+  "hook": "New oak adds vanilla, toast, and spice; neutral oak adds texture with little flavor."
+ },
+ "blind-tasting-method-l10": {
+  "minutes": 5,
+  "hook": "The rim changes first: garnet and brick in reds, gold and amber in whites."
+ },
+ "blind-tasting-method-l11": {
+  "minutes": 5,
+  "hook": "Syrah is savory, peppery, and firmer; Malbec is plush, plummy, and softer."
+ },
+ "blind-tasting-method-l12": {
+  "minutes": 5,
+  "hook": "Four to eight tasters, a steady rhythm, and notes before discussion."
+ },
+ "blind-tasting-method-l13": {
+  "minutes": 5,
+  "hook": "Follow sight, nose, palate, conclusion in order, especially under pressure."
+ },
+ "blind-tasting-method-l14": {
+  "minutes": 4
+ },
+ "blind-tasting-method-l15": {
+  "minutes": 5,
+  "hook": "Sell sensation and fit, not fame and price."
+ },
+ "reading-the-table-l1": {
+  "minutes": 5,
+  "hook": "Reading starts at the door, not at the order."
+ },
+ "reading-the-table-l2": {
+  "minutes": 5,
+  "hook": "Serve the purpose of the evening, not just the order."
+ },
+ "reading-the-table-l3": {
+  "minutes": 5,
+  "hook": "A held glance is a request. Be findable."
+ },
+ "reading-the-table-l4": {
+  "minutes": 5,
+  "hook": "Ask about time early, then obey the answer."
+ },
+ "reading-the-table-l5": {
+  "minutes": 5,
+  "hook": "Watch where eyes travel when a question lands."
+ },
+ "reading-the-table-l6": {
+  "minutes": 5,
+  "hook": "Confidence is a spectrum. Read it before speaking."
+ },
+ "reading-the-table-l7": {
+  "minutes": 5,
+  "hook": "Ask early, ask the whole table, ask lightly."
+ },
+ "reading-the-table-l8": {
+  "minutes": 5,
+  "hook": "Children included become calm participants."
+ },
+ "reading-the-table-l9": {
+  "minutes": 5,
+  "hook": "Trouble whispers first: quiet, untouched, scanning."
+ },
+ "reading-the-table-l10": {
+  "minutes": 5,
+  "hook": "Slow down, lower volume, listen all the way through."
+ },
+ "reading-the-table-l11": {
+  "minutes": 5,
+  "hook": "First timers are auditioning you. Guide, do not overwhelm."
+ },
+ "reading-the-table-l12": {
+  "minutes": 5,
+  "hook": "The table signals who pays and how. Read it early."
+ },
+ "reading-the-table-l13": {
+  "minutes": 5,
+  "hook": "The ending is half the memory. Craft it."
+ },
+ "reading-the-table-l14": {
+  "minutes": 4
+ },
+ "reading-the-table-l15": {
+  "minutes": 5,
+  "hook": "The recommendation is the reading, spoken aloud."
  }
 };

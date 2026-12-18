@@ -213,4 +213,1029 @@ export const lessonTags = {
     'Series check': ['quiz', 'hospitality'],
     'Selling to the Guest in Front of You': ['selling', 'capstone', 'hospitality', 'reading-the-guest'],
   },
+  "chardonnay": {
+   "Understanding Chardonnay": [
+    "chardonnay",
+    "white-wine",
+    "burgundy"
+   ],
+   "Growing Chardonnay": [
+    "chardonnay",
+    "viticulture",
+    "clones",
+    "frost"
+   ],
+   "Chardonnay in Chablis": [
+    "chardonnay",
+    "chablis",
+    "burgundy",
+    "france",
+    "limestone",
+    "regions"
+   ],
+   "Chardonnay on the Côte de Beaune": [
+    "chardonnay",
+    "cote-de-beaune",
+    "burgundy",
+    "france",
+    "meursault",
+    "regions"
+   ],
+   "Chardonnay in the Mâconnais": [
+    "chardonnay",
+    "maconnais",
+    "burgundy",
+    "france",
+    "pouilly-fuisse",
+    "regions"
+   ],
+   "Chardonnay in Champagne": [
+    "chardonnay",
+    "champagne",
+    "blanc-de-blancs",
+    "sparkling",
+    "france",
+    "regions"
+   ],
+   "Chardonnay in California": [
+    "chardonnay",
+    "california",
+    "sonoma-coast",
+    "russian-river-valley",
+    "napa-valley",
+    "regions"
+   ],
+   "Chardonnay in Oregon’s Willamette Valley": [
+    "chardonnay",
+    "oregon",
+    "willamette-valley",
+    "regions"
+   ],
+   "Chardonnay in Australia": [
+    "chardonnay",
+    "australia",
+    "margaret-river",
+    "yarra-valley",
+    "regions"
+   ],
+   "Chardonnay in New Zealand": [
+    "chardonnay",
+    "new-zealand",
+    "hawkes-bay",
+    "regions"
+   ],
+   "Chardonnay in South Africa": [
+    "chardonnay",
+    "south-africa",
+    "walker-bay",
+    "regions"
+   ],
+   "Chardonnay in Chile": [
+    "chardonnay",
+    "chile",
+    "casablanca",
+    "limari",
+    "regions"
+   ],
+   "Flavor Profile & Structure": [
+    "chardonnay",
+    "structure",
+    "tasting",
+    "acid"
+   ],
+   "Food Pairings": [
+    "chardonnay",
+    "food-pairing",
+    "seafood"
+   ],
+   "Series check": [
+    "quiz",
+    "chardonnay"
+   ],
+   "Selling Chardonnay": [
+    "selling",
+    "capstone",
+    "chardonnay",
+    "objections"
+   ]
+  },
+  "paso-robles": {
+   "Understanding Paso Robles": [
+    "paso-robles",
+    "regions",
+    "california",
+    "central-coast"
+   ],
+   "Coast vs Inland": [
+    "paso-robles",
+    "terroir",
+    "templeton-gap",
+    "climate",
+    "fog"
+   ],
+   "Paderewski, Zinfandel and the Rhone Rangers": [
+    "paso-robles",
+    "history",
+    "zinfandel",
+    "rhone",
+    "tablas-creek"
+   ],
+   "Adelaida District": [
+    "paso-robles",
+    "regions",
+    "adelaida-district",
+    "limestone",
+    "cabernet-sauvignon"
+   ],
+   "Willow Creek District": [
+    "paso-robles",
+    "regions",
+    "willow-creek-district",
+    "rhone",
+    "limestone"
+   ],
+   "Templeton Gap District": [
+    "paso-robles",
+    "regions",
+    "templeton-gap",
+    "zinfandel",
+    "wind"
+   ],
+   "Paso Robles Estrella District": [
+    "paso-robles",
+    "regions",
+    "estrella-district",
+    "cabernet-sauvignon"
+   ],
+   "El Pomar District": [
+    "paso-robles",
+    "regions",
+    "el-pomar-district",
+    "merlot",
+    "cabernet-franc"
+   ],
+   "Creston District": [
+    "paso-robles",
+    "regions",
+    "creston-district",
+    "cabernet-sauvignon",
+    "syrah"
+   ],
+   "Paso Robles Highlands District": [
+    "paso-robles",
+    "regions",
+    "highlands-district",
+    "petite-sirah",
+    "syrah"
+   ],
+   "Bordeaux and Rhone, West and East": [
+    "paso-robles",
+    "cabernet-sauvignon",
+    "rhone",
+    "blending"
+   ],
+   "Taste & Structure": [
+    "paso-robles",
+    "structure",
+    "tasting",
+    "syrah"
+   ],
+   "Series check": [
+    "quiz",
+    "paso-robles",
+    "regions"
+   ],
+   "Selling Paso Robles": [
+    "selling",
+    "capstone",
+    "paso-robles"
+   ]
+  },
+  "oak-aging-and-the-cellar": {
+   "Why Oak at All?": [
+    "oak",
+    "barrel-aging",
+    "oxygen",
+    "texture"
+   ],
+   "French, American, Hungarian and Slavonian Oak": [
+    "oak",
+    "french-oak",
+    "american-oak",
+    "hungarian-oak",
+    "slavonian-oak"
+   ],
+   "Toast, Seasoning and the Cooper": [
+    "oak",
+    "toast",
+    "cooperage",
+    "barrel-aging"
+   ],
+   "Barrel Size, New Oak and Neutral Oak": [
+    "oak",
+    "barrel-aging",
+    "neutral-oak",
+    "large-cask"
+   ],
+   "Oak Alternatives, Honestly": [
+    "oak",
+    "oak-alternatives",
+    "value-wine",
+    "honest-selling"
+   ],
+   "Elevage: The Quiet Months": [
+    "elevage",
+    "cellar",
+    "aging",
+    "barrel-aging"
+   ],
+   "Racking, Topping and Lees Stirring": [
+    "elevage",
+    "racking",
+    "lees",
+    "batonnage"
+   ],
+   "Oxygen in Small Doses": [
+    "oxygen",
+    "micro-oxygenation",
+    "decanting",
+    "tannin"
+   ],
+   "Blending Decisions in the Cellar": [
+    "blending",
+    "elevage",
+    "oak",
+    "balance"
+   ],
+   "Fining, Filtering and Stability": [
+    "fining",
+    "filtering",
+    "stability",
+    "vegan-wine"
+   ],
+   "Bottling and Closure Choice": [
+    "bottling",
+    "closures",
+    "cork",
+    "screw-cap"
+   ],
+   "Bottle Aging and Cellaring for Service": [
+    "bottle-aging",
+    "cellaring",
+    "storage",
+    "maturity"
+   ],
+   "When Oak Is Too Much": [
+    "oak",
+    "balance",
+    "selling",
+    "food-pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "oak",
+    "cellar"
+   ],
+   "Selling Oak and Age": [
+    "selling",
+    "capstone",
+    "oak",
+    "aging"
+   ]
+  },
+  "rose-wines": {
+   "Direct Press Rosé": [
+    "rose",
+    "direct-press",
+    "provence",
+    "winemaking"
+   ],
+   "Saignée Rosé": [
+    "rose",
+    "saignee",
+    "winemaking",
+    "red-wine"
+   ],
+   "Short Maceration Rosé": [
+    "rose",
+    "maceration",
+    "skin-contact",
+    "winemaking"
+   ],
+   "Blending and the Champagne Exception": [
+    "rose",
+    "blending",
+    "champagne",
+    "sparkling"
+   ],
+   "The Color Spectrum of Rosé": [
+    "rose",
+    "color",
+    "tasting",
+    "structure"
+   ],
+   "Sweetness and White Zinfandel": [
+    "rose",
+    "sweetness",
+    "white-zinfandel",
+    "california",
+    "history"
+   ],
+   "Provence Rosé": [
+    "rose",
+    "provence",
+    "france",
+    "regions",
+    "grenache"
+   ],
+   "Tavel and Rhône Rosé": [
+    "rose",
+    "tavel",
+    "rhone",
+    "france",
+    "regions"
+   ],
+   "Loire Rosé: Sancerre and Beyond": [
+    "rose",
+    "loire",
+    "sancerre",
+    "france",
+    "pinot-noir"
+   ],
+   "Spain Rosado: Navarra and Rioja": [
+    "rose",
+    "rosado",
+    "spain",
+    "navarra",
+    "rioja"
+   ],
+   "Italy Rosato: Cerasuolo and Chiaretto": [
+    "rose",
+    "rosato",
+    "italy",
+    "abruzzo",
+    "chiaretto"
+   ],
+   "California and Oregon Rosé": [
+    "rose",
+    "california",
+    "oregon",
+    "pinot-noir",
+    "regions"
+   ],
+   "Serving Rosé: Temperature and Food": [
+    "rose",
+    "service",
+    "food-pairing",
+    "temperature"
+   ],
+   "Rosé Taste & Structure": [
+    "rose",
+    "structure",
+    "tasting",
+    "acidity"
+   ],
+   "Series check": [
+    "quiz",
+    "rose"
+   ],
+   "Selling Rosé": [
+    "selling",
+    "capstone",
+    "rose"
+   ]
+  },
+  "pairing-at-the-steakhouse": {
+   "How Steakhouse Pairing Differs": [
+    "food-pairing",
+    "steakhouse",
+    "structure"
+   ],
+   "Lean Cuts: Filet First": [
+    "food-pairing",
+    "steakhouse",
+    "tannin",
+    "filet"
+   ],
+   "Marbled Cuts: Ribeye, Strip, Wagyu": [
+    "food-pairing",
+    "steakhouse",
+    "fat",
+    "tannin",
+    "wagyu"
+   ],
+   "Dry-Aged Funk": [
+    "food-pairing",
+    "steakhouse",
+    "umami",
+    "dry-aged"
+   ],
+   "Sauces Change Everything": [
+    "food-pairing",
+    "steakhouse",
+    "sauce",
+    "acid"
+   ],
+   "Sides Are Not Side Notes": [
+    "food-pairing",
+    "steakhouse",
+    "side-dish",
+    "fat"
+   ],
+   "Seafood Starters & the Raw Bar": [
+    "food-pairing",
+    "seafood",
+    "raw-bar",
+    "acid"
+   ],
+   "The Sushi Crossover": [
+    "food-pairing",
+    "sushi",
+    "umami",
+    "seafood"
+   ],
+   "Salads & the Wedge": [
+    "food-pairing",
+    "steakhouse",
+    "salad",
+    "acid"
+   ],
+   "Dessert After Steak": [
+    "food-pairing",
+    "dessert",
+    "sweetness",
+    "sweet-wine"
+   ],
+   "When They Want White": [
+    "food-pairing",
+    "steakhouse",
+    "white-wine",
+    "acid"
+   ],
+   "By-the-Glass Strategy": [
+    "by-the-glass",
+    "steakhouse",
+    "food-pairing"
+   ],
+   "Building a Steakhouse List": [
+    "wine-list",
+    "steakhouse",
+    "by-the-glass"
+   ],
+   "Series check": [
+    "quiz",
+    "food-pairing",
+    "steakhouse"
+   ],
+   "Selling Steakhouse Pairing": [
+    "selling",
+    "capstone",
+    "food-pairing",
+    "steakhouse"
+   ]
+  },
+  "decanting": {
+   "Why Decant at All": [
+    "service",
+    "decanting",
+    "aeration",
+    "sediment"
+   ],
+   "Which Wines Benefit, Which to Leave Alone": [
+    "service",
+    "decanting",
+    "judgment"
+   ],
+   "Decanter Shapes and What They Do": [
+    "service",
+    "decanting",
+    "decanter",
+    "aeration"
+   ],
+   "Decanting Young Reds": [
+    "service",
+    "decanting",
+    "aeration",
+    "tannin"
+   ],
+   "Old Wines and Sediment Technique": [
+    "service",
+    "decanting",
+    "sediment",
+    "aging"
+   ],
+   "Double Decanting": [
+    "service",
+    "decanting",
+    "aeration"
+   ],
+   "Decanting Whites, Rosé and Sparkling": [
+    "service",
+    "decanting",
+    "white-wine",
+    "rose-wine",
+    "sparkling-wine"
+   ],
+   "Timing the Decant to the Meal": [
+    "service",
+    "decanting",
+    "timing",
+    "pacing"
+   ],
+   "Decanting at the Table, Step by Step": [
+    "service",
+    "decanting",
+    "tableside",
+    "ritual"
+   ],
+   "When the Guest Says No": [
+    "service",
+    "decanting",
+    "guest-experience",
+    "judgment"
+   ],
+   "Coravin and Aerators: An Honest Take": [
+    "service",
+    "coravin",
+    "preservation",
+    "aeration"
+   ],
+   "Series check": [
+    "quiz",
+    "service",
+    "decanting"
+   ],
+   "Selling the Decant": [
+    "selling",
+    "capstone",
+    "service",
+    "decanting"
+   ]
+  },
+  "glassware": {
+   "Anatomy of a Wine Glass": [
+    "service",
+    "glassware",
+    "aroma",
+    "stemware"
+   ],
+   "Glass Shapes by Wine": [
+    "service",
+    "glassware",
+    "aroma"
+   ],
+   "Bordeaux and Burgundy Bowls": [
+    "service",
+    "glassware",
+    "bordeaux",
+    "burgundy",
+    "pinot-noir",
+    "cabernet-sauvignon"
+   ],
+   "White Wine and Champagne Glasses": [
+    "service",
+    "glassware",
+    "champagne",
+    "sparkling-wine",
+    "white-wine",
+    "flute",
+    "tulip"
+   ],
+   "Stemless, Tumblers and When They Work": [
+    "service",
+    "glassware",
+    "stemless",
+    "tumbler",
+    "patio"
+   ],
+   "Varietal Glasses, An Honest Take": [
+    "service",
+    "glassware",
+    "varietal-glasses",
+    "judgment"
+   ],
+   "Glass Care, Polishing and Storage": [
+    "service",
+    "glassware",
+    "polishing"
+   ],
+   "Building a Glassware Program": [
+    "service",
+    "glassware",
+    "par-levels",
+    "breakage",
+    "cost-control"
+   ],
+   "The Polishing Station and Carrying Glass": [
+    "service",
+    "glassware",
+    "polishing",
+    "carrying",
+    "training"
+   ],
+   "Chips, Lipstick and Cloudy Glass": [
+    "service",
+    "glassware",
+    "faults",
+    "recovery",
+    "inspection"
+   ],
+   "Series check": [
+    "quiz",
+    "service",
+    "glassware"
+   ],
+   "Selling Through the Glass": [
+    "selling",
+    "capstone",
+    "service",
+    "glassware"
+   ]
+  },
+  "bottle-presentation": {
+   "Presenting the Bottle with Intent": [
+    "service",
+    "presentation",
+    "ritual"
+   ],
+   "Reading the Label Aloud": [
+    "service",
+    "presentation",
+    "label",
+    "pronunciation"
+   ],
+   "When the Vintage or Bottle Changes": [
+    "service",
+    "presentation",
+    "vintage",
+    "recovery"
+   ],
+   "Foils, Capsules and Screw Caps": [
+    "service",
+    "opening",
+    "closures",
+    "screw-cap"
+   ],
+   "Opening Still Wine Cleanly": [
+    "service",
+    "opening",
+    "corkscrew",
+    "cork"
+   ],
+   "Opening Sparkling Safely": [
+    "service",
+    "opening",
+    "sparkling-wine",
+    "safety"
+   ],
+   "Large Formats and Awkward Bottles": [
+    "service",
+    "presentation",
+    "magnum",
+    "large-format"
+   ],
+   "The Taste Pour and Guest Approval": [
+    "service",
+    "presentation",
+    "taste-pour",
+    "approval"
+   ],
+   "Cork Faults and Taint at the Table": [
+    "service",
+    "faults",
+    "cork-taint",
+    "recovery"
+   ],
+   "Temperature Service in Practice": [
+    "service",
+    "temperature"
+   ],
+   "Pouring Etiquette and Refills": [
+    "service",
+    "pouring",
+    "portion-control"
+   ],
+   "Series check": [
+    "quiz",
+    "service",
+    "presentation"
+   ],
+   "Selling the Presentation": [
+    "selling",
+    "capstone",
+    "service",
+    "presentation"
+   ]
+  },
+  "handling-objections": {
+   "The Anatomy of an Objection": [
+    "objections",
+    "recovery",
+    "hospitality"
+   ],
+   "The Price Objection, Up Close": [
+    "price-objections",
+    "budget",
+    "recovery"
+   ],
+   "Grape Prejudice: Chardonnay and Merlot": [
+    "objections",
+    "chardonnay",
+    "merlot",
+    "tasting"
+   ],
+   "Cocktails and Beer Instead": [
+    "objections",
+    "cocktails",
+    "by-the-glass"
+   ],
+   "One Guest Drinks, One Does Not": [
+    "responsible-service",
+    "hospitality",
+    "half-bottles"
+   ],
+   "I Do Not Like Wine": [
+    "objections",
+    "tasting",
+    "by-the-glass"
+   ],
+   "Health, Sulfites and Headaches": [
+    "objections",
+    "responsible-service",
+    "sulfites"
+   ],
+   "Label and Brand Loyalty": [
+    "objections",
+    "recommendation",
+    "trust"
+   ],
+   "Vintage Fear": [
+    "vintage",
+    "objections",
+    "trust"
+   ],
+   "Natural Wine, Both Ways": [
+    "natural-wine",
+    "objections",
+    "tasting"
+   ],
+   "Recovering a Wrong Recommendation": [
+    "recovery",
+    "recommendation",
+    "trust"
+   ],
+   "Series check": [
+    "quiz",
+    "wine-sales"
+   ],
+   "Selling Past the Objection": [
+    "selling",
+    "capstone",
+    "objections",
+    "integrity"
+   ]
+  },
+  "the-second-bottle": {
+   "Pacing the First Bottle": [
+    "second-bottle",
+    "pacing",
+    "responsible-service"
+   ],
+   "The Upsell Without Pressure": [
+    "upsell",
+    "integrity",
+    "trading-up"
+   ],
+   "Reading the Table for Round Two": [
+    "second-bottle",
+    "reading-the-guest",
+    "timing"
+   ],
+   "Second Bottle Timing and Framing": [
+    "second-bottle",
+    "timing"
+   ],
+   "Food Timing and the Second Pour": [
+    "second-bottle",
+    "pairing",
+    "timing"
+   ],
+   "Groups, Hosts and Who Decides": [
+    "groups",
+    "host",
+    "second-bottle"
+   ],
+   "The Price Ladder, Up Down or Across": [
+    "price-ladder",
+    "trading-up",
+    "budget"
+   ],
+   "Half Bottles and By-the-Glass Bridges": [
+    "half-bottles",
+    "by-the-glass",
+    "upsell"
+   ],
+   "Reading When to Stop": [
+    "responsible-service",
+    "integrity",
+    "reading-the-guest"
+   ],
+   "Care, Drivers and Knowing the Line": [
+    "responsible-service",
+    "drivers",
+    "care"
+   ],
+   "The Check Moment": [
+    "check",
+    "farewell",
+    "trust"
+   ],
+   "Series check": [
+    "quiz",
+    "wine-sales"
+   ],
+   "Selling the Second Bottle": [
+    "selling",
+    "capstone",
+    "second-bottle",
+    "integrity"
+   ]
+  },
+  "blind-tasting-method": {
+   "Why Blind Taste": [
+    "blind-tasting",
+    "tasting",
+    "structure",
+    "bias"
+   ],
+   "Setup and Fairness": [
+    "blind-tasting",
+    "tasting",
+    "setup",
+    "glassware"
+   ],
+   "Sight: Color, Rim, and Legs": [
+    "blind-tasting",
+    "tasting",
+    "sight",
+    "color",
+    "age"
+   ],
+   "The Nose Framework": [
+    "blind-tasting",
+    "tasting",
+    "aroma",
+    "nose",
+    "oak"
+   ],
+   "The Palate Structure Grid": [
+    "blind-tasting",
+    "tasting",
+    "structure",
+    "palate",
+    "acidity",
+    "tannin"
+   ],
+   "Deductive Logic": [
+    "blind-tasting",
+    "tasting",
+    "deductive-tasting",
+    "sommelier",
+    "wset"
+   ],
+   "Old World vs New World Tells": [
+    "blind-tasting",
+    "tasting",
+    "old-world",
+    "new-world",
+    "regions"
+   ],
+   "Climate Tells": [
+    "blind-tasting",
+    "tasting",
+    "climate",
+    "acidity",
+    "ripening"
+   ],
+   "Oak and Winemaking Tells": [
+    "blind-tasting",
+    "tasting",
+    "oak",
+    "winemaking",
+    "malolactic"
+   ],
+   "Estimating Age": [
+    "blind-tasting",
+    "tasting",
+    "aging",
+    "age",
+    "tertiary"
+   ],
+   "Classic Confusions": [
+    "blind-tasting",
+    "tasting",
+    "syrah",
+    "malbec",
+    "pinot-noir"
+   ],
+   "Building a Tasting Group": [
+    "blind-tasting",
+    "tasting",
+    "practice",
+    "tasting-group"
+   ],
+   "Exam Day and the Table": [
+    "blind-tasting",
+    "tasting",
+    "exam",
+    "service"
+   ],
+   "Series check": [
+    "quiz",
+    "blind-tasting"
+   ],
+   "Selling Blind Confidence": [
+    "selling",
+    "capstone",
+    "blind-tasting",
+    "tasting"
+   ]
+  },
+  "reading-the-table": {
+   "The First Thirty Seconds": [
+    "reading-the-guest",
+    "first-impressions",
+    "hospitality"
+   ],
+   "Naming the Occasion": [
+    "reading-the-guest",
+    "occasions",
+    "hospitality"
+   ],
+   "Body Language and Eye Contact": [
+    "reading-the-guest",
+    "body-language",
+    "hospitality"
+   ],
+   "Pacing Signals": [
+    "reading-the-guest",
+    "pacing",
+    "hospitality"
+   ],
+   "Who Decides": [
+    "reading-the-guest",
+    "host-dynamics",
+    "hospitality"
+   ],
+   "Wine Confidence, Read Right": [
+    "reading-the-guest",
+    "confidence",
+    "describing-wine"
+   ],
+   "Allergies Without Awkwardness": [
+    "allergies",
+    "hospitality",
+    "recovery"
+   ],
+   "Kids and Non-Drinkers, Fully Included": [
+    "inclusion",
+    "non-drinkers",
+    "hospitality"
+   ],
+   "Spotting Trouble Early": [
+    "recovery",
+    "reading-the-guest",
+    "hospitality"
+   ],
+   "De-escalating Difficult Moments": [
+    "recovery",
+    "difficult-guest",
+    "responsible-service"
+   ],
+   "Regulars and First Timers in Practice": [
+    "regulars",
+    "reading-the-guest",
+    "hospitality"
+   ],
+   "The Check Moment": [
+    "check",
+    "hospitality",
+    "reading-the-guest"
+   ],
+   "The Farewell and the Invitation Back": [
+    "farewell",
+    "regulars",
+    "hospitality"
+   ],
+   "Series check": [
+    "quiz",
+    "hospitality"
+   ],
+   "Selling by Reading the Table": [
+    "selling",
+    "capstone",
+    "hospitality",
+    "reading-the-guest"
+   ]
+  },
 };

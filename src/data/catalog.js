@@ -535,6 +535,656 @@ export const courses = [
       ['At the table', ['QUIZ:Series check', 'Selling to the Guest in Front of You']],
     ],
   }),
+  // ---- Overnight 2026-12-18, built for Elias review, not deployed ----
+  series({
+   "id": "chardonnay",
+   "title": "Chardonnay",
+   "titleParts": [
+    "Chardonnay"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The most traveled white grape on earth. Chablis to California, crisp to rich, and how to sell both to the same table.",
+   "outcomes": [
+    "Place any Chardonnay on the crisp to rich line, by region and AVA",
+    "Know Chablis, the Côte de Beaune, and the Mâconnais apart in the glass",
+    "Turn the I do not like Chardonnay objection into the right bottle"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Chardonnay",
+      "Growing Chardonnay"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "Chardonnay in Chablis",
+      "Chardonnay on the Côte de Beaune",
+      "Chardonnay in the Mâconnais",
+      "Chardonnay in Champagne",
+      "Chardonnay in California",
+      "Chardonnay in Oregon’s Willamette Valley",
+      "Chardonnay in Australia",
+      "Chardonnay in New Zealand",
+      "Chardonnay in South Africa",
+      "Chardonnay in Chile"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Flavor Profile & Structure",
+      "Food Pairings",
+      "QUIZ:Series check",
+      "Selling Chardonnay"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "paso-robles",
+   "title": "Paso Robles",
+   "titleParts": [
+    "Paso",
+    "Robles"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Cool limestone hills in the west, warm open plains in the east, and Cabernet, Rhone blends, and old vine Zinfandel along one dial. Know which Paso is in the glass.",
+   "outcomes": [
+    "Know the 7 core districts apart in the glass",
+    "Read the west to east dial in any Paso bottle",
+    "Sell Paso value and discovery beside Napa with confidence"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Paso Robles",
+      "Coast vs Inland",
+      "Paderewski, Zinfandel and the Rhone Rangers"
+     ]
+    ],
+    [
+     "The districts",
+     [
+      "Adelaida District",
+      "Willow Creek District",
+      "Templeton Gap District",
+      "Paso Robles Estrella District",
+      "El Pomar District",
+      "Creston District",
+      "Paso Robles Highlands District"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Bordeaux and Rhone, West and East",
+      "Taste & Structure",
+      "QUIZ:Series check",
+      "Selling Paso Robles"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "oak-aging-and-the-cellar",
+   "title": "Oak, Aging and the Cellar",
+   "titleParts": [
+    "Oak, Aging",
+    "and the Cellar"
+   ],
+   "row": "Winemaking",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Vanilla or cedar, new barrel or old cask, ready tonight or built to wait. Learn what oak and time do to wine, and sell both with confidence.",
+   "outcomes": [
+    "Tell French, American, Hungarian and Slavonian oak apart in the glass",
+    "Read toast, barrel size, elevage and maturity as flavor and texture",
+    "Match guests to an oak spectrum and sell age as pleasure, not mystery"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Why Oak at All?"
+     ]
+    ],
+    [
+     "The wood",
+     [
+      "French, American, Hungarian and Slavonian Oak",
+      "Toast, Seasoning and the Cooper",
+      "Barrel Size, New Oak and Neutral Oak",
+      "Oak Alternatives, Honestly"
+     ]
+    ],
+    [
+     "Elevage",
+     [
+      "Elevage: The Quiet Months",
+      "Racking, Topping and Lees Stirring",
+      "Oxygen in Small Doses",
+      "Blending Decisions in the Cellar"
+     ]
+    ],
+    [
+     "Finishing and time",
+     [
+      "Fining, Filtering and Stability",
+      "Bottling and Closure Choice",
+      "Bottle Aging and Cellaring for Service",
+      "When Oak Is Too Much"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Oak and Age"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "rose-wines",
+   "title": "Rosé Wines",
+   "titleParts": [
+    "Rosé",
+    "Wines"
+   ],
+   "row": "Wine Styles",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Pale and crisp to deep and savory, every method and classic home, and how to sell pink wine with confidence all year.",
+   "outcomes": [
+    "Know each rosé method and what it does to the glass",
+    "Tell Provence, Tavel, Sancerre, rosado, and rosato apart",
+    "Sell rosé by flavor and food fit, not by season"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Direct Press Rosé",
+      "Saignée Rosé",
+      "Short Maceration Rosé",
+      "Blending and the Champagne Exception",
+      "The Color Spectrum of Rosé",
+      "Sweetness and White Zinfandel"
+     ]
+    ],
+    [
+     "The homes",
+     [
+      "Provence Rosé",
+      "Tavel and Rhône Rosé",
+      "Loire Rosé: Sancerre and Beyond",
+      "Spain Rosado: Navarra and Rioja",
+      "Italy Rosato: Cerasuolo and Chiaretto",
+      "California and Oregon Rosé"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Serving Rosé: Temperature and Food",
+      "Rosé Taste & Structure",
+      "QUIZ:Series check",
+      "Selling Rosé"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "pairing-at-the-steakhouse",
+   "title": "Pairing at the Steakhouse",
+   "titleParts": [
+    "Pairing at",
+    "the Steakhouse"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Cuts, sauces, sides, raw bar, and dessert, paired course by course, with the pours that carry a steakhouse table from oysters to cheesecake.",
+   "outcomes": [
+    "Match wine to cut and marbling, from lean filet to wagyu and dry-aged funk",
+    "Pair sauces, sides, salads, seafood, sushi, and dessert from one steakhouse list",
+    "Plan the arc by the glass and build a list that covers every course and budget"
+   ],
+   "startWith": {
+    "courseId": "pairing-principles",
+    "title": "Pairing Principles",
+    "note": "This course applies the levers from Pairing Principles, which itself rests on The Structure of Wine. Acid, fat, salt, sweetness, heat, and umami first, and every steakhouse choice here will feel obvious."
+   },
+   "modules": [
+    [
+     "Understand it",
+     [
+      "How Steakhouse Pairing Differs"
+     ]
+    ],
+    [
+     "The steak",
+     [
+      "Lean Cuts: Filet First",
+      "Marbled Cuts: Ribeye, Strip, Wagyu",
+      "Dry-Aged Funk"
+     ]
+    ],
+    [
+     "Around the steak",
+     [
+      "Sauces Change Everything",
+      "Sides Are Not Side Notes"
+     ]
+    ],
+    [
+     "Beyond the steak",
+     [
+      "Seafood Starters & the Raw Bar",
+      "The Sushi Crossover",
+      "Salads & the Wedge",
+      "Dessert After Steak"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "When They Want White",
+      "By-the-Glass Strategy",
+      "Building a Steakhouse List",
+      "QUIZ:Series check",
+      "Selling Steakhouse Pairing"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "decanting",
+   "title": "Decanting",
+   "titleParts": [
+    "Decanting"
+   ],
+   "row": "Wine Service",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "When to decant and when to leave a bottle alone, which shape each wine wants, how to time the pour to the meal, and how to sell the decant without ever forcing it.",
+   "outcomes": [
+    "Decide sediment, air, both, or neither for any bottle, and explain why in one sentence",
+    "Match decanter shape and timing to the wine, the food, and the table",
+    "Decant at the table step by step, handle a guest who says no, and sell the next bottle through care"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Why Decant at All",
+      "Which Wines Benefit, Which to Leave Alone",
+      "Decanter Shapes and What They Do"
+     ]
+    ],
+    [
+     "The decanter at work",
+     [
+      "Decanting Young Reds",
+      "Old Wines and Sediment Technique",
+      "Double Decanting",
+      "Decanting Whites, Rosé and Sparkling"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Timing the Decant to the Meal",
+      "Decanting at the Table, Step by Step",
+      "When the Guest Says No",
+      "Coravin and Aerators: An Honest Take"
+     ]
+    ],
+    [
+     "Check and sell",
+     [
+      "QUIZ:Series check",
+      "Selling the Decant"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "glassware",
+   "title": "Glassware",
+   "titleParts": [
+    "Glassware"
+   ],
+   "row": "Wine Service",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Bowl, rim, stem, and foot: which glass each wine wants, honest answers on flutes and varietal stems, and the care, program, and station craft that keep every pour clean, cool, and convincing.",
+   "outcomes": [
+    "Match bowl shape to structure, perfume, freshness, and bubbles, and explain why in one sentence",
+    "Run the care system behind the glass: washing, polishing, storage, par levels, and fault checks",
+    "Sell through the glass, from the shape change to fresh stems for the second bottle"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Anatomy of a Wine Glass",
+      "Glass Shapes by Wine"
+     ]
+    ],
+    [
+     "The shapes",
+     [
+      "Bordeaux and Burgundy Bowls",
+      "White Wine and Champagne Glasses",
+      "Stemless, Tumblers and When They Work",
+      "Varietal Glasses, An Honest Take"
+     ]
+    ],
+    [
+     "Care and the program",
+     [
+      "Glass Care, Polishing and Storage",
+      "Building a Glassware Program",
+      "The Polishing Station and Carrying Glass",
+      "Chips, Lipstick and Cloudy Glass"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Through the Glass"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "bottle-presentation",
+   "title": "Bottle Presentation",
+   "titleParts": [
+    "Bottle",
+    "Presentation"
+   ],
+   "row": "Wine Service",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The bottle at the table, done properly: read the label, handle vintage changes and closures, open still and sparkling wine cleanly, manage large formats and the taste pour, and turn presentation into the reason guests order the next bottle.",
+   "outcomes": [
+    "Present any bottle in a fixed order and handle vintage or bottling changes with honest guidance",
+    "Open foil, wax, screw cap, still, sparkling, and large-format bottles cleanly and safely",
+    "Run the taste pour, faults, temperature, and refills so approval and the next bottle follow"
+   ],
+   "modules": [
+    [
+     "Present it",
+     [
+      "Presenting the Bottle with Intent",
+      "Reading the Label Aloud",
+      "When the Vintage or Bottle Changes"
+     ]
+    ],
+    [
+     "Open it",
+     [
+      "Foils, Capsules and Screw Caps",
+      "Opening Still Wine Cleanly",
+      "Opening Sparkling Safely",
+      "Large Formats and Awkward Bottles"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "The Taste Pour and Guest Approval",
+      "Cork Faults and Taint at the Table",
+      "Temperature Service in Practice",
+      "Pouring Etiquette and Refills",
+      "QUIZ:Series check",
+      "Selling the Presentation"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "handling-objections",
+   "title": "Handling Objections",
+   "titleParts": [
+    "Handling Objections"
+   ],
+   "row": "Wine Sales Techniques",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "The hard moments at the table, handled with grace: price, grape prejudice, label loyalty, vintage fear, health concerns, and the guest who does not like wine at all.",
+   "outcomes": [
+    "Hear the real concern inside any objection and shrink the risk",
+    "Answer price, prejudice, loyalty, and health concerns without arguing or embarrassing anyone",
+    "Recover a wrong recommendation and sell past the objection with trust intact"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "The Anatomy of an Objection"
+     ]
+    ],
+    [
+     "Common objections",
+     [
+      "The Price Objection, Up Close",
+      "Grape Prejudice: Chardonnay and Merlot",
+      "Cocktails and Beer Instead",
+      "One Guest Drinks, One Does Not",
+      "I Do Not Like Wine",
+      "Health, Sulfites and Headaches"
+     ]
+    ],
+    [
+     "Trust and taste",
+     [
+      "Label and Brand Loyalty",
+      "Vintage Fear",
+      "Natural Wine, Both Ways"
+     ]
+    ],
+    [
+     "Recovery",
+     [
+      "Recovering a Wrong Recommendation"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Past the Objection"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "the-second-bottle",
+   "title": "The Second Bottle",
+   "titleParts": [
+    "The Second",
+    "Bottle"
+   ],
+   "row": "Wine Sales Techniques",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Round two done right: pace the first bottle, read the signals, follow the food, protect the host, and know the line, so the second bottle is earned through care rather than pressure.",
+   "outcomes": [
+    "Pace and read the first bottle so round two is an honest decision",
+    "Time, frame, and price the second bottle for groups, hosts, and the food still coming",
+    "Stop at the line: drivers, care, and a check moment with no surprises"
+   ],
+   "modules": [
+    [
+     "Set the pace",
+     [
+      "Pacing the First Bottle",
+      "The Upsell Without Pressure",
+      "Reading the Table for Round Two"
+     ]
+    ],
+    [
+     "Time it right",
+     [
+      "Second Bottle Timing and Framing",
+      "Food Timing and the Second Pour",
+      "Groups, Hosts and Who Decides"
+     ]
+    ],
+    [
+     "Choose the next step",
+     [
+      "The Price Ladder, Up Down or Across",
+      "Half Bottles and By-the-Glass Bridges"
+     ]
+    ],
+    [
+     "Know the line",
+     [
+      "Reading When to Stop",
+      "Care, Drivers and Knowing the Line",
+      "The Check Moment"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling the Second Bottle"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "blind-tasting-method",
+   "title": "Blind Tasting Method",
+   "titleParts": [
+    "Blind Tasting",
+    "Method"
+   ],
+   "row": "Wine Tasting & Evaluation",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Read a wine without the label: sight, nose, structure, deduction, and the confidence to sell what is actually in the glass.",
+   "outcomes": [
+    "Taste blind with a fixed, fair process",
+    "Narrow grape, place, climate, and age from evidence",
+    "Turn blind trained judgment into honest selling language"
+   ],
+   "startWith": {
+    "courseId": "structure-of-wine",
+    "title": "The Structure of Wine",
+    "note": "Blind tasting builds on structure. Learn sweetness, acidity, tannin, alcohol, and body first, and every blind call that follows will rest on solid ground."
+   },
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Why Blind Taste",
+      "Setup and Fairness"
+     ]
+    ],
+    [
+     "Read the glass",
+     [
+      "Sight: Color, Rim, and Legs",
+      "The Nose Framework",
+      "The Palate Structure Grid",
+      "Deductive Logic"
+     ]
+    ],
+    [
+     "Read the clues",
+     [
+      "Old World vs New World Tells",
+      "Climate Tells",
+      "Oak and Winemaking Tells",
+      "Estimating Age",
+      "Classic Confusions"
+     ]
+    ],
+    [
+     "Practice it",
+     [
+      "Building a Tasting Group",
+      "Exam Day and the Table"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Blind Confidence"
+     ]
+    ]
+   ]
+  }),
+  series({
+   "id": "reading-the-table",
+   "title": "Reading the Table",
+   "titleParts": [
+    "Reading",
+    "the Table"
+   ],
+   "row": "Hospitality & Guest Experience",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "The field craft of hospitality: read the arrival, the occasion, the pace, and the decider, then let every recommendation, recovery, and farewell fit the table in front of you.",
+   "outcomes": [
+    "Read any table in the first thirty seconds: occasion, pace, who decides",
+    "Match language and guidance to wine confidence, allergies, kids, and non-drinkers",
+    "Spot trouble early, de-escalate with calm, and close with a farewell that brings guests back"
+   ],
+   "modules": [
+    [
+     "Read it fast",
+     [
+      "The First Thirty Seconds",
+      "Naming the Occasion",
+      "Body Language and Eye Contact",
+      "Pacing Signals",
+      "Who Decides"
+     ]
+    ],
+    [
+     "Read the needs",
+     [
+      "Wine Confidence, Read Right",
+      "Allergies Without Awkwardness",
+      "Kids and Non-Drinkers, Fully Included"
+     ]
+    ],
+    [
+     "Read the turn",
+     [
+      "Spotting Trouble Early",
+      "De-escalating Difficult Moments",
+      "Regulars and First Timers in Practice"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "The Check Moment",
+      "The Farewell and the Invitation Back",
+      "QUIZ:Series check",
+      "Selling by Reading the Table"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
