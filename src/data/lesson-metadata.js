@@ -230,7 +230,7 @@ export const lessonMetadata = {
  },
  "sonoma-county-l8": {
   "minutes": 5,
-  "hook": "Established in 2012, Fort Ross-Seaview covers a coastal ridge from 920 to 1,800 feet."
+  "hook": "Established in 2012, Fort Ross-Seaview covers a coastal ridge from 920 to 1,800 feet (280 to 549 meters)."
  },
  "sonoma-county-l9": {
   "minutes": 5,
@@ -411,7 +411,7 @@ export const lessonMetadata = {
  },
  "sparkling-wines-l3": {
   "minutes": 5,
-  "hook": "Tank-method bubbles come from a second fermentation in a pressurised tank, not in the bottle."
+  "hook": "Tank-method bubbles come from a second fermentation in a pressurized tank, not in the bottle."
  },
  "sparkling-wines-l4": {
   "minutes": 5,
@@ -509,7 +509,7 @@ export const lessonMetadata = {
  },
  "pairing-principles-l8": {
   "minutes": 5,
-  "hook": "Chilli heat is pain, not flavor, and alcohol makes the burning worse."
+  "hook": "Chili heat is pain, not flavor, and alcohol makes the burning worse."
  },
  "pairing-principles-l9": {
   "minutes": 5,
@@ -588,7 +588,7 @@ export const lessonMetadata = {
  },
  "tableside-service-l11": {
   "minutes": 5,
-  "hook": "Opened wine oxidises; most table wines are best within two to three days."
+  "hook": "Opened wine oxidizes; most table wines are best within two to three days."
  },
  "tableside-service-l12": {
   "minutes": 5,
