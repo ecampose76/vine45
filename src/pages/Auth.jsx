@@ -48,6 +48,7 @@ function AuthForm({ mode }) {
 
   return (
     <main className="page auth-page">
+      <img className="auth-logo" src="assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125" />
       <h1 className="page-title">
         {isSignup ? (
           <><span className="a">Join</span> <span className="b">Vine45</span></>
@@ -176,6 +177,7 @@ export function ForgotPassword() {
 
   return (
     <main className="page auth-page">
+      <img className="auth-logo" src="assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125" />
       <h1 className="page-title"><span className="a">Reset</span> <span className="b">password</span></h1>
       <p className="meta auth-sub">
         {sent
@@ -238,6 +240,7 @@ export function ResetPassword() {
 
   return (
     <main className="page auth-page">
+      <img className="auth-logo" src="assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125" />
       <h1 className="page-title"><span className="a">New</span> <span className="b">password</span></h1>
       <p className="meta auth-sub">
         {session ? 'Choose a new password for your account.' : 'Open the reset link from your email to set a new password.'}
