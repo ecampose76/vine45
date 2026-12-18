@@ -1,3 +1,20 @@
+/* Self-hosted variable fonts, latin subsets (PageSpeed fix,
+   2026-12-18). font-display swap + preload in index.html. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/Inter-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('/fonts/InterTight-var.woff2') format('woff2');
+}
+
 /* Vine45, mobile-first. Base styles target ~390px phones (Netflix-mobile
    pattern: everything horizontal, minimal whitespace); min-width queries
    scale up to desktop. Brand: black, violet, pale yellow, periwinkle. */
@@ -50,7 +67,7 @@ img { -webkit-user-drag: none; user-select: none; }
   -webkit-backdrop-filter: blur(14px);
 }
 .topbar .wordmark { display: inline-flex; align-items: center; flex: 0 0 auto; line-height: 0; }
-.topbar .wordmark img { height: 27px; width: auto; display: block; }
+.topbar .wordmark img { height: 27px; width: 121px; display: block; }
 .topbar .page-label {
   font-size: 17px; font-weight: 800; line-height: 1;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
@@ -72,6 +89,7 @@ img { -webkit-user-drag: none; user-select: none; }
 
 /* ---------- Category chips ---------- */
 .chips {
+  min-height: 60px;
   position: sticky; top: var(--topbar-h); z-index: 39;
   display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
   touch-action: pan-x pan-y;
@@ -175,7 +193,7 @@ img { -webkit-user-drag: none; user-select: none; }
 /* Portrait poster cards everywhere (rows, grids, continue learning):
    ~3 visible + peek on phones. Poster + title + one muted meta line. */
 .card { flex: 0 0 31.5vw; max-width: 150px; min-width: 104px; }
-.card .thumb { position: relative; border-radius: 8px; overflow: hidden; }
+.card .thumb { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 2 / 3; background: #16161c; }
 .card img {
   width: 100%; aspect-ratio: 2 / 3; object-fit: cover;
   display: block; background: #16161c;
@@ -186,7 +204,7 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .card .card-meta {
   display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-  font-size: 11.5px; color: var(--muted); margin-top: 2px;
+  font-size: 11.5px; color: var(--muted); margin-top: 2px; min-height: 18px;
 }
 /* Quiet tier note under the title (Prime Video style), no pills on posters */
 .tier-note { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
@@ -1649,3 +1667,7 @@ a.avatar::after { content: ''; position: absolute; inset: -6px; }
   :root { --pad: 48px; }
   .billboard { height: min(66svh, 640px); }
 }
+
+/* Route chunk loading placeholder: reserves viewport height so the
+   footer/tab bar do not jump while a lazy page loads. */
+.route-loading { min-height: calc(100svh - var(--topbar-h)); }

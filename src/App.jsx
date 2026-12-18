@@ -1,24 +1,32 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Nav from './components/Nav.jsx';
 import TabBar from './components/TabBar.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
-import Courses from './pages/Courses.jsx';
-import Search from './pages/Search.jsx';
-import MyVine45 from './pages/MyVine45.jsx';
-import CoursePage from './pages/CoursePage.jsx';
-import Landing from './pages/Landing.jsx';
-import { SignIn, SignUp, ForgotPassword, ResetPassword } from './pages/Auth.jsx';
-import Onboarding from './pages/Onboarding.jsx';
-import CourseDetail from './pages/CourseDetail.jsx';
-import Premium from './pages/Premium.jsx';
-import Checkout from './pages/Checkout.jsx';
-import Settings from './pages/Settings.jsx';
-import Help from './pages/Help.jsx';
-import About from './pages/About.jsx';
-import { Terms, Privacy } from './pages/Legal.jsx';
-import NotFound from './pages/NotFound.jsx';
+
+// Route-level code splitting (PageSpeed fix, 2026-12-18): Home is the
+// landing route and stays in the entry chunk; every other page loads
+// on demand instead of shipping in the first download.
+const Courses = lazy(() => import('./pages/Courses.jsx'));
+const Search = lazy(() => import('./pages/Search.jsx'));
+const MyVine45 = lazy(() => import('./pages/MyVine45.jsx'));
+const CoursePage = lazy(() => import('./pages/CoursePage.jsx'));
+const Landing = lazy(() => import('./pages/Landing.jsx'));
+const SignIn = lazy(() => import('./pages/Auth.jsx').then((m) => ({ default: m.SignIn })));
+const SignUp = lazy(() => import('./pages/Auth.jsx').then((m) => ({ default: m.SignUp })));
+const ForgotPassword = lazy(() => import('./pages/Auth.jsx').then((m) => ({ default: m.ForgotPassword })));
+const ResetPassword = lazy(() => import('./pages/Auth.jsx').then((m) => ({ default: m.ResetPassword })));
+const Onboarding = lazy(() => import('./pages/Onboarding.jsx'));
+const CourseDetail = lazy(() => import('./pages/CourseDetail.jsx'));
+const Premium = lazy(() => import('./pages/Premium.jsx'));
+const Checkout = lazy(() => import('./pages/Checkout.jsx'));
+const Settings = lazy(() => import('./pages/Settings.jsx'));
+const Help = lazy(() => import('./pages/Help.jsx'));
+const About = lazy(() => import('./pages/About.jsx'));
+const Terms = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Terms })));
+const Privacy = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Privacy })));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 import { ProgressProvider } from './state/progress.jsx';
 import { AuthProvider } from './state/auth.js';
 
@@ -51,6 +59,7 @@ export default function App() {
           Skip to content
         </button>
         <Nav />
+        <Suspense fallback={<main className="route-loading" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/welcome" element={<Landing />} />
@@ -74,6 +83,7 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
         <Footer />
         <TabBar />
       </HashRouter>
