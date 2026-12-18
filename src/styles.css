@@ -1508,3 +1508,144 @@ a.avatar::after { content: ''; position: absolute; inset: -6px; }
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---------- Audit fix C (2026-12-18): image fallbacks, error
+   boundary, desktop max-width. Appended last so it wins ties.
+   Mobile (<1024px) layout is untouched by the desktop block. ---------- */
+
+/* SafeImage fallback: brand gradient + title, sized by context below
+   to match the img it replaces. */
+.img-fallback {
+  display: flex; align-items: flex-end;
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(139, 92, 246, 0.55), rgba(139, 92, 246, 0) 60%),
+    linear-gradient(155deg, #241b3d 0%, #14101f 55%, #0a0a0a 100%);
+  color: var(--yellow);
+  overflow: hidden;
+}
+.img-fallback-title {
+  font-family: var(--font-display);
+  font-weight: 800; line-height: 1.2;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+/* Portrait cards (CourseCard / LessonCard) */
+.card .img-fallback { width: 100%; aspect-ratio: 2 / 3; }
+.card .img-fallback-title { font-size: 15px; }
+/* Trending top-5 posters */
+.top5-item .img-fallback {
+  width: 94px; height: 141px; flex: 0 0 auto; border-radius: 8px;
+}
+.top5-item .img-fallback-title { font-size: 13px; padding: 9px; }
+@media (min-width: 900px) {
+  .top5-item .img-fallback { width: 104px; height: 156px; }
+}
+/* Lesson-list landscape thumbs */
+.ep-thumb .img-fallback { width: 100%; height: 100%; }
+.ep-thumb .img-fallback-title { font-size: 13px; padding: 9px; }
+.ep-thumb.done .img-fallback { opacity: .45; }
+/* Heroes: fallback fills the frame exactly like the img did, title
+   sits top-left where the poster mark area is, clear of the content
+   block and shade text at the bottom. */
+.billboard .img-fallback.hero,
+.detail-hero > .img-fallback {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  align-items: flex-start;
+}
+.billboard .img-fallback.hero .img-fallback-title,
+.detail-hero > .img-fallback .img-fallback-title {
+  font-size: clamp(20px, 4vw, 30px); padding: 48px 18px 0;
+}
+/* Resume cards: gradient only, course title already rides on top */
+.resume-card .img-fallback { position: absolute; inset: 0; }
+/* In-lesson figure / map */
+.lv-figure .img-fallback {
+  width: 100%; aspect-ratio: 16 / 10; border-radius: 12px;
+}
+.lv-map .img-fallback {
+  width: 100%; aspect-ratio: 16 / 10; border-radius: 10px;
+}
+.lv-figure .img-fallback-title,
+.lv-map .img-fallback-title { font-size: 16px; }
+/* Founder avatar: initials on the gradient, avatar sizing carries over */
+.avatar.img-fallback { align-items: center; justify-content: center; }
+.avatar .img-fallback-title { padding: 0; font-size: 15px; }
+
+/* Error boundary fallback (ErrorBoundary.jsx): calm, centered, no
+   dependence on router/auth state. */
+.error-boundary {
+  min-height: 78svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 32px var(--pad);
+}
+.error-boundary-mark {
+  font-family: var(--font-display);
+  font-size: 21px; font-weight: 900; color: var(--violet);
+  margin: 0 0 18px;
+}
+.error-boundary-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 7vw, 44px); font-weight: 900;
+  line-height: 1.08; margin: 0;
+}
+.error-boundary-title .b { color: var(--yellow); }
+.error-boundary-copy {
+  color: var(--muted); font-size: 15.5px; line-height: 1.6;
+  max-width: 44ch; margin: 14px 0 0;
+}
+.error-boundary-actions {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: 24px; width: min(340px, 100%);
+}
+@media (min-width: 700px) {
+  .error-boundary-actions { flex-direction: row; width: auto; }
+  .error-boundary-actions .btn { min-width: 200px; }
+}
+
+/* ---------- Desktop max-width pass (>=1024px) ----------
+   Content caps at 1360px and centers, so ultrawide monitors get
+   margins instead of stretched heroes, rows, and grids. The top bar
+   background stays full-bleed; its contents align to the same column.
+   Narrow pages keep their own caps (.auth-page 480, .onboard-page
+   560, .my-page 920, .notfound 520: class rules beat the main rule).
+   Fixed elements (reading progress, continue bar) are unaffected. */
+@media (min-width: 1024px) {
+  :root { --pad: 40px; --content-max: 1360px; }
+
+  main, .footer {
+    width: 100%;
+    max-width: var(--content-max);
+    margin-inline: auto;
+  }
+  .topbar {
+    padding-inline: max(
+      var(--pad),
+      calc((100vw - var(--content-max)) / 2 + var(--pad))
+    );
+  }
+
+  /* Hero: capped height inside the capped column, no ultrawide crop */
+  .billboard { height: min(68svh, 620px); }
+  .billboard .content { left: 48px; bottom: 44px; }
+  .detail-hero-content { padding-left: 48px; }
+
+  /* Rows and grids breathe but stop growing with the monitor:
+     6 poster columns inside 1360px is ~200px posters. */
+  .poster-grid { gap: 24px 14px; }
+  .row-title { padding-top: 22px; }
+
+  /* Utility surfaces that stretched full-width: keep them readable.
+     Search/catalog grids stay full column width on purpose. */
+  .price-card, .compare, .faq-list { max-width: 860px; }
+  .settings-block { max-width: 760px; }
+  .audio-bar { max-width: 760px; }
+}
+
+@media (min-width: 1440px) {
+  /* Same 1360px column, a touch more inner air. The extra width
+     becomes margin, never wider content. */
+  :root { --pad: 48px; }
+  .billboard { height: min(66svh, 640px); }
+}
