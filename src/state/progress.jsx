@@ -202,13 +202,57 @@ export function ProgressProvider({ children }) {
     });
   };
 
-  const syncLesson = (lessonId, done) => {
+  const syncLesson = (lessonId, done, score) => {
     const uid = userIdRef.current;
     if (!uid) return;
+    // Score rides along only when given (a passed quiz). Omitting the
+    // column leaves any stored score untouched on conflict, so toggling
+    // a read lesson never wipes a quiz score.
+    const row = { user_id: uid, lesson_id: lessonId };
+    if (score != null) row.score = score;
     const q = done
-      ? supabase.from('lesson_progress').upsert({ user_id: uid, lesson_id: lessonId })
+      ? supabase.from('lesson_progress').upsert(row)
       : supabase.from('lesson_progress').delete().eq('user_id', uid).eq('lesson_id', lessonId);
     q.then(() => {}, () => {});
+  };
+
+  // Enrollment (2026-12-18 audit): a signed-in user opening a readable
+  // lesson is a course start, so upsert the enrollments row then, not on
+  // course-detail browsing (looking is not starting, and Trending counts
+  // enrollments as starts). ignoreDuplicates keeps the first enrolled_at
+  // forever; the per-session set stops repeat calls on lesson navigation.
+  // Guests and locked (unreadable) lessons never reach this, and every
+  // error is swallowed: enrollment must never break learning.
+  const enrolledRef = useRef(new Set());
+  const enrollInCourse = (courseId) => {
+    const uid = userIdRef.current;
+    if (!uid || !courseId || !KEEP_COURSES.has(courseId)) return;
+    const key = `${uid}:${courseId}`;
+    if (enrolledRef.current.has(key)) return;
+    enrolledRef.current.add(key);
+    supabase
+      .from('enrollments')
+      .upsert(
+        { user_id: uid, course_id: courseId },
+        { onConflict: 'user_id,course_id', ignoreDuplicates: true },
+      )
+      .then(
+        ({ error }) => { if (error) enrolledRef.current.delete(key); },
+        () => { enrolledRef.current.delete(key); },
+      );
+  };
+
+  // Quiz attempts (2026-12-18 audit): every finished attempt is recorded,
+  // pass or not. A non-passing attempt must not create a lesson_progress
+  // row (that row means completed), so attempts live in quiz_attempts;
+  // the passing score also lands on lesson_progress via markComplete.
+  const recordQuizAttempt = (lessonId, score, total) => {
+    const uid = userIdRef.current;
+    if (!uid || !lessonId || !total) return;
+    supabase
+      .from('quiz_attempts')
+      .insert({ user_id: uid, lesson_id: lessonId, score, total, passed: score === total })
+      .then(() => {}, () => {});
   };
 
   const toggle = (lessonId) =>
@@ -220,14 +264,17 @@ export function ProgressProvider({ children }) {
       return next;
     });
 
-  const markComplete = (lessonId) => {
-    syncLesson(lessonId, true);
+  const markComplete = (lessonId, score) => {
+    syncLesson(lessonId, true, score);
     setCompleted((prev) => (prev.has(lessonId) ? prev : new Set(prev).add(lessonId)));
   };
 
   return (
     <ProgressContext.Provider
-      value={{ completed, toggle, markComplete, myList, toggleMyList, lastLesson, setLastLesson }}
+      value={{
+        completed, toggle, markComplete, myList, toggleMyList,
+        lastLesson, setLastLesson, enrollInCourse, recordQuizAttempt,
+      }}
     >
       {children}
     </ProgressContext.Provider>

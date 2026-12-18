@@ -15,6 +15,9 @@ const BILLING_PROFILE_COLUMNS = [
   'subscription_status',
   'current_period_end',
   'cancel_at_period_end',
+  // Onboarding answers (2026-12-18 audit). Rides the extended select so
+  // a database without the column yet falls back to basic, same as billing.
+  'onboarding',
 ].join(',');
 
 // A select naming a column that does not exist yet errors the whole
@@ -99,6 +102,33 @@ export function AuthProvider({ children }) {
       redirectTo: `${window.location.origin}${window.location.pathname}#/reset-password`,
     }),
     setNewPassword: (password) => supabase.auth.updateUser({ password }),
+    // Onboarding answers live on the profile (profiles.onboarding jsonb)
+    // so they follow the account; the page keeps a localStorage copy as
+    // fallback. Update first, insert if no row matched: right after
+    // signup the profile row may not exist yet if the trigger lagged,
+    // and a bare update would silently affect zero rows. Not an upsert:
+    // PostgREST merge-duplicates needs table-level UPDATE, which clients
+    // must never have on profiles (billing columns). Column grants cover
+    // exactly {id, onboarding}; is_premium and billing stay server-only.
+    onboarding: profile?.onboarding ?? null,
+    saveOnboarding: async (answers) => {
+      const userId = userIdRef.current;
+      if (!userId) return { error: { message: 'Sign in first.' } };
+      try {
+        let result = await supabase.from('profiles')
+          .update({ onboarding: answers }).eq('id', userId).select('id');
+        if (!result.error && !result.data?.length) {
+          result = await supabase.from('profiles')
+            .insert({ id: userId, onboarding: answers });
+        }
+        if (!result.error) {
+          setProfile((prev) => (prev ? { ...prev, onboarding: answers } : prev));
+        }
+        return result;
+      } catch (error) {
+        return { error };
+      }
+    },
     updateDisplayName: async (displayName) => {
       const userId = userIdRef.current;
       if (!userId) return { error: { message: 'Sign in first.' } };
@@ -119,6 +149,8 @@ export function useAuth() {
     loading: false,
     profile: null,
     billing: {},
+    onboarding: null,
+    saveOnboarding: async () => ({ error: { message: 'Sign in first.' } }),
     refreshProfile: async () => null,
   };
 }
