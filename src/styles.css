@@ -49,7 +49,8 @@ img { -webkit-user-drag: none; user-select: none; }
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
-.topbar .wordmark { font-size: 25px; font-weight: 900; color: var(--violet); letter-spacing: 0.2px; line-height: 1; white-space: nowrap; flex: 0 0 auto; }
+.topbar .wordmark { display: inline-flex; align-items: center; flex: 0 0 auto; line-height: 0; }
+.topbar .wordmark img { height: 27px; width: auto; display: block; }
 .topbar .page-label {
   font-size: 17px; font-weight: 800; line-height: 1;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
@@ -373,7 +374,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .quiz .btn { width: 100%; }
 
 .footer { padding: 26px var(--pad) 10px; border-top: 1px solid var(--line); margin-top: 22px; }
-.footer .wordmark { font-size: 22px; font-weight: 900; color: var(--violet); }
+.footer .wordmark img { width: 140px; height: auto; display: block; }
 .footer p { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
 
 /* ---------- Tablet / desktop scale-up ---------- */
@@ -471,6 +472,7 @@ img { -webkit-user-drag: none; user-select: none; }
 
 /* Forms (auth, checkout, settings) */
 .auth-page { max-width: 480px; margin: 0 auto; width: 100%; }
+.auth-logo { width: 150px; height: auto; display: block; margin: 6px 0 18px; }
 .auth-sub { margin: 2px 0 18px; }
 .form { display: flex; flex-direction: column; gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
@@ -669,7 +671,7 @@ img { -webkit-user-drag: none; user-select: none; }
 
 /* Footer (full site footer) */
 .footer { padding: 28px var(--pad) 18px; }
-.footer-brand .wordmark { font-size: 24px; }
+
 .footer-brand p { margin: 8px 0 0; }
 .footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; margin-top: 24px; }
 .footer-col { display: flex; flex-direction: column; }
