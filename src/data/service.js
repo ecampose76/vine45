@@ -39,6 +39,22 @@ export async function getFeaturedCourse() {
   return courses.find((c) => c.featured) ?? courses[0];
 }
 
+// Synchronous bundled-catalog reads for first paint (PageSpeed CLS fix,
+// 2026-12-18): Home used to render empty, then populate in an effect,
+// shifting the whole page (CLS 0.934). Catalog metadata is bundled, so
+// featured/rows/curated trending are known before first render.
+export function getFeaturedCourseSync() {
+  return courses.find((c) => c.featured) ?? courses[0];
+}
+export function getRowsSync() {
+  return rowOrder
+    .map((name) => ({ name, courses: courses.filter((c) => c.row === name) }))
+    .filter((r) => r.courses.length > 0);
+}
+export function getTrendingCuratedSync() {
+  return trendingIds.map((id) => courses.find((c) => c.id === id)).filter(Boolean);
+}
+
 export async function getRows() {
   return rowOrder
     .map((name) => ({ name, courses: courses.filter((c) => c.row === name) }))
