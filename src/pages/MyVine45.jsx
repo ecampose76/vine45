@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
+import SafeImage from '../components/SafeImage.jsx';
 import {
   IconAward, IconBook, IconCheck, IconGear, IconGlass, IconHelp, IconLock,
   IconPlay, IconSparkle,
@@ -116,7 +117,9 @@ export default function MyVine45() {
               const { lesson, number, total } = resumeLesson(c, completed, lastLesson);
               return (
                 <Link key={c.id} to={`/course/${c.id}/lesson/${lesson.id}`} className="resume-card">
-                  <img src={c.artwork} alt="" loading="lazy" />
+                  {/* Title text rides on top, so alt stays empty and
+                      the fallback is gradient only. */}
+                  <SafeImage src={c.artwork} alt="" loading="lazy" />
                   <span className="resume-shade" />
                   <span className="resume-body">
                     <span className="resume-course">{c.title}</span>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SafeImage from '../components/SafeImage.jsx';
 import { IconPlay } from '../components/icons.jsx';
 
 // About, placeholder story, final structure and tone.
@@ -6,7 +7,11 @@ export default function About() {
   return (
     <main>
       <section className="detail-hero about-hero">
-        <img src="assets/barrels.jpg" alt="" />
+        <SafeImage
+          src="assets/barrels.jpg"
+          alt="Wine barrels"
+          fallbackTitle="Wine Education, Simplified."
+        />
         <div className="shade" />
         <div className="detail-hero-content">
           <h1 className="two-tone">

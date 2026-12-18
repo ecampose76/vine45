@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
+import SafeImage from '../components/SafeImage.jsx';
 import { IconPlay, IconPlus, IconCheck } from '../components/icons.jsx';
 import { getFeaturedCourse, getRows, getTrending } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
@@ -74,7 +75,12 @@ export default function Home() {
 
       {featured && (
         <section className="billboard">
-          <img className="hero" src={featured.artwork} alt="" />
+          <SafeImage
+            className="hero"
+            src={featured.artwork}
+            alt={`${featured.title} course artwork`}
+            fallbackTitle={featured.title}
+          />
           <div className="shade" />
           <span className="poster-mark" aria-hidden="true">Vine45</span>
           <div className="content">
@@ -127,7 +133,12 @@ export default function Home() {
                   <svg className="top5-num" viewBox="0 0 60 92" aria-hidden="true">
                     <text x="30" y="84" textAnchor="middle">{i + 1}</text>
                   </svg>
-                  <img src={c.poster ?? c.artwork} alt="" loading="lazy" />
+                  <SafeImage
+                    src={c.poster ?? c.artwork}
+                    alt={`${c.title} course poster`}
+                    fallbackTitle={c.title}
+                    loading="lazy"
+                  />
                 </span>
               </Link>
             ))}

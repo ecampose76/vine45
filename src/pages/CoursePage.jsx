@@ -58,7 +58,7 @@ function useReadingProgress(deps) {
 // One question at a time: instant feedback, wrong answers teach.
 // Perfect score completes the lesson; anything less can retry or move on
 // and come back, progress stays honest either way.
-function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
+function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel }) {
   const questions = lesson.quiz ?? [];
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -106,7 +106,10 @@ function QuizBlock({ lesson, onPass, nextTo, nextLabel }) {
       setIndex(index + 1);
     } else {
       setFinished(true);
-      if (perfect) onPass();
+      // Every finished attempt is persisted (pass or not); a perfect
+      // score also completes the lesson with the score attached.
+      onAttempt?.(score, questions.length);
+      if (perfect) onPass(score);
     }
   };
 
@@ -647,8 +650,10 @@ export default function CoursePage() {
   const [notFound, setNotFound] = useState(false);
   const [view, setView] = useState('lesson'); // mobile toggle: lesson | lessons
   const [listTab, setListTab] = useState('lessons'); // Lessons | More Like This
-  const { completed, toggle, markComplete, myList, toggleMyList, lastLesson, setLastLesson } =
-    useProgress();
+  const {
+    completed, toggle, markComplete, myList, toggleMyList,
+    lastLesson, setLastLesson, enrollInCourse, recordQuizAttempt,
+  } = useProgress();
   const { isPremium, loading: authLoading } = useAuth();
   const completionRef = useRef(null);
 
@@ -845,6 +850,16 @@ export default function CoursePage() {
     if (course && current) setLastLesson(course.id, current.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course?.id, current?.id]);
+
+  // Course start = opening a lesson you can actually read. Enroll then
+  // (idempotent, first start wins), not on course-detail browsing and
+  // never for guests or a locked Premium lesson. mayRead flips true
+  // once the profile loads for Premium members, so the effect re-runs
+  // and enrolls then; the progress store dedupes repeat calls.
+  useEffect(() => {
+    if (course && mayRead) enrollInCourse(course.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course?.id, mayRead]);
 
   const readFrac = useReadingProgress([current?.id, view]);
 
@@ -1060,7 +1075,8 @@ export default function CoursePage() {
                   </p>
                   <QuizBlock
                     lesson={currentLesson}
-                    onPass={() => markComplete(current.id)}
+                    onPass={(score) => markComplete(current.id, score)}
+                    onAttempt={(score, total) => recordQuizAttempt(current.id, score, total)}
                     nextTo={next ? lessonPath(next) : undefined}
                     nextLabel={next?.capstone ? 'The capstone' : 'Next lesson'}
                   />

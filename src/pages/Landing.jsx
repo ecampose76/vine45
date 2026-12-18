@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
+import SafeImage from '../components/SafeImage.jsx';
 import { IconPlay, IconBook, IconCheck, IconTarget, IconChevronDown } from '../components/icons.jsx';
 import { getAllCourses } from '../data/service.js';
 import { FAQS, PREMIUM_PRICE } from '../data/content.js';
@@ -31,7 +32,12 @@ export default function Landing() {
   return (
     <main>
       <section className="billboard landing-hero">
-        <img className="hero" src="assets/hero-bordeaux.jpg" alt="" />
+        <SafeImage
+          className="hero"
+          src="assets/hero-bordeaux.jpg"
+          alt="Bordeaux vineyard"
+          fallbackTitle="Wine Education, Simplified."
+        />
         <div className="shade" />
         <span className="poster-mark" aria-hidden="true">Vine45</span>
         <div className="content">

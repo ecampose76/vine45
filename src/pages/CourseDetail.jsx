@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import { ContinueBar, LessonList, SeriesTabs } from '../components/LessonList.jsx';
+import SafeImage from '../components/SafeImage.jsx';
 import { IconCheck } from '../components/icons.jsx';
 import { getCourse, getRelated, courseLessons, courseQuizCount } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
@@ -127,7 +128,11 @@ export default function CourseDetail() {
   return (
     <main className="detail-page">
       <section className="detail-hero">
-        <img src={course.artwork} alt="" />
+        <SafeImage
+          src={course.artwork}
+          alt={`${course.title} course artwork`}
+          fallbackTitle={course.title}
+        />
         <div className="shade" />
         <div className="detail-hero-content">
           <Link to="/courses" className="back-link">‹ All courses</Link>
@@ -188,7 +193,12 @@ export default function CourseDetail() {
 
           <section className="page" style={{ paddingTop: 0 }}>
             <div className="instructor-card founder-card">
-              <img className="avatar founder-photo" src="assets/elias-campos.jpg" alt="Elias Campos" />
+              <SafeImage
+                className="avatar founder-photo"
+                src="assets/elias-campos.jpg"
+                alt="Elias Campos"
+                fallbackTitle="EC"
+              />
               <div>
                 <div className="step-title">Elias Campos</div>
                 <p className="founder-role">Founder of Vine45</p>
