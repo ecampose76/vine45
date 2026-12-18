@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import SafeImage from './SafeImage.jsx';
 import { IconBookmark, IconCheck, IconChevronDown, IconLock, IconPlay } from './icons.jsx';
 
 // Streaming-style lesson list (Crunchyroll anatomy, Vine45 words): landscape
@@ -24,9 +25,12 @@ function LessonRow({ course, lesson, number, moduleTitle, done, isCurrent, locke
   const inner = (
     <>
       <span className={`ep-thumb${done ? ' done' : ''}`}>
-        <img
+        {/* Lesson title sits beside the thumb, so alt stays empty;
+            the fallback panel still carries the title visually. */}
+        <SafeImage
           src={lesson.image ?? course.artwork}
           alt=""
+          fallbackTitle={lesson.title}
           loading="lazy"
           style={lesson.imagePosition ? { objectPosition: lesson.imagePosition } : undefined}
         />

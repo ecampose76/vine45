@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SafeImage from './SafeImage.jsx';
 import { TierNote } from './CourseCard.jsx';
 import { IconCheck } from './icons.jsx';
 import { useAuth } from '../state/auth.js';
@@ -21,9 +22,10 @@ export default function LessonCard({ episode }) {
       aria-label={`${episode.title}, ${episode.courseTitle}${locked ? ' (Premium)' : ''}`}
     >
       <div className="thumb">
-        <img
+        <SafeImage
           src={episode.image}
-          alt=""
+          alt={`${episode.title} lesson artwork`}
+          fallbackTitle={episode.title}
           loading="lazy"
           style={episode.imagePosition ? { objectPosition: episode.imagePosition } : undefined}
         />

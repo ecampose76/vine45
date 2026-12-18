@@ -26,6 +26,8 @@
 // Unknown types render nothing. No video type: the MVP has no video,
 // lessons are read + audio (see DESIGN-SYSTEM.md).
 
+import SafeImage from './SafeImage.jsx';
+
 function VisualShell({ title, caption, children, className = '' }) {
   return (
     <figure className={`lv ${className}`}>
@@ -40,7 +42,12 @@ function FigureVisual({ visual }) {
   if (!visual.src) return null;
   return (
     <figure className="lv lv-figure">
-      <img src={visual.src} alt={visual.alt ?? ''} loading="lazy" />
+      <SafeImage
+        src={visual.src}
+        alt={visual.alt ?? visual.caption ?? ''}
+        fallbackTitle={visual.title ?? visual.alt ?? visual.caption}
+        loading="lazy"
+      />
       {(visual.caption || visual.credit) && (
         <figcaption className="lv-caption">
           {visual.caption}
@@ -88,7 +95,12 @@ function MapVisual({ visual }) {
   if (!visual.src) return null;
   return (
     <VisualShell title={visual.title} className="lv-map">
-      <img src={visual.src} alt={visual.alt ?? ''} loading="lazy" />
+      <SafeImage
+        src={visual.src}
+        alt={visual.alt ?? visual.caption ?? ''}
+        fallbackTitle={visual.title ?? visual.alt ?? visual.caption}
+        loading="lazy"
+      />
       {(visual.caption || visual.credit) && (
         <figcaption className="lv-caption">
           {visual.caption}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SafeImage from './SafeImage.jsx';
 import { IconCheck, IconLock } from './icons.jsx';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
@@ -38,7 +39,12 @@ export default function CourseCard({ course, showProgress = false, to }) {
   return (
     <Link to={to ?? `/course/${course.id}/detail`} className="card" aria-label={label}>
       <div className="thumb">
-        <img src={course.poster ?? course.artwork} alt="" loading="lazy" />
+        <SafeImage
+          src={course.poster ?? course.artwork}
+          alt={`${course.title} course poster`}
+          fallbackTitle={course.title}
+          loading="lazy"
+        />
         {finished && (
           <span className="card-badge-done">
             <IconCheck /> Finished
