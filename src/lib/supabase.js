@@ -7,12 +7,13 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_TZ4QkP
 
 export const supabase = createClient(url, anonKey);
 
-// Audio lives only in the private 'audio' bucket at
-// <course-id>/<file>.mp3, served through signed URLs to Premium
-// accounts. Lesson metadata carries the same path prefixed with
-// 'audio/'; that prefix is stripped to derive the storage path.
-// There is no public copy and no public fallback URL: narration is
-// part of the paid content, same as the lesson text.
+// Audio lives in the private Cloudflare R2 bucket vine45-audio at
+// <course-id>/<file>.mp3, served through presigned URLs minted by the
+// audio-url Edge Function for Premium accounts. The Supabase 'audio'
+// bucket copy remains as a signed-URL fallback if R2 or the function
+// fails. Lesson metadata carries the same path prefixed with 'audio/';
+// that prefix is stripped to derive the storage path. There is no
+// public copy: narration is part of the paid content.
 export function audioStoragePath(lesson) {
   const meta = lesson?.audio;
   if (!meta) return null;
@@ -47,6 +48,12 @@ export async function resolveAudioUrl(lesson, { force = false } = {}) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     if (attempt > 0) await sleep(attempt * 600);
     try {
+      const { data: fnData, error: fnError } = await supabase.functions
+        .invoke('audio-url', { body: { path } });
+      if (!fnError && fnData?.url) {
+        signedUrlCache.set(path, fnData.url);
+        return fnData.url;
+      }
       const { data, error } = await supabase.storage
         .from('audio')
         .createSignedUrl(path, 60 * 60 * 6);
