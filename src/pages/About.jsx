@@ -11,6 +11,8 @@ export default function About() {
           src="assets/barrels.jpg"
           alt="Wine barrels"
           fallbackTitle="Wine Education, Simplified."
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="shade" />
         <div className="detail-hero-content">

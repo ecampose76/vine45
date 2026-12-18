@@ -132,6 +132,8 @@ export default function CourseDetail() {
           src={course.artwork}
           alt={`${course.title} course artwork`}
           fallbackTitle={course.title}
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="shade" />
         <div className="detail-hero-content">

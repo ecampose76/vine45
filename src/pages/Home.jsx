@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import SafeImage from '../components/SafeImage.jsx';
 import { IconPlay, IconPlus, IconCheck } from '../components/icons.jsx';
-import { getFeaturedCourse, getRows, getTrending } from '../data/service.js';
+import { getFeaturedCourseSync, getRowsSync, getTrending, getTrendingCuratedSync } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 
 // Two-tone row titles in brand style.
@@ -40,14 +40,14 @@ function scrollToRow(id) {
 }
 
 export default function Home() {
-  const [featured, setFeatured] = useState(null);
-  const [rows, setRows] = useState([]);
-  const [trending, setTrending] = useState([]);
+  // Sync first paint from the bundled catalog; only the trending RPC
+  // resolves later, into a row that already occupies its space.
+  const [featured] = useState(getFeaturedCourseSync);
+  const [rows] = useState(getRowsSync);
+  const [trending, setTrending] = useState(getTrendingCuratedSync);
   const { completed, myList, toggleMyList } = useProgress();
 
   useEffect(() => {
-    getFeaturedCourse().then(setFeatured);
-    getRows().then(setRows);
     getTrending().then(setTrending);
   }, []);
 
@@ -80,6 +80,9 @@ export default function Home() {
             src={featured.artwork}
             alt={`${featured.title} course artwork`}
             fallbackTitle={featured.title}
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 900px) 1200px, 100vw"
           />
           <div className="shade" />
           <span className="poster-mark" aria-hidden="true">Vine45</span>

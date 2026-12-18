@@ -37,6 +37,8 @@ export default function Landing() {
           src="assets/hero-bordeaux.jpg"
           alt="Bordeaux vineyard"
           fallbackTitle="Wine Education, Simplified."
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="shade" />
         <span className="poster-mark" aria-hidden="true">Vine45</span>
