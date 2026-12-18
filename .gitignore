@@ -3,3 +3,11 @@ dist/
 .DS_Store
 *.local
 .env*
+
+# Paid lesson audio: never commit or deploy app/public/audio.
+# Local MP3s stay on disk only because supabase/generate-seed.mjs
+# validates each narrated lesson file exists there, and the karaoke
+# timing scripts read them. Served audio is signed-URL only from
+# the private Supabase bucket. A full-folder upload would re-publish
+# paid audio, so exclude this folder from every deploy batch.
+public/audio/
