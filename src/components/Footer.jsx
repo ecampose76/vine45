@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { courses } from '../data/catalog.js';
 
 // Full site footer. Compact on mobile (above tab-bar clearance), columns on
 // desktop. Hidden on focused flows (auth, onboarding, checkout) and in the
@@ -59,6 +60,16 @@ export default function Footer() {
             ))}
           </div>
         ))}
+      </nav>
+      {/* Public course pages (SEO): plain links so search engines can
+          crawl from the app into every course page. */}
+      <nav className="footer-courses" aria-label="Course pages">
+        <div className="footer-col-title">Courses</div>
+        <div className="footer-course-links">
+          {courses.map((c) => (
+            <a key={c.id} href={`https://vine45.co/courses/${c.id}/`}>{c.title}</a>
+          ))}
+        </div>
       </nav>
       <p className="footer-legal">© {new Date().getFullYear()} Vine45. Please drink responsibly.</p>
     </footer>
