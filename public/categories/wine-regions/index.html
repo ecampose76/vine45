@@ -24,13 +24,13 @@ body{margin:0;background:#050505;color:#f5f5f2;font-family:Inter,system-ui,sans-
 .logo{font-weight:900;letter-spacing:.02em;font-size:24px;color:#f5f5f2;text-decoration:none}
 .logo b{color:#b9c6f5}
 .tag{color:#f7f3c3;font-size:14px}
-.crumbs{color:#888;font-size:14px;margin-bottom:22px}
-.crumbs a{color:#b9c6f5;text-decoration:none}
+.crumbs{color:#999;font-size:14px;margin-bottom:22px}
+.crumbs a{color:#b9c6f5;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 .kicker{color:#b9c6f5;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em}
 .lede{font-size:20px;color:#d8d8d2;max-width:680px}
 .meta{color:#aaa;margin:18px 0}
-.cta{display:inline-block;background:#8b5cf6;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
+.cta{display:inline-block;background:#7c3aed;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
 .small{color:#aaa;font-size:14px;margin-top:10px}
 section{margin-top:44px}
 h2{font-size:30px;margin-bottom:12px}
@@ -44,13 +44,20 @@ a{color:#b9c6f5}
 .note{background:#171321;border:1px solid #34265c;border-radius:16px;padding:18px;color:#ddd6fe}
 .cat-links{display:flex;flex-wrap:wrap;gap:8px 18px}
 .cat-links a{text-decoration:none}
-footer{margin-top:56px;color:#888;font-size:14px}
+footer{color:#999;font-size:14px}
+.footwrap{padding-top:0}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:2px solid #b9c6f5;outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:12px;background:#f7f3c3;color:#000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
+.skip:focus{left:12px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<main class="wrap" id="main">
 <div class="top"><a class="logo" href="https://vine45.co/">VINE<b>45</b></a><div class="tag">Wine education. Simplified.</div></div>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="https://vine45.co/">Home</a> &rsaquo; Wine Regions</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://vine45.co/">Home</a> &rsaquo; <span aria-current="page">Wine Regions</span></nav>
 <div class="kicker">Wine Regions &middot; 2 courses &middot; 30 lessons</div>
 <h1>Wine regions, district by district.</h1>
 <p class="lede">Guests buy places as much as flavors. These courses break each region into the districts that matter, what grows there, and the one line that helps a guest choose with confidence.</p>
@@ -60,13 +67,13 @@ footer{margin-top:56px;color:#888;font-size:14px}
 <section><h2>The courses</h2>
 <div class="course-grid">
 <a class="course-card" href="https://vine45.co/courses/napa-valley/">
-<img src="/assets/posters/napa-valley.jpg" alt="Napa Valley course poster" loading="lazy">
+<img src="/assets/posters/napa-valley.jpg" alt="" loading="lazy">
 <span class="course-title">Napa Valley</span>
 <small>Intermediate &middot; 16 lessons</small>
 <span class="course-syn">How a small valley became Cabernet’s second capital, and which bottles actually earn their price.</span>
 </a>
 <a class="course-card" href="https://vine45.co/courses/sonoma-county/">
-<img src="/assets/posters/sonoma-county.jpg" alt="Sonoma County course poster" loading="lazy">
+<img src="/assets/posters/sonoma-county.jpg" alt="" loading="lazy">
 <span class="course-title">Sonoma County</span>
 <small>Intermediate &middot; 14 lessons</small>
 <span class="course-syn">Nine core appellations, one county, every style from fog-cooled Pinot Noir to benchland Zinfandel. Know which Sonoma is in the glass.</span>
@@ -75,7 +82,7 @@ footer{margin-top:56px;color:#888;font-size:14px}
 <section class="note"><strong>One subscription, every course.</strong> Premium opens the full Vine45 library, not just Wine Regions. Start with 7 days free, keep what helps you sell, cancel anytime. <a href="https://vine45.co/#/courses">Browse the library in Vine45</a>.</section>
 <section><h2>Browse other categories</h2>
 <div class="cat-links"><a href="https://vine45.co/categories/grape-varieties/">Grape Varieties</a><a href="https://vine45.co/categories/winemaking/">Winemaking</a><a href="https://vine45.co/categories/wine-styles/">Wine Styles</a><a href="https://vine45.co/categories/wine-food-pairing/">Wine &amp; Food Pairing</a><a href="https://vine45.co/categories/wine-service/">Wine Service</a><a href="https://vine45.co/categories/wine-sales-techniques/">Wine Sales Techniques</a><a href="https://vine45.co/categories/wine-tasting-evaluation/">Wine Tasting &amp; Evaluation</a><a href="https://vine45.co/categories/hospitality-guest-experience/">Hospitality &amp; Guest Experience</a></div></section>
-<footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="https://vine45.co/">vine45.co</a></footer>
 </main>
+<div class="wrap footwrap"><footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="https://vine45.co/">vine45.co</a></footer></div>
 </body>
 </html>
