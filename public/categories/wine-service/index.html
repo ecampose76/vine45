@@ -24,13 +24,13 @@ body{margin:0;background:#050505;color:#f5f5f2;font-family:Inter,system-ui,sans-
 .logo{font-weight:900;letter-spacing:.02em;font-size:24px;color:#f5f5f2;text-decoration:none}
 .logo b{color:#b9c6f5}
 .tag{color:#f7f3c3;font-size:14px}
-.crumbs{color:#888;font-size:14px;margin-bottom:22px}
-.crumbs a{color:#b9c6f5;text-decoration:none}
+.crumbs{color:#999;font-size:14px;margin-bottom:22px}
+.crumbs a{color:#b9c6f5;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 .kicker{color:#b9c6f5;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em}
 .lede{font-size:20px;color:#d8d8d2;max-width:680px}
 .meta{color:#aaa;margin:18px 0}
-.cta{display:inline-block;background:#8b5cf6;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
+.cta{display:inline-block;background:#7c3aed;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
 .small{color:#aaa;font-size:14px;margin-top:10px}
 section{margin-top:44px}
 h2{font-size:30px;margin-bottom:12px}
@@ -44,13 +44,20 @@ a{color:#b9c6f5}
 .note{background:#171321;border:1px solid #34265c;border-radius:16px;padding:18px;color:#ddd6fe}
 .cat-links{display:flex;flex-wrap:wrap;gap:8px 18px}
 .cat-links a{text-decoration:none}
-footer{margin-top:56px;color:#888;font-size:14px}
+footer{color:#999;font-size:14px}
+.footwrap{padding-top:0}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:2px solid #b9c6f5;outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:12px;background:#f7f3c3;color:#000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
+.skip:focus{left:12px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<main class="wrap" id="main">
 <div class="top"><a class="logo" href="https://vine45.co/">VINE<b>45</b></a><div class="tag">Wine education. Simplified.</div></div>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="https://vine45.co/">Home</a> &rsaquo; Wine Service</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://vine45.co/">Home</a> &rsaquo; <span aria-current="page">Wine Service</span></nav>
 <div class="kicker">Wine Service &middot; 1 course &middot; 15 lessons</div>
 <h1>Wine service, done right.</h1>
 <p class="lede">The bottle can be perfect and still land wrong. These courses cover the craft between the cellar and the guest: temperature, glassware, opening, pouring, and decanting with calm hands.</p>
@@ -60,7 +67,7 @@ footer{margin-top:56px;color:#888;font-size:14px}
 <section><h2>The course</h2>
 <div class="course-grid">
 <a class="course-card" href="https://vine45.co/courses/tableside-service/">
-<img src="/assets/posters/tableside-service.jpg" alt="Tableside Service course poster" loading="lazy">
+<img src="/assets/posters/tableside-service.jpg" alt="" loading="lazy">
 <span class="course-title">Tableside Service</span>
 <small>All levels &middot; 15 lessons</small>
 <span class="course-syn">The craft between the cellar and the guest, presentation, opening, pouring, temperature, glassware, decanting, and recovering gracefully when a bottle goes wrong.</span>
@@ -69,7 +76,7 @@ footer{margin-top:56px;color:#888;font-size:14px}
 <section class="note"><strong>One subscription, every course.</strong> Premium opens the full Vine45 library, not just Wine Service. Start with 7 days free, keep what helps you sell, cancel anytime. <a href="https://vine45.co/#/courses">Browse the library in Vine45</a>.</section>
 <section><h2>Browse other categories</h2>
 <div class="cat-links"><a href="https://vine45.co/categories/grape-varieties/">Grape Varieties</a><a href="https://vine45.co/categories/wine-regions/">Wine Regions</a><a href="https://vine45.co/categories/winemaking/">Winemaking</a><a href="https://vine45.co/categories/wine-styles/">Wine Styles</a><a href="https://vine45.co/categories/wine-food-pairing/">Wine &amp; Food Pairing</a><a href="https://vine45.co/categories/wine-sales-techniques/">Wine Sales Techniques</a><a href="https://vine45.co/categories/wine-tasting-evaluation/">Wine Tasting &amp; Evaluation</a><a href="https://vine45.co/categories/hospitality-guest-experience/">Hospitality &amp; Guest Experience</a></div></section>
-<footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="https://vine45.co/">vine45.co</a></footer>
 </main>
+<div class="wrap footwrap"><footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="https://vine45.co/">vine45.co</a></footer></div>
 </body>
 </html>
