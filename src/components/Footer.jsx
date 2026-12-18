@@ -60,7 +60,7 @@ export default function Footer() {
       <nav className="footer-cols" aria-label="Footer">
         {COLUMNS.map((col) => (
           <div className="footer-col" key={col.title}>
-            <div className="footer-col-title">{col.title}</div>
+            <h2 className="footer-col-title">{col.title}</h2>
             {col.links.map(([label, to]) => (
               <Link key={to + label} to={to}>{label}</Link>
             ))}
@@ -70,7 +70,7 @@ export default function Footer() {
       {/* Public course pages (SEO): plain links so search engines can
           crawl from the app into every course page. */}
       <nav className="footer-courses" aria-label="Course pages">
-        <div className="footer-col-title">Courses</div>
+        <h2 className="footer-col-title">Courses</h2>
         <div className="footer-course-links">
           {courses.map((c) => (
             <a key={c.id} href={`https://vine45.co/courses/${c.id}/`}>{c.title}</a>
@@ -78,7 +78,7 @@ export default function Footer() {
         </div>
       </nav>
       <nav className="footer-courses" aria-label="Category pages">
-        <div className="footer-col-title">Categories</div>
+        <h2 className="footer-col-title">Categories</h2>
         <div className="footer-course-links">
           {CATEGORIES.map((name) => (
             <a key={name} href={`https://vine45.co/categories/${slugify(name)}/`}>{name}</a>

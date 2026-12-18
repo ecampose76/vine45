@@ -24,11 +24,19 @@ export function TierNote({ tier }) {
 // any started course shows its progress bar (Elias, 2026-12-17).
 export default function CourseCard({ course, showProgress = false, to }) {
   const { completed } = useProgress();
+  const { isPremium } = useAuth();
   const pct = coursePercent(course, completed);
   const finished = pct >= 100;
   const started = pct > 0;
+  // aria-label replaces the card contents for screen readers, so it must
+  // carry everything the meta line shows: tier, finished, progress.
+  const label = [
+    course.title,
+    course.tier === 'free' ? 'Free' : isPremium ? null : 'Premium',
+    finished ? 'Finished' : started ? `${pct}% complete` : null,
+  ].filter(Boolean).join(', ');
   return (
-    <Link to={to ?? `/course/${course.id}/detail`} className="card" aria-label={course.title}>
+    <Link to={to ?? `/course/${course.id}/detail`} className="card" aria-label={label}>
       <div className="thumb">
         <img src={course.poster ?? course.artwork} alt="" loading="lazy" />
         {finished && (
@@ -37,7 +45,7 @@ export default function CourseCard({ course, showProgress = false, to }) {
           </span>
         )}
         {(showProgress || started) && !finished && (
-          <div className="progress-track" aria-label={`${pct}% complete`}>
+          <div className="progress-track" aria-hidden="true">
             <div className="progress-fill" style={{ width: `${pct}%` }} />
           </div>
         )}
