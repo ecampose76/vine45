@@ -679,6 +679,13 @@ img { -webkit-user-drag: none; user-select: none; }
   min-height: 44px; display: inline-flex; align-items: center;
 }
 .footer-col a:active { color: #fff; }
+.footer-courses { margin-top: 24px; }
+.footer-course-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.footer-course-links a {
+  color: var(--muted); font-size: 13.5px; font-weight: 600;
+  min-height: 36px; display: inline-flex; align-items: center;
+}
+.footer-course-links a:active { color: #fff; }
 .footer-legal { margin-top: 22px; font-size: 12.5px; }
 
 @media (min-width: 700px) {
