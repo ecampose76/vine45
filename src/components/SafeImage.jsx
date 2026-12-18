@@ -11,6 +11,27 @@ import { useEffect, useState } from 'react';
 // alt stays meaningful for screen readers; when alt is empty the image
 // is decorative (title text adjacent) and the fallback is hidden from
 // assistive tech too.
+// Responsive variants (PageSpeed fix, 2026-12-18): posters ship a
+// 320w variant beside the 800w original, series/hero art a 640w beside
+// 1200w. Cards render ~120-190px wide, heroes ~360px on phones, so the
+// small variant is what phones download. Unknown paths pass through.
+function variantSrcSet(src) {
+  if (typeof src !== 'string') return undefined;
+  const poster = src.match(/^(assets\/posters\/.+)\.jpg$/);
+  if (poster && !/-320$/.test(poster[1])) return `${poster[1]}-320.jpg 320w, ${src} 800w`;
+  const series = src.match(/^(assets\/series\/.+)\.jpg$/);
+  if (series && !/-640$/.test(series[1])) return `${series[1]}-640.jpg 640w, ${src} 1200w`;
+  const hero = src.match(/^(assets\/(?:hero-bordeaux|napa|tuscany|champagne2|decant|pour|barrels))\.jpg$/);
+  if (hero) return `${hero[1]}-640.jpg 640w, ${src} 1080w`;
+  return undefined;
+}
+function defaultSizes(src) {
+  if (typeof src !== 'string') return undefined;
+  if (src.includes('assets/posters/')) return '(min-width: 900px) 190px, 32vw';
+  if (src.includes('assets/series/')) return '(min-width: 900px) 1200px, 100vw';
+  return undefined;
+}
+
 export default function SafeImage({
   src,
   alt = '',
@@ -18,6 +39,8 @@ export default function SafeImage({
   className,
   style,
   loading,
+  fetchPriority,
+  sizes,
 }) {
   const [failed, setFailed] = useState(false);
   // A new src gets a fresh chance (cards recycle across routes).
@@ -44,10 +67,14 @@ export default function SafeImage({
   return (
     <img
       src={src}
+      srcSet={variantSrcSet(src)}
+      sizes={sizes ?? defaultSizes(src)}
       alt={alt}
       className={className}
       style={style}
       loading={loading}
+      fetchPriority={fetchPriority}
+      decoding="async"
       onError={() => setFailed(true)}
     />
   );
