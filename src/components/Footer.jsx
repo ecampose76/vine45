@@ -4,6 +4,12 @@ import { courses } from '../data/catalog.js';
 // Full site footer. Compact on mobile (above tab-bar clearance), columns on
 // desktop. Hidden on focused flows (auth, onboarding, checkout) and in the
 // lesson player, where the fixed action bar owns the bottom of the screen.
+// Public category pages (SEO) live at /categories/<slug>/; slugs must
+// match seo/generate.mjs slugify().
+const slugify = (name) =>
+  name.toLowerCase().replaceAll('&', ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const CATEGORIES = [...new Set(courses.map((c) => c.row))];
+
 const HIDDEN = ['/signin', '/signup', '/onboarding', '/checkout', '/forgot-password', '/reset-password'];
 const LEARNING_ROUTE = /^\/course\/[^/]+(\/lesson\/[^/]+)?$/;
 
@@ -68,6 +74,14 @@ export default function Footer() {
         <div className="footer-course-links">
           {courses.map((c) => (
             <a key={c.id} href={`https://vine45.co/courses/${c.id}/`}>{c.title}</a>
+          ))}
+        </div>
+      </nav>
+      <nav className="footer-courses" aria-label="Category pages">
+        <div className="footer-col-title">Categories</div>
+        <div className="footer-course-links">
+          {CATEGORIES.map((name) => (
+            <a key={name} href={`https://vine45.co/categories/${slugify(name)}/`}>{name}</a>
           ))}
         </div>
       </nav>
