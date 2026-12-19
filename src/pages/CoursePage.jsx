@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import { ContinueBar, LessonList, SeriesTabs } from '../components/LessonList.jsx';
 import { LessonVisual } from '../components/LessonVisuals.jsx';
@@ -129,8 +129,8 @@ function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel }) {
           </div>
           <p className="quiz-result-copy">
             {perfect
-              ? 'Nailed it. That’s the series, in your pocket, on to the capstone.'
-              : 'Close. One more look and you’ve got it, the misses above are the lesson.'}
+              ? 'Nailed it. Marked complete. That’s the series, in your pocket, on to the capstone.'
+              : 'Close. Not marked complete yet. One more look and you’ve got it, the misses above are the lesson.'}
           </p>
           <div className="quiz-result-actions">
             {!perfect && (
@@ -229,7 +229,7 @@ const SPEEDS = [1, 1.25, 1.5];
 // Calm "Listen" bar under the lesson title, only when the lesson has
 // narration. One accent (the play disc); everything else stays quiet.
 // Keyed by lesson id by the caller, so changing lessons stops playback.
-function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, onToggleFollow }) {
+function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, onToggleFollow, autoPlay = false, upNext = null, onEnded, onUserInteract }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -245,7 +245,7 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
   // narration (2026-12-16).
   const [src, setSrc] = useState(null);
   const [status, setStatus] = useState('loading'); // loading | ready | error
-  const wantPlayRef = useRef(false);
+  const wantPlayRef = useRef(autoPlay);
   const startedRef = useRef(false);
   const retriedRef = useRef(false);
   const pendingSeekRef = useRef(null);
@@ -279,6 +279,7 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
   useEffect(() => {
     if (!seekRef) return undefined;
     seekRef.current = (secs) => {
+      onUserInteract?.();
       const el = audioRef.current;
       wantPlayRef.current = true;
       startedRef.current = true;
@@ -299,6 +300,7 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
   const report = (patch) => onPlayback?.(patch);
 
   const toggle = () => {
+    onUserInteract?.();
     const el = audioRef.current;
     if (status === 'error') {
       // Play button doubles as retry when narration failed to load.
@@ -352,10 +354,11 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
       el.currentTime = pendingSeekRef.current;
       pendingSeekRef.current = null;
     }
-    if (wantPlayRef.current && el.paused) el.play().catch(() => {});
+    if (wantPlayRef.current && el.paused) el.play().catch(() => { wantPlayRef.current = false; });
   };
 
   const scrub = (e) => {
+    onUserInteract?.();
     const el = audioRef.current;
     if (!el || !duration) return;
     el.currentTime = Number(e.target.value);
@@ -364,6 +367,7 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
   };
 
   const cycleSpeed = () => {
+    onUserInteract?.();
     const next = (speedIdx + 1) % SPEEDS.length;
     setSpeedIdx(next);
     if (audioRef.current) audioRef.current.playbackRate = SPEEDS[next];
@@ -377,7 +381,7 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
         preload="metadata"
         onPlay={(e) => { startedRef.current = true; setPlaying(true); report({ playing: true, time: e.currentTarget.currentTime }); }}
         onPause={(e) => { setPlaying(false); report({ playing: false, time: e.currentTarget.currentTime }); }}
-        onEnded={() => { wantPlayRef.current = false; setPlaying(false); report({ playing: false }); }}
+        onEnded={() => { wantPlayRef.current = false; setPlaying(false); report({ playing: false }); onEnded?.(); }}
         onTimeUpdate={(e) => { setTime(e.currentTarget.currentTime); report({ time: e.currentTarget.currentTime }); }}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
         onCanPlay={handleCanPlay}
@@ -443,6 +447,35 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
           </svg>
           <span>Follow</span>
         </button>
+      )}
+      {upNext && (
+        <div className="autoplay-next" role="group" aria-label={`Up next: ${upNext.title}`}>
+          <div className="autoplay-ring" aria-hidden="true">
+            <svg viewBox="0 0 44 44">
+              <circle className="autoplay-ring-track" cx="22" cy="22" r="19" />
+              <circle
+                className="autoplay-ring-fill"
+                cx="22" cy="22" r="19"
+                strokeDasharray={2 * Math.PI * 19}
+                strokeDashoffset={2 * Math.PI * 19 * (1 - upNext.fraction)}
+              />
+            </svg>
+            <span>{Math.ceil(upNext.secondsLeft)}</span>
+          </div>
+          <div className="autoplay-copy" aria-live="polite">
+            <span className="autoplay-kicker">Up next</span>
+            <span className="autoplay-title">{upNext.title}</span>
+          </div>
+          <button type="button" className="btn btn-primary autoplay-btn" onClick={upNext.onPlayNow}>
+            Play now
+          </button>
+          <button type="button" className="btn btn-ghost autoplay-btn" onClick={upNext.onCancel}>
+            Cancel
+          </button>
+          <div className="autoplay-bar" aria-hidden="true">
+            <div style={{ width: `${upNext.fraction * 100}%` }} />
+          </div>
+        </div>
       )}
     </div>
   );
@@ -645,6 +678,7 @@ function LessonBody({ lesson, courseId, karaoke }) {
 
 export default function CoursePage() {
   const { courseId, lessonId } = useParams();
+  const navigate = useNavigate();
   const [course, setCourse] = useState(null);
   const [related, setRelated] = useState([]);
   const [notFound, setNotFound] = useState(false);
@@ -873,6 +907,66 @@ export default function CoursePage() {
   }, [current?.id, fetchedSentences]);
 
 
+  // Autoplay next (streaming style): when narration ends, a 4-second
+  // countdown on the player, then the next lesson opens and its audio
+  // starts. Cancel, replay/seek/scrub, scrolling away, hiding the tab,
+  // or navigating anywhere all stop it. A locked next lesson never
+  // starts a countdown. The autoplay intent crosses the route change
+  // via sessionStorage and is consumed once, so Back/refresh do not
+  // replay audio uninvited.
+  const [autoPlayFor, setAutoPlayFor] = useState(null);
+  const [countdown, setCountdown] = useState(null); // { fromId, endsAt, left }
+  useEffect(() => {
+    if (!current?.id) return;
+    try {
+      if (window.sessionStorage.getItem('vine45-autoplay-lesson') === current.id) {
+        window.sessionStorage.removeItem('vine45-autoplay-lesson');
+        setAutoPlayFor(current.id);
+      }
+    } catch { /* private mode: no autoplay, manual play still works */ }
+  }, [current?.id]);
+  const cancelCountdown = () => setCountdown(null);
+  const goToNextAutoplay = () => {
+    if (!course || !next) return;
+    setCountdown(null);
+    try {
+      if (next.audio && next.type !== 'quiz') {
+        window.sessionStorage.setItem('vine45-autoplay-lesson', next.id);
+      }
+    } catch { /* ignore */ }
+    navigate(`/course/${course.id}/lesson/${next.id}`);
+  };
+  const goNextRef = useRef(goToNextAutoplay);
+  goNextRef.current = goToNextAutoplay;
+  const startCountdown = () => {
+    if (!next || !current) return;
+    if (course.tier === 'premium' && !isPremium) return; // locked next: stop gracefully
+    setCountdown({ fromId: current.id, endsAt: Date.now() + 4000, left: 4 });
+  };
+  useEffect(() => {
+    if (!countdown) return undefined;
+    if (countdown.fromId !== current?.id) { setCountdown(null); return undefined; }
+    const tick = () => {
+      const left = (countdown.endsAt - Date.now()) / 1000;
+      if (left <= 0) goNextRef.current();
+      else setCountdown((c) => (c ? { ...c, left } : c));
+    };
+    const id = window.setInterval(tick, 100);
+    const stop = () => setCountdown(null);
+    const onVis = () => { if (document.hidden) stop(); };
+    const onKey = (e) => { if (e.key === 'Escape') stop(); };
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('keydown', onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [countdown?.fromId, countdown?.endsAt, current?.id]);
+
   if (notFound) {
     return (
       <main className="course-header">
@@ -901,11 +995,20 @@ export default function CoursePage() {
   // Fresh sequential match for this render pass (see karaoke.match).
   karaoke?.beginRender();
 
+  // Intentional, every time (Elias, 2026-12-18): Mark complete marks
+  // and advances to the next lesson. Last lesson: if that finished the
+  // series, stay for the completion moment; otherwise go to the series
+  // overview. Already completed: tapping unmarks and stays put.
+  // (Before, this only toggled; advancing happened by accident when
+  // the URL had no lesson id and resume logic picked the next
+  // incomplete lesson, which is why it felt random.)
   const onMarkComplete = () => {
-    const finishing = !isDone && !next;
-    toggle(current.id);
-    if (finishing) {
-      // Let the completion moment render, then bring it into view.
+    cancelCountdown();
+    if (isDone) { toggle(current.id); return; }
+    markComplete(current.id);
+    if (next) {
+      navigate(lessonPath(next));
+    } else if (doneCount + 1 >= lessons.length) {
       setTimeout(
         () => completionRef.current?.scrollIntoView({
           behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -913,6 +1016,8 @@ export default function CoursePage() {
         }),
         80,
       );
+    } else {
+      navigate(`/course/${course.id}/detail`);
     }
   };
 
@@ -1065,6 +1170,16 @@ export default function CoursePage() {
                   showFollowToggle={Boolean(fetchedSentences?.length)}
                   followAlong={followAlong}
                   onToggleFollow={toggleFollowAlong}
+                  autoPlay={autoPlayFor === current.id}
+                  onEnded={startCountdown}
+                  onUserInteract={cancelCountdown}
+                  upNext={countdown && next ? {
+                    title: next.title,
+                    secondsLeft: Math.max(0, countdown.left),
+                    fraction: Math.min(1, Math.max(0, countdown.left / 4)),
+                    onPlayNow: goToNextAutoplay,
+                    onCancel: cancelCountdown,
+                  } : null}
                 />
               )}
 
@@ -1120,7 +1235,7 @@ export default function CoursePage() {
                 Premium
               </Link>
             ) : isQuiz ? (
-              <span className="ab-center-label">Series check</span>
+              <span className="ab-center-label">{isDone ? 'Completed' : 'Pass to complete'}</span>
             ) : (
               <button
                 type="button"
