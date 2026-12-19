@@ -23,9 +23,9 @@ function variantSrcSet(src) {
   if (series && !/-640$/.test(series[1])) return `${series[1]}-640.jpg 640w, ${src} 1200w`;
   const hero = src.match(/^(assets\/(?:hero-bordeaux|napa|tuscany|champagne2|decant|pour|barrels))\.jpg$/);
   if (hero) return `${hero[1]}-640.jpg 640w, ${src} 1080w`;
-  // Personalized Napa/Sonoma lesson maps ship an 800w inline variant beside
+  // Personalized Napa/Sonoma/Paso lesson maps ship an 800w inline variant beside
   // the 1600w original the lightbox opens.
-  const napaMap = src.match(/^(assets\/maps\/(?:napa|sonoma)-.+)\.jpg$/);
+  const napaMap = src.match(/^(assets\/maps\/(?:napa|sonoma|paso)-.+)\.jpg$/);
   if (napaMap && !/-800$/.test(napaMap[1])) return `${napaMap[1]}-800.jpg 800w, ${src} 1600w`;
   return undefined;
 }
@@ -33,7 +33,7 @@ function defaultSizes(src) {
   if (typeof src !== 'string') return undefined;
   if (src.includes('assets/posters/')) return '(min-width: 900px) 190px, 32vw';
   if (src.includes('assets/series/')) return '(min-width: 900px) 1200px, 100vw';
-  if (src.includes('assets/maps/napa-') || src.includes('assets/maps/sonoma-')) return '(min-width: 900px) 760px, 100vw';
+  if (src.includes('assets/maps/napa-') || src.includes('assets/maps/sonoma-') || src.includes('assets/maps/paso-')) return '(min-width: 900px) 760px, 100vw';
   return undefined;
 }
 
