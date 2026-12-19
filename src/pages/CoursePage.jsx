@@ -23,7 +23,11 @@ import {
 } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
-import { resolveAudioUrl, invalidateAudioUrl } from '../lib/supabase.js';
+import {
+  subscribePlayer, playerState, setQueue, loadLessonById, toggle as playerToggle,
+  seek as playerSeek, setSpeed as playerSetSpeed, advance as playerAdvance,
+  setCompletionHandler, setEndedVisibleHandler, setNavigateHandler,
+} from '../lib/player.js';
 
 // The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -226,167 +230,61 @@ function formatTime(secs) {
 
 const SPEEDS = [1, 1.25, 1.5];
 
-// Calm "Listen" bar under the lesson title, only when the lesson has
-// narration. One accent (the play disc); everything else stays quiet.
-// Keyed by lesson id by the caller, so changing lessons stops playback.
-function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, onToggleFollow, autoPlay = false, upNext = null, onEnded, onUserInteract }) {
-  const audioRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [speedIdx, setSpeedIdx] = useState(0);
-  // Narration is Premium content: the only src this element ever
-  // gets is a signed Supabase URL. There is no public fallback copy.
-  // The effect keys on the lesson id + audio path strings, never the
-  // lesson object: since content protection, the parent merges
-  // fetched content into a fresh object on every render, and
-  // re-resolving on object identity swapped in a newly minted
-  // signed URL mid-play, reloading the element and stopping
-  // narration (2026-12-16).
-  const [src, setSrc] = useState(null);
-  const [status, setStatus] = useState('loading'); // loading | ready | error
-  const wantPlayRef = useRef(autoPlay);
-  const startedRef = useRef(false);
-  const retriedRef = useRef(false);
-  const pendingSeekRef = useRef(null);
-  const resumeAtRef = useRef(0);
+// Calm "Listen" bar under the lesson title. This is only a view: the
+// actual <audio> element is the persistent singleton in lib/player.js,
+// so playback survives lesson navigation and screen lock, and the
+// queue can advance in the background without this component (or the
+// lesson content fetch) existing at all.
+function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, onToggleFollow, autoPlay = false, upNext = null, onUserInteract }) {
+  const [player, setPlayer] = useState(() => playerState());
+  const onPlaybackRef = useRef(onPlayback);
+  onPlaybackRef.current = onPlayback;
 
-  const load = (force = false) => {
-    setStatus('loading');
-    return resolveAudioUrl(lesson, { force })
-      .then((u) => { setSrc(u); setStatus('ready'); })
-      .catch(() => { setSrc(null); setStatus('error'); setPlaying(false); });
-  };
+  useEffect(() => subscribePlayer((state) => {
+    setPlayer(state);
+    if (state.lessonId === lesson.id) {
+      onPlaybackRef.current?.({ playing: state.playing, time: state.time });
+    }
+  }), [lesson.id]);
 
+  // Opening this lesson points the persistent player at it. If
+  // narration was already playing (manual Next, background advance),
+  // playback continues into this lesson; if the player is already on
+  // this lesson, nothing reloads.
   useEffect(() => {
-    let on = true;
-    setStatus('loading');
-    resolveAudioUrl(lesson)
-      .then((u) => { if (on) { setSrc(u); setStatus('ready'); } })
-      .catch(() => { if (on) { setSrc(null); setStatus('error'); } });
-    return () => { on = false; };
+    const state = playerState();
+    const shouldPlay = autoPlay || (state.playing && state.lessonId !== lesson.id);
+    loadLessonById(lesson.id, { autoplay: shouldPlay });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lesson.id, lesson.audio]);
+  }, [lesson.id]);
 
-  useEffect(() => {
-    const el = audioRef.current;
-    return () => el?.pause();
-  }, []);
-
-  // Karaoke: tapping a sentence seeks (and plays) from there. If the
-  // signed URL has not landed yet, hold the seek and apply it as
-  // soon as the element can play.
   useEffect(() => {
     if (!seekRef) return undefined;
-    seekRef.current = (secs) => {
-      onUserInteract?.();
-      const el = audioRef.current;
-      wantPlayRef.current = true;
-      startedRef.current = true;
-      setTime(secs);
-      onPlayback?.({ playing: true, time: secs });
-      if (el && src) {
-        el.currentTime = secs;
-        el.play().catch(() => {});
-      } else {
-        pendingSeekRef.current = secs;
-        if (status === 'error') load(true);
-      }
-    };
+    seekRef.current = (secs) => { onUserInteract?.(); playerSeek(secs); };
     return () => { seekRef.current = null; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seekRef, onPlayback, src, status]);
+  }, [seekRef, onUserInteract]);
 
-  const report = (patch) => onPlayback?.(patch);
+  const isCurrent = player.lessonId === lesson.id;
+  const playing = isCurrent && player.playing;
+  const time = isCurrent ? player.time : 0;
+  const duration = isCurrent ? player.duration : 0;
+  const status = isCurrent ? player.status : 'loading';
+  const speedIdx = Math.max(0, SPEEDS.indexOf(player.speed));
 
-  const toggle = () => {
-    onUserInteract?.();
-    const el = audioRef.current;
-    if (status === 'error') {
-      // Play button doubles as retry when narration failed to load.
-      wantPlayRef.current = true;
-      startedRef.current = true;
-      retriedRef.current = false;
-      load(true);
-      return;
-    }
-    if (!el || !src) {
-      wantPlayRef.current = true;
-      startedRef.current = true;
-      return;
-    }
-    if (el.paused) {
-      wantPlayRef.current = true;
-      startedRef.current = true;
-      el.play().catch(() => {});
-    } else {
-      wantPlayRef.current = false;
-      el.pause();
-    }
-  };
-
-  // The element errored on a signed URL (expired, revoked, storage
-  // hiccup): evict it, mint a fresh one once, restore position, and
-  // resume if the user had pressed play. A second failure lands in
-  // the clear error state with a retry, never a public path.
-  const handleError = () => {
-    if (!src) return;
-    if (retriedRef.current) {
-      setSrc(null);
-      setStatus('error');
-      setPlaying(false);
-      report({ playing: false });
-      return;
-    }
-    retriedRef.current = true;
-    resumeAtRef.current = audioRef.current?.currentTime || time || 0;
-    invalidateAudioUrl(lesson);
-    load(true);
-  };
-
-  const handleCanPlay = (e) => {
-    const el = e.currentTarget;
-    if (resumeAtRef.current > 0) {
-      el.currentTime = resumeAtRef.current;
-      resumeAtRef.current = 0;
-    }
-    if (pendingSeekRef.current != null) {
-      el.currentTime = pendingSeekRef.current;
-      pendingSeekRef.current = null;
-    }
-    if (wantPlayRef.current && el.paused) el.play().catch(() => { wantPlayRef.current = false; });
-  };
-
+  const toggle = () => { onUserInteract?.(); playerToggle(); };
   const scrub = (e) => {
     onUserInteract?.();
-    const el = audioRef.current;
-    if (!el || !duration) return;
-    el.currentTime = Number(e.target.value);
-    setTime(el.currentTime);
-    report({ time: el.currentTime });
+    const secs = Number(e.target.value);
+    if (audioSeekable()) playerSeek(secs);
   };
-
+  const audioSeekable = () => isCurrent && duration > 0;
   const cycleSpeed = () => {
     onUserInteract?.();
-    const next = (speedIdx + 1) % SPEEDS.length;
-    setSpeedIdx(next);
-    if (audioRef.current) audioRef.current.playbackRate = SPEEDS[next];
+    playerSetSpeed(SPEEDS[(speedIdx + 1) % SPEEDS.length]);
   };
 
   return (
     <div className="audio-bar">
-      <audio
-        ref={audioRef}
-        src={src || undefined}
-        preload="metadata"
-        onPlay={(e) => { startedRef.current = true; setPlaying(true); report({ playing: true, time: e.currentTarget.currentTime }); }}
-        onPause={(e) => { setPlaying(false); report({ playing: false, time: e.currentTarget.currentTime }); }}
-        onEnded={() => { wantPlayRef.current = false; setPlaying(false); report({ playing: false }); onEnded?.(); }}
-        onTimeUpdate={(e) => { setTime(e.currentTarget.currentTime); report({ time: e.currentTarget.currentTime }); }}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onCanPlay={handleCanPlay}
-        onError={handleError}
-      />
       <button
         type="button"
         className="audio-play"
@@ -418,7 +316,7 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
             step="0.1"
             value={Math.min(time, duration || 0)}
             onChange={scrub}
-            disabled={!src}
+            disabled={!isCurrent || status !== 'ready'}
             aria-label="Narration progress"
           />
         )}
@@ -872,6 +770,20 @@ export default function CoursePage() {
     return () => { on = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mayRead, current?.id, contentRetry]);
+  // If content still failed after its retries, try again automatically
+  // on wake/reconnect instead of leaving the error panel sitting there.
+  useEffect(() => {
+    if (contentState.status !== 'error') return undefined;
+    const retry = () => { if (!document.hidden && navigator.onLine) setContentRetry((n) => n + 1); };
+    document.addEventListener('visibilitychange', retry);
+    window.addEventListener('online', retry);
+    window.addEventListener('pageshow', retry);
+    return () => {
+      document.removeEventListener('visibilitychange', retry);
+      window.removeEventListener('online', retry);
+      window.removeEventListener('pageshow', retry);
+    };
+  }, [contentState.status]);
   const contentReady = contentState.status === 'ready' && contentState.lessonId === current?.id;
   // Memoized: a fresh merged object every render retriggered the
   // AudioBar's signed-URL effect and killed playback (2026-12-16).
@@ -907,33 +819,24 @@ export default function CoursePage() {
   }, [current?.id, fetchedSentences]);
 
 
-  // Autoplay next (streaming style): when narration ends, a 4-second
-  // countdown on the player, then the next lesson opens and its audio
-  // starts. Cancel, replay/seek/scrub, scrolling away, hiding the tab,
-  // or navigating anywhere all stop it. A locked next lesson never
-  // starts a countdown. The autoplay intent crosses the route change
-  // via sessionStorage and is consumed once, so Back/refresh do not
-  // replay audio uninvited.
-  const [autoPlayFor, setAutoPlayFor] = useState(null);
+  // Autoplay next (streaming style, screen-lock proof 2026-12-19):
+  // the persistent player owns the queue. Narration ending marks the
+  // lesson complete (player completion handler below). Screen on: a
+  // 4-second Up-next countdown, then advance on the same element.
+  // Screen locked: the player advances immediately in the background
+  // with the preloaded URL, no countdown, no content fetch; this page
+  // syncs its route to the player when it wakes, and content loads
+  // then with retries. Locking during the countdown advances at once
+  // instead of cancelling. Cancel/seek/scrub/scroll still stop it
+  // while visible. A locked next lesson never starts a countdown.
   const [countdown, setCountdown] = useState(null); // { fromId, endsAt, left }
-  useEffect(() => {
-    if (!current?.id) return;
-    try {
-      if (window.sessionStorage.getItem('vine45-autoplay-lesson') === current.id) {
-        window.sessionStorage.removeItem('vine45-autoplay-lesson');
-        setAutoPlayFor(current.id);
-      }
-    } catch { /* private mode: no autoplay, manual play still works */ }
-  }, [current?.id]);
   const cancelCountdown = () => setCountdown(null);
   const goToNextAutoplay = () => {
     if (!course || !next) return;
     setCountdown(null);
-    try {
-      if (next.audio && next.type !== 'quiz') {
-        window.sessionStorage.setItem('vine45-autoplay-lesson', next.id);
-      }
-    } catch { /* ignore */ }
+    // Advance first (same element, preloaded URL), then route. For a
+    // quiz next, advance() stops playback and the page just navigates.
+    playerAdvance({ autoplay: true });
     navigate(`/course/${course.id}/lesson/${next.id}`);
   };
   const goNextRef = useRef(goToNextAutoplay);
@@ -943,6 +846,47 @@ export default function CoursePage() {
     if (course.tier === 'premium' && !isPremium) return; // locked next: stop gracefully
     setCountdown({ fromId: current.id, endsAt: Date.now() + 4000, left: 4 });
   };
+  const startCountdownRef = useRef(startCountdown);
+  startCountdownRef.current = startCountdown;
+
+  // Register queue + handlers with the persistent player. Completion:
+  // narration ending completes that lesson and syncs progress (queued
+  // if locked/offline, flushed on wake); quiz lessons are excluded in
+  // the player. Queue comes from bundled metadata, so background
+  // advance never waits on the protected content fetch.
+  useEffect(() => {
+    if (!course || !current) return;
+    setQueue({ course, lessons, index: currentIndex, canPlay: mayRead });
+    setCompletionHandler((lesson) => { if (lesson.type !== 'quiz') markComplete(lesson.id); });
+    setEndedVisibleHandler(() => startCountdownRef.current());
+    setNavigateHandler((item) => {
+      if (item.courseId === course.id) navigate(`/course/${course.id}/lesson/${item.lesson.id}`);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course?.id, current?.id, mayRead]);
+
+  // Wake sync: if the player advanced while locked, bring the route
+  // to the lesson actually playing. Content then loads with retries.
+  useEffect(() => {
+    if (!course) return undefined;
+    const sync = () => {
+      if (document.hidden) return;
+      const state = playerState();
+      if (state.courseId === course.id && state.lessonId && state.lessonId !== current?.id
+        && lessons.some((l) => l.id === state.lessonId)) {
+        navigate(`/course/${course.id}/lesson/${state.lessonId}`);
+      }
+    };
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pageshow', sync);
+    sync();
+    return () => {
+      document.removeEventListener('visibilitychange', sync);
+      window.removeEventListener('pageshow', sync);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course?.id, current?.id]);
+
   useEffect(() => {
     if (!countdown) return undefined;
     if (countdown.fromId !== current?.id) { setCountdown(null); return undefined; }
@@ -953,7 +897,9 @@ export default function CoursePage() {
     };
     const id = window.setInterval(tick, 100);
     const stop = () => setCountdown(null);
-    const onVis = () => { if (document.hidden) stop(); };
+    // Locking mid-countdown means "keep going", not cancel: advance
+    // now so background playback continues on the same element.
+    const onVis = () => { if (document.hidden) goNextRef.current(); };
     const onKey = (e) => { if (e.key === 'Escape') stop(); };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('wheel', stop, { passive: true });
@@ -1163,15 +1109,12 @@ export default function CoursePage() {
             <>
               {!isQuiz && currentLesson.audio && (
                 <AudioBar
-                  key={current.id}
                   lesson={currentLesson}
                   onPlayback={onPlayback}
                   seekRef={seekRef}
                   showFollowToggle={Boolean(fetchedSentences?.length)}
                   followAlong={followAlong}
                   onToggleFollow={toggleFollowAlong}
-                  autoPlay={autoPlayFor === current.id}
-                  onEnded={startCountdown}
                   onUserInteract={cancelCountdown}
                   upNext={countdown && next ? {
                     title: next.title,
