@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../state/auth.js';
 import { IconSearch } from './icons.jsx';
@@ -6,7 +7,7 @@ import { IconSearch } from './icons.jsx';
 // search / notifications / avatar right. Text links appear on desktop,
 // where the floating tab bar is hidden.
 const LABELS = [
-  [/^\/$/, 'Home'],
+  [/^\/$/, ''],
   [/^\/welcome/, 'Welcome'],
   [/^\/signin/, 'Sign in'],
   [/^\/signup/, 'Sign up'],
@@ -33,9 +34,25 @@ export default function Nav() {
   const { user, loading } = useAuth();
   const { pathname } = useLocation();
   const label = LABELS.find(([re]) => re.test(pathname))?.[1] ?? 'Home';
+  // Home hero runs under the header (Elias, 2026-12-19): the bar is
+  // transparent over the poster art at the top of the page and turns
+  // solid once the hero has scrolled past, so it stays readable
+  // over the rows below.
+  const isHome = pathname === '/';
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!isHome) {
+      setScrolled(false);
+      return undefined;
+    }
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.55);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome]);
 
   return (
-    <header className="topbar">
+    <header className={`topbar${isHome ? ' topbar--overlay' : ''}${isHome && scrolled ? ' is-solid' : ''}`}>
       <Link to="/" className="wordmark" aria-label="Vine45 home"><img src="assets/brand/vine45-wordmark-cream.png" alt="" width="560" height="125" /></Link>
       {label && <span className="page-label">{label}</span>}
       <nav className="desk-links" aria-label="Primary">

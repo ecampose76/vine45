@@ -5,7 +5,7 @@ import { IconCheck } from './icons.jsx';
 import { useAuth } from '../state/auth.js';
 import { useProgress } from '../state/progress.jsx';
 
-// One portrait card for a single lesson ("episode"), same anatomy as
+// One portrait card for a single lesson, same anatomy as
 // CourseCard: poster + title + one muted meta line, quiet tier note.
 // Tap goes straight into that lesson, lessons are completable anytime,
 // not only in series order. Premium lesson + free user detours to

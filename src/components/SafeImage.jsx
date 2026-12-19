@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 
 // Image with a calm fallback (audit fix C, 2026-12-18): if the file is
-// missing or fails to load, render a brand-gradient panel carrying the
+// missing or fails to load, render a flat neutral panel carrying the
 // title instead of a broken-image icon or an empty hole. The fallback
 // keeps the same className/style as the img so layout (aspect ratio,
 // absolute hero fill) is unchanged; styles.css sizes .img-fallback in
 // each context (.card, .ep-thumb, .billboard, .detail-hero, ...).
 // Pass fallbackTitle for the visible panel text; when the title already
-// sits on top of the image (resume cards), omit it for gradient only.
+// sits on top of the image (resume cards), omit it for the panel only.
 // alt stays meaningful for screen readers; when alt is empty the image
 // is decorative (title text adjacent) and the fallback is hidden from
 // assistive tech too.

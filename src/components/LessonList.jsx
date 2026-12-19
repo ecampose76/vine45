@@ -11,7 +11,7 @@ import { IconBookmark, IconCheck, IconChevronDown, IconLock, IconPlay } from './
 // filled element; violet appears only as the active-tab underline.
 
 // No video in the MVP: legacy 'video' lessons are read lessons with audio.
-const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'READ' };
+const TYPE_LABEL = { read: 'Read', quiz: 'Quiz', video: 'Read' };
 
 // One-line hook under the title: the lesson's first takeaway when it's real
 // copy (Cabernet), otherwise quiet type/module meta, never placeholder text.
@@ -50,7 +50,7 @@ function LessonRow({ course, lesson, number, moduleTitle, done, isCurrent, locke
           {number}. {lesson.title}
         </span>
         <span className="ep-meta">{hookFor(lesson, moduleTitle)}</span>
-        {lesson.capstone && <span className="ep-capstone">Capstone · Sell it</span>}
+        {lesson.capstone && <span className="ep-capstone">Capstone: sell it</span>}
       </span>
     </>
   );
@@ -134,7 +134,7 @@ export function LessonList({ course, completed, locked = false, currentId = null
   );
 }
 
-// "Lessons | More Like This", active tab underlined in violet.
+// "Lessons | More like this", active tab underlined in violet.
 export function SeriesTabs({ tab, onChange, showMore = true }) {
   return (
     <div className="series-tabs" role="tablist" aria-label="Lessons or more like this">
@@ -155,7 +155,7 @@ export function SeriesTabs({ tab, onChange, showMore = true }) {
           className={tab === 'more' ? 'on' : ''}
           onClick={() => onChange('more')}
         >
-          More Like This
+          More like this
         </button>
       )}
     </div>
