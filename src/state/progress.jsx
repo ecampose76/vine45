@@ -8,6 +8,7 @@ import { courses } from '../data/catalog.js';
 const KEY = 'vine45-progress-v1';
 const LIST_KEY = 'vine45-mylist-v1';
 const LAST_KEY = 'vine45-last-lesson-v1';
+const PENDING_KEY = 'vine45-progress-pending-v1';
 
 // Local progress is scoped per account (2026-12-17 audit): the bare keys
 // are the guest scope, a signed-in user's scope appends their user id.
@@ -109,6 +110,26 @@ function loadLast(scope) {
   return {};
 }
 
+// Pending progress sync (2026-12-19): narration can finish and mark a
+// lesson complete while the phone is locked or offline, when the
+// Supabase write may fail or never run. Failed writes queue in
+// localStorage (per account scope) and flush on unlock/online/login,
+// so background completion is never lost.
+function loadPending(scope) {
+  try {
+    const raw = localStorage.getItem(keyFor(PENDING_KEY, scope));
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+function savePending(scope, rows) {
+  try { localStorage.setItem(keyFor(PENDING_KEY, scope), JSON.stringify(rows)); } catch { /* storage unavailable */ }
+}
+function queuePending(scope, row) {
+  const rows = loadPending(scope).filter((r) => r.lessonId !== row.lessonId);
+  rows.push(row);
+  savePending(scope, rows);
+}
+
 export function ProgressProvider({ children }) {
   // Which account the in-memory state belongs to: null = guest. Starts as
   // guest until the session resolves, then switches to that user's scope.
@@ -142,6 +163,7 @@ export function ProgressProvider({ children }) {
         setLastLessonMap(loadLast(uid));
       }
       if (!uid) return;
+      flushRef.current?.();
       try {
         const [{ data: prog }, { data: list }] = await Promise.all([
           supabase.from('lesson_progress').select('lesson_id').eq('user_id', uid),
@@ -202,18 +224,59 @@ export function ProgressProvider({ children }) {
     });
   };
 
-  const syncLesson = (lessonId, done, score) => {
-    const uid = userIdRef.current;
-    if (!uid) return;
-    // Score rides along only when given (a passed quiz). Omitting the
-    // column leaves any stored score untouched on conflict, so toggling
-    // a read lesson never wipes a quiz score.
+  const writeLesson = async (uid, lessonId, done, score) => {
     const row = { user_id: uid, lesson_id: lessonId };
     if (score != null) row.score = score;
     const q = done
       ? supabase.from('lesson_progress').upsert(row)
       : supabase.from('lesson_progress').delete().eq('user_id', uid).eq('lesson_id', lessonId);
-    q.then(() => {}, () => {});
+    const { error } = await q;
+    if (error) throw error;
+  };
+
+  const flushingRef = useRef(false);
+  const flushPending = async () => {
+    const uid = userIdRef.current;
+    if (!uid || flushingRef.current) return;
+    const rows = loadPending(uid);
+    if (!rows.length) return;
+    flushingRef.current = true;
+    const remaining = [];
+    for (const r of rows) {
+      try { await writeLesson(uid, r.lessonId, r.done, r.score); }
+      catch { remaining.push(r); }
+    }
+    savePending(uid, remaining);
+    flushingRef.current = false;
+  };
+  const flushRef = useRef(flushPending);
+  flushRef.current = flushPending;
+
+  // Flush queued background completions whenever the app wakes,
+  // reconnects, or is restored from the back/forward cache.
+  useEffect(() => {
+    const flush = () => { if (!document.hidden) flushRef.current(); };
+    document.addEventListener('visibilitychange', flush);
+    window.addEventListener('online', flush);
+    window.addEventListener('pageshow', flush);
+    flush();
+    return () => {
+      document.removeEventListener('visibilitychange', flush);
+      window.removeEventListener('online', flush);
+      window.removeEventListener('pageshow', flush);
+    };
+  }, []);
+
+  const syncLesson = (lessonId, done, score) => {
+    const uid = userIdRef.current;
+    if (!uid) return;
+    // Score rides along only when given (a passed quiz). Omitting the
+    // column leaves any stored score untouched on conflict, so toggling
+    // a read lesson never wipes a quiz score. A failed write (locked
+    // phone, offline) queues for the next wake instead of vanishing.
+    writeLesson(uid, lessonId, done, score).catch(() => {
+      queuePending(uid, { lessonId, done, score: score ?? null });
+    });
   };
 
   // Enrollment (2026-12-18 audit): a signed-in user opening a readable
@@ -266,6 +329,14 @@ export function ProgressProvider({ children }) {
 
   const markComplete = (lessonId, score) => {
     syncLesson(lessonId, true, score);
+    // Persist locally right now, not just via the state effect: if the
+    // OS kills the page while locked, the completion still survives.
+    try {
+      const scope = scopeRef.current;
+      const ids = new Set(loadCompleted(scope));
+      ids.add(lessonId);
+      localStorage.setItem(keyFor(KEY, scope), JSON.stringify([...ids]));
+    } catch { /* storage unavailable */ }
     setCompleted((prev) => (prev.has(lessonId) ? prev : new Set(prev).add(lessonId)));
   };
 
