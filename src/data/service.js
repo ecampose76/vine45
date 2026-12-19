@@ -236,7 +236,31 @@ export function clearLessonContentCache() {
   contentCache.clear();
 }
 
-async function fetchLessonContent(lesson) {
+// Content loads defer while the phone is locked/offline and retry
+// with backoff (2026-12-19): autoplay can advance the route in the
+// background, and a single fetch attempt then failed, greeting Elias
+// on unlock with "This lesson could not load". Now the fetch waits
+// for a visible, online moment between attempts and only throws
+// after real retries, so the error panel means a real problem.
+function waitForWake() {
+  if (!document.hidden && navigator.onLine) return Promise.resolve();
+  return new Promise((resolve) => {
+    const check = () => {
+      if (!document.hidden && navigator.onLine) {
+        document.removeEventListener('visibilitychange', check);
+        window.removeEventListener('online', check);
+        window.removeEventListener('pageshow', check);
+        resolve();
+      }
+    };
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('online', check);
+    window.addEventListener('pageshow', check);
+  });
+}
+const sleepMs = (ms) => new Promise((r) => { setTimeout(r, ms); });
+
+async function fetchLessonContentOnce(lesson) {
   if (lesson.type === 'quiz') {
     const { data, error } = await supabase
       .from('quiz_questions')
@@ -265,6 +289,20 @@ async function fetchLessonContent(lesson) {
     audio: data.audio_path ? `audio/${data.audio_path}` : lesson.audio,
     karaokeSentences: data.karaoke_sentences ?? null,
   };
+}
+
+async function fetchLessonContent(lesson) {
+  let lastError = null;
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    if (attempt > 0) await sleepMs(Math.min(8000, 800 * 2 ** (attempt - 1)));
+    await waitForWake();
+    try {
+      return await fetchLessonContentOnce(lesson);
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError || new Error('Lesson content unavailable.');
 }
 
 // Returns the protected fields for a lesson, or null when RLS hides them
