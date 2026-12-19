@@ -52,7 +52,31 @@ export function getRowsSync() {
     .filter((r) => r.courses.length > 0);
 }
 export function getTrendingCuratedSync() {
-  return trendingIds.map((id) => courses.find((c) => c.id === id)).filter(Boolean);
+  return {
+    courses: trendingIds.map((id) => courses.find((c) => c.id === id)).filter(Boolean),
+    isReal: false,
+  };
+}
+
+// Rotating Home hero (approved mock, 2026-12-19): featured course
+// first, then strong courses across categories. Ids verified against
+// the catalog; any id that stops existing simply drops out.
+const HERO_IDS = [
+  'cabernet-sauvignon', // featured
+  'napa-valley',
+  'structure-of-wine',
+  'chardonnay',
+  'sparkling-wines',
+  'selling-on-the-floor',
+];
+export function getHeroCoursesSync() {
+  const featured = getFeaturedCourseSync();
+  const ordered = [featured?.id, ...HERO_IDS].filter(Boolean);
+  const seen = new Set();
+  return ordered
+    .filter((id) => !seen.has(id) && seen.add(id))
+    .map((id) => courses.find((c) => c.id === id))
+    .filter(Boolean);
 }
 
 export async function getRows() {
@@ -61,29 +85,34 @@ export async function getRows() {
     .filter((r) => r.courses.length > 0);
 }
 
-// Trending now: real activity when there is enough of it, curated
-// until then (Elias, 2026-12-16: keep the label, wire it up ready).
-// trending_courses() RPC returns aggregate counts only (completions
-// double, course starts single, last 7 days). Below the event
-// threshold, or on any error (RPC not deployed yet, offline), the
-// curated trendingIds stand. Real ranks fill first, curated courses
-// fill any remaining slots so the row always shows five.
+// Trending: honest ranking only (audit 2026-12-19). Returns
+// { courses, isReal }. trending_courses() RPC returns aggregate
+// counts only (completions double, course starts single, last 7
+// days). Numerals and the "Trending now" label are earned only when
+// the row is purely real RPC data above the event threshold, so
+// curated courses never fill slots beside real ranks: a short real
+// row shows only the real courses. Below the threshold, or on any
+// error (RPC not deployed yet, offline), the curated trendingIds
+// stand with isReal false and Home labels them as starting points
+// with no numerals.
 const TRENDING_MIN_EVENTS = 20;
 export async function getTrending() {
-  const curated = trendingIds
-    .map((id) => courses.find((c) => c.id === id))
-    .filter(Boolean);
+  const curated = {
+    courses: trendingIds.map((id) => courses.find((c) => c.id === id)).filter(Boolean),
+    isReal: false,
+  };
   try {
     const { data, error } = await supabase.rpc('trending_courses', { days: 7, lim: 5 });
     if (error || !data?.length) return curated;
     const totalEvents = data.reduce((sum, r) => sum + Number(r.events || 0), 0);
     if (totalEvents < TRENDING_MIN_EVENTS) return curated;
+    const seen = new Set();
     const ranked = data
       .map((r) => courses.find((c) => c.id === r.course_id))
-      .filter(Boolean);
+      .filter((c) => c && !seen.has(c.id) && seen.add(c.id))
+      .slice(0, 5);
     if (!ranked.length) return curated;
-    const seen = new Set(ranked.map((c) => c.id));
-    return [...ranked, ...curated.filter((c) => !seen.has(c.id))].slice(0, 5);
+    return { courses: ranked, isReal: true };
   } catch {
     return curated;
   }
@@ -237,11 +266,11 @@ export function clearLessonContentCache() {
 }
 
 // Content loads defer while the phone is locked/offline and retry
-// with backoff (2026-12-19): autoplay can advance the route in the
-// background, and a single fetch attempt then failed, greeting Elias
-// on unlock with "This lesson could not load". Now the fetch waits
-// for a visible, online moment between attempts and only throws
-// after real retries, so the error panel means a real problem.
+// with backoff (2026-12-19): a single fetch attempt while locked
+// failed, greeting Elias on unlock with "This lesson could not
+// load". The fetch waits for a visible, online moment between
+// attempts and only throws after real retries, so the error panel
+// means a real problem. Kept after the lock-screen autoplay revert.
 function waitForWake() {
   if (!document.hidden && navigator.onLine) return Promise.resolve();
   return new Promise((resolve) => {

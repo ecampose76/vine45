@@ -14,7 +14,7 @@ export const FAQS = [
   },
   {
     q: 'Can I cancel Premium anytime?',
-    a: 'Yes, cancel in Settings in two taps, keep access until your period ends, and keep your progress either way. No calls, no guilt trips.',
+    a: 'Yes. Go to Settings and tap Manage billing, which opens the Stripe billing portal, where you can cancel. You keep access until your current period ends, and your progress stays on your account either way.',
   },
   {
     q: 'I work in restaurants. Is this for me?',
