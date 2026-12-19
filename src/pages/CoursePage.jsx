@@ -23,11 +23,7 @@ import {
 } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
-import {
-  subscribePlayer, playerState, setQueue, loadLessonById, toggle as playerToggle,
-  seek as playerSeek, setSpeed as playerSetSpeed, advance as playerAdvance,
-  setCompletionHandler, setEndedVisibleHandler, setNavigateHandler,
-} from '../lib/player.js';
+import { resolveAudioUrl, invalidateAudioUrl } from '../lib/supabase.js';
 
 // The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -230,61 +226,141 @@ function formatTime(secs) {
 
 const SPEEDS = [1, 1.25, 1.5];
 
-// Calm "Listen" bar under the lesson title. This is only a view: the
-// actual <audio> element is the persistent singleton in lib/player.js,
-// so playback survives lesson navigation and screen lock, and the
-// queue can advance in the background without this component (or the
-// lesson content fetch) existing at all.
-function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, onToggleFollow, autoPlay = false, upNext = null, onUserInteract }) {
-  const [player, setPlayer] = useState(() => playerState());
+// Calm "Listen" bar under the lesson title. The <audio> element lives
+// in this component, keyed by lesson at the call site: changing lesson
+// or leaving the page stops narration. Screen-on autoplay only
+// (Elias, 2026-12-19, reverting the lock-screen fix): when narration
+// ends with the screen on, the parent shows the 4-second Up-next
+// countdown; locking/hiding cancels it and nothing advances in the
+// background. Narration ending still marks the lesson complete.
+function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, onToggleFollow, autoPlay = false, onAutoPlayConsumed, upNext = null, onUserInteract, onEnded }) {
+  const audioRef = useRef(null);
+  const [src, setSrc] = useState(null);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [status, setStatus] = useState('loading'); // loading | ready | error
+  const [speedIdx, setSpeedIdx] = useState(0);
   const onPlaybackRef = useRef(onPlayback);
   onPlaybackRef.current = onPlayback;
+  const onEndedRef = useRef(onEnded);
+  onEndedRef.current = onEnded;
+  const retriedRef = useRef(false);
+  const resumeAtRef = useRef(0);
+  const pendingSeekRef = useRef(null);
+  const wantPlayRef = useRef(autoPlay);
 
-  useEffect(() => subscribePlayer((state) => {
-    setPlayer(state);
-    if (state.lessonId === lesson.id) {
-      onPlaybackRef.current?.({ playing: state.playing, time: state.time });
-    }
-  }), [lesson.id]);
+  const load = (force = false) => {
+    setStatus('loading');
+    resolveAudioUrl(lesson, { force })
+      .then((url) => setSrc(url))
+      .catch(() => setStatus('error'));
+  };
 
-  // Opening this lesson points the persistent player at it. If
-  // narration was already playing (manual Next, background advance),
-  // playback continues into this lesson; if the player is already on
-  // this lesson, nothing reloads.
+  // Mint the signed URL for this lesson. autoPlay is set only when the
+  // Up-next countdown advanced into this lesson with the screen on.
   useEffect(() => {
-    const state = playerState();
-    const shouldPlay = autoPlay || (state.playing && state.lessonId !== lesson.id);
-    loadLessonById(lesson.id, { autoplay: shouldPlay });
+    retriedRef.current = false;
+    wantPlayRef.current = autoPlay;
+    if (autoPlay) onAutoPlayConsumed?.();
+    load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id]);
 
   useEffect(() => {
     if (!seekRef) return undefined;
-    seekRef.current = (secs) => { onUserInteract?.(); playerSeek(secs); };
+    seekRef.current = (secs) => {
+      onUserInteract?.();
+      const audio = audioRef.current;
+      wantPlayRef.current = true;
+      if (audio && src && status === 'ready') {
+        audio.currentTime = secs;
+        audio.play().catch(() => {});
+      } else {
+        pendingSeekRef.current = secs;
+        if (status === 'error') load(true);
+      }
+    };
     return () => { seekRef.current = null; };
-  }, [seekRef, onUserInteract]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seekRef, onUserInteract, src, status, lesson.id]);
 
-  const isCurrent = player.lessonId === lesson.id;
-  const playing = isCurrent && player.playing;
-  const time = isCurrent ? player.time : 0;
-  const duration = isCurrent ? player.duration : 0;
-  const status = isCurrent ? player.status : 'loading';
-  const speedIdx = Math.max(0, SPEEDS.indexOf(player.speed));
-
-  const toggle = () => { onUserInteract?.(); playerToggle(); };
+  const toggle = () => {
+    onUserInteract?.();
+    const audio = audioRef.current;
+    if (status === 'error' || !src) {
+      wantPlayRef.current = true;
+      load(true);
+      return;
+    }
+    if (!audio) return;
+    if (audio.paused) {
+      wantPlayRef.current = true;
+      audio.play().catch(() => {});
+    } else {
+      wantPlayRef.current = false;
+      audio.pause();
+    }
+  };
   const scrub = (e) => {
     onUserInteract?.();
-    const secs = Number(e.target.value);
-    if (audioSeekable()) playerSeek(secs);
+    const audio = audioRef.current;
+    if (!audio || duration <= 0) return;
+    audio.currentTime = Number(e.target.value);
+    wantPlayRef.current = true;
+    audio.play().catch(() => {});
   };
-  const audioSeekable = () => isCurrent && duration > 0;
   const cycleSpeed = () => {
     onUserInteract?.();
-    playerSetSpeed(SPEEDS[(speedIdx + 1) % SPEEDS.length]);
+    const idx = (speedIdx + 1) % SPEEDS.length;
+    setSpeedIdx(idx);
+    if (audioRef.current) audioRef.current.playbackRate = SPEEDS[idx];
   };
 
   return (
     <div className="audio-bar">
+      <audio
+        ref={audioRef}
+        src={src ?? undefined}
+        preload="auto"
+        onPlay={() => { setPlaying(true); onPlaybackRef.current?.({ playing: true, time: audioRef.current?.currentTime ?? 0 }); }}
+        onPause={() => { setPlaying(false); onPlaybackRef.current?.({ playing: false, time: audioRef.current?.currentTime ?? 0 }); }}
+        onTimeUpdate={() => {
+          const t = audioRef.current?.currentTime ?? 0;
+          setTime(t);
+          onPlaybackRef.current?.({ playing: !(audioRef.current?.paused ?? true), time: t });
+        }}
+        onLoadedMetadata={() => {
+          const audio = audioRef.current;
+          if (!audio) return;
+          setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
+          audio.playbackRate = SPEEDS[speedIdx];
+        }}
+        onCanPlay={() => {
+          const audio = audioRef.current;
+          if (!audio) return;
+          setStatus('ready');
+          if (resumeAtRef.current > 0) { audio.currentTime = resumeAtRef.current; resumeAtRef.current = 0; }
+          if (pendingSeekRef.current != null) { audio.currentTime = pendingSeekRef.current; pendingSeekRef.current = null; }
+          if (wantPlayRef.current && audio.paused && !document.hidden) audio.play().catch(() => {});
+        }}
+        onEnded={() => {
+          wantPlayRef.current = false;
+          setPlaying(false);
+          onPlaybackRef.current?.({ playing: false, time: audioRef.current?.duration ?? 0 });
+          onEndedRef.current?.();
+        }}
+        onError={() => {
+          if (!src) return;
+          if (retriedRef.current) { setStatus('error'); return; }
+          // Expired/revoked signed URL: mint fresh once, restore position.
+          retriedRef.current = true;
+          resumeAtRef.current = audioRef.current?.currentTime || 0;
+          invalidateAudioUrl(lesson);
+          setSrc(null);
+          load(true);
+        }}
+      />
       <button
         type="button"
         className="audio-play"
@@ -316,7 +392,7 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
             step="0.1"
             value={Math.min(time, duration || 0)}
             onChange={scrub}
-            disabled={!isCurrent || status !== 'ready'}
+            disabled={status !== 'ready'}
             aria-label="Narration progress"
           />
         )}
@@ -819,73 +895,37 @@ export default function CoursePage() {
   }, [current?.id, fetchedSentences]);
 
 
-  // Autoplay next (streaming style, screen-lock proof 2026-12-19):
-  // the persistent player owns the queue. Narration ending marks the
-  // lesson complete (player completion handler below). Screen on: a
-  // 4-second Up-next countdown, then advance on the same element.
-  // Screen locked: the player advances immediately in the background
-  // with the preloaded URL, no countdown, no content fetch; this page
-  // syncs its route to the player when it wakes, and content loads
-  // then with retries. Locking during the countdown advances at once
-  // instead of cancelling. Cancel/seek/scrub/scroll still stop it
-  // while visible. A locked next lesson never starts a countdown.
+  // Autoplay next, screen-on only (Elias, 2026-12-19: reverting the
+  // lock-screen continuation, he prefers the original behavior).
+  // Narration ending marks the lesson complete, then, if the screen
+  // is on, a 4-second Up-next countdown runs; locking/hiding cancels
+  // it and nothing advances in the background. Cancel/seek/scrub/
+  // scroll also stop it. A locked next lesson never starts a countdown.
   const [countdown, setCountdown] = useState(null); // { fromId, endsAt, left }
+  const [autoplayLessonId, setAutoplayLessonId] = useState(null);
+  const [autoplayConsumedId, setAutoplayConsumedId] = useState(null);
   const cancelCountdown = () => setCountdown(null);
   const goToNextAutoplay = () => {
-    if (!course || !next) return;
+    if (!course || !next || document.hidden) { setCountdown(null); return; }
     setCountdown(null);
-    // Advance first (same element, preloaded URL), then route. For a
-    // quiz next, advance() stops playback and the page just navigates.
-    playerAdvance({ autoplay: true });
+    setAutoplayConsumedId(null);
+    setAutoplayLessonId(next.id);
     navigate(`/course/${course.id}/lesson/${next.id}`);
   };
   const goNextRef = useRef(goToNextAutoplay);
   goNextRef.current = goToNextAutoplay;
-  const startCountdown = () => {
-    if (!next || !current) return;
+  const onNarrationEnded = () => {
+    if (!current) return;
+    // Narration finishing completes the lesson (quiz has no narration
+    // and never auto-completes; it needs a pass).
+    if (current.type !== 'quiz') markComplete(current.id);
+    if (!next || document.hidden) return;
     if (course.tier === 'premium' && !isPremium) return; // locked next: stop gracefully
     setCountdown({ fromId: current.id, endsAt: Date.now() + 4000, left: 4 });
   };
-  const startCountdownRef = useRef(startCountdown);
-  startCountdownRef.current = startCountdown;
-
-  // Register queue + handlers with the persistent player. Completion:
-  // narration ending completes that lesson and syncs progress (queued
-  // if locked/offline, flushed on wake); quiz lessons are excluded in
-  // the player. Queue comes from bundled metadata, so background
-  // advance never waits on the protected content fetch.
-  useEffect(() => {
-    if (!course || !current) return;
-    setQueue({ course, lessons, index: currentIndex, canPlay: mayRead });
-    setCompletionHandler((lesson) => { if (lesson.type !== 'quiz') markComplete(lesson.id); });
-    setEndedVisibleHandler(() => startCountdownRef.current());
-    setNavigateHandler((item) => {
-      if (item.courseId === course.id) navigate(`/course/${course.id}/lesson/${item.lesson.id}`);
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [course?.id, current?.id, mayRead]);
-
-  // Wake sync: if the player advanced while locked, bring the route
-  // to the lesson actually playing. Content then loads with retries.
-  useEffect(() => {
-    if (!course) return undefined;
-    const sync = () => {
-      if (document.hidden) return;
-      const state = playerState();
-      if (state.courseId === course.id && state.lessonId && state.lessonId !== current?.id
-        && lessons.some((l) => l.id === state.lessonId)) {
-        navigate(`/course/${course.id}/lesson/${state.lessonId}`);
-      }
-    };
-    document.addEventListener('visibilitychange', sync);
-    window.addEventListener('pageshow', sync);
-    sync();
-    return () => {
-      document.removeEventListener('visibilitychange', sync);
-      window.removeEventListener('pageshow', sync);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [course?.id, current?.id]);
+  // Autoplay intent is consumed by AudioBar when it mounts for that
+  // lesson (content may load after navigation), so navigating back
+  // to the same lesson later does not replay narration.
 
   useEffect(() => {
     if (!countdown) return undefined;
@@ -897,9 +937,8 @@ export default function CoursePage() {
     };
     const id = window.setInterval(tick, 100);
     const stop = () => setCountdown(null);
-    // Locking mid-countdown means "keep going", not cancel: advance
-    // now so background playback continues on the same element.
-    const onVis = () => { if (document.hidden) goNextRef.current(); };
+    // Locking/hiding mid-countdown cancels autoplay (pre-fix behavior).
+    const onVis = () => { if (document.hidden) stop(); };
     const onKey = (e) => { if (e.key === 'Escape') stop(); };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('wheel', stop, { passive: true });
@@ -1109,7 +1148,11 @@ export default function CoursePage() {
             <>
               {!isQuiz && currentLesson.audio && (
                 <AudioBar
+                  key={current.id}
                   lesson={currentLesson}
+                  autoPlay={autoplayLessonId === current.id && autoplayConsumedId !== current.id}
+                  onAutoPlayConsumed={() => setAutoplayConsumedId(current.id)}
+                  onEnded={onNarrationEnded}
                   onPlayback={onPlayback}
                   seekRef={seekRef}
                   showFollowToggle={Boolean(fetchedSentences?.length)}
