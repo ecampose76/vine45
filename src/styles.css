@@ -1759,3 +1759,56 @@ a.avatar::after { content: ''; position: absolute; inset: -6px; }
   .lightbox { animation: none; }
   .lightbox-img { transition: none; }
 }
+
+/* Autoplay-next countdown overlay on the audio player */
+.audio-bar { overflow: hidden; }
+.autoplay-next {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: inherit;
+  background: linear-gradient(100deg, rgba(20,16,34,.97), rgba(59,33,110,.95) 55%, rgba(20,16,34,.97));
+  animation: autoplay-in .45s cubic-bezier(.22,1,.36,1);
+}
+@keyframes autoplay-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+.autoplay-ring { position: relative; flex: 0 0 auto; width: 48px; height: 48px; }
+.autoplay-ring svg { width: 48px; height: 48px; transform: rotate(-90deg); }
+.autoplay-ring circle { fill: none; stroke-width: 3.5; }
+.autoplay-ring-track { stroke: rgba(255,255,255,.18); }
+.autoplay-ring-fill {
+  stroke: var(--yellow); stroke-linecap: round;
+  transition: stroke-dashoffset .1s linear;
+}
+.autoplay-ring span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.autoplay-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.autoplay-kicker {
+  font-size: 11px; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--periwinkle, #b9c6f5);
+}
+.autoplay-title {
+  font-weight: 700; font-size: 15px; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.autoplay-btn { flex: 0 0 auto; min-height: 44px; padding: 0 14px; }
+.autoplay-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: rgba(255,255,255,.14);
+}
+.autoplay-bar > div {
+  height: 100%; background: var(--yellow);
+  transition: width .1s linear;
+}
+@media (max-width: 430px) {
+  .autoplay-next { gap: 8px; padding: 8px; }
+  .autoplay-btn { padding: 0 10px; font-size: 13px; }
+  .autoplay-title { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .autoplay-next { animation: none; }
+  .autoplay-ring-fill, .autoplay-bar > div { transition: none; }
+}
