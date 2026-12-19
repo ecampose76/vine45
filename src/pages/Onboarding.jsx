@@ -29,21 +29,21 @@ function shouldStartWithStructure(answers) {
 const STEPS = [
   {
     key: 'level',
-    title: ['Where are', 'you starting?'],
-    sub: 'No wrong answer, this just sets your starting line.',
+    title: 'Where are you starting?',
+    sub: 'This helps suggest where to start.',
     multi: false,
     options: ['Complete beginner', 'I know the basics', 'Confident taster', 'Industry professional'],
   },
   {
     key: 'interests',
-    title: ['What pulls', 'you in?'],
-    sub: 'Follow your curiosity. You can change course anytime.',
+    title: 'What are you interested in?',
+    sub: 'Pick any that apply. You can change this later.',
     multi: true,
     options: ['Regions', 'Grapes', 'Sparkling wines', 'Tasting skills', 'Food pairing', 'Selling wine', 'How it’s made'],
   },
   {
     key: 'goal',
-    title: ['What’s the', 'goal?'],
+    title: 'What is your goal?',
     sub: 'Saved to your profile, and used to suggest where to start.',
     multi: false,
     options: ['Order with confidence', 'Build a cellar', 'Pass an exam', 'Grow at work', 'Pure curiosity'],
@@ -172,9 +172,7 @@ export default function Onboarding() {
         </button>
       </div>
 
-      <h1 className="page-title">
-        <span className="a">{current.title[0]}</span> <span className="b">{current.title[1]}</span>
-      </h1>
+      <h1 className="page-title">{current.title}</h1>
       <p className="meta auth-sub">{current.sub}</p>
 
       <div className="option-grid">

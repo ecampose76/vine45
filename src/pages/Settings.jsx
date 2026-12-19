@@ -9,7 +9,7 @@ import { openBillingPortal, portalFailureMessage } from '../lib/billing.js';
 // reset link, and there are no notification toggles because there is no
 // notification system yet (audit 2026-12-17).
 function planSubline(isPremium, billing) {
-  if (!isPremium) return 'Browse free, Premium unlocks every lesson';
+  if (!isPremium) return 'Free to browse. Premium opens every lesson.';
   const parts = ['Every series is open'];
   if (billing?.subscriptionStatus && billing.subscriptionStatus !== 'active') {
     parts.push(`status: ${billing.subscriptionStatus.replaceAll('_', ' ')}`);
@@ -92,9 +92,7 @@ export default function Settings() {
   if (!session) {
     return (
       <main className="page">
-        <h1 className="page-title">
-          <span className="a">Account</span> <span className="b">settings</span>
-        </h1>
+        <h1 className="page-title">Account settings</h1>
         <p className="meta auth-sub">Sign in to manage your account.</p>
         <p>
           <Link to="/signin" state={{ from: '/settings' }} className="btn btn-primary">
@@ -110,9 +108,7 @@ export default function Settings() {
 
   return (
     <main className="page">
-      <h1 className="page-title">
-        <span className="a">Account</span> <span className="b">settings</span>
-      </h1>
+      <h1 className="page-title">Account settings</h1>
 
       <section className="settings-block">
         <h2 className="section-title">Profile</h2>

@@ -49,15 +49,11 @@ function AuthForm({ mode }) {
   return (
     <main className="page auth-page">
       <img className="auth-logo" src="assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125" />
-      <h1 className="page-title">
-        {isSignup ? (
-          <><span className="a">Join</span> <span className="b">Vine45</span></>
-        ) : (
-          <><span className="a">Welcome</span> <span className="b">back</span></>
-        )}
-      </h1>
+      <h1 className="page-title">{isSignup ? 'Join Vine45' : 'Sign in'}</h1>
       <p className="meta auth-sub">
-        {isSignup ? 'Your account is free, browse the library, Premium unlocks the lessons.' : 'Pick up right where you left off.'}
+        {isSignup
+          ? 'A free account lets you browse the library. Premium opens the lessons.'
+          : 'Sign in to continue to your courses.'}
       </p>
 
       <form className="form" onSubmit={submit} noValidate>
@@ -178,7 +174,7 @@ export function ForgotPassword() {
   return (
     <main className="page auth-page">
       <img className="auth-logo" src="assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125" />
-      <h1 className="page-title"><span className="a">Reset</span> <span className="b">password</span></h1>
+      <h1 className="page-title">Reset password</h1>
       <p className="meta auth-sub">
         {sent
           ? 'Check your email. The reset link signs you in so you can set a new password.'
@@ -241,7 +237,7 @@ export function ResetPassword() {
   return (
     <main className="page auth-page">
       <img className="auth-logo" src="assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125" />
-      <h1 className="page-title"><span className="a">New</span> <span className="b">password</span></h1>
+      <h1 className="page-title">New password</h1>
       <p className="meta auth-sub">
         {session ? 'Choose a new password for your account.' : 'Open the reset link from your email to set a new password.'}
       </p>

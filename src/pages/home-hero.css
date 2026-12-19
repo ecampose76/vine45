@@ -1,0 +1,329 @@
+/* Home hero + header equal-height overrides (2026-12-19).
+   Imported by Home.jsx only; styles.css is owned elsewhere.
+   Selectors are deliberately specific: this file can load before
+   styles.css in the bundle, so overrides must win on specificity,
+   not order. Hero classes use the hh- prefix to avoid collisions. */
+
+/* ---------- Header: every item the same height in one row ----------
+   Wordmark, page label, desktop links, search, and profile all sit
+   in a 44px row, vertically centered, so nothing looks taller or
+   shorter than its neighbor. */
+header.topbar > .wordmark,
+header.topbar > .page-label,
+header.topbar > .icon-btn,
+header.topbar > .avatar {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+header.topbar > .wordmark img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+header.topbar > .page-label {
+  justify-content: flex-start;
+  line-height: 1;
+}
+header.topbar > .icon-btn {
+  width: 44px;
+}
+header.topbar > .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+header.topbar > .desk-links a {
+  height: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- Rotating hero ---------- */
+.hh-home .hh-hero {
+  position: relative;
+  width: 100%;
+  /* Poster art covers the header area: the hero pulls up under the
+     transparent top bar and grows by its height, so the slide block
+     and the peeking row below keep their place. Reserved up front
+     so first paint never shifts (CLS discipline). */
+  margin: calc(-1 * var(--topbar-h, 56px)) 0 0;
+  height: calc(clamp(540px, 72svh, 680px) + var(--topbar-h, 56px));
+  min-height: calc(540px + var(--topbar-h, 56px));
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+
+.hh-hero .hh-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hh-hero .hh-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.hh-hero .hh-art-img.is-active {
+  opacity: 1;
+}
+/* Shade does two jobs: a short top scrim so the transparent
+   header (logo, search, profile) reads over bright poster tops,
+   and the blend into flat black, fully black by the meta line, so
+   the meta, hook, actions, and segments sit on plain black and
+   the hero hands off to the rows below with no seam. */
+.hh-hero .hh-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.28) 9%,
+    rgba(0, 0, 0, 0.02) 20%,
+    rgba(0, 0, 0, 0.42) 42%,
+    rgba(0, 0, 0, 0.86) 54%,
+    #000 60%,
+    #000 100%
+  );
+}
+
+.hh-hero .hh-slide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 0 var(--pad, 14px) 64px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 700ms ease, visibility 0s linear 700ms;
+}
+.hh-hero .hh-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 700ms ease;
+}
+
+/* Title low, one cream color, no two-tone split. The slide is
+   bottom-anchored, so a one-line title simply shows more art
+   while meta, hook, and actions stay put. */
+.hh-hero .hh-title {
+  font-family: var(--font-display, 'Inter Tight', 'Inter', sans-serif);
+  font-size: clamp(42px, 11.5vw, 58px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0.2px;
+  color: #f2ecd9;
+  margin: 0;
+  max-width: 12ch;
+  text-wrap: balance;
+}
+
+.hh-hero .hh-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 0 2px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88);
+  min-height: 19px;
+}
+.hh-hero .hh-meta .tier-note {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+}
+
+.hh-hero .hh-hook {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 34em;
+  min-height: 2.8em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hh-hero .hh-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.hh-hero .hh-start {
+  flex: 1 1 auto;
+  min-height: 54px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: var(--yellow, #f7f3c3);
+  color: #000;
+  font-size: 16.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hh-hero .hh-start:active {
+  transform: scale(0.99);
+}
+.hh-hero .hh-list-btn {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(242, 236, 217, 0.85);
+  background: rgba(0, 0, 0, 0.35);
+  color: #f2ecd9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.hh-hero .hh-list-btn svg {
+  width: 24px;
+  height: 24px;
+}
+.hh-hero .hh-list-btn[aria-pressed='true'] {
+  background: rgba(242, 236, 217, 0.16);
+}
+.hh-hero .hh-start:focus-visible,
+.hh-hero .hh-list-btn:focus-visible,
+.hh-hero .hh-segment:focus-visible {
+  outline: 2px solid var(--yellow, #f7f3c3);
+  outline-offset: 3px;
+}
+
+/* Segment timer bars: one per hero course, active fills over the
+   rotation interval (driven from Home.jsx), tap to jump. The button
+   is the touch target; the track inside is the visible bar. */
+.hh-hero .hh-segments {
+  position: absolute;
+  left: var(--pad, 14px);
+  right: var(--pad, 14px);
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+.hh-hero .hh-segment {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+}
+.hh-hero .hh-segment-track {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  overflow: hidden;
+}
+.hh-hero .hh-segment-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--violet, #8b5cf6);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.hh-hero .hh-segment[aria-current='true'] .hh-segment-track {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Curated starting points: same poster box as the ranked row so
+   swapping in real trending data never changes the row height.
+   No numerals here; numerals mean a real rank. */
+.hh-home .hh-trend-item {
+  flex: 0 0 auto;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.hh-home .hh-trend-poster {
+  width: 94px;
+  height: 141px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  background: #16161c;
+}
+
+/* Row titles on Home are plain one color. */
+.hh-home .row-title {
+  color: #fff;
+}
+
+@media (min-width: 700px) {
+  .hh-home .hh-hero {
+    height: calc(clamp(560px, 78svh, 720px) + var(--topbar-h, 56px));
+    min-height: calc(560px + var(--topbar-h, 56px));
+  }
+  .hh-hero .hh-slide {
+    padding-left: 36px;
+    padding-right: 36px;
+    max-width: 680px;
+  }
+  .hh-hero .hh-title {
+    font-size: clamp(54px, 7vw, 76px);
+  }
+  .hh-hero .hh-hook {
+    font-size: 16px;
+  }
+  .hh-hero .hh-start {
+    flex: 0 1 auto;
+    min-width: 260px;
+  }
+  .hh-hero .hh-segments {
+    left: 36px;
+    right: auto;
+    width: min(520px, calc(100% - 72px));
+  }
+}
+
+@media (min-width: 900px) {
+  .hh-home .hh-trend-poster {
+    width: 104px;
+    height: 156px;
+  }
+  .hh-home .hh-trend-item {
+    transition: transform 0.18s ease;
+  }
+  .hh-home .hh-trend-item:hover {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-hero .hh-art-img,
+  .hh-hero .hh-slide,
+  .hh-home .hh-trend-item {
+    transition: none;
+  }
+  .hh-hero .hh-start:active {
+    transform: none;
+  }
+}

@@ -32,7 +32,7 @@ import { resolveAudioUrl, invalidateAudioUrl } from '../lib/supabase.js';
 // tab bar. Desktop: sticky curriculum sidebar, actions under the lesson.
 
 // No video in the MVP: legacy 'video' lessons are read lessons with audio.
-const TYPE_LABEL = { read: 'READ', quiz: 'QUIZ', video: 'READ' };
+const TYPE_LABEL = { read: 'Read', quiz: 'Quiz', video: 'Read' };
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 // Thin reading-progress bar under the top bar, filling as you scroll.
@@ -129,8 +129,8 @@ function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel }) {
           </div>
           <p className="quiz-result-copy">
             {perfect
-              ? 'Nailed it. Marked complete. That’s the series, in your pocket, on to the capstone.'
-              : 'Close. Not marked complete yet. One more look and you’ve got it, the misses above are the lesson.'}
+              ? 'All correct. Marked complete. Next is the capstone.'
+              : 'Not marked complete yet. Review the questions you missed, then try again.'}
           </p>
           <div className="quiz-result-actions">
             {!perfect && (
@@ -446,9 +446,6 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
           <button type="button" className="btn btn-ghost autoplay-btn" onClick={upNext.onCancel}>
             Cancel
           </button>
-          <div className="autoplay-bar" aria-hidden="true">
-            <div style={{ width: `${upNext.fraction * 100}%` }} />
-          </div>
         </div>
       )}
     </div>
@@ -1080,8 +1077,7 @@ export default function CoursePage() {
               />
               {locked && (
                 <p className="meta curriculum-lock-note">
-                  This series is part of <Link to="/premium" className="text-link">Premium</Link>,
-                  every series, one price.
+                  This series is part of <Link to="/premium" className="text-link">Premium</Link>.
                 </p>
               )}
             </>
@@ -1089,12 +1085,9 @@ export default function CoursePage() {
         </aside>
 
         <section className={`lesson-pane${karaoke?.playing ? ' karaoke-playing' : ''}`}>
-          <div className="lesson-kicker">
-            {course.title} · Lesson {lessonNumber} of {lessons.length}
-          </div>
           {current.capstone && (
             <div className="capstone-badge">
-              <IconTarget /> Capstone · Sell it
+              <IconTarget /> Capstone: sell it
             </div>
           )}
           <h2 className="lesson-title"><KaraokeText text={current.title} karaoke={karaoke} /></h2>
@@ -1131,7 +1124,7 @@ export default function CoursePage() {
                 <p>
                   {contentState.status === 'error'
                     ? 'Check your connection and try again. Your progress is safe.'
-                    : 'Pouring the good stuff.'}
+                    : 'Loading the lesson.'}
                 </p>
               </div>
               {contentState.status === 'error' && (
@@ -1256,7 +1249,7 @@ export default function CoursePage() {
           to={locked ? '/premium' : lessonPath(seriesComplete ? lessons[0] : current)}
           label={
             locked
-              ? 'Unlock with Premium'
+              ? 'See Premium'
               : seriesComplete
                 ? 'Review the series'
                 : doneCount === 0
@@ -1270,7 +1263,7 @@ export default function CoursePage() {
 
       {seriesComplete && related.length > 0 && (
         <section className="row-section">
-          <div className="row-title">More like this</div>
+          <h2 className="row-title">More like this</h2>
           <div className="row-scroll">
             {related.map((c) => (
               <CourseCard key={c.id} course={c} />

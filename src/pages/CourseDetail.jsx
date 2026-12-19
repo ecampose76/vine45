@@ -12,16 +12,14 @@ import NotFound from './NotFound.jsx';
 // Course detail = sell/overview. CoursePage (/course/:id) = learning.
 // Card taps land here; Start goes to learning, or to /premium when a free
 // user starts a premium course (quiet paywall, no shame copy).
-const FALLBACK_OUTCOMES = ['Knowledge you’ll actually use at the table', 'Short lessons that respect your time', 'Confidence you can use on your next shift'];
-
 // Five founder notes, one per course, picked deterministically by course id
 // hash so a course always shows the same card and the set spreads evenly.
 const FOUNDER_NOTES = [
   'I built Vine45 because wine training never fit the job. Too long, too academic, nothing you could use on tonight’s shift. So we made lessons short, practical, and ready for the floor.',
-  '15 years in hospitality taught me this: guests do not need a lecture, they need confidence. Every Vine45 lesson ends with what to say at the table, because that is where wine gets sold.',
+  '15 years in hospitality taught me this: guests do not need a lecture, they need confidence. Series end with what to say at the table, because that is where wine gets sold.',
   'Wine has a language problem. Vine45 teaches it the way I explain it across the bar, plain words first, fancy terms only when they earn their place.',
   'Vine45 is built for people who sell wine for a living, servers, bartenders, sommeliers, reps. If it does not help you on your next shift, it does not make the cut.',
-  'Four minutes a lesson. That is the deal. Learn one thing well, use it tonight, come back tomorrow for the next. Small lessons, real confidence.',
+  'Most lessons take about five minutes. Learn one thing well, use it tonight, come back tomorrow for the next. Small lessons, real confidence.',
 ];
 
 function founderNote(courseId) {
@@ -118,7 +116,7 @@ export default function CourseDetail() {
     ? '/premium'
     : `/course/${course.id}/lesson/${pct === 100 ? lessons[0].id : resume.id}`;
   const startLabel = locked
-    ? 'Unlock with Premium'
+    ? 'See Premium plans'
     : pct === 100
       ? 'Review the series'
       : pct === 0
@@ -138,10 +136,7 @@ export default function CourseDetail() {
         <div className="shade" />
         <div className="detail-hero-content">
           <Link to="/courses" className="back-link">‹ All courses</Link>
-          <h1 className="two-tone">
-            <span className="a">{course.titleParts[0]}</span>{' '}
-            <span className="b">{course.titleParts[1]}</span>
-          </h1>
+          <h1 className="two-tone">{course.title}</h1>
           <div className="kicker">
             {course.level} · {lessons.length} lessons · {courseQuizCount(course)} quizzes
             <span className="kicker-tier">· <TierNote tier={course.tier} /></span>
@@ -156,7 +151,7 @@ export default function CourseDetail() {
           )}
           {locked && (
             <p className="meta detail-lock-note">
-              This one’s part of <Link to="/premium" className="text-link">Premium</Link>, every series, one price.
+              This series is part of <Link to="/premium" className="text-link">Premium</Link>, which opens every series in the library.
             </p>
           )}
         </div>
@@ -179,14 +174,16 @@ export default function CourseDetail() {
           <section className="page" style={{ paddingTop: 0 }}>
             <SequenceNotes course={course} />
             <p className="detail-synopsis">{course.synopsis}</p>
-            <h2 className="section-title">
-              What you’ll <span className="accent-v">walk away with</span>
-            </h2>
-            <ul className="outcome-list">
-              {(course.outcomes ?? FALLBACK_OUTCOMES).map((o) => (
-                <li key={o}><span className="outcome-check"><IconCheck /></span>{o}</li>
-              ))}
-            </ul>
+            {course.outcomes?.length > 0 && (
+              <>
+                <h2 className="section-title">What you’ll walk away with</h2>
+                <ul className="outcome-list">
+                  {course.outcomes.map((o) => (
+                    <li key={o}><span className="outcome-check"><IconCheck /></span>{o}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
 
           <section className="page" style={{ paddingTop: 0 }}>

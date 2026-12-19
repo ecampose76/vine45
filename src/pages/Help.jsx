@@ -7,10 +7,13 @@ export default function Help() {
   const [open, setOpen] = useState(0);
   return (
     <main className="page">
-      <h1 className="page-title">
-        <span className="a">Help</span> <span className="b">&amp; FAQ</span>
-      </h1>
-      <p className="meta auth-sub">Quick answers, no runaround. Still stuck? A human reads <a href="mailto:support@vine45.co" className="text-link">support@vine45.co</a>.</p>
+      <h1 className="page-title">Help &amp; FAQ</h1>
+      <p className="meta auth-sub">
+        Quick answers below. If you still need help, you can write to{' '}
+        <a href="mailto:support@vine45.co" className="text-link">support@vine45.co</a>.
+        That inbox is not monitored around the clock yet, so include the email on your
+        account and allow some time for a reply.
+      </p>
       <div className="faq-list">
         {FAQS.map((f, i) => (
           <div className="faq-item" key={f.q}>

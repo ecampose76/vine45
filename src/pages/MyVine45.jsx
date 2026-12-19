@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
 import SafeImage from '../components/SafeImage.jsx';
 import {
-  IconAward, IconBook, IconCheck, IconGear, IconGlass, IconHelp, IconLock,
-  IconPlay, IconSparkle,
+  IconCheck, IconGear, IconHelp, IconPlay, IconSparkle,
 } from '../components/icons.jsx';
 import { getAllCourses } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
@@ -22,15 +21,6 @@ function resumeLesson(course, completed, lastLesson) {
     lessons[0];
   return { lesson, number: lessons.findIndex((l) => l.id === lesson?.id) + 1, total: lessons.length };
 }
-
-// Badge placeholders, coming soon. Locked outlines only, no earning
-// logic yet. Names are illustrative until the real set is designed.
-const COMING_BADGES = [
-  { name: 'First Pour', hint: 'Finish your first lesson', Icon: IconGlass },
-  { name: 'Region Explorer', hint: 'Tour a wine region', Icon: IconBook },
-  { name: 'Service Pro', hint: 'Master tableside service', Icon: IconSparkle },
-  { name: 'Series Finisher', hint: 'Complete a full series', Icon: IconAward },
-];
 
 function ProgressRing({ pct }) {
   const r = 26;
@@ -109,7 +99,7 @@ export default function MyVine45() {
       {inProgress.length > 0 && (
         <section className="row-section">
           <h2 className="row-title">
-            Continue <span className="accent-v">learning</span>
+            Continue learning
           </h2>
           <div className="resume-list">
             {inProgress.map((c) => {
@@ -143,7 +133,7 @@ export default function MyVine45() {
 
       <section className="row-section">
         <h2 className="row-title">
-          My <span className="accent-y">List</span>
+          My List
         </h2>
         {saved.length > 0 ? (
           <div className="row-scroll">
@@ -164,7 +154,7 @@ export default function MyVine45() {
       {finished.length > 0 && (
         <section className="row-section">
           <h2 className="row-title">
-            Finished <span className="accent-y">series</span>
+            Finished series
             <span className="finished-check"><IconCheck /></span>
           </h2>
           <div className="row-scroll">
@@ -175,31 +165,10 @@ export default function MyVine45() {
         </section>
       )}
 
-      <section className="row-section" aria-label="Badges, coming soon">
-        <h2 className="row-title">
-          Badges <span className="coming-soon-pill">Coming soon</span>
-        </h2>
-        <div className="badge-row">
-          {COMING_BADGES.map(({ name, hint, Icon }) => (
-            <div key={name} className="badge-card">
-              <span className="badge-medal">
-                <Icon />
-                <span className="badge-lock"><IconLock /></span>
-              </span>
-              <span className="badge-name">{name}</span>
-              <span className="badge-hint">{hint}</span>
-            </div>
-          ))}
-        </div>
-        <p className="badge-note">
-          Badges will mark the milestones as you learn. Your progress already counts.
-        </p>
-      </section>
-
       {notStarted.length > 0 && (
         <section className="row-section">
           <h2 className="row-title">
-            Start something <span className="accent-v">new</span>
+            Not started yet
           </h2>
           <div className="row-scroll">
             {notStarted.slice(0, 8).map((c) => (

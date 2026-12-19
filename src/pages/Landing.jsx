@@ -2,18 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
 import SafeImage from '../components/SafeImage.jsx';
-import { IconPlay, IconBook, IconCheck, IconTarget, IconChevronDown } from '../components/icons.jsx';
+import { IconChevronDown } from '../components/icons.jsx';
 import { getAllCourses } from '../data/service.js';
 import { FAQS, PREMIUM_PRICE } from '../data/content.js';
 
 // Logged-out front door (/welcome). Home stays the default route until
 // Elias decides otherwise; this is linked from the footer and My Vine45.
-const STEPS = [
-  { Icon: IconBook, title: 'Learn in minutes', text: 'Short, sharp lessons that fit a coffee break, and actually stick.' },
-  { Icon: IconCheck, title: 'Prove it to yourself', text: 'Quick checks after each module, so the knowledge is yours, not just familiar.' },
-  { Icon: IconTarget, title: 'Sell with confidence', text: 'Every series ends at the table, with words you can use on your next shift.' },
-];
-
 export default function Landing() {
   const [courses, setCourses] = useState([]);
   const [openFaq, setOpenFaq] = useState(null);
@@ -41,31 +35,23 @@ export default function Landing() {
           fetchPriority="high"
         />
         <div className="shade" />
-        <span className="poster-mark" aria-hidden="true">Vine45</span>
         <div className="content">
-          <h1 className="two-tone">
-            <span className="a">Wine Education,</span>{' '}
-            <span className="b">Simplified.</span>
-          </h1>
+          <h1 className="two-tone">Wine Education, Simplified.</h1>
           <div className="kicker">Stop guessing at the wine list.</div>
           <p className="meta landing-audience">
-            Built for servers, bartenders, sommeliers, and wine reps, and anyone who simply loves wine.
+            Built professionals-first, for servers, bartenders, sommeliers, and wine
+            reps who need a good answer before the guest decides. Wine lovers are
+            welcome too.
           </p>
           <div className="actions">
-            <Link to="/signup" className="btn btn-primary">
-              <IconPlay /> Start learning
-            </Link>
-            <Link to="/courses" className="btn btn-translucent">
-              See the courses
-            </Link>
+            <Link to="/signup" className="btn btn-primary">Start learning</Link>
+            <Link to="/courses" className="btn btn-translucent">See the courses</Link>
           </div>
         </div>
       </section>
 
       <section className="row-section">
-        <div className="row-title">
-          Start <span className="accent-v">here</span>
-        </div>
+        <div className="row-title">Start here</div>
         <div className="row-scroll">
           {featured.map((c) => (
             <CourseCard key={c.id} course={c} />
@@ -74,36 +60,62 @@ export default function Landing() {
       </section>
 
       <section className="page">
-        <h2 className="section-title">
-          Why it <span className="accent-y">works</span>
-        </h2>
-        <div className="step-grid">
-          {STEPS.map(({ Icon, title, text }) => (
-            <div className="step-card" key={title}>
-              <span className="step-icon"><Icon /></span>
-              <div className="step-title">{title}</div>
-              <p>{text}</p>
-            </div>
-          ))}
+        <h2 className="section-title">How it works on a shift</h2>
+        <div className="step-card">
+          <div className="step-title">Start with tannin, not a textbook</div>
+          <p>
+            Take the Tannin lesson in The Structure of Wine. In about five minutes,
+            reading or listening with the text following along, you learn what tannin
+            feels like in the glass, why it matters with a fatty cut of meat, and how
+            to explain it without wine-speak. At the end of the series there is a
+            quick check, so you find out what actually stuck.
+          </p>
+        </div>
+        <div className="step-card" style={{ maxWidth: 640, marginTop: 10 }}>
+          <div className="step-title">Leave with a line you can say</div>
+          <p>
+            Series end at the table. For a guest eyeing a Cabernet with their steak,
+            that can sound like: &ldquo;This one is firm enough to stand up to the
+            fat in the steak, and it softens as it sits in the glass.&rdquo; No
+            lecture, just a reason to order it.
+          </p>
+        </div>
+        <div className="instructor-card founder-card" style={{ marginTop: 10 }}>
+          <SafeImage
+            className="avatar founder-photo"
+            src="assets/elias-campos.jpg"
+            alt="Elias Campos"
+            fallbackTitle="EC"
+          />
+          <div>
+            <div className="step-title">Elias Campos</div>
+            <p className="founder-role">Founder of Vine45</p>
+            <p>
+              Fifteen years on restaurant floors, watching good servers freeze when a
+              guest asked one question too many. Vine45 is the training I always
+              wanted before a shift.{' '}
+              <Link to="/about" className="text-link">More about why I built it</Link>
+            </p>
+          </div>
         </div>
       </section>
 
       <section className="page" style={{ paddingTop: 0 }}>
         <div className="premium-teaser">
           <div>
-            <div className="step-title">
-              V45 <span className="accent-y">Premium</span>
-            </div>
-            <p>Every course. One price. No more staring at a wine list hoping. {PREMIUM_PRICE}/month.</p>
+            <div className="step-title">V45 Premium</div>
+            <p>
+              Premium opens every series in the library for {PREMIUM_PRICE}/month
+              after a 7-day free trial. Start with The Structure of Wine for the
+              foundation, or go straight to the grape on your list tonight.
+            </p>
           </div>
-          <Link to="/premium" className="btn btn-ghost">Unlock everything</Link>
+          <Link to="/premium" className="btn btn-ghost">Start free trial</Link>
         </div>
       </section>
 
       <section className="page" style={{ paddingTop: 0 }}>
-        <h2 className="section-title">
-          Questions, <span className="accent-v">answered</span>
-        </h2>
+        <h2 className="section-title">Common questions</h2>
         <div className="faq-list">
           {FAQS.slice(0, 3).map((f, i) => (
             <div className="faq-item" key={f.q}>

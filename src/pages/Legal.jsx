@@ -3,7 +3,7 @@
 const TERMS = [
   ['1. The service', 'Vine45 provides online wine education courses and quizzes. Course content is for your personal learning; it does not replace formal qualifications.'],
   ['2. Accounts', 'You are responsible for your account and password. Tell us promptly about any unauthorized use. You must be of legal drinking age in your jurisdiction to use Vine45.'],
-  ['3. Free and Premium plans', 'A free account can browse the catalog. Premium is a recurring subscription that unlocks the full catalog while active. Prices are shown before purchase and may change with notice.'],
+  ['3. Free and Premium plans', 'A free account can browse the catalog. Premium is a recurring subscription that opens the full catalog while active. Prices are shown before purchase and may change with notice.'],
   ['4. Billing and cancellation', 'Premium is $9.99 per month or $84.99 per year after a 7 day free trial, and renews automatically until cancelled. Cancel anytime in Settings; access continues until the end of the paid period. Payments are non-refundable except where required by law.'],
   ['5. Acceptable use', 'Do not copy, redistribute, or resell course content, scrape the catalog, or interfere with the service. Accounts that do may be suspended.'],
   ['6. Content and liability', 'We work to keep course material accurate but cannot guarantee it. Wine is alcohol: please drink responsibly. Vine45 is not liable for decisions made from course content.'],
@@ -21,12 +21,10 @@ const PRIVACY = [
   ['Contact', 'Questions about privacy: support@vine45.co.'],
 ];
 
-function LegalPage({ titleA, titleB, sections }) {
+function LegalPage({ title, sections }) {
   return (
     <main className="page prose">
-      <h1 className="page-title">
-        <span className="a">{titleA}</span> <span className="b">{titleB}</span>
-      </h1>
+      <h1 className="page-title">{title}</h1>
       <p className="meta auth-sub">Last updated December 16, 2026.</p>
       {sections.map(([heading, body]) => (
         <section key={heading}>
@@ -39,9 +37,9 @@ function LegalPage({ titleA, titleB, sections }) {
 }
 
 export function Terms() {
-  return <LegalPage titleA="Terms of" titleB="Service" sections={TERMS} />;
+  return <LegalPage title="Terms of Service" sections={TERMS} />;
 }
 
 export function Privacy() {
-  return <LegalPage titleA="Privacy" titleB="Policy" sections={PRIVACY} />;
+  return <LegalPage title="Privacy Policy" sections={PRIVACY} />;
 }

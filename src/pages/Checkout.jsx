@@ -72,13 +72,11 @@ export default function Checkout() {
     return (
       <main className="page auth-page">
         <Link to="/premium" className="back-link">‹ Premium</Link>
-        <h1 className="page-title">
-          <span className="a">Almost</span> <span className="b">there</span>
-        </h1>
+        <h1 className="page-title">{isPremium ? 'Premium is on' : 'Confirming Premium'}</h1>
         {isPremium ? (
           <>
             <p className="meta auth-sub">
-              Premium is confirmed and every series is open. Go learn something delicious.
+              Premium is confirmed. Every series is open.
             </p>
             <Link to="/" className="btn btn-primary form-submit">Browse the library</Link>
           </>
@@ -109,9 +107,7 @@ export default function Checkout() {
   return (
     <main className="page auth-page">
       <Link to="/premium" className="back-link">‹ Premium</Link>
-      <h1 className="page-title">
-        <span className="a">Unlock</span> <span className="b">everything</span>
-      </h1>
+      <h1 className="page-title">{isPremium ? 'Your Premium plan' : 'Start Premium'}</h1>
       <p className="meta auth-sub">
         You will finish on Stripe's secure checkout. Vine45 never sees your card number.
       </p>
@@ -178,7 +174,7 @@ export default function Checkout() {
         </>
       ) : isPremium ? (
         <>
-          <p className="meta auth-sub">You already have Premium, every series is open.</p>
+          <p className="meta auth-sub">You already have Premium. Every series is open.</p>
           <button
             type="button"
             className="btn btn-primary form-submit"
