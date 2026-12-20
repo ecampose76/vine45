@@ -1676,4 +1676,592 @@ export const lessonTags = {
     "objections"
    ]
   },
+  "burgundy": {
+   "Understanding Burgundy": [
+    "burgundy",
+    "regions",
+    "france",
+    "pinot-noir",
+    "chardonnay",
+    "climat"
+   ],
+   "The Burgundy Hierarchy": [
+    "burgundy",
+    "appellations",
+    "premier-cru",
+    "grand-cru",
+    "labels"
+   ],
+   "Monks, Dukes and Merchants": [
+    "burgundy",
+    "history",
+    "cistercians",
+    "hospices-de-beaune"
+   ],
+   "Chablis": [
+    "burgundy",
+    "chablis",
+    "chardonnay",
+    "kimmeridgian",
+    "seafood"
+   ],
+   "Côte de Nuits": [
+    "burgundy",
+    "cote-de-nuits",
+    "pinot-noir",
+    "gevrey-chambertin",
+    "vosne-romanee"
+   ],
+   "Côte de Beaune": [
+    "burgundy",
+    "cote-de-beaune",
+    "chardonnay",
+    "meursault",
+    "puligny-montrachet"
+   ],
+   "Côte Chalonnaise": [
+    "burgundy",
+    "cote-chalonnaise",
+    "mercurey",
+    "aligote",
+    "value"
+   ],
+   "Mâconnais": [
+    "burgundy",
+    "maconnais",
+    "chardonnay",
+    "pouilly-fuisse",
+    "value"
+   ],
+   "Beaujolais": [
+    "burgundy",
+    "beaujolais",
+    "gamay",
+    "cru-beaujolais",
+    "granite"
+   ],
+   "Taste & Structure": [
+    "burgundy",
+    "structure",
+    "tasting",
+    "pinot-noir",
+    "chardonnay"
+   ],
+   "Series check": [
+    "quiz",
+    "burgundy",
+    "regions"
+   ],
+   "Selling Burgundy": [
+    "selling",
+    "capstone",
+    "burgundy",
+    "objections"
+   ]
+  },
+  "bordeaux": {
+   "Understanding Bordeaux": [
+    "bordeaux",
+    "france",
+    "gironde",
+    "blends",
+    "wine-regions"
+   ],
+   "Left Bank vs Right Bank": [
+    "bordeaux",
+    "left-bank",
+    "right-bank",
+    "cabernet-sauvignon",
+    "merlot",
+    "wine-regions"
+   ],
+   "The Classifications: 1855 and Graves": [
+    "bordeaux",
+    "1855-classification",
+    "graves",
+    "saint-emilion-classification",
+    "wine-regions"
+   ],
+   "Margaux": [
+    "bordeaux",
+    "margaux",
+    "medoc",
+    "left-bank",
+    "cabernet-sauvignon"
+   ],
+   "Pauillac": [
+    "bordeaux",
+    "pauillac",
+    "medoc",
+    "left-bank",
+    "first-growths",
+    "cabernet-sauvignon"
+   ],
+   "Saint-Julien": [
+    "bordeaux",
+    "saint-julien",
+    "medoc",
+    "left-bank",
+    "cabernet-sauvignon"
+   ],
+   "Saint-Estèphe": [
+    "bordeaux",
+    "saint-estephe",
+    "medoc",
+    "left-bank",
+    "cru-bourgeois"
+   ],
+   "Haut-Médoc": [
+    "bordeaux",
+    "haut-medoc",
+    "medoc",
+    "left-bank",
+    "cru-bourgeois",
+    "value"
+   ],
+   "Pessac-Léognan": [
+    "bordeaux",
+    "pessac-leognan",
+    "graves",
+    "haut-brion",
+    "dry-white"
+   ],
+   "Pomerol": [
+    "bordeaux",
+    "pomerol",
+    "right-bank",
+    "merlot",
+    "petrus"
+   ],
+   "Saint-Émilion": [
+    "bordeaux",
+    "saint-emilion",
+    "right-bank",
+    "merlot",
+    "cabernet-franc"
+   ],
+   "Sauternes": [
+    "bordeaux",
+    "sauternes",
+    "sweet-wine",
+    "semillon",
+    "noble-rot",
+    "barsac"
+   ],
+   "Entre-Deux-Mers": [
+    "bordeaux",
+    "entre-deux-mers",
+    "sauvignon-blanc",
+    "dry-white",
+    "value"
+   ],
+   "Taste & Structure": [
+    "bordeaux",
+    "tasting",
+    "structure",
+    "tannin",
+    "decanting"
+   ],
+   "Series check": [
+    "bordeaux",
+    "quiz"
+   ],
+   "Selling Bordeaux": [
+    "bordeaux",
+    "selling",
+    "tableside",
+    "pairing"
+   ]
+  },
+  "loire-valley": {
+   "Understanding the Loire Valley": [
+    "loire-valley",
+    "regions",
+    "france",
+    "chenin-blanc",
+    "sauvignon-blanc"
+   ],
+   "The River, East to West": [
+    "loire-valley",
+    "terroir",
+    "climate",
+    "river",
+    "geography"
+   ],
+   "Muscadet and the Pays Nantais": [
+    "loire-valley",
+    "regions",
+    "muscadet",
+    "melon-de-bourgogne",
+    "seafood",
+    "sur-lie"
+   ],
+   "Anjou: Chenin in Every Mood": [
+    "loire-valley",
+    "regions",
+    "anjou",
+    "chenin-blanc",
+    "savennieres",
+    "sweet-wine"
+   ],
+   "Saumur and Saumur-Champigny": [
+    "loire-valley",
+    "regions",
+    "saumur",
+    "cabernet-franc",
+    "sparkling",
+    "cremant"
+   ],
+   "Touraine: The Garden of France": [
+    "loire-valley",
+    "regions",
+    "touraine",
+    "sauvignon-blanc",
+    "gamay"
+   ],
+   "Vouvray": [
+    "loire-valley",
+    "regions",
+    "vouvray",
+    "chenin-blanc",
+    "sweetness"
+   ],
+   "Chinon": [
+    "loire-valley",
+    "regions",
+    "chinon",
+    "cabernet-franc"
+   ],
+   "Bourgueil and Saint-Nicolas-de-Bourgueil": [
+    "loire-valley",
+    "regions",
+    "bourgueil",
+    "cabernet-franc"
+   ],
+   "Sancerre": [
+    "loire-valley",
+    "regions",
+    "sancerre",
+    "sauvignon-blanc",
+    "soils"
+   ],
+   "Pouilly-Fumé": [
+    "loire-valley",
+    "regions",
+    "pouilly-fume",
+    "sauvignon-blanc",
+    "silex"
+   ],
+   "Menetou-Salon and the Centre-Loire": [
+    "loire-valley",
+    "regions",
+    "menetou-salon",
+    "sauvignon-blanc",
+    "value"
+   ],
+   "Taste & Structure": [
+    "loire-valley",
+    "structure",
+    "tasting",
+    "acidity"
+   ],
+   "Series check": [
+    "quiz",
+    "loire-valley",
+    "regions"
+   ],
+   "Selling the Loire Valley": [
+    "selling",
+    "capstone",
+    "loire-valley"
+   ]
+  },
+  "red-wine": {
+   "Understanding Red Wine": [
+    "red-wine",
+    "maceration",
+    "skin-contact",
+    "tannin",
+    "winemaking",
+    "structure"
+   ],
+   "Light and Chillable Reds": [
+    "red-wine",
+    "light-reds",
+    "chillable",
+    "gamay",
+    "beaujolais",
+    "serving-temperature"
+   ],
+   "Bright and Food-Friendly Reds": [
+    "red-wine",
+    "acidity",
+    "barbera",
+    "sangiovese",
+    "pairing",
+    "italy"
+   ],
+   "Smooth and Medium-Bodied Reds": [
+    "red-wine",
+    "smooth",
+    "medium-bodied",
+    "merlot",
+    "rioja",
+    "selling"
+   ],
+   "Bold and Full-Bodied Reds": [
+    "red-wine",
+    "bold",
+    "full-bodied",
+    "alcohol",
+    "steakhouse",
+    "pairing"
+   ],
+   "Tannic and Structured Reds": [
+    "red-wine",
+    "tannin",
+    "structure",
+    "barolo",
+    "nebbiolo",
+    "aging",
+    "steakhouse"
+   ],
+   "Aged and Tertiary Reds": [
+    "red-wine",
+    "aging",
+    "tertiary",
+    "cellaring",
+    "decanting",
+    "selling"
+   ],
+   "Earthy Old World, Fruit-Driven New World": [
+    "red-wine",
+    "old-world",
+    "new-world",
+    "style",
+    "tasting",
+    "selling"
+   ],
+   "Serving Red Wine: Temperature and Decanting": [
+    "red-wine",
+    "service",
+    "serving-temperature",
+    "decanting"
+   ],
+   "Red Wine at the Table": [
+    "red-wine",
+    "pairing",
+    "steakhouse",
+    "food"
+   ],
+   "Red Wine Taste & Structure": [
+    "red-wine",
+    "tasting",
+    "structure",
+    "evaluation"
+   ],
+   "Series check": [
+    "red-wine",
+    "quiz",
+    "series-check"
+   ],
+   "Selling Red Wine": [
+    "red-wine",
+    "selling",
+    "steakhouse",
+    "capstone"
+   ]
+  },
+  "white-wine": {
+   "Understanding White Wine": [
+    "white-wine",
+    "styles",
+    "intro",
+    "tasting"
+   ],
+   "How White Wine Is Made": [
+    "white-wine",
+    "winemaking",
+    "skin-contact",
+    "fermentation"
+   ],
+   "Crisp and Unoaked Whites": [
+    "white-wine",
+    "crisp",
+    "unoaked",
+    "acidity",
+    "muscadet",
+    "chablis"
+   ],
+   "Aromatic Whites": [
+    "white-wine",
+    "aromatic",
+    "riesling",
+    "gewurztraminer",
+    "pairing"
+   ],
+   "Rich and Full-Bodied Whites": [
+    "white-wine",
+    "full-bodied",
+    "rich",
+    "steakhouse",
+    "pairing"
+   ],
+   "Oaked Whites": [
+    "white-wine",
+    "oak",
+    "chardonnay",
+    "burgundy",
+    "napa"
+   ],
+   "Lees and Texture": [
+    "white-wine",
+    "lees",
+    "sur-lie",
+    "texture",
+    "muscadet"
+   ],
+   "Aged Whites": [
+    "white-wine",
+    "aging",
+    "riesling",
+    "burgundy",
+    "cellaring"
+   ],
+   "White Wine and Acidity: The Food Tool": [
+    "white-wine",
+    "acidity",
+    "food-pairing",
+    "seafood"
+   ],
+   "Serving White Wine: Temperature and Glassware": [
+    "white-wine",
+    "service",
+    "temperature",
+    "glassware"
+   ],
+   "White Wine Taste & Structure": [
+    "white-wine",
+    "structure",
+    "tasting",
+    "acidity"
+   ],
+   "Series check": [
+    "quiz",
+    "white-wine"
+   ],
+   "Selling White Wine": [
+    "selling",
+    "capstone",
+    "white-wine",
+    "steakhouse"
+   ]
+  },
+  "fortified-wine": {
+   "What Fortification Is": [
+    "fortified",
+    "aguardente",
+    "mutage",
+    "alcohol",
+    "history"
+   ],
+   "Sweet, Dry, and Everything Between": [
+    "fortified",
+    "sweetness",
+    "labels",
+    "sugar"
+   ],
+   "Port: Ruby and the Fruit-First Styles": [
+    "port",
+    "douro",
+    "portugal",
+    "ruby-port",
+    "lbv"
+   ],
+   "Port: Tawny versus Vintage": [
+    "port",
+    "tawny-port",
+    "vintage-port",
+    "douro",
+    "portugal",
+    "aging"
+   ],
+   "Sherry: Fino and Manzanilla": [
+    "sherry",
+    "fino",
+    "manzanilla",
+    "jerez",
+    "spain",
+    "flor"
+   ],
+   "Sherry: Amontillado, Palo Cortado, and Oloroso": [
+    "sherry",
+    "amontillado",
+    "oloroso",
+    "palo-cortado",
+    "jerez",
+    "spain",
+    "solera"
+   ],
+   "Madeira: The Wine Heat Cannot Kill": [
+    "madeira",
+    "portugal",
+    "island",
+    "aging",
+    "sercial",
+    "malmsey"
+   ],
+   "Marsala: Sicily's Quiet Classic": [
+    "marsala",
+    "sicily",
+    "italy",
+    "fortified"
+   ],
+   "Vin Doux Naturel and the Wider Family": [
+    "vin-doux-naturel",
+    "banyuls",
+    "maury",
+    "ratafia",
+    "france",
+    "muscat"
+   ],
+   "Vermouth and Aromatized Wines": [
+    "vermouth",
+    "aromatized",
+    "aperitif",
+    "cocktails",
+    "italy"
+   ],
+   "Serving and Storing Fortified Wine": [
+    "service",
+    "storage",
+    "temperature",
+    "glassware",
+    "fortified"
+   ],
+   "Fortified Wine at the Table": [
+    "pairing",
+    "cheese",
+    "dessert",
+    "aperitif",
+    "fortified"
+   ],
+   "Fortified Taste & Structure": [
+    "tasting",
+    "structure",
+    "fortified",
+    "alcohol"
+   ],
+   "Selling Fortified Wine": [
+    "selling",
+    "fortified",
+    "aperitif",
+    "digestif",
+    "steakhouse"
+   ],
+   "Series check": [
+    "quiz",
+    "fortified-wine"
+   ]
+  },
 };

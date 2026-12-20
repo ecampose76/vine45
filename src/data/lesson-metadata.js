@@ -1650,5 +1650,335 @@ export const lessonMetadata = {
  "merlot-l16": {
   "minutes": 6,
   "hook": "Sideways named the objection. The objection is a style, not a grape."
+ },
+ "burgundy-l1": {
+  "minutes": 5,
+  "hook": "Two grapes, Pinot Noir and Chardonnay, carry nearly all of Burgundy."
+ },
+ "burgundy-l2": {
+  "minutes": 5,
+  "hook": "Four levels: regional, village, Premier Cru, Grand Cru. Rules and scarcity tighten as you climb."
+ },
+ "burgundy-l3": {
+  "minutes": 5,
+  "hook": "Cistercian monks mapped the climats and walled Clos de Vougeot in the thirteen hundreds."
+ },
+ "burgundy-l4": {
+  "minutes": 5,
+  "hook": "Chablis is cool northern Chardonnay on Kimmeridgian limestone full of fossil oyster shells."
+ },
+ "burgundy-l5": {
+  "minutes": 5,
+  "hook": "The Côte de Nuits is the red half of the Côte d'Or, roughly four of five bottles Pinot Noir."
+ },
+ "burgundy-l6": {
+  "minutes": 5,
+  "hook": "The Côte de Beaune is the white wine half of the Côte d'Or, with serious reds at both ends."
+ },
+ "burgundy-l7": {
+  "minutes": 5,
+  "hook": "The Côte Chalonnaise is working Burgundy: same grapes, similar limestone, no Grands Crus."
+ },
+ "burgundy-l8": {
+  "minutes": 5,
+  "hook": "The Mâconnais is Burgundy's warm southern white wine district, gathered around limestone rocks like Solutré."
+ },
+ "burgundy-l9": {
+  "minutes": 5,
+  "hook": "Beaujolais is Burgundy on the wine map and the Rhône department on the government map. Say both honestly."
+ },
+ "burgundy-l10": {
+  "minutes": 5,
+  "hook": "Red Burgundy: pale color, bright acidity, silky tannin, perfume and length over power."
+ },
+ "burgundy-l11": {
+  "minutes": 4
+ },
+ "burgundy-l12": {
+  "minutes": 5,
+  "hook": "Remove the fear first. Two grapes, one slope, four levels, villages with voices."
+ },
+ "bordeaux-l1": {
+  "minutes": 5,
+  "hook": "One river system, two banks, and the bank decides the blend."
+ },
+ "bordeaux-l2": {
+  "minutes": 5,
+  "hook": "Left Bank is gravel and Cabernet Sauvignon: dark, firm, built to age."
+ },
+ "bordeaux-l3": {
+  "minutes": 5,
+  "hook": "1855 ranked Medoc estates by price into five growths, and barely changed since."
+ },
+ "bordeaux-l4": {
+  "minutes": 5,
+  "hook": "Margaux is the perfumed, elegant face of the Left Bank."
+ },
+ "bordeaux-l5": {
+  "minutes": 5,
+  "hook": "Pauillac is Cabernet's summit: three first growths, deep gravel, firm tannin."
+ },
+ "bordeaux-l6": {
+  "minutes": 5,
+  "hook": "Saint-Julien is the smallest, most consistent of the great Medoc communes."
+ },
+ "bordeaux-l7": {
+  "minutes": 5,
+  "hook": "Saint-Estèphe is the sturdy, earthy north: clay in the gravel, firm tannin."
+ },
+ "bordeaux-l8": {
+  "minutes": 5,
+  "hook": "Haut-Médoc is the wider Medoc wrapping the four famous communes."
+ },
+ "bordeaux-l9": {
+  "minutes": 5,
+  "hook": "Pessac-Léognan is Bordeaux's birthplace and home of Haut-Brion."
+ },
+ "bordeaux-l10": {
+  "minutes": 5,
+  "hook": "Pomerol is tiny, unclassified, and home to Bordeaux's most seductive Merlot."
+ },
+ "bordeaux-l11": {
+  "minutes": 5,
+  "hook": "Saint-Emilion is a limestone hill town appellation of enormous range."
+ },
+ "bordeaux-l12": {
+  "minutes": 5,
+  "hook": "Sauternes is born from Ciron mist and noble rot on Semillon."
+ },
+ "bordeaux-l13": {
+  "minutes": 5,
+  "hook": "Entre-Deux-Mers is the green triangle between the Garonne and the Dordogne."
+ },
+ "bordeaux-l14": {
+  "minutes": 5,
+  "hook": "Judge Bordeaux by its bones: ripe fine tannin and fresh acidity."
+ },
+ "bordeaux-l15": {
+  "minutes": 4
+ },
+ "bordeaux-l16": {
+  "minutes": 5,
+  "hook": "Translate bank, village, vintage, and producer; never lecture geography."
+ },
+ "loire-valley-l1": {
+  "minutes": 5,
+  "hook": "Four subregions share one river: Pays Nantais, Anjou-Saumur, Touraine, Centre-Loire."
+ },
+ "loire-valley-l2": {
+  "minutes": 5,
+  "hook": "Read the valley west to east: ocean Muscadet, Anjou, Saumur and Touraine, Centre-Loire hills."
+ },
+ "loire-valley-l3": {
+  "minutes": 5,
+  "hook": "Muscadet is Melon de Bourgogne at the Atlantic: dry, light, saline, unoaked."
+ },
+ "loire-valley-l4": {
+  "minutes": 5,
+  "hook": "Anjou is Chenin's wardrobe: dry Savennières, sweet Layon, sparkling, and rosé."
+ },
+ "loire-valley-l5": {
+  "minutes": 5,
+  "hook": "Saumur pours Chenin white, Cabernet Franc red, and serious sparkling wine from tuffeau chalk."
+ },
+ "loire-valley-l6": {
+  "minutes": 5,
+  "hook": "Touraine is the Garden of France: generalist, generous, and priced for every day."
+ },
+ "loire-valley-l7": {
+  "minutes": 5,
+  "hook": "Vouvray is Chenin Blanc only: sec, demi-sec, moelleux, and sparkling from one grape."
+ },
+ "loire-valley-l8": {
+  "minutes": 5,
+  "hook": "Chinon is Cabernet Franc solo, on gravel, tuffeau slopes, and clay plateau."
+ },
+ "loire-valley-l9": {
+  "minutes": 5,
+  "hook": "Bourgueil is its own voice, not Chinon's echo: darker, more structured Cabernet Franc."
+ },
+ "loire-valley-l10": {
+  "minutes": 5,
+  "hook": "Sancerre is Sauvignon Blanc at its most precise, and the Loire's most famous name."
+ },
+ "loire-valley-l11": {
+  "minutes": 5,
+  "hook": "Pouilly-Fumé mirrors Sancerre across the river: same grape, shared soils, flint forward."
+ },
+ "loire-valley-l12": {
+  "minutes": 5,
+  "hook": "Menetou-Salon: Sancerre's grapes and marl soils, softer style, kinder price, appellation since 1959."
+ },
+ "loire-valley-l13": {
+  "minutes": 5,
+  "hook": "Acidity is the spine of every Loire style; alcohol stays low, 11 to 13 percent."
+ },
+ "loire-valley-l14": {
+  "minutes": 4
+ },
+ "loire-valley-l15": {
+  "minutes": 5,
+  "hook": "Sell the river journey: two questions place any guest in the right village."
+ },
+ "red-wine-l1": {
+  "minutes": 5,
+  "hook": "Red wine gets color, tannin, and much of its flavor from skin contact, called maceration."
+ },
+ "red-wine-l2": {
+  "minutes": 5,
+  "hook": "Light reds mean pale color, low tannin, bright acidity, and modest alcohol, often from carbonic maceration."
+ },
+ "red-wine-l3": {
+  "minutes": 5,
+  "hook": "Bright reds lead with acidity, moderate tannin, and tart red fruit."
+ },
+ "red-wine-l4": {
+  "minutes": 5,
+  "hook": "Smooth reds balance every dial near the middle, with ripe, polished tannin doing the softening."
+ },
+ "red-wine-l5": {
+  "minutes": 5,
+  "hook": "Bold reds come from ripe fruit, higher alcohol, deep extraction, and often new oak."
+ },
+ "red-wine-l6": {
+  "minutes": 5,
+  "hook": "Tannic reds are built on a frame of tannin and acid that softens over years in bottle."
+ },
+ "red-wine-l7": {
+  "minutes": 5,
+  "hook": "Bottle age softens tannin, fades color toward garnet, and trades fresh fruit for leather, tobacco, and earth."
+ },
+ "red-wine-l8": {
+  "minutes": 5,
+  "hook": "Old World reds tend to lead with earth and structure; New World reds with ripe fruit and plush texture."
+ },
+ "red-wine-l9": {
+  "minutes": 5,
+  "hook": "Serve reds on a ladder: light reds at 50 to 55°F, mid weight at 55 to 60°F, bold at 60 to 65°F."
+ },
+ "red-wine-l10": {
+  "minutes": 5,
+  "hook": "Pair by style: weight with weight, tannin against fat, acid against richness."
+ },
+ "red-wine-l11": {
+  "minutes": 5,
+  "hook": "Taste reds in order: look, smell, then sweetness, acidity, tannin, alcohol, body, and finish."
+ },
+ "red-wine-l12": {
+  "minutes": 4
+ },
+ "red-wine-l13": {
+  "minutes": 5,
+  "hook": "Sell from the plate: hear the cuts and sauces, then name the style, then the bottle."
+ },
+ "white-wine-l1": {
+  "minutes": 4,
+  "hook": "White wine spans the widest style range on the list, from bone dry and crisp to rich and golden."
+ },
+ "white-wine-l2": {
+  "minutes": 4,
+  "hook": "White wine is pressed off its skins quickly, settled, and usually fermented cool to protect aroma."
+ },
+ "white-wine-l3": {
+  "minutes": 4,
+  "hook": "Crisp unoaked whites run on acidity, with light body, no oak, and citrus and stone flavors."
+ },
+ "white-wine-l4": {
+  "minutes": 4,
+  "hook": "Aromatic whites get their perfume from compounds in the grape skins, protected by cool, clean winemaking."
+ },
+ "white-wine-l5": {
+  "minutes": 4,
+  "hook": "Rich whites gain weight from ripe fruit, alcohol, and texture work, not from skin color or tannin."
+ },
+ "white-wine-l6": {
+  "minutes": 4,
+  "hook": "Oak adds flavor, texture, and integration, and its voice depends on new versus used wood, size, and toast."
+ },
+ "white-wine-l7": {
+  "minutes": 4,
+  "hook": "Resting on the lees, sur lie, trades yeast sediment for creaminess, savor, and protection from oxygen."
+ },
+ "white-wine-l8": {
+  "minutes": 4,
+  "hook": "Age deepens white wine's color and trades fresh fruit for honey, nuts, wax, and savor, held up by acidity."
+ },
+ "white-wine-l9": {
+  "minutes": 4,
+  "hook": "Acidity cuts fat, lifts salt, and refreshes the palate, and white wine is its finest delivery system."
+ },
+ "white-wine-l10": {
+  "minutes": 4,
+  "hook": "Serve crisp and aromatic whites at 45 to 50°F (7 to 10°C), and rich, oaked, and aged whites at 50 to 55°F (10 to 13°C)."
+ },
+ "white-wine-l11": {
+  "minutes": 4,
+  "hook": "Read white wine by acidity, body, alcohol, sweetness, and texture, in that order, every time."
+ },
+ "white-wine-l12": {
+  "minutes": 4
+ },
+ "white-wine-l13": {
+  "minutes": 4,
+  "hook": "Do not debate red-only guests; win the first twenty minutes, where white wine plainly owns the food."
+ },
+ "fortified-wine-l1": {
+  "minutes": 6,
+  "hook": "Fortification means adding grape spirit to wine, lifting alcohol to roughly 15 to 22 percent."
+ },
+ "fortified-wine-l2": {
+  "minutes": 5,
+  "hook": "Fortified wine runs from bone dry to fully sweet. Never assume sweet."
+ },
+ "fortified-wine-l3": {
+  "minutes": 6,
+  "hook": "Port comes from the steep schist terraces of the Douro, demarcated in 1756."
+ },
+ "fortified-wine-l4": {
+  "minutes": 6,
+  "hook": "Tawny ages in small barrels with oxygen. Fruit becomes nuts, caramel, and dried fruit."
+ },
+ "fortified-wine-l5": {
+  "minutes": 6,
+  "hook": "Fino ages under flor, a living yeast film that protects it and flavors it."
+ },
+ "fortified-wine-l6": {
+  "minutes": 6,
+  "hook": "Amontillado lives twice: under flor, then in air. Hazelnut is its signature."
+ },
+ "fortified-wine-l7": {
+  "minutes": 6,
+  "hook": "Madeira is fortified, then deliberately heated and oxidized. Heat improves it."
+ },
+ "fortified-wine-l8": {
+  "minutes": 5,
+  "hook": "Marsala is Sicily's solera aged fortified wine, shaped by British trade."
+ },
+ "fortified-wine-l9": {
+  "minutes": 6,
+  "hook": "Vin doux naturel is fortified mid fermentation, so the sweetness is the grape's own."
+ },
+ "fortified-wine-l10": {
+  "minutes": 5,
+  "hook": "Vermouth is fortified wine aromatized with botanicals, wormwood required."
+ },
+ "fortified-wine-l11": {
+  "minutes": 5,
+  "hook": "Serve dry styles coldest, tawny and Madeira lightly chilled, ruby styles cool."
+ },
+ "fortified-wine-l12": {
+  "minutes": 6,
+  "hook": "Dry fortified wines are aperitifs: fino, Sercial, and vermouth start meals."
+ },
+ "fortified-wine-l13": {
+  "minutes": 5,
+  "hook": "Score fortified wine on warmth, sweetness, acidity, and oxidation."
+ },
+ "fortified-wine-l14": {
+  "minutes": 4
+ },
+ "fortified-wine-l15": {
+  "minutes": 6,
+  "hook": "Sell moments: aperitif, cheese, and the close. Small pours make yes easy."
  }
 };

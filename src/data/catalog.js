@@ -1388,6 +1388,323 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Overnight 2026-12-20, Burgundy built for Elias review, not deployed ----
+  series({
+   "id": "burgundy",
+   "title": "Burgundy",
+   "titleParts": [
+    "Burgundy"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Pinot Noir and Chardonnay on one long limestone slope, from Chablis chalk to Beaujolais granite. Learn the ladder, the villages, and how to sell both with confidence.",
+   "outcomes": [
+    "Read any Burgundy label in five seconds: level, village, producer",
+    "Know Chablis, the Côte de Nuits, the Côte de Beaune, the Chalonnaise, the Mâconnais, and Beaujolais apart in the glass",
+    "Sell Burgundy at every price, from Mâcon-Villages value to Grand Cru ceremony"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Burgundy",
+      "The Burgundy Hierarchy",
+      "Monks, Dukes and Merchants"
+     ]
+    ],
+    [
+     "The north and the Côte d'Or",
+     [
+      "Chablis",
+      "Côte de Nuits",
+      "Côte de Beaune"
+     ]
+    ],
+    [
+     "The south",
+     [
+      "Côte Chalonnaise",
+      "Mâconnais",
+      "Beaujolais"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste & Structure",
+      "QUIZ:Series check",
+      "Selling Burgundy"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-20, built for Elias review, not deployed ----
+  series({
+   "id": "bordeaux",
+   "title": "Bordeaux",
+   "titleParts": [
+    "Bordeaux"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Two banks, one river. Gravel and Cabernet on the Left, clay and Merlot on the Right, and gold from the mist in the south. Learn to translate any Bordeaux label.",
+   "outcomes": [
+    "Read any Bordeaux label by bank, village, vintage, and producer",
+    "Tell the core appellations apart in the glass, Margaux perfume to Pauillac power",
+    "Explain 1855 honestly and sell the smart bottle at every price"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Bordeaux",
+      "Left Bank vs Right Bank",
+      "The Classifications: 1855 and Graves"
+     ]
+    ],
+    [
+     "The Left Bank",
+     [
+      "Margaux",
+      "Pauillac",
+      "Saint-Julien",
+      "Saint-Estèphe",
+      "Haut-Médoc",
+      "Pessac-Léognan"
+     ]
+    ],
+    [
+     "The Right Bank and beyond",
+     [
+      "Pomerol",
+      "Saint-Émilion",
+      "Sauternes",
+      "Entre-Deux-Mers"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste & Structure",
+      "QUIZ:Series check",
+      "Selling Bordeaux"
+     ]
+    ]
+   ]
+  }),
+  // ---- Overnight 2026-12-20, Loire Valley, built for Elias review, not deployed ----
+  series({
+   "id": "loire-valley",
+   "title": "Loire Valley",
+   "titleParts": [
+    "Loire",
+    "Valley"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "One river from the Atlantic to Sancerre: Muscadet, Chenin in every mood, Cabernet Franc, and Sauvignon on flint. The Loire can pour a whole evening.",
+   "outcomes": [
+    "Place any Loire bottle on the river, west to east, by style",
+    "Know Muscadet, Anjou, Saumur, Touraine, Vouvray, Chinon, Bourgueil, Sancerre, and Pouilly-Fumé apart",
+    "Sell the valley's honest value, from Crémant de Loire to silex Sancerre"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding the Loire Valley",
+      "The River, East to West"
+     ]
+    ],
+    [
+     "Atlantic to Touraine",
+     [
+      "Muscadet and the Pays Nantais",
+      "Anjou: Chenin in Every Mood",
+      "Saumur and Saumur-Champigny",
+      "Touraine: The Garden of France"
+     ]
+    ],
+    [
+     "Chenin and Cabernet Franc country",
+     [
+      "Vouvray",
+      "Chinon",
+      "Bourgueil and Saint-Nicolas-de-Bourgueil"
+     ]
+    ],
+    [
+     "The Centre-Loire",
+     [
+      "Sancerre",
+      "Pouilly-Fumé",
+      "Menetou-Salon and the Centre-Loire"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste & Structure",
+      "QUIZ:Series check",
+      "Selling the Loire Valley"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Styles 2026-12-20, built for Elias review, not deployed ----
+  series({
+   "id": "red-wine",
+   "title": "Red Wine",
+   "titleParts": [
+    "Red",
+    "Wine"
+   ],
+   "row": "Wine Styles",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Red wine by style, not by grape: light and chillable, bright, smooth, bold, tannic, and aged, and how to match each one to the plate.",
+   "outcomes": [
+    "Read any red wine by its style family in seconds",
+    "Match style to cut, fat, and sauce at a steakhouse",
+    "Serve every red at its right temperature, and decant with a reason"
+   ],
+   "modules": [
+    [
+     "How red wine works",
+     [
+      "Understanding Red Wine",
+      "Light and Chillable Reds",
+      "Bright and Food-Friendly Reds"
+     ]
+    ],
+    [
+     "The middle and the bold",
+     [
+      "Smooth and Medium-Bodied Reds",
+      "Bold and Full-Bodied Reds",
+      "Tannic and Structured Reds"
+     ]
+    ],
+    [
+     "Time and place",
+     [
+      "Aged and Tertiary Reds",
+      "Earthy Old World, Fruit-Driven New World"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Serving Red Wine: Temperature and Decanting",
+      "Red Wine at the Table",
+      "Red Wine Taste & Structure",
+      "QUIZ:Series check",
+      "Selling Red Wine"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Styles 2026-12-20, built for Elias review, not deployed ----
+  series({
+   "id": "white-wine",
+   "title": "White Wine",
+   "titleParts": [
+    "White",
+    "Wine"
+   ],
+   "row": "Wine Styles",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "White wine taught by style, not grape charts: crisp, aromatic, rich, and oaked, plus lees, aging, service, and how to sell it at the table.",
+   "outcomes": [
+    "Place any white wine on the style map after one sip: crisp, aromatic, rich, oaked, or aged",
+    "Use acidity, temperature, and glassware as pairing and service tools",
+    "Sell white wine to red-only guests by owning the starters and seafood courses"
+   ],
+   "modules": [
+    [
+     "How it is made",
+     [
+      "Understanding White Wine",
+      "How White Wine Is Made"
+     ]
+    ],
+    [
+     "The styles",
+     [
+      "Crisp and Unoaked Whites",
+      "Aromatic Whites",
+      "Rich and Full-Bodied Whites",
+      "Oaked Whites",
+      "Lees and Texture",
+      "Aged Whites"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "White Wine and Acidity: The Food Tool",
+      "Serving White Wine: Temperature and Glassware",
+      "White Wine Taste & Structure",
+      "QUIZ:Series check",
+      "Selling White Wine"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Styles 2026-12-20, built for Elias review, not deployed ----
+  series({
+   "id": "fortified-wine",
+   "title": "Fortified Wine",
+   "titleParts": [
+    "Fortified",
+    "Wine"
+   ],
+   "row": "Wine Styles",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Port, Sherry, Madeira, and their kin. Bone dry to fully sweet, and the small pours that open and close a great meal.",
+   "outcomes": [
+    "Explain fortification and how its timing sets sweetness",
+    "Tell ruby, tawny, and vintage Port, and the Sherry family, apart",
+    "Pour the right fortified wine before dinner, with cheese, and at the close"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "What Fortification Is",
+      "Sweet, Dry, and Everything Between"
+     ]
+    ],
+    [
+     "The classics",
+     [
+      "Port: Ruby and the Fruit-First Styles",
+      "Port: Tawny versus Vintage",
+      "Sherry: Fino and Manzanilla",
+      "Sherry: Amontillado, Palo Cortado, and Oloroso",
+      "Madeira: The Wine Heat Cannot Kill",
+      "Marsala: Sicily's Quiet Classic",
+      "Vin Doux Naturel and the Wider Family",
+      "Vermouth and Aromatized Wines"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Serving and Storing Fortified Wine",
+      "Fortified Wine at the Table",
+      "Fortified Taste & Structure",
+      "QUIZ:Series check",
+      "Selling Fortified Wine"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
