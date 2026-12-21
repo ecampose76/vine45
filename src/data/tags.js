@@ -2264,4 +2264,141 @@ export const lessonTags = {
     "fortified-wine"
    ]
   },
+  "syrah": {
+   "Understanding Syrah": [
+    "syrah",
+    "shiraz",
+    "red-wine",
+    "rhone",
+    "dna",
+    "origins"
+   ],
+   "The Northern Rhône": [
+    "syrah",
+    "northern-rhone",
+    "cote-rotie",
+    "hermitage",
+    "cornas",
+    "france",
+    "regions"
+   ],
+   "The Southern Rhône: Syrah in the Blend": [
+    "syrah",
+    "southern-rhone",
+    "gsm",
+    "chateauneuf-du-pape",
+    "gigondas",
+    "blending",
+    "regions"
+   ],
+   "Shiraz in Australia": [
+    "shiraz",
+    "syrah",
+    "australia",
+    "barossa",
+    "mclaren-vale",
+    "old-vines",
+    "regions"
+   ],
+   "Syrah in America": [
+    "syrah",
+    "california",
+    "paso-robles",
+    "santa-barbara",
+    "washington",
+    "walla-walla",
+    "regions"
+   ],
+   "Syrah's Other Homes": [
+    "syrah",
+    "south-africa",
+    "swartland",
+    "chile",
+    "new-zealand",
+    "hawkes-bay",
+    "regions"
+   ],
+   "Taste & Structure": [
+    "syrah",
+    "structure",
+    "tasting",
+    "tannin",
+    "rotundone",
+    "food-pairing",
+    "lamb"
+   ],
+   "Series check": [
+    "quiz",
+    "syrah"
+   ],
+   "Selling Syrah": [
+    "selling",
+    "capstone",
+    "syrah",
+    "shiraz",
+    "steakhouse"
+   ]
+  },
+  "willamette-valley": {
+   "Understanding Willamette Valley": [
+    "willamette-valley",
+    "regions",
+    "oregon",
+    "pinot-noir",
+    "ava"
+   ],
+   "Soils and Wind": [
+    "willamette-valley",
+    "terroir",
+    "soils",
+    "climate",
+    "jory",
+    "willakenzie"
+   ],
+   "Dundee Hills": [
+    "willamette-valley",
+    "regions",
+    "dundee-hills",
+    "pinot-noir",
+    "jory"
+   ],
+   "Eola-Amity Hills": [
+    "willamette-valley",
+    "regions",
+    "eola-amity-hills",
+    "pinot-noir",
+    "wind"
+   ],
+   "Yamhill-Carlton": [
+    "willamette-valley",
+    "regions",
+    "yamhill-carlton",
+    "pinot-noir",
+    "marine-sedimentary"
+   ],
+   "Chehalem Mountains": [
+    "willamette-valley",
+    "regions",
+    "chehalem-mountains",
+    "pinot-noir",
+    "soils"
+   ],
+   "Taste & Structure": [
+    "willamette-valley",
+    "structure",
+    "tasting",
+    "pinot-noir",
+    "chardonnay"
+   ],
+   "Series check": [
+    "quiz",
+    "willamette-valley",
+    "regions"
+   ],
+   "Selling Willamette Valley": [
+    "selling",
+    "capstone",
+    "willamette-valley"
+   ]
+  },
 };

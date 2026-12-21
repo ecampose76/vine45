@@ -1705,6 +1705,93 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Grape Varieties 2026-12-21, built for Elias review, not deployed ----
+  series({
+   "id": "syrah",
+   "title": "Syrah",
+   "titleParts": [
+    "Syrah"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "One grape, two names, and a line that runs from black pepper to dark chocolate. The Rhône north and south, Barossa's ancient vines, both Californias, Washington's stones, and the southern hemisphere's cool surprises.",
+   "outcomes": [
+    "Read a Syrah or Shiraz label and predict the style before the cork moves",
+    "Place any bottle on the pepper to plush line, by region and climate",
+    "Match Syrah to the cut: pepper, fat, and smoke, steak by steak"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Syrah"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "The Northern Rhône",
+      "The Southern Rhône: Syrah in the Blend",
+      "Shiraz in Australia",
+      "Syrah in America",
+      "Syrah's Other Homes"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste & Structure",
+      "QUIZ:Series check",
+      "Selling Syrah"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-21, built for Elias review, not deployed ----
+  series({
+   "id": "willamette-valley",
+   "title": "Willamette Valley",
+   "titleParts": [
+    "Willamette",
+    "Valley"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Oregon's cool green valley: Pinot noir on red volcanic clay, ancient seabed, and windblown silt, eleven AVAs deep, with Chardonnay on the rise.",
+   "outcomes": [
+    "Place the valley's four core AVAs by soil, wind, and style",
+    "Read any Willamette label: the AVA, the soil under it, and the wind behind it",
+    "Sell Oregon Pinot against the world with food first confidence"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Willamette Valley",
+      "Soils and Wind"
+     ]
+    ],
+    [
+     "The core hills",
+     [
+      "Dundee Hills",
+      "Eola-Amity Hills",
+      "Yamhill-Carlton",
+      "Chehalem Mountains"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste & Structure",
+      "QUIZ:Series check",
+      "Selling Willamette Valley"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears

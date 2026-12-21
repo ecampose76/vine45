@@ -1980,5 +1980,75 @@ export const lessonMetadata = {
  "fortified-wine-l15": {
   "minutes": 6,
   "hook": "Sell moments: aperitif, cheese, and the close. Small pours make yes easy."
+ },
+ "syrah-l1": {
+  "minutes": 6,
+  "hook": "Syrah and Shiraz are one grape. The name hints at the style."
+ },
+ "syrah-l2": {
+  "minutes": 6,
+  "hook": "Five crus, one grape. Côte-Rôtie, Hermitage, Cornas, Saint-Joseph, Crozes."
+ },
+ "syrah-l3": {
+  "minutes": 6,
+  "hook": "In the south, Grenache leads and Syrah gives spine and spice."
+ },
+ "syrah-l4": {
+  "minutes": 6,
+  "hook": "Busby brought the cuttings in 1832. The name drifted to Shiraz."
+ },
+ "syrah-l5": {
+  "minutes": 6,
+  "hook": "Paso is ripe and dense. Ballard Canyon is cool and savory."
+ },
+ "syrah-l6": {
+  "minutes": 6,
+  "hook": "Swartland: old bush vines, granite and schist, the Revolution."
+ },
+ "syrah-l7": {
+  "minutes": 6,
+  "hook": "One line: pepper and olive at the cool end, chocolate at the warm end."
+ },
+ "syrah-l8": {
+  "minutes": 4
+ },
+ "syrah-l9": {
+  "minutes": 6,
+  "hook": "The name is a style clue. Ask ripe or savory, then pour their answer."
+ },
+ "willamette-valley-l1": {
+  "minutes": 5,
+  "hook": "One long cool valley, Coast Range to Cascades, AVA since 1983, 11 AVAs nested inside."
+ },
+ "willamette-valley-l2": {
+  "minutes": 5,
+  "hook": "Basalt, seabed, silt: Jory, Willakenzie, and Laurelwood soils shape the wine before the grape does."
+ },
+ "willamette-valley-l3": {
+  "minutes": 5,
+  "hook": "Dundee Hills is the historic core: first Pinot in the valley, 1965, and the benchmark style."
+ },
+ "willamette-valley-l4": {
+  "minutes": 5,
+  "hook": "Eola-Amity is the windy AVA: the Van Duzer gap cools it every summer afternoon."
+ },
+ "willamette-valley-l5": {
+  "minutes": 5,
+  "hook": "A horseshoe of hills, 200 to 1,000 feet, wrapped around Yamhill and Carlton."
+ },
+ "willamette-valley-l6": {
+  "minutes": 5,
+  "hook": "Chehalem is the northern anchor: 20 miles of ridge, topped by Bald Peak at 1,633 feet."
+ },
+ "willamette-valley-l7": {
+  "minutes": 5,
+  "hook": "The valley's structure: moderate alcohol, high acid, fine tannin, fruit that follows the soil."
+ },
+ "willamette-valley-l8": {
+  "minutes": 4
+ },
+ "willamette-valley-l9": {
+  "minutes": 5,
+  "hook": "Answer the Burgundy question honestly: same shape, Oregon's own hillsides, fairer prices."
  }
 };
