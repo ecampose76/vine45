@@ -5,10 +5,9 @@ import SafeImage from '../components/SafeImage.jsx';
 import { IconPlus, IconCheck } from '../components/icons.jsx';
 import {
   courseLessons,
+  getFirstFiveSync,
   getHeroCoursesSync,
   getRowsSync,
-  getTrending,
-  getTrendingCuratedSync,
 } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
@@ -276,20 +275,12 @@ function Hero({ courses }) {
 }
 
 export default function Home() {
-  // Sync first paint from the bundled catalog; only the trending RPC
-  // resolves later, into a row that already occupies its space.
+  // Sync first paint from the bundled catalog, First Five included:
+  // the row is a fixed recommended order, so nothing resolves later.
   const [heroCourses] = useState(getHeroCoursesSync);
   const [rows] = useState(getRowsSync);
-  const [trending, setTrending] = useState(getTrendingCuratedSync);
+  const [firstFive] = useState(getFirstFiveSync);
   const { completed } = useProgress();
-
-  useEffect(() => {
-    let live = true;
-    getTrending().then((result) => {
-      if (live) setTrending(result);
-    });
-    return () => { live = false; };
-  }, []);
 
   const allCourses = rows.flatMap((r) => r.courses);
   const inProgress = allCourses.filter((c) => {
@@ -312,46 +303,24 @@ export default function Home() {
         </section>
       )}
 
-      {trending.courses.length > 0 && (
+      {/* Recommended for beginners (Elias, 2026-12-22): the recommended
+          starting order for a viewer beginning from zero, in place of the old
+          Trending row. The numerals are the same outlined Top 5
+          numerals; here they mean position in the path, not a rank
+          earned from viewing data. Cards are the standard CourseCard,
+          so finished/progress states and the quiet Premium note come
+          with them. */}
+      {firstFive.length > 0 && (
         <section className="row-section">
-          <RowTitle name={trending.isReal ? 'Trending now' : 'Popular starting points'} />
+          <RowTitle name="Recommended for beginners" />
           <div className="row-scroll">
-            {trending.courses.map((c, i) => (
-              trending.isReal ? (
-                <Link
-                  key={c.id}
-                  to={`/course/${c.id}/detail`}
-                  className="top5-item"
-                  aria-label={`Number ${i + 1}: ${c.title}`}
-                >
-                  <span className="top5-main">
-                    <svg className="top5-num" viewBox="0 0 60 92" aria-hidden="true">
-                      <text x="30" y="84" textAnchor="middle">{i + 1}</text>
-                    </svg>
-                    <SafeImage
-                      src={c.poster ?? c.artwork}
-                      alt=""
-                      fallbackTitle={c.title}
-                      loading="lazy"
-                    />
-                  </span>
-                </Link>
-              ) : (
-                <Link
-                  key={c.id}
-                  to={`/course/${c.id}/detail`}
-                  className="hh-trend-item"
-                  aria-label={c.title}
-                >
-                  <SafeImage
-                    className="hh-trend-poster"
-                    src={c.poster ?? c.artwork}
-                    alt=""
-                    fallbackTitle={c.title}
-                    loading="lazy"
-                  />
-                </Link>
-              )
+            {firstFive.map((c, i) => (
+              <div className="first-five-item" key={c.id}>
+                <svg className="top5-num" viewBox="0 0 60 92" aria-hidden="true">
+                  <text x="30" y="84" textAnchor="middle">{i + 1}</text>
+                </svg>
+                <CourseCard course={c} />
+              </div>
             ))}
           </div>
         </section>
