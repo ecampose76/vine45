@@ -1887,6 +1887,97 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Wine Service 2026-12-22, built for Elias review, not deployed ----
+  series({
+   "id": "difficult-bottles",
+   "title": "Difficult Bottles",
+   "titleParts": [
+    "Difficult",
+    "Bottles"
+   ],
+   "row": "Wine Service",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The bottles that fight back: fragile corks, broken corks, wax seals, heavy sediment, stubborn sparkling corks, seized screwcaps, and vintage Port opened with fire. Technique, judgment, and the exact words that keep the table calm while you win.",
+   "outcomes": [
+    "Read any bottle in ten seconds: fill level, capsule, cork, sediment, and the plan they demand",
+    "Rescue the hard openings: two-prong extractions, straining, decanting off a light, port tongs",
+    "Run the save in the back and return with one calm sentence, so the table only ever meets the wine"
+   ],
+   "modules": [
+    [
+     "Reading the bottle, saving the cork",
+     [
+      "Reading the Bottle Before You Touch It",
+      "The Fragile Cork",
+      "The Broken Cork",
+      "Wax Capsules"
+     ]
+    ],
+    [
+     "Sediment, pressure, and stubborn closures",
+     [
+      "Sediment",
+      "Stubborn Sparkling Corks",
+      "Port and Old Fortified Bottles",
+      "Stuck and Damaged Closures"
+     ]
+    ],
+    [
+     "The save and the words",
+     [
+      "The Save in the Back",
+      "What to Say",
+      "QUIZ:Series check",
+      "Grace Under Pressure"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Service 2026-12-22, built for Elias review, not deployed ----
+  series({
+   "id": "bottle-formats",
+   "title": "Bottle Formats",
+   "titleParts": [
+    "Bottle Formats"
+   ],
+   "row": "Wine Service",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Wine comes in nineteen sizes, and every size changes the wine, the pour, and the evening. The full ladder from the 187 milliliter split to the 30 liter Midas, the naming trap in the middle of it, and the service craft of pouring the giants.",
+   "outcomes": [
+    "Read any format by name, liters, bottles inside, and glasses poured, and spot the Jeroboam trap",
+    "Match the size to the table: halves for two, magnums for friends, giants for the room",
+    "Pour, decant, chill, and store large formats with a plan instead of a struggle"
+   ],
+   "modules": [
+    [
+     "The ladder",
+     [
+      "The Lineup",
+      "The Small End",
+      "The Magnum"
+     ]
+    ],
+    [
+     "The big names",
+     [
+      "Double Magnum and Marie-Jeanne",
+      "Jeroboam and Rehoboam",
+      "Imperial, Methuselah, Salmanazar",
+      "Balthazar, Nebuchadnezzar, and the Giants"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Pouring the Big Bottles",
+      "QUIZ:Series check",
+      "Selling Bottle Formats"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears

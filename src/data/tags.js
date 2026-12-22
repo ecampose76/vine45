@@ -2566,4 +2566,170 @@ export const lessonTags = {
     "tuscany"
    ]
   },
+  "difficult-bottles": {
+   "Reading the Bottle Before You Touch It": [
+    "difficult-bottles",
+    "wine-service",
+    "ullage",
+    "inspection",
+    "old-wine",
+    "cellar"
+   ],
+   "The Fragile Cork": [
+    "difficult-bottles",
+    "wine-service",
+    "cork",
+    "two-prong-opener",
+    "ah-so",
+    "old-wine"
+   ],
+   "The Broken Cork": [
+    "difficult-bottles",
+    "wine-service",
+    "cork",
+    "rescue",
+    "straining",
+    "decanting"
+   ],
+   "Wax Capsules": [
+    "difficult-bottles",
+    "wine-service",
+    "wax",
+    "capsule",
+    "opening"
+   ],
+   "Sediment": [
+    "difficult-bottles",
+    "wine-service",
+    "sediment",
+    "decanting",
+    "old-wine"
+   ],
+   "Stubborn Sparkling Corks": [
+    "difficult-bottles",
+    "wine-service",
+    "sparkling",
+    "champagne",
+    "pressure",
+    "safety"
+   ],
+   "Port and Old Fortified Bottles": [
+    "difficult-bottles",
+    "wine-service",
+    "port",
+    "port-tongs",
+    "fortified",
+    "old-wine"
+   ],
+   "Stuck and Damaged Closures": [
+    "difficult-bottles",
+    "wine-service",
+    "screwcap",
+    "capsule",
+    "damage",
+    "safety"
+   ],
+   "The Save in the Back": [
+    "difficult-bottles",
+    "wine-service",
+    "service",
+    "rescue",
+    "back-bar",
+    "decanting"
+   ],
+   "What to Say": [
+    "difficult-bottles",
+    "wine-service",
+    "communication",
+    "guest-language",
+    "service"
+   ],
+   "Series check": [
+    "quiz",
+    "difficult-bottles"
+   ],
+   "Grace Under Pressure": [
+    "difficult-bottles",
+    "wine-service",
+    "capstone",
+    "service",
+    "old-wine"
+   ]
+  },
+  "bottle-formats": {
+   "The Lineup": [
+    "bottle-formats",
+    "sizes",
+    "ladder",
+    "wine-service",
+    "glasses",
+    "formats"
+   ],
+   "The Small End": [
+    "bottle-formats",
+    "half-bottle",
+    "split",
+    "liter",
+    "wine-service",
+    "dessert-wine"
+   ],
+   "The Magnum": [
+    "bottle-formats",
+    "magnum",
+    "aging",
+    "wine-service",
+    "champagne"
+   ],
+   "Double Magnum and Marie-Jeanne": [
+    "bottle-formats",
+    "double-magnum",
+    "marie-jeanne",
+    "bordeaux",
+    "wine-service"
+   ],
+   "Jeroboam and Rehoboam": [
+    "bottle-formats",
+    "jeroboam",
+    "rehoboam",
+    "bordeaux",
+    "champagne",
+    "wine-service"
+   ],
+   "Imperial, Methuselah, Salmanazar": [
+    "bottle-formats",
+    "imperial",
+    "methuselah",
+    "salmanazar",
+    "celebration",
+    "wine-service"
+   ],
+   "Balthazar, Nebuchadnezzar, and the Giants": [
+    "bottle-formats",
+    "balthazar",
+    "nebuchadnezzar",
+    "midas",
+    "giants",
+    "wine-service"
+   ],
+   "Pouring the Big Bottles": [
+    "bottle-formats",
+    "pouring",
+    "decanting",
+    "wine-service",
+    "chilling",
+    "storage"
+   ],
+   "Series check": [
+    "quiz",
+    "bottle-formats"
+   ],
+   "Selling Bottle Formats": [
+    "selling",
+    "capstone",
+    "bottle-formats",
+    "magnum",
+    "wine-service",
+    "steakhouse"
+   ]
+  },
 };

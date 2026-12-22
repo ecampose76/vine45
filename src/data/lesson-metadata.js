@@ -2136,5 +2136,91 @@ export const lessonMetadata = {
  "tuscany-l11": {
   "minutes": 5,
   "hook": "One question sorts the region: hills or coast, Sangiovese or Bordeaux grapes."
+ },
+ "difficult-bottles-l1": {
+  "minutes": 6,
+  "hook": "Read five things before you touch the bottle: fill, capsule, cork, sediment, age."
+ },
+ "difficult-bottles-l2": {
+  "minutes": 6,
+  "hook": "Old corks dry, shrink, and lose their spring. The worm tears their weak center."
+ },
+ "difficult-bottles-l3": {
+  "minutes": 6,
+  "hook": "Stay calm and assess. A broken cork usually still seals, and prongs can grip it."
+ },
+ "difficult-bottles-l4": {
+  "minutes": 6,
+  "hook": "Wax seals against air, water, and pests. Traditional estates never gave it up."
+ },
+ "difficult-bottles-l5": {
+  "minutes": 6,
+  "hook": "Sediment is the wine's own material settling out. Harmless, bitter, gritty."
+ },
+ "difficult-bottles-l6": {
+  "minutes": 6,
+  "hook": "Champagne pressure runs near three times a car tire. Chill first, hand on cork always."
+ },
+ "difficult-bottles-l7": {
+  "minutes": 6,
+  "hook": "Decades in 20 percent alcohol turn Port corks to cake. Worms excavate them."
+ },
+ "difficult-bottles-l8": {
+  "minutes": 6,
+  "hook": "Seized screwcap: hot water expands the metal, then grip. Cut a locked cap in the back."
+ },
+ "difficult-bottles-l9": {
+  "minutes": 6,
+  "hook": "The table is theater, the back is the workshop. Route every bottle to its stage."
+ },
+ "difficult-bottles-l10": {
+  "minutes": 6,
+  "hook": "One sentence: name it, give the plan, give the time. Then pour."
+ },
+ "difficult-bottles-l11": {
+  "minutes": 4
+ },
+ "difficult-bottles-l12": {
+  "minutes": 6,
+  "hook": "One hard bottle can hold the whole course: reading, wax, prongs, sediment, save."
+ },
+ "bottle-formats-l1": {
+  "minutes": 6,
+  "hook": "Nineteen formats, one unit: everything counts back to the 750 milliliter bottle."
+ },
+ "bottle-formats-l2": {
+  "minutes": 6,
+  "hook": "The split pours one glass. The half pours dinner for two."
+ },
+ "bottle-formats-l3": {
+  "minutes": 6,
+  "hook": "A magnum is two bottles, ten glasses, one cork."
+ },
+ "bottle-formats-l4": {
+  "minutes": 6,
+  "hook": "The double magnum: 3 liters, four bottles, twenty glasses, Bordeaux's celebration size."
+ },
+ "bottle-formats-l5": {
+  "minutes": 6,
+  "hook": "Jeroboam means 3 liters in Champagne and Burgundy, 4.5 to 5 in Bordeaux."
+ },
+ "bottle-formats-l6": {
+  "minutes": 6,
+  "hook": "Six liters is an Imperial in Bordeaux and a Methuselah in Burgundy and Champagne."
+ },
+ "bottle-formats-l7": {
+  "minutes": 6,
+  "hook": "Balthazar pours eighty glasses. Nebuchadnezzar pours one hundred and weighs about seventy pounds."
+ },
+ "bottle-formats-l8": {
+  "minutes": 6,
+  "hook": "Grip is law: one hand in the punt, one on the neck, never one handed."
+ },
+ "bottle-formats-l9": {
+  "minutes": 4
+ },
+ "bottle-formats-l10": {
+  "minutes": 6,
+  "hook": "Diagnose first: drinkers, courses, occasion. Then name the size."
  }
 };
