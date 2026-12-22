@@ -293,6 +293,16 @@ img { -webkit-user-drag: none; user-select: none; }
   -webkit-box-orient: vertical; overflow: hidden;
 }
 
+/* Recommended for beginners (2026-12-22): the Top 5 numeral beside a standard
+   CourseCard. The numeral lifts by the card's meta-line height so
+   its baseline sits on the poster's bottom edge, same as .top5-main. */
+.first-five-item {
+  display: flex; align-items: flex-end;
+  flex: 0 0 auto;
+}
+.first-five-item .card { flex: none; width: 31.5vw; }
+.first-five-item .top5-num { margin-bottom: 20px; }
+
 /* ---------- Floating pill tab bar (mobile) ---------- */
 .tabbar {
   position: fixed; z-index: 50;
