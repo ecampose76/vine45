@@ -2732,4 +2732,151 @@ export const lessonTags = {
     "steakhouse"
    ]
   },
+  "nebbiolo": {
+   "Understanding Nebbiolo": [
+    "nebbiolo",
+    "italy",
+    "piedmont",
+    "origins",
+    "fog",
+    "red-wine"
+   ],
+   "In the Vineyard": [
+    "nebbiolo",
+    "vineyard",
+    "viticulture",
+    "fog",
+    "slopes",
+    "piedmont"
+   ],
+   "Taste & Structure": [
+    "nebbiolo",
+    "structure",
+    "tasting",
+    "tannin",
+    "acidity",
+    "roses-and-tar",
+    "aging"
+   ],
+   "Barolo": [
+    "nebbiolo",
+    "barolo",
+    "langhe",
+    "villages",
+    "regions",
+    "italy"
+   ],
+   "Barbaresco": [
+    "nebbiolo",
+    "barbaresco",
+    "langhe",
+    "regions",
+    "italy"
+   ],
+   "The Long Wait": [
+    "nebbiolo",
+    "aging",
+    "barolo",
+    "barrique",
+    "botti",
+    "cellar",
+    "styles"
+   ],
+   "Beyond the Langhe": [
+    "nebbiolo",
+    "gattinara",
+    "ghemme",
+    "valtellina",
+    "roero",
+    "regions",
+    "alto-piemonte"
+   ],
+   "Series check": [
+    "quiz",
+    "nebbiolo"
+   ],
+   "Selling Nebbiolo": [
+    "selling",
+    "capstone",
+    "nebbiolo",
+    "barolo",
+    "barbaresco",
+    "steakhouse"
+   ]
+  },
+  "champagne": {
+   "Understanding Champagne": [
+    "champagne",
+    "regions",
+    "france",
+    "chalk",
+    "overview"
+   ],
+   "The Three Grapes": [
+    "champagne",
+    "grapes",
+    "chardonnay",
+    "pinot-noir",
+    "meunier"
+   ],
+   "Montagne de Reims": [
+    "champagne",
+    "montagne-de-reims",
+    "pinot-noir",
+    "regions",
+    "reims"
+   ],
+   "Vallée de la Marne": [
+    "champagne",
+    "vallee-de-la-marne",
+    "meunier",
+    "regions",
+    "river"
+   ],
+   "Côte des Blancs": [
+    "champagne",
+    "cote-des-blancs",
+    "chardonnay",
+    "blanc-de-blancs",
+    "chalk"
+   ],
+   "Côte des Bar": [
+    "champagne",
+    "cote-des-bar",
+    "aube",
+    "pinot-noir",
+    "kimmeridgian"
+   ],
+   "Houses and Growers": [
+    "champagne",
+    "houses",
+    "growers",
+    "blending",
+    "negociant"
+   ],
+   "Vintage and Non-Vintage": [
+    "champagne",
+    "vintage",
+    "non-vintage",
+    "house-style",
+    "reserve-wines"
+   ],
+   "Rosé and the Sweeter Side": [
+    "champagne",
+    "rose",
+    "dosage",
+    "demi-sec",
+    "sweetness"
+   ],
+   "Series check": [
+    "quiz",
+    "champagne",
+    "regions"
+   ],
+   "Selling Champagne": [
+    "selling",
+    "capstone",
+    "champagne"
+   ]
+  },
 };

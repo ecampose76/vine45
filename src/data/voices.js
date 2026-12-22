@@ -71,6 +71,8 @@ const OVERRIDES = {
   'tuscany': 'I', // overnight 2026-12-22, narrator set for this course
   'difficult-bottles': 'G', // built early 2026-12-22 (Dec 30 pair), narrator set for this course
   'bottle-formats': 'B', // built early 2026-12-22 (Dec 30 pair), narrator set for this course
+  'nebbiolo': 'I', // overnight 2026-12-22 (Dec 23 pair), narrator set for this course
+  'champagne': 'H', // overnight 2026-12-22 (Dec 23 pair), narrator set for this course
 };
 
 // FNV-1a hash of the series id → stable pseudo-random rotation slot.

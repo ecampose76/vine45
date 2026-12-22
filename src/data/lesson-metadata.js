@@ -2222,5 +2222,83 @@ export const lessonMetadata = {
  "bottle-formats-l10": {
   "minutes": 6,
   "hook": "Diagnose first: drinkers, courses, occasion. Then name the size."
+ },
+ "nebbiolo-l1": {
+  "minutes": 6,
+  "hook": "Named for nebbia, the October fog of the Langhe."
+ },
+ "nebbiolo-l2": {
+  "minutes": 6,
+  "hook": "First to bud, last to pick. It needs the long autumn and its fog."
+ },
+ "nebbiolo-l3": {
+  "minutes": 6,
+  "hook": "Roses and tar: floral above, savory below, always both."
+ },
+ "nebbiolo-l4": {
+  "minutes": 6,
+  "hook": "Eleven villages, one grape, more than three years of aging before release."
+ },
+ "nebbiolo-l5": {
+  "minutes": 6,
+  "hook": "The queen: same grape, lower softer hills, released a year sooner."
+ },
+ "nebbiolo-l6": {
+  "minutes": 6,
+  "hook": "Traditional: long skin time, huge old casks, patience as the method."
+ },
+ "nebbiolo-l7": {
+  "minutes": 6,
+  "hook": "Alto Piemonte: Spanna on volcanic rock, leaner and brighter, Gattinara and Ghemme."
+ },
+ "nebbiolo-l8": {
+  "minutes": 4
+ },
+ "nebbiolo-l9": {
+  "minutes": 6,
+  "hook": "Warn first, with pride: the pale color hides a giant."
+ },
+ "champagne-l1": {
+  "minutes": 5,
+  "hook": "Champagne sits near 49 degrees north; ripeness is negotiated every year, never guaranteed."
+ },
+ "champagne-l2": {
+  "minutes": 5,
+  "hook": "Pinot Noir is the structure, Chardonnay the line, Meunier the smile."
+ },
+ "champagne-l3": {
+  "minutes": 5,
+  "hook": "One hill, two faces: sunny slopes ripen Pinot Noir, shady slopes give it structure."
+ },
+ "champagne-l4": {
+  "minutes": 5,
+  "hook": "The river moderates the valley, and its mists make frost the local enemy."
+ },
+ "champagne-l5": {
+  "minutes": 5,
+  "hook": "One slope, one grape: about 97 percent Chardonnay on pure belemnite chalk."
+ },
+ "champagne-l6": {
+  "minutes": 5,
+  "hook": "The Bar sits in the Aube, closer to Chablis than to Reims, on Kimmeridgian limestone."
+ },
+ "champagne-l7": {
+  "minutes": 5,
+  "hook": "Houses blend the whole region and several years to repeat one style, and ship about 70 percent of Champagne."
+ },
+ "champagne-l8": {
+  "minutes": 5,
+  "hook": "Non-vintage is the signature, not the discount: consistency is the achievement."
+ },
+ "champagne-l9": {
+  "minutes": 5,
+  "hook": "Rosé d'assemblage: Champagne may blend red wine into white for pink, nearly alone in France."
+ },
+ "champagne-l10": {
+  "minutes": 4
+ },
+ "champagne-l11": {
+  "minutes": 5,
+  "hook": "Catch the moment early; the by the glass pour, cold and fresh, is the gateway sale."
  }
 };

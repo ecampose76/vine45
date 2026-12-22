@@ -1978,6 +1978,99 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Grape Varieties 2026-12-22, built for Elias review, not deployed ----
+  series({
+   "id": "nebbiolo",
+   "title": "Nebbiolo",
+   "titleParts": [
+    "Nebbiolo"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Piedmont's pale, powerful grape, named for the October fog of the Langhe. Roses and tar, fierce tannin, the villages of Barolo taught as styles, Barbaresco the queen, the Barolo wars, and the mountain outposts of the north.",
+   "outcomes": [
+    "Read Nebbiolo by its paradox: pale color, huge structure",
+    "Match the Barolo villages to the drinker, perfume to power",
+    "Sell the ladder from Langhe Nebbiolo to the king, by the evening"
+   ],
+   "modules": [
+    [
+     "The grape",
+     [
+      "Understanding Nebbiolo",
+      "In the Vineyard",
+      "Taste & Structure"
+     ]
+    ],
+    [
+     "The Langhe",
+     [
+      "Barolo",
+      "Barbaresco",
+      "The Long Wait"
+     ]
+    ],
+    [
+     "Beyond and at the table",
+     [
+      "Beyond the Langhe",
+      "QUIZ:Series check",
+      "Selling Nebbiolo"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-22, built for Elias review, not deployed ----
+  series({
+   "id": "champagne",
+   "title": "Champagne",
+   "titleParts": [
+    "Champagne"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The coldest famous vineyard in France: chalk, three grapes, four areas, and the houses and growers who turn marginal ripeness into the world's benchmark sparkling wine.",
+   "outcomes": [
+    "Read Champagne as a map: Montagne power, Marne generosity, Blancs tension, Bar warmth",
+    "Explain houses versus growers, and vintage versus non-vintage, in one honest breath",
+    "Sell Champagne by the moment: the gateway glass, the honest ladder, the food second sale"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Champagne",
+      "The Three Grapes"
+     ]
+    ],
+    [
+     "The classic slopes",
+     [
+      "Montagne de Reims",
+      "Vallée de la Marne",
+      "Côte des Blancs"
+     ]
+    ],
+    [
+     "The south and the makers",
+     [
+      "Côte des Bar",
+      "Houses and Growers"
+     ]
+    ],
+    [
+     "Styles and the table",
+     [
+      "Vintage and Non-Vintage",
+      "Rosé and the Sweeter Side",
+      "QUIZ:Series check",
+      "Selling Champagne"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
