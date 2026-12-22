@@ -2050,5 +2050,91 @@ export const lessonMetadata = {
  "willamette-valley-l9": {
   "minutes": 5,
   "hook": "Answer the Burgundy question honestly: same shape, Oregon's own hillsides, fairer prices."
+ },
+ "sangiovese-l1": {
+  "minutes": 6,
+  "hook": "Italy's most planted red grape, under a local name in every town."
+ },
+ "sangiovese-l2": {
+  "minutes": 6,
+  "hook": "Buds early, ripens late. It needs hillsides and a long autumn."
+ },
+ "sangiovese-l3": {
+  "minutes": 6,
+  "hook": "Sour cherry and dried herbs young. Leather and tea leaf with age."
+ },
+ "sangiovese-l4": {
+  "minutes": 6,
+  "hook": "Canaiolo softens. Colorino darkens. The partners have jobs."
+ },
+ "sangiovese-l5": {
+  "minutes": 6,
+  "hook": "Chianti is the wide region. Classico is the historic heartland."
+ },
+ "sangiovese-l6": {
+  "minutes": 6,
+  "hook": "Brunello is 100 percent Sangiovese Grosso, from one hill town."
+ },
+ "sangiovese-l7": {
+  "minutes": 6,
+  "hook": "Vino Nobile is Sangiovese, called Prugnolo Gentile, from the town of Montepulciano."
+ },
+ "sangiovese-l8": {
+  "minutes": 6,
+  "hook": "Romagna is the quiet second homeland, and the value play."
+ },
+ "sangiovese-l9": {
+  "minutes": 6,
+  "hook": "Acid meets acid: tomato is Sangiovese's oldest partner."
+ },
+ "sangiovese-l10": {
+  "minutes": 4
+ },
+ "sangiovese-l11": {
+  "minutes": 6,
+  "hook": "Translate first: the guest knows the places, not the grape."
+ },
+ "tuscany-l1": {
+  "minutes": 5,
+  "hook": "One region, two wine worlds: Sangiovese inland, Bordeaux grapes and Vermentino on the coast."
+ },
+ "tuscany-l2": {
+  "minutes": 5,
+  "hook": "Classico is a place, not a grade: the original hills between Florence and Siena."
+ },
+ "tuscany-l3": {
+  "minutes": 5,
+  "hook": "Classico is a zone of villages: Greve, Radda, Gaiole, Castellina, Berardenga, each with its own pour."
+ },
+ "tuscany-l4": {
+  "minutes": 5,
+  "hook": "Brunello is one grape, one town: Sangiovese from the single commune of Montalcino."
+ },
+ "tuscany-l5": {
+  "minutes": 5,
+  "hook": "One word, two wines: Montepulciano the Tuscan town grows Sangiovese; Montepulciano the grape grows in Abruzzo."
+ },
+ "tuscany-l6": {
+  "minutes": 5,
+  "hook": "Bolgheri grows Bordeaux grapes by the sea: Cabernet, Merlot, and Cabernet Franc in bright coastal light."
+ },
+ "tuscany-l7": {
+  "minutes": 5,
+  "hook": "The Maremma is Tuscany's wild coastal south, cowboy country turned wine frontier."
+ },
+ "tuscany-l8": {
+  "minutes": 5,
+  "hook": "San Gimignano's Vernaccia is Tuscany's great white: dry, crisp, almond finished."
+ },
+ "tuscany-l9": {
+  "minutes": 5,
+  "hook": "Carmignano: Cabernet in the Sangiovese blend since the 1700s, protected in the same 1716 decree as Chianti."
+ },
+ "tuscany-l10": {
+  "minutes": 4
+ },
+ "tuscany-l11": {
+  "minutes": 5,
+  "hook": "One question sorts the region: hills or coast, Sangiovese or Bordeaux grapes."
  }
 };

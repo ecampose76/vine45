@@ -2401,4 +2401,169 @@ export const lessonTags = {
     "willamette-valley"
    ]
   },
+  "sangiovese": {
+   "Understanding Sangiovese": [
+    "sangiovese",
+    "italy",
+    "origins",
+    "dna",
+    "red-wine",
+    "names"
+   ],
+   "In the Vineyard": [
+    "sangiovese",
+    "vineyard",
+    "clones",
+    "yield",
+    "tuscany",
+    "viticulture"
+   ],
+   "Taste & Structure": [
+    "sangiovese",
+    "structure",
+    "tasting",
+    "acidity",
+    "tannin",
+    "aging"
+   ],
+   "In the Cellar": [
+    "sangiovese",
+    "blending",
+    "canaiolo",
+    "colorino",
+    "oak",
+    "cellar",
+    "ricasoli"
+   ],
+   "Chianti and Chianti Classico": [
+    "sangiovese",
+    "chianti",
+    "chianti-classico",
+    "tuscany",
+    "regions",
+    "italy"
+   ],
+   "Brunello di Montalcino": [
+    "sangiovese",
+    "brunello",
+    "montalcino",
+    "tuscany",
+    "aging",
+    "regions"
+   ],
+   "Vino Nobile and Morellino": [
+    "sangiovese",
+    "vino-nobile",
+    "montepulciano",
+    "morellino",
+    "scansano",
+    "maremma",
+    "regions"
+   ],
+   "Beyond Tuscany": [
+    "sangiovese",
+    "romagna",
+    "umbria",
+    "marche",
+    "california",
+    "australia",
+    "regions"
+   ],
+   "Sangiovese at the Table": [
+    "sangiovese",
+    "food-pairing",
+    "tomato",
+    "steak",
+    "italian-food",
+    "service"
+   ],
+   "Series check": [
+    "quiz",
+    "sangiovese"
+   ],
+   "Selling Sangiovese": [
+    "selling",
+    "capstone",
+    "sangiovese",
+    "chianti",
+    "brunello",
+    "steakhouse"
+   ]
+  },
+  "tuscany": {
+   "Understanding Tuscany": [
+    "tuscany",
+    "regions",
+    "italy",
+    "sangiovese",
+    "overview"
+   ],
+   "Chianti versus Chianti Classico": [
+    "tuscany",
+    "regions",
+    "chianti",
+    "chianti-classico",
+    "black-rooster"
+   ],
+   "Inside Chianti Classico": [
+    "tuscany",
+    "chianti-classico",
+    "terroir",
+    "soils",
+    "galestro",
+    "alberese"
+   ],
+   "Montalcino": [
+    "tuscany",
+    "regions",
+    "montalcino",
+    "brunello",
+    "sangiovese"
+   ],
+   "Montepulciano": [
+    "tuscany",
+    "regions",
+    "montepulciano",
+    "vino-nobile",
+    "sangiovese"
+   ],
+   "Bolgheri and the Super Tuscans": [
+    "tuscany",
+    "bolgheri",
+    "super-tuscan",
+    "cabernet-sauvignon",
+    "sassicaia"
+   ],
+   "The Maremma Coast": [
+    "tuscany",
+    "maremma",
+    "morellino",
+    "sangiovese",
+    "vermentino"
+   ],
+   "San Gimignano and Tuscan Whites": [
+    "tuscany",
+    "san-gimignano",
+    "vernaccia",
+    "white-wine",
+    "vermentino"
+   ],
+   "The Rest of the Map": [
+    "tuscany",
+    "regions",
+    "carmignano",
+    "cortona",
+    "montecucco"
+   ],
+   "Series check": [
+    "quiz",
+    "tuscany",
+    "regions"
+   ],
+   "Selling Tuscany": [
+    "selling",
+    "capstone",
+    "tuscany"
+   ]
+  },
 };

@@ -1792,6 +1792,101 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Grape Varieties 2026-12-22, built for Elias review, not deployed ----
+  series({
+   "id": "sangiovese",
+   "title": "Sangiovese",
+   "titleParts": [
+    "Sangiovese"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Italy's most planted red grape, under a different name in every town that loves it. The discipline of the vineyard, the choices of the cellar, Chianti and Brunello, the noble and the coastal styles, and the plantings far beyond Tuscany.",
+   "outcomes": [
+    "Translate the names: Brunello, Prugnolo Gentile, and Morellino are one grape",
+    "Read a Sangiovese by its acidity, tannin, and age, from weeknight to monument",
+    "Match the style to the dish and the moment, tomato to bistecca to celebration"
+   ],
+   "modules": [
+    [
+     "The grape",
+     [
+      "Understanding Sangiovese",
+      "In the Vineyard",
+      "Taste & Structure",
+      "In the Cellar"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "Chianti and Chianti Classico",
+      "Brunello di Montalcino",
+      "Vino Nobile and Morellino",
+      "Beyond Tuscany"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Sangiovese at the Table",
+      "QUIZ:Series check",
+      "Selling Sangiovese"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-22, built for Elias review, not deployed ----
+  series({
+   "id": "tuscany",
+   "title": "Tuscany",
+   "titleParts": [
+    "Tuscany"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Two wine regions in one name: Sangiovese in the inland hills, Cabernet on the bright coast, and a story on every hill between Florence and the sea.",
+   "outcomes": [
+    "Tell Chianti from Chianti Classico at a glance, rooster first",
+    "Place the classic addresses: Montalcino, Montepulciano, Bolgheri, and the Maremma",
+    "Sell Tuscany by one question, hills or coast, and climb the ladder honestly"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Tuscany"
+     ]
+    ],
+    [
+     "The Sangiovese hills",
+     [
+      "Chianti versus Chianti Classico",
+      "Inside Chianti Classico",
+      "Montalcino",
+      "Montepulciano"
+     ]
+    ],
+    [
+     "The coast and beyond",
+     [
+      "Bolgheri and the Super Tuscans",
+      "The Maremma Coast",
+      "San Gimignano and Tuscan Whites",
+      "The Rest of the Map"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Tuscany"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
