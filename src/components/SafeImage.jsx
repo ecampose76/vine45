@@ -24,11 +24,11 @@ function variantSrcSet(src) {
   const hero = src.match(/^(assets\/(?:hero-bordeaux|napa|tuscany|champagne2|decant|pour|barrels))\.jpg$/);
   if (hero) return `${hero[1]}-640.jpg 640w, ${src} 1080w`;
   // Personalized lesson maps (Napa/Sonoma/Paso, plus Bordeaux/Burgundy/Loire
-  // wired 2026-12-20, Willamette added 2026-12-21) ship an 800w inline variant beside the 1600w original
+  // wired 2026-12-20, Willamette added 2026-12-21, Tuscany added 2026-12-22) ship an 800w inline variant beside the 1600w original
   // the lightbox opens. The Dec 20 slugs are listed explicitly so the older
   // grape-course maps sharing those prefixes (bordeaux-right-bank,
   // burgundy-chardonnay, loire-sancerre-pouilly, ...) keep passing through.
-  const napaMap = src.match(/^(assets\/maps\/(?:(?:napa|sonoma|paso)-.+|bordeaux-(?:intro|margaux|pauillac|saint-julien|saint-estephe|haut-medoc|pessac-leognan|pomerol|saint-emilion|sauternes|entre-deux-mers)|burgundy-(?:intro|chablis|cote-de-nuits|cote-de-beaune|cote-chalonnaise|maconnais|beaujolais)|loire-(?:intro|river|muscadet|anjou|saumur|touraine|vouvray|chinon|bourgueil|sancerre|pouilly-fume|menetou-salon)|willamette-(?:intro|dundee-hills|eola-amity-hills|yamhill-carlton|chehalem-mountains)))\.jpg$/);
+  const napaMap = src.match(/^(assets\/maps\/(?:(?:napa|sonoma|paso)-.+|bordeaux-(?:intro|margaux|pauillac|saint-julien|saint-estephe|haut-medoc|pessac-leognan|pomerol|saint-emilion|sauternes|entre-deux-mers)|burgundy-(?:intro|chablis|cote-de-nuits|cote-de-beaune|cote-chalonnaise|maconnais|beaujolais)|loire-(?:intro|river|muscadet|anjou|saumur|touraine|vouvray|chinon|bourgueil|sancerre|pouilly-fume|menetou-salon)|willamette-(?:intro|dundee-hills|eola-amity-hills|yamhill-carlton|chehalem-mountains)|tuscany-(?:intro|chianti-classico|montalcino|montepulciano|bolgheri|maremma)))\.jpg$/);
   if (napaMap && !/-800$/.test(napaMap[1])) return `${napaMap[1]}-800.jpg 800w, ${src} 1600w`;
   return undefined;
 }
@@ -36,7 +36,7 @@ function defaultSizes(src) {
   if (typeof src !== 'string') return undefined;
   if (src.includes('assets/posters/')) return '(min-width: 900px) 190px, 32vw';
   if (src.includes('assets/series/')) return '(min-width: 900px) 1200px, 100vw';
-  if (src.includes('assets/maps/napa-') || src.includes('assets/maps/sonoma-') || src.includes('assets/maps/paso-') || src.includes('assets/maps/bordeaux-') || src.includes('assets/maps/burgundy-') || src.includes('assets/maps/loire-') || src.includes('assets/maps/willamette-')) return '(min-width: 900px) 760px, 100vw';
+  if (src.includes('assets/maps/napa-') || src.includes('assets/maps/sonoma-') || src.includes('assets/maps/paso-') || src.includes('assets/maps/bordeaux-') || src.includes('assets/maps/burgundy-') || src.includes('assets/maps/loire-') || src.includes('assets/maps/willamette-') || src.includes('assets/maps/tuscany-')) return '(min-width: 900px) 760px, 100vw';
   return undefined;
 }
 
