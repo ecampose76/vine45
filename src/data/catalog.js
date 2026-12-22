@@ -1819,3 +1819,16 @@ export const trendingIds = [
   'sparkling-wines',
   'the-grapevine',
 ];
+
+// Recommended for beginners (Elias, 2026-12-22): the recommended starting order
+// for a viewer beginning from zero. Fixed, not ranked by data: the
+// language of tasting first, then why wine tastes the way it does
+// (vine, cellar, oak), then the first grape. Replaced the Trending
+// row on Home.
+export const firstFiveIds = [
+  'structure-of-wine',
+  'the-grapevine',
+  'from-vine-to-bottle',
+  'oak-aging-and-the-cellar',
+  'chardonnay',
+];

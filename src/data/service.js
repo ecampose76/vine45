@@ -2,7 +2,7 @@
 // catalog. When Supabase lands, reimplement these against Supabase queries
 // (courses / modules / lessons / quizzes tables, content behind RLS) and no
 // component changes. All functions are async-shaped for that reason.
-import { courses as bundled, rowOrder, trendingIds } from './catalog.js';
+import { courses as bundled, firstFiveIds, rowOrder, trendingIds } from './catalog.js';
 import { collections } from './collections.js';
 import { supabase } from '../lib/supabase.js';
 
@@ -51,6 +51,15 @@ export function getRowsSync() {
     .map((name) => ({ name, courses: courses.filter((c) => c.row === name) }))
     .filter((r) => r.courses.length > 0);
 }
+// Recommended for beginners (Elias, 2026-12-22): fixed recommended starting
+// order on Home, resolved synchronously from the bundled catalog
+// like the other first-paint reads. This row replaced the Trending
+// row; getTrending() below stays for the backend RPC but Home no
+// longer renders it.
+export function getFirstFiveSync() {
+  return firstFiveIds.map((id) => courses.find((c) => c.id === id)).filter(Boolean);
+}
+
 export function getTrendingCuratedSync() {
   return {
     courses: trendingIds.map((id) => courses.find((c) => c.id === id)).filter(Boolean),
