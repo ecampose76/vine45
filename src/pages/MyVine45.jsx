@@ -42,7 +42,10 @@ function ProgressRing({ pct }) {
 export default function MyVine45() {
   const [courses, setCourses] = useState([]);
   const { completed, myList, lastLesson } = useProgress();
-  const { user, isPremium, signOut, session, loading: authLoading } = useAuth();
+  const {
+    user, isPremium, signOut, session, loading: authLoading,
+    profileLoading, billing,
+  } = useAuth();
 
   useEffect(() => {
     getAllCourses().then(setCourses);
@@ -62,7 +65,18 @@ export default function MyVine45() {
   );
   const overallPct = totalLessons ? Math.round((completed.size / totalLessons) * 100) : 0;
 
-  if (authLoading) return <main className="my-page"><p className="meta">Loading…</p></main>;
+  // The badge waits for the profile too (finding 5): a paying member
+  // used to read "Free plan" here on every cold load.
+  if (authLoading || profileLoading) {
+    return <main className="my-page"><p className="meta">Loading…</p></main>;
+  }
+
+  const premiumUntil = isPremium && billing?.cancelAtPeriodEnd && billing?.currentPeriodEnd
+    ? new Date(billing.currentPeriodEnd)
+    : null;
+  const premiumUntilLabel = premiumUntil && !Number.isNaN(premiumUntil.getTime())
+    ? premiumUntil.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+    : null;
 
   return (
     <main className="my-page">
@@ -74,7 +88,11 @@ export default function MyVine45() {
             <div className="profile-id">
               <div className="name">{user.name}</div>
               <span className={`plan-badge${isPremium ? ' is-premium' : ''}`}>
-                {isPremium ? 'V45 Premium' : 'Free plan'}
+                {/* A member who cancelled still has Premium until the
+                    period ends, and the badge says so (finding 12). */}
+                {isPremium
+                  ? (premiumUntilLabel ? `Premium until ${premiumUntilLabel}` : 'V45 Premium')
+                  : 'Free plan'}
               </span>
             </div>
             <ProgressRing pct={overallPct} />
@@ -138,7 +156,7 @@ export default function MyVine45() {
         {saved.length > 0 ? (
           <div className="row-scroll">
             {saved.map((c) => (
-              <CourseCard key={c.id} course={c} showProgress />
+              <CourseCard key={c.id} course={c} showProgress listToggle />
             ))}
           </div>
         ) : (
@@ -159,7 +177,7 @@ export default function MyVine45() {
           </h2>
           <div className="row-scroll">
             {finished.map((c) => (
-              <CourseCard key={c.id} course={c} showProgress />
+              <CourseCard key={c.id} course={c} showProgress listToggle />
             ))}
           </div>
         </section>
@@ -205,7 +223,7 @@ export default function MyVine45() {
                 <span className="menu-chev">›</span>
               </button>
             ) : (
-              <Link to="/signin" className="menu-row">
+              <Link to="/signin" state={{ from: '/my' }} className="menu-row">
                 <span className="menu-icon"><IconGear /></span>
                 <span className="menu-label">Sign in</span>
                 <span className="menu-chev">›</span>

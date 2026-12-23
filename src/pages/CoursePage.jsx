@@ -25,6 +25,7 @@ import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 import { resolveAudioUrl, invalidateAudioUrl } from '../lib/supabase.js';
 import { courseIntentState, savePurchaseIntent } from '../lib/intent.js';
+import NotFound from './NotFound.jsx';
 
 // The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -57,9 +58,12 @@ function useReadingProgress(deps) {
 }
 
 // One question at a time: instant feedback, wrong answers teach.
-// Perfect score completes the lesson; anything less can retry or move on
-// and come back, progress stays honest either way.
-function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel }) {
+// Perfect score completes the lesson, and the Series check is a gate
+// (policy default, 2026-12-22 full audit finding 14): until it is
+// passed there is no Next, here or in the action bar, same as the
+// "quiz needs a pass" rule everywhere else. Ordinary lessons are
+// unaffected.
+function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel, previousScore = null }) {
   const questions = lesson.quiz ?? [];
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -120,6 +124,18 @@ function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel }) {
     setFinished(false);
   };
 
+  // An empty questions array used to crash the whole page into the
+  // error boundary (finding 32). It renders as a calm empty state.
+  if (!questions.length) {
+    return (
+      <div className="quiz">
+        <p className="quiz-result-copy">
+          This check has no questions yet. Check back soon.
+        </p>
+      </div>
+    );
+  }
+
   if (finished) {
     return (
       <div className="quiz">
@@ -139,8 +155,10 @@ function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel }) {
                 Try again
               </button>
             )}
-            {nextTo && (
-              <Link to={nextTo} className={perfect ? 'btn btn-primary' : 'btn btn-ghost'}>
+            {/* No walking past an unpassed check (finding 14): Next
+                exists here only once the quiz is passed. */}
+            {perfect && nextTo && (
+              <Link to={nextTo} className="btn btn-primary">
                 {nextLabel} <IconArrowRight />
               </Link>
             )}
@@ -157,6 +175,12 @@ function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel }) {
 
   return (
     <div className="quiz">
+      {previousScore != null && (
+        <p className="quiz-result-copy">
+          You scored {previousScore} of {questions.length} on this check. It counts as
+          complete; run it again anytime.
+        </p>
+      )}
       <div className="quiz-progress" aria-label={`Question ${index + 1} of ${questions.length}`}>
         <div className="quiz-progress-track">
           <div
@@ -234,18 +258,29 @@ const SPEEDS = [1, 1.25, 1.5];
 // ends with the screen on, the parent shows the 4-second Up-next
 // countdown; locking/hiding cancels it and nothing advances in the
 // background. Narration ending still marks the lesson complete.
-function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, onToggleFollow, autoPlay = false, onAutoPlayConsumed, upNext = null, onUserInteract, onEnded }) {
+function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, onToggleFollow, autoPlay = false, onAutoPlayConsumed, upNext = null, onUserInteract, onEnded, initialPosition = 0, onSavePosition }) {
   const audioRef = useRef(null);
   const [src, setSrc] = useState(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [status, setStatus] = useState('loading'); // loading | ready | error
-  const [speedIdx, setSpeedIdx] = useState(0);
+  // Playback speed is a listener preference, not per-lesson state: it
+  // persists like the Follow along choice (finding 38).
+  const [speedIdx, setSpeedIdx] = useState(() => {
+    try {
+      const saved = Number(window.localStorage.getItem('vine45-playback-speed'));
+      const idx = SPEEDS.indexOf(saved);
+      return idx >= 0 ? idx : 0;
+    } catch { return 0; }
+  });
   const onPlaybackRef = useRef(onPlayback);
   onPlaybackRef.current = onPlayback;
   const onEndedRef = useRef(onEnded);
   onEndedRef.current = onEnded;
+  const onSavePositionRef = useRef(onSavePosition);
+  onSavePositionRef.current = onSavePosition;
+  const lastSavedPosRef = useRef(0);
   const retriedRef = useRef(false);
   const resumeAtRef = useRef(0);
   const pendingSeekRef = useRef(null);
@@ -263,6 +298,10 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
   useEffect(() => {
     retriedRef.current = false;
     wantPlayRef.current = autoPlay;
+    // Resume narration where the listener stopped (finding 24): the
+    // saved position rides the same restore path as the error retry.
+    resumeAtRef.current = initialPosition > 5 ? initialPosition : 0;
+    lastSavedPosRef.current = resumeAtRef.current;
     if (autoPlay) onAutoPlayConsumed?.();
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -315,7 +354,18 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
     onUserInteract?.();
     const idx = (speedIdx + 1) % SPEEDS.length;
     setSpeedIdx(idx);
+    try { window.localStorage.setItem('vine45-playback-speed', String(SPEEDS[idx])); } catch { /* private mode */ }
     if (audioRef.current) audioRef.current.playbackRate = SPEEDS[idx];
+  };
+
+  // Save the narration position every few seconds of playback and on
+  // pause (finding 24); ending clears it so a finished lesson starts
+  // at the top next visit.
+  const savePosition = (secs, force = false) => {
+    if (!onSavePositionRef.current) return;
+    if (!force && Math.abs(secs - lastSavedPosRef.current) < 5) return;
+    lastSavedPosRef.current = secs;
+    onSavePositionRef.current(secs);
   };
 
   return (
@@ -324,11 +374,23 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
         ref={audioRef}
         src={src ?? undefined}
         preload="auto"
-        onPlay={() => { setPlaying(true); onPlaybackRef.current?.({ playing: true, time: audioRef.current?.currentTime ?? 0 }); }}
-        onPause={() => { setPlaying(false); onPlaybackRef.current?.({ playing: false, time: audioRef.current?.currentTime ?? 0 }); }}
+        onPlay={() => {
+          // A successful start re-arms the one automatic URL refresh
+          // (finding 39): the latch was one-shot per lesson, so a
+          // second expiry in the same lesson got no second chance.
+          retriedRef.current = false;
+          setPlaying(true);
+          onPlaybackRef.current?.({ playing: true, time: audioRef.current?.currentTime ?? 0 });
+        }}
+        onPause={() => {
+          setPlaying(false);
+          savePosition(audioRef.current?.currentTime ?? 0, true);
+          onPlaybackRef.current?.({ playing: false, time: audioRef.current?.currentTime ?? 0 });
+        }}
         onTimeUpdate={() => {
           const t = audioRef.current?.currentTime ?? 0;
           setTime(t);
+          savePosition(t);
           onPlaybackRef.current?.({ playing: !(audioRef.current?.paused ?? true), time: t });
         }}
         onLoadedMetadata={() => {
@@ -341,6 +403,11 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
           const audio = audioRef.current;
           if (!audio) return;
           setStatus('ready');
+          // A saved position in the last seconds counts as finished:
+          // start at the top instead of replaying the sign-off.
+          if (resumeAtRef.current > 0 && Number.isFinite(audio.duration) && audio.duration > 0 && resumeAtRef.current > audio.duration - 10) {
+            resumeAtRef.current = 0;
+          }
           if (resumeAtRef.current > 0) { audio.currentTime = resumeAtRef.current; resumeAtRef.current = 0; }
           if (pendingSeekRef.current != null) { audio.currentTime = pendingSeekRef.current; pendingSeekRef.current = null; }
           if (wantPlayRef.current && audio.paused && !document.hidden) audio.play().catch(() => {});
@@ -348,6 +415,7 @@ function AudioBar({ lesson, onPlayback, seekRef, showFollowToggle, followAlong, 
         onEnded={() => {
           wantPlayRef.current = false;
           setPlaying(false);
+          savePosition(0, true);
           onPlaybackRef.current?.({ playing: false, time: audioRef.current?.duration ?? 0 });
           onEndedRef.current?.();
         }}
@@ -559,6 +627,9 @@ function KaraokeText({ text, karaoke }) {
     const idx = karaoke.match(sentence);
     const cls =
       'karaoke-sentence' +
+      // Untimed sentences are not tappable; they must not wear the
+      // pointer cursor that promises a seek (finding 43).
+      (idx < 0 ? ' is-untimed' : '') +
       (karaoke.playing ? ' karaoke-dim' : '') +
       (karaoke.playing && idx >= 0 && idx === karaoke.active ? ' karaoke-active' : '');
     if (idx < 0) return <span key={i} className={cls}>{sentence} </span>;
@@ -659,9 +730,11 @@ export default function CoursePage() {
   const {
     completed, toggle, markComplete, myList, toggleMyList,
     lastLesson, setLastLesson, enrollInCourse, recordQuizAttempt,
+    quizScores, audioPositions, setAudioPosition,
   } = useProgress();
-  const { isPremium, loading: authLoading } = useAuth();
+  const { isPremium, loading: authLoading, profileLoading } = useAuth();
   const completionRef = useRef(null);
+  const viewRef = useRef('lesson');
 
   // Karaoke follow-along state for the current lesson.
   const [karaokeSentences, setKaraokeSentences] = useState(null);
@@ -799,8 +872,18 @@ export default function CoursePage() {
   useEffect(() => {
     setView('lesson');
   }, [lessonId]);
+  useEffect(() => { viewRef.current = view; }, [view]);
 
   const lessons = useMemo(() => (course ? courseLessons(course) : []), [course]);
+
+  // A lesson id that matches nothing is a bad link, not a reason to
+  // silently swap in a different lesson (finding 8): a bad course id
+  // already 404s, and a bad lesson id now does too. The fallback
+  // chain below still serves the bare /course/:id route, which
+  // carries no lesson id at all.
+  const lessonNotFound = Boolean(
+    course && lessonId && lessons.length > 0 && !lessons.some((l) => l.id === lessonId),
+  );
 
   // Resume order: explicit lesson → where you stopped (if unfinished) →
   // first incomplete → where you stopped → first lesson.
@@ -832,11 +915,23 @@ export default function CoursePage() {
     getLessonContent(current)
       .then((data) => {
         if (!on) return;
-        setContentState({
-          status: data ? 'ready' : 'locked',
-          data,
-          lessonId: current.id,
-        });
+        if (data) {
+          setContentState({ status: 'ready', data, lessonId: current.id });
+          return;
+        }
+        // Null is ambiguous at the fetch layer: "RLS hid it" and "the
+        // row does not exist" look the same. For a reader who is
+        // entitled, a null is a missing row, and showing them a
+        // paywall for a product they own hides a real data gap
+        // (finding 3). Show the error state with a retry, and log
+        // the lesson id so the gap is findable.
+        const entitled = isPremium || course.tier !== 'premium';
+        if (entitled) {
+          console.error(`Vine45: no content row returned for lesson ${current.id}`);
+          setContentState({ status: 'error', data: null, lessonId: current.id });
+        } else {
+          setContentState({ status: 'locked', data: null, lessonId: current.id });
+        }
       })
       .catch(() => {
         if (on) setContentState({ status: 'error', data: null, lessonId: current.id });
@@ -867,9 +962,15 @@ export default function CoursePage() {
   );
 
   useEffect(() => {
-    if (course && current) setLastLesson(course.id, current.id);
+    // The resume point moves only for a lesson the reader can
+    // actually read (finding 41): paging through locked teasers used
+    // to drag it to lessons never opened. A bad lesson id never
+    // writes it either (finding 8).
+    if (course && current && mayRead && !lessonNotFound) {
+      setLastLesson(course.id, current.id);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [course?.id, current?.id]);
+  }, [course?.id, current?.id, mayRead, lessonNotFound]);
 
   // Course start = opening a lesson you can actually read. Enroll then
   // (idempotent, first start wins), not on course-detail browsing and
@@ -919,6 +1020,11 @@ export default function CoursePage() {
     if (current.type !== 'quiz') markComplete(current.id);
     if (!next || document.hidden) return;
     if (course.tier === 'premium' && !isPremium) return; // locked next: stop gracefully
+    // No countdown in the All-lessons view (finding 25): the countdown
+    // UI lives in the lesson pane, which is hidden there, so the
+    // advance used to happen on a timer the listener never saw. The
+    // lesson still completes; it just does not auto-advance.
+    if (viewRef.current !== 'lesson') return;
     setCountdown({ fromId: current.id, endsAt: Date.now() + 4000, left: 4 });
   };
   // Autoplay intent is consumed by AudioBar when it mounts for that
@@ -940,25 +1046,24 @@ export default function CoursePage() {
     const onKey = (e) => { if (e.key === 'Escape') stop(); };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('wheel', stop, { passive: true });
+    // Touch scroll cancels too (finding 25): on a phone a swipe is
+    // the scroll, and the comment always claimed scroll stopped it.
+    window.addEventListener('touchmove', stop, { passive: true });
     window.addEventListener('keydown', onKey);
     return () => {
       window.clearInterval(id);
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchmove', stop);
       window.removeEventListener('keydown', onKey);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [countdown?.fromId, countdown?.endsAt, current?.id]);
 
-  if (notFound) {
-    return (
-      <main className="course-header">
-        <h1 className="course-title">That series isn’t in the cellar</h1>
-        <p className="synopsis">
-          <Link to="/" style={{ color: 'var(--periwinkle)' }}>← Back home</Link>
-        </p>
-      </main>
-    );
+  // One face for a bad id (finding 40): the real NotFound page, same
+  // as CourseDetail and the router catch-all, not an ad-hoc block.
+  if (notFound || lessonNotFound) {
+    return <NotFound />;
   }
   if (!course || !current) return <main className="course-header">Loading…</main>;
 
@@ -967,7 +1072,10 @@ export default function CoursePage() {
   const totalMinutes = lessons.reduce((sum, l) => sum + l.minutes, 0);
   const isDone = completed.has(current.id);
   const isQuiz = current.type === 'quiz';
-  const locked = course.tier === 'premium' && !isPremium && !authLoading;
+  // Locked waits for the profile too (finding 5): during the
+  // profile-loading window a member is not yet known to be a member,
+  // and the page shows its loading state, not a paywall.
+  const locked = course.tier === 'premium' && !isPremium && !authLoading && !profileLoading;
   const contentLocked = locked || contentState.status === 'locked';
   const seriesComplete = pct === 100;
   const capstone = lessons.find((l) => l.capstone);
@@ -986,6 +1094,10 @@ export default function CoursePage() {
   // the URL had no lesson id and resume logic picked the next
   // incomplete lesson, which is why it felt random.)
   const onMarkComplete = () => {
+    // Defense in depth for finding 2: the button is not rendered
+    // until content is ready, and the handler refuses too, so no
+    // path can complete a lesson nobody has seen.
+    if (!contentReady) return;
     cancelCountdown();
     if (isDone) { toggle(current.id); return; }
     markComplete(current.id);
@@ -1149,6 +1261,8 @@ export default function CoursePage() {
                 <AudioBar
                   key={current.id}
                   lesson={currentLesson}
+                  initialPosition={audioPositions?.[current.id] ?? 0}
+                  onSavePosition={(secs) => setAudioPosition(current.id, secs)}
                   autoPlay={autoplayLessonId === current.id && autoplayConsumedId !== current.id}
                   onAutoPlayConsumed={() => setAutoplayConsumedId(current.id)}
                   onEnded={onNarrationEnded}
@@ -1175,6 +1289,7 @@ export default function CoursePage() {
                   </p>
                   <QuizBlock
                     lesson={currentLesson}
+                    previousScore={isDone ? (quizScores?.[current.id] ?? null) : null}
                     onPass={(score) => markComplete(current.id, score)}
                     onAttempt={(score, total) => recordQuizAttempt(current.id, score, total)}
                     nextTo={next ? lessonPath(next) : undefined}
@@ -1224,8 +1339,31 @@ export default function CoursePage() {
               >
                 Premium
               </Link>
+            ) : !contentReady ? (
+              // No Mark Complete while content is loading or failed
+              // (finding 2): the button used to render the moment
+              // course metadata existed, so a learner could advance
+              // through a series without seeing a lesson, and guests
+              // hit it on locked lessons during the auth window.
+              <span className="ab-center-label">
+                {contentState.status === 'error' ? 'Could not load' : 'Loading…'}
+              </span>
             ) : isQuiz ? (
-              <span className="ab-center-label">{isDone ? 'Completed' : 'Pass to complete'}</span>
+              isDone ? (
+                // A completed check can be unmarked like any read
+                // lesson (finding 41); before, the static label left
+                // no way back.
+                <button
+                  type="button"
+                  className="btn btn-ghost ab-btn ab-complete done"
+                  onClick={() => toggle(current.id)}
+                  aria-pressed={isDone}
+                >
+                  <IconCheck /> <span>Completed</span>
+                </button>
+              ) : (
+                <span className="ab-center-label">Pass to complete</span>
+              )
             ) : (
               <button
                 type="button"
@@ -1237,7 +1375,13 @@ export default function CoursePage() {
               </button>
             )}
 
-            {next ? (
+            {isQuiz && !isDone ? (
+              // The Series check gates sequence (finding 14): no Next
+              // until it is passed, not even mid-quiz.
+              <span className="btn btn-ghost ab-btn ab-disabled" aria-disabled="true">
+                <span>Next</span> <IconArrowRight />
+              </span>
+            ) : next ? (
               <Link to={lessonPath(next)} className="btn btn-primary ab-btn">
                 <span>{next.capstone ? 'Capstone' : 'Next'}</span> <IconArrowRight />
               </Link>

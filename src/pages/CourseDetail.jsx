@@ -86,9 +86,16 @@ export default function CourseDetail() {
   const [notFound, setNotFound] = useState(false);
   const [tab, setTab] = useState('lessons'); // Lessons | More Like This
   const { completed, myList, toggleMyList, lastLesson } = useProgress();
-  const { isPremium } = useAuth();
+  const { isPremium, profileLoading } = useAuth();
 
   useEffect(() => {
+    // Reset before the fetch (finding 42): course-to-course
+    // navigation used to show the previous course's hero and synopsis
+    // under the new URL until the new course landed.
+    setCourse(null);
+    setRelated([]);
+    setNotFound(false);
+    setTab('lessons');
     getCourse(courseId).then((c) => {
       if (c) {
         setCourse(c);
@@ -103,7 +110,11 @@ export default function CourseDetail() {
   const lessons = courseLessons(course);
   const pct = coursePercent(course, completed);
   const saved = myList.has(course.id);
-  const locked = course.tier === 'premium' && !isPremium;
+  // Not locked until the profile settles (finding 5): this page had
+  // no loading guard at all, so a paying member's Start button read
+  // "See Premium plans" on every cold load, and a tap in that window
+  // saved a spurious purchase intent.
+  const locked = course.tier === 'premium' && !isPremium && !profileLoading;
   // Resume where they stopped: last-opened if unfinished, else first
   // incomplete, else last-opened, else lesson 1.
   const resumeId = lastLesson[course.id];
@@ -188,7 +199,10 @@ export default function CourseDetail() {
           </section>
 
           <section className="page" style={{ paddingTop: 0 }}>
-            <LessonList course={course} completed={completed} locked={locked} />
+            {/* The resume lesson is the list's current lesson, so its
+                module opens (finding 17) instead of the module of the
+                first incomplete lesson. */}
+            <LessonList course={course} completed={completed} locked={locked} currentId={resume?.id ?? null} />
           </section>
 
           <section className="page" style={{ paddingTop: 0 }}>

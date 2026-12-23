@@ -8,20 +8,30 @@ import { openBillingPortal, portalFailureMessage } from '../lib/billing.js';
 // until a verified email-change flow exists), password change sends a
 // reset link, and there are no notification toggles because there is no
 // notification system yet (audit 2026-12-17).
+// Plain words, no raw Stripe status strings (finding 34): the old
+// line printed "status: past due" and labeled the trial end as a
+// renewal, telling a trialing member nothing about the first charge.
 function planSubline(isPremium, billing) {
-  if (!isPremium) return 'Free to browse. Premium opens every lesson.';
-  const parts = ['Every series is open'];
-  if (billing?.subscriptionStatus && billing.subscriptionStatus !== 'active') {
-    parts.push(`status: ${billing.subscriptionStatus.replaceAll('_', ' ')}`);
+  if (!isPremium) {
+    if (billing?.hasPriorSubscription) return 'Your Premium ended. Restart it any time.';
+    return 'Free to browse. Premium opens every lesson.';
   }
-  if (billing?.currentPeriodEnd) {
-    const date = new Date(billing.currentPeriodEnd);
-    if (!Number.isNaN(date.getTime())) {
-      const label = date.toLocaleDateString(undefined, {
-        month: 'short', day: 'numeric', year: 'numeric',
-      });
-      parts.push(billing.cancelAtPeriodEnd ? `access until ${label}` : `renews ${label}`);
-    }
+  const status = billing?.subscriptionStatus;
+  const end = billing?.currentPeriodEnd ? new Date(billing.currentPeriodEnd) : null;
+  const endLabel = end && !Number.isNaN(end.getTime())
+    ? end.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+    : null;
+  if (status === 'trialing') {
+    return endLabel
+      ? `On free trial until ${endLabel}. Your card is charged then unless you cancel.`
+      : 'On free trial. Your card is charged when the trial ends unless you cancel.';
+  }
+  if (status === 'past_due') {
+    return 'There is a problem with your last payment. Update your card to keep Premium.';
+  }
+  const parts = ['Every series is open'];
+  if (endLabel) {
+    parts.push(billing.cancelAtPeriodEnd ? `access until ${endLabel}` : `renews ${endLabel}`);
   }
   return parts.join(' · ');
 }
@@ -100,7 +110,8 @@ export default function Settings() {
           </Link>
         </p>
         <p className="meta auth-switch">
-          New to Vine45? <Link to="/signup" className="text-link">Create account</Link>
+          New to Vine45?{' '}
+          <Link to="/signup" state={{ from: '/settings' }} className="text-link">Create account</Link>
         </p>
       </main>
     );
@@ -142,7 +153,13 @@ export default function Settings() {
         <h2 className="section-title">Plan</h2>
         <div className="setting-row">
           <div>
-            <div className="setting-label">{isPremium ? 'V45 Premium' : 'Free plan'}</div>
+            <div className="setting-label">
+              {isPremium
+                ? 'V45 Premium'
+                : billing?.hasPriorSubscription
+                  ? 'Premium (ended)'
+                  : 'Free plan'}
+            </div>
             <div className="setting-sub">{planSubline(isPremium, billing)}</div>
           </div>
           {isPremium ? (
@@ -153,6 +170,18 @@ export default function Settings() {
               disabled={portalBusy}
             >
               {portalBusy ? 'Opening…' : 'Manage billing'}
+            </button>
+          ) : billing?.hasStripeCustomer ? (
+            // The portal stays reachable after Premium ends (finding
+            // 1): a past-due or lapsed member's only fix lives there,
+            // and the old isPremium gate hid it from exactly them.
+            <button
+              type="button"
+              className="btn btn-ghost btn-small"
+              onClick={manageBilling}
+              disabled={portalBusy}
+            >
+              {portalBusy ? 'Opening…' : 'Update your card'}
             </button>
           ) : (
             <Link to="/premium" className="btn btn-ghost btn-small">
@@ -167,7 +196,30 @@ export default function Settings() {
             until the period you paid for ends.
           </p>
         )}
+        {!isPremium && billing?.hasStripeCustomer && (
+          <p className="setting-sub billing-settings-note">
+            Update your card in Stripe billing to restore Premium. Your invoices and
+            payment history are there too.
+          </p>
+        )}
         {portalNote && <p className="billing-banner" role="status">{portalNote}</p>}
+      </section>
+
+      <section className="settings-block">
+        <h2 className="section-title">Learning</h2>
+        <div className="setting-row">
+          <div>
+            <div className="setting-label">Learning preferences</div>
+            <div className="setting-sub">
+              Your level, interests, and goal. Used to suggest where to start.
+            </div>
+          </div>
+          {/* Onboarding promised "you can change this later" at
+              signup; this is where later lives (finding 10). */}
+          <Link to="/onboarding" className="btn btn-ghost btn-small">
+            Edit
+          </Link>
+        </div>
       </section>
 
       <section className="settings-block">

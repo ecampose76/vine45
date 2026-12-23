@@ -60,7 +60,16 @@ function loadLocalAnswers(userId) {
   try {
     const raw = localStorage.getItem(localKeyFor(userId))
       ?? (userId ? localStorage.getItem(LOCAL_KEY) : null);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    // Guest answers are consumed once into the account (finding 27):
+    // delete the shared guest key so the next person on this browser
+    // does not inherit them, and the answers cannot resurrect after
+    // the account owner changes theirs.
+    if (userId) {
+      localStorage.removeItem(LOCAL_KEY);
+      localStorage.setItem(localKeyFor(userId), raw);
+    }
+    return JSON.parse(raw);
   } catch {
     return null;
   }
@@ -125,11 +134,19 @@ export default function Onboarding() {
   const pick = (option) => {
     touchedRef.current = true;
     setAnswers((a) => {
-      if (!current.multi) return { ...a, [current.key]: option };
-      const list = a[current.key].includes(option)
-        ? a[current.key].filter((o) => o !== option)
-        : [...a[current.key], option];
-      return { ...a, [current.key]: list };
+      const nextAnswers = !current.multi
+        ? { ...a, [current.key]: option }
+        : {
+            ...a,
+            [current.key]: a[current.key].includes(option)
+              ? a[current.key].filter((o) => o !== option)
+              : [...a[current.key], option],
+          };
+      // Every pick lands in the scoped local draft immediately
+      // (finding 26): closing the tab mid-flow used to lose
+      // everything, because saving waited for the final step.
+      saveLocalAnswers(user.id, nextAnswers);
+      return nextAnswers;
     });
   };
 

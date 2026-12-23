@@ -13,22 +13,35 @@ import { useAuth } from '../state/auth.js';
 export default function Checkout() {
   const { isPremium, refreshProfile } = useAuth();
   const location = useLocation();
-  const plan = normalizePlan(new URLSearchParams(location.search).get('plan'));
+  // The plan is only carried back to Premium when Stripe's return URL
+  // actually brought one (finding 6): defaulting to monthly here used
+  // to override a yearly pick the member had already made.
+  const planParam = new URLSearchParams(location.search).get('plan');
+  const plan = planParam ? normalizePlan(planParam) : null;
   const checkoutStatus = parseCheckoutStatus(location.search);
   const [intent] = useState(() => loadPurchaseIntent());
 
-  // Back from Stripe: poll the profile briefly while the webhook
-  // lands. Premium only counts once is_premium flips on the server.
+  // The intent is consumed by arriving here, not by clicking the
+  // success button (finding 33): leaving via the tab bar used to keep
+  // a stale course attached to some later, unrelated purchase.
+  useEffect(() => {
+    if (checkoutStatus) clearPurchaseIntent();
+  }, [checkoutStatus]);
+
+  // Back from Stripe: poll the profile while the webhook lands.
+  // Premium only counts once is_premium flips on the server. 90
+  // seconds, matching the "within a minute" copy with room to spare
+  // (finding 16).
   useEffect(() => {
     if (checkoutStatus !== 'success' || isPremium) return undefined;
     refreshProfile();
     const timer = setInterval(refreshProfile, 3000);
-    const stop = setTimeout(() => clearInterval(timer), 30000);
+    const stop = setTimeout(() => clearInterval(timer), 90000);
     return () => { clearInterval(timer); clearTimeout(stop); };
   }, [checkoutStatus, isPremium, refreshProfile]);
 
   if (!checkoutStatus) {
-    return <Navigate to={`/premium?plan=${plan}`} replace />;
+    return <Navigate to={plan ? `/premium?plan=${plan}` : '/premium'} replace />;
   }
 
   if (checkoutStatus === 'cancel') {
@@ -40,7 +53,10 @@ export default function Checkout() {
           No charge was made. Your plan pick is saved, pick up right where you left off
           whenever you are ready.
         </p>
-        <Link to={`/premium?plan=${plan}`} className="btn btn-primary form-submit">
+        <Link
+          to={plan ? `/premium?plan=${plan}` : '/premium'}
+          className="btn btn-primary form-submit"
+        >
           Back to Premium
         </Link>
       </main>
@@ -62,18 +78,24 @@ export default function Checkout() {
             Premium is confirmed. Every series is open.
           </p>
           {courseTo ? (
-            <Link
-              to={courseTo}
-              onClick={clearPurchaseIntent}
-              className="btn btn-primary form-submit"
-            >
+            <Link to={courseTo} className="btn btn-primary form-submit">
               {courseLabel}
             </Link>
           ) : (
-            <Link to="/" onClick={clearPurchaseIntent} className="btn btn-primary form-submit">
+            <Link to="/" className="btn btn-primary form-submit">
               Browse the library
             </Link>
           )}
+          {/* Buyers skipped onboarding on the way in (their purchase
+              came first); offer it here, where it costs nothing to
+              skip (finding 10). */}
+          <p className="meta auth-switch">
+            New here?{' '}
+            <Link to="/onboarding" className="text-link">
+              Tell us your level and interests
+            </Link>{' '}
+            so we can suggest where to start.
+          </p>
         </>
       ) : (
         <>

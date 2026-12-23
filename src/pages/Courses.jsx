@@ -1,30 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import CourseCard from '../components/CourseCard.jsx';
-import { getRows, getRowsSync } from '../data/service.js';
+import { getRowsSync } from '../data/service.js';
 
 // Full catalog, grouped by category, poster grid, mobile-first.
-// Rows start from the bundled catalog so first paint already has the
-// grid (no layout shift), then refresh from the service. An empty
-// catalog says so instead of leaving a bare page.
-export default function Courses() {
-  const [rows, setRows] = useState(() => getRowsSync());
-  const [loaded, setLoaded] = useState(false);
+// Rows come from the bundled catalog only: the async refresh this
+// page used to run returned the same data (finding 31), so it is
+// gone. An empty catalog says so instead of leaving a bare page.
+const rowId = (name) => `row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
-  useEffect(() => {
-    let live = true;
-    getRows()
-      .then((next) => {
-        if (!live) return;
-        setRows(next);
-        setLoaded(true);
-      })
-      .catch(() => {
-        if (live) setLoaded(true);
-      });
-    return () => {
-      live = false;
-    };
-  }, []);
+export default function Courses() {
+  const [rows] = useState(() => getRowsSync());
+
+  // Jump to a category instead of scrolling the whole catalog
+  // (finding 31). Buttons, not hash links: the HashRouter owns the
+  // URL hash, so a #row-... href would be read as a route.
+  const jumpTo = (name) => {
+    document.getElementById(rowId(name))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <main>
@@ -32,26 +24,38 @@ export default function Courses() {
         <h1 className="page-title">All courses</h1>
       </div>
       {rows.length === 0 ? (
-        <div className="page" aria-live="polite">
+        <div className="page">
           <p className="empty-note">
-            {loaded
-              ? 'No courses are available right now. Check back soon.'
-              : 'Loading courses.'}
+            No courses are available right now. Check back soon.
           </p>
         </div>
       ) : (
-        rows.map((row) => (
-          <section className="row-section" key={row.name} aria-label={row.name}>
-            <h2 className="row-title">{row.name}</h2>
-            <div className="page" style={{ paddingTop: 0 }}>
-              <div className="poster-grid">
-                {row.courses.map((c) => (
-                  <CourseCard key={c.id} course={c} />
-                ))}
+        <>
+          <div className="courses-jumpbar" role="navigation" aria-label="Jump to a category">
+            {rows.map((row) => (
+              <button
+                key={row.name}
+                type="button"
+                className="chip-btn"
+                onClick={() => jumpTo(row.name)}
+              >
+                {row.name}
+              </button>
+            ))}
+          </div>
+          {rows.map((row) => (
+            <section className="row-section" key={row.name} id={rowId(row.name)} aria-label={row.name}>
+              <h2 className="row-title">{row.name}</h2>
+              <div className="page" style={{ paddingTop: 0 }}>
+                <div className="poster-grid">
+                  {row.courses.map((c) => (
+                    <CourseCard key={c.id} course={c} />
+                  ))}
+                </div>
               </div>
-            </div>
-          </section>
-        ))
+            </section>
+          ))}
+        </>
       )}
     </main>
   );

@@ -280,13 +280,17 @@ export default function Home() {
   const [heroCourses] = useState(getHeroCoursesSync);
   const [rows] = useState(getRowsSync);
   const [firstFive] = useState(getFirstFiveSync);
-  const { completed } = useProgress();
+  const { completed, lastStudied } = useProgress();
 
   const allCourses = rows.flatMap((r) => r.courses);
-  const inProgress = allCourses.filter((c) => {
-    const pct = coursePercent(c, completed);
-    return pct > 0 && pct < 100;
-  });
+  // Most recently studied first (finding 46): catalog order put the
+  // series studied longest ago at the front of the resume row.
+  const inProgress = allCourses
+    .filter((c) => {
+      const pct = coursePercent(c, completed);
+      return pct > 0 && pct < 100;
+    })
+    .sort((a, b) => (lastStudied[b.id] ?? 0) - (lastStudied[a.id] ?? 0));
 
   return (
     <main className="hh-home">
