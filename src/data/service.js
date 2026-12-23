@@ -46,7 +46,25 @@ export async function getFeaturedCourse() {
 export function getFeaturedCourseSync() {
   return courses.find((c) => c.featured) ?? courses[0];
 }
+// A course whose row name is not in rowOrder silently vanishes from
+// Home and Courses while staying findable in Search (finding 31).
+// There is no build step over the catalog to fail, so the check runs
+// here and names the orphans loudly in the console instead.
+let orphanWarned = false;
+function warnOnOrphanRows() {
+  if (orphanWarned) return;
+  orphanWarned = true;
+  const orphans = courses.filter((c) => !rowOrder.includes(c.row));
+  if (orphans.length) {
+    console.warn(
+      'Vine45: courses with a row name outside rowOrder are hidden from Home and Courses:',
+      orphans.map((c) => `${c.id} (row: ${c.row})`).join(', '),
+    );
+  }
+}
+
 export function getRowsSync() {
+  warnOnOrphanRows();
   return rowOrder
     .map((name) => ({ name, courses: courses.filter((c) => c.row === name) }))
     .filter((r) => r.courses.length > 0);
@@ -89,6 +107,7 @@ export function getHeroCoursesSync() {
 }
 
 export async function getRows() {
+  warnOnOrphanRows();
   return rowOrder
     .map((name) => ({ name, courses: courses.filter((c) => c.row === name) }))
     .filter((r) => r.courses.length > 0);
@@ -145,12 +164,65 @@ export async function getRelated(course, limit = 6) {
   return [...same, ...adjacent].slice(0, limit);
 }
 
+// Search text normalization (2026-12-22 full audit, finding 13):
+// lowercase and strip accents on both sides, so "rose" finds "Rosé
+// Wines" and "champange" can be rescued by the fuzzy fallback.
+function normalizeText(value) {
+  return String(value ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function queryTokens(query) {
+  return normalizeText(query).split(' ').filter(Boolean);
+}
+
+// Every token must appear somewhere in the haystack: "cabernet napa"
+// matches across title and region instead of demanding one exact
+// phrase in one field.
+function tokensMatch(haystack, tokens) {
+  const hay = normalizeText(haystack);
+  return tokens.every((t) => hay.includes(t));
+}
+
+// Small edit distance for the typo fallback, capped so it stays a
+// fallback and never a second search engine.
+function editDistance(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const cur = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+  }
+  return row[b.length];
+}
+
+function fuzzyWordMatch(haystack, tokens) {
+  const words = normalizeText(haystack).split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
+  return tokens.every((t) =>
+    t.length >= 4 && words.some((w) => editDistance(t, w) <= 1),
+  );
+}
+
 // Instant catalog search by title, category, level, or synopsis.
 export async function searchCourses(query) {
-  const q = query.trim().toLowerCase();
-  if (!q) return courses;
+  const tokens = queryTokens(query);
+  if (!tokens.length) return courses;
+  const matched = courses.filter((c) =>
+    tokensMatch([c.title, c.row, c.level, c.synopsis].join(' '), tokens),
+  );
+  if (matched.length) return matched;
+  // Typo fallback: one wrong letter should not mean no results.
   return courses.filter((c) =>
-    [c.title, c.row, c.level, c.synopsis].join(' ').toLowerCase().includes(q),
+    fuzzyWordMatch([c.title, c.row].join(' '), tokens),
   );
 }
 
@@ -228,24 +300,40 @@ export async function getCollections() {
 }
 
 // Lesson search by title, tags, hook, series, module, or category.
-// Title matches rank first, then exact tag, then series, then the rest.
-// "traditional method" matches the tag traditional-method.
-export async function searchLessons(query, limit = 24) {
-  const q = query.trim().toLowerCase();
-  if (!q) return [];
+// Title matches rank first, then exact tag, then series, then the
+// rest. "traditional method" matches the tag traditional-method.
+// Matching is token-based and accent-insensitive (finding 13): every
+// word of the query must appear somewhere in the lesson's fields.
+// The default limit is a display page size, not a silent cap: the
+// Search page asks for everything and says how many there are.
+export async function searchLessons(query, limit = 48) {
+  const tokens = queryTokens(query);
+  if (!tokens.length) return [];
+  const phrase = tokens.join(' ');
+  const tagQuery = phrase.replace(/\s+/g, '-');
   const scored = [];
   for (const e of lessonIndex()) {
-    const title = e.title.toLowerCase();
-    const course = e.courseTitle.toLowerCase();
-    const rest = [e.hook, e.moduleTitle, e.category].join(' ').toLowerCase();
-    const tagQuery = q.replace(/\s+/g, '-');
+    const title = normalizeText(e.title);
+    const course = normalizeText(e.courseTitle);
+    const rest = normalizeText([e.hook, e.moduleTitle, e.category].join(' '));
     let score = -1;
-    if (title.includes(q)) score = 0;
+    if (title.includes(phrase)) score = 0;
     else if (e.tags.includes(tagQuery)) score = 1;
     else if (e.tags.some((tag) => tag.includes(tagQuery))) score = 2;
-    else if (course.includes(q)) score = 3;
-    else if (rest.includes(q)) score = 4;
+    else if (course.includes(phrase)) score = 3;
+    else if (tokensMatch(title, tokens)) score = 4;
+    else if (tokensMatch(course, tokens)) score = 5;
+    else if (tokensMatch(rest, tokens)) score = 6;
+    else if (tokensMatch([e.title, e.courseTitle, e.hook, e.moduleTitle, e.category].join(' '), tokens)) score = 7;
     if (score >= 0) scored.push({ score, e });
+  }
+  if (!scored.length) {
+    // Typo fallback, titles and series names only.
+    for (const e of lessonIndex()) {
+      if (fuzzyWordMatch([e.title, e.courseTitle].join(' '), tokens)) {
+        scored.push({ score: 8, e });
+      }
+    }
   }
   return scored
     .sort((a, b) => a.score - b.score)
