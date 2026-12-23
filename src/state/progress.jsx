@@ -9,6 +9,11 @@ const KEY = 'vine45-progress-v1';
 const LIST_KEY = 'vine45-mylist-v1';
 const LAST_KEY = 'vine45-last-lesson-v1';
 const PENDING_KEY = 'vine45-progress-pending-v1';
+const ATTEMPTS_PENDING_KEY = 'vine45-quiz-attempts-pending-v1';
+const AUDIO_POS_KEY = 'vine45-audio-position-v1';
+const STUDIED_KEY = 'vine45-last-studied-v1';
+const SYNCED_FLAG = 'vine45-progress-synced-v1';
+const GUEST_MIGRATED_FLAG = 'vine45-guest-migrated-v1';
 
 // Local progress is scoped per account (2026-12-17 audit): the bare keys
 // are the guest scope, a signed-in user's scope appends their user id.
@@ -130,6 +135,46 @@ function queuePending(scope, row) {
   savePending(scope, rows);
 }
 
+// Quiz attempts queue too (2026-12-22 full audit, finding 22): an
+// attempt finished offline used to vanish, while completions queued.
+// Same per-scope pending pattern as progress writes.
+function loadPendingAttempts(scope) {
+  try {
+    const raw = localStorage.getItem(keyFor(ATTEMPTS_PENDING_KEY, scope));
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+function savePendingAttempts(scope, rows) {
+  try { localStorage.setItem(keyFor(ATTEMPTS_PENDING_KEY, scope), JSON.stringify(rows)); } catch { /* storage unavailable */ }
+}
+function queuePendingAttempt(scope, row) {
+  const rows = loadPendingAttempts(scope);
+  rows.push(row);
+  savePendingAttempts(scope, rows);
+}
+
+// Within-lesson narration position per lesson (finding 24), and the
+// last-studied timestamp per course (finding 46). Both live in the
+// same account-scoped local store as the rest of progress state.
+function loadAudioPos(scope) {
+  try {
+    const raw = localStorage.getItem(keyFor(AUDIO_POS_KEY, scope));
+    return raw ? JSON.parse(raw) : {};
+  } catch { return {}; }
+}
+function loadStudied(scope) {
+  try {
+    const raw = localStorage.getItem(keyFor(STUDIED_KEY, scope));
+    return raw ? JSON.parse(raw) : {};
+  } catch { return {}; }
+}
+function flagGet(base, scope) {
+  try { return Boolean(localStorage.getItem(keyFor(base, scope))); } catch { return false; }
+}
+function flagSet(base, scope) {
+  try { localStorage.setItem(keyFor(base, scope), '1'); } catch { /* storage unavailable */ }
+}
+
 export function ProgressProvider({ children }) {
   // Which account the in-memory state belongs to: null = guest. Starts as
   // guest until the session resolves, then switches to that user's scope.
@@ -140,6 +185,15 @@ export function ProgressProvider({ children }) {
   // Last lesson opened per series, so Continue Learning resumes where the
   // learner actually stopped, not just at the first incomplete lesson.
   const [lastLesson, setLastLessonMap] = useState(() => loadLast(null));
+
+  // Stored quiz scores (lesson_progress.score), so a passed Series
+  // check can show "you scored 5 of 5" instead of a blank retake
+  // (finding 22). Passing scores only; attempts live server-side.
+  const [quizScores, setQuizScores] = useState({});
+  // Narration position per lesson (finding 24) and last-studied time
+  // per course (finding 46), both account-scoped like the rest.
+  const [audioPos, setAudioPos] = useState(() => loadAudioPos(null));
+  const [studied, setStudied] = useState(() => loadStudied(null));
 
   // Supabase sync when signed in: merge remote progress/my-list into local
   // state on login; writes below upsert/delete. Guest = localStorage only.
@@ -158,21 +212,101 @@ export function ProgressProvider({ children }) {
         // Different person (or sign-out): swap in only their own local
         // scope before any remote merge, so nothing carries across.
         scopeRef.current = uid;
-        setCompleted(loadCompleted(uid));
-        setMyList(loadList(uid));
-        setLastLessonMap(loadLast(uid));
+        let comp = loadCompleted(uid);
+        let list = loadList(uid);
+        let last = loadLast(uid);
+        // Guest migration (finding 7): a visitor who learned or saved
+        // courses signed out, then created an account, used to open it
+        // to zero progress. On the first sign-in with an empty account
+        // scope, one-time-copy the guest scope in and let the normal
+        // sync carry it up; the flag keeps it one-time per account.
+        if (uid && !flagGet(GUEST_MIGRATED_FLAG, uid)) {
+          const gComp = loadCompleted(null);
+          const gList = loadList(null);
+          const gLast = loadLast(null);
+          const accountEmpty = comp.size === 0 && list.size === 0 && Object.keys(last).length === 0;
+          const guestHas = gComp.size > 0 || gList.size > 0 || Object.keys(gLast).length > 0;
+          if (accountEmpty && guestHas) {
+            comp = gComp;
+            list = gList;
+            last = { ...gLast };
+            gComp.forEach((id) => queuePending(uid, { lessonId: id, done: true, score: null }));
+            gList.forEach((courseId) => {
+              supabase.from('my_list').upsert({ user_id: uid, course_id: courseId })
+                .then(() => {}, () => {});
+            });
+          }
+          flagSet(GUEST_MIGRATED_FLAG, uid);
+        }
+        setCompleted(comp);
+        setMyList(list);
+        setLastLessonMap(last);
+        setAudioPos(loadAudioPos(uid));
+        setStudied(loadStudied(uid));
+        setQuizScores({});
       }
       if (!uid) return;
       flushRef.current?.();
       try {
         const [{ data: prog }, { data: list }] = await Promise.all([
-          supabase.from('lesson_progress').select('lesson_id').eq('user_id', uid),
+          supabase.from('lesson_progress').select('lesson_id,score').eq('user_id', uid),
           supabase.from('my_list').select('course_id').eq('user_id', uid),
         ]);
         if (!alive) return;
-        if (prog?.length) setCompleted((prev) => new Set([...prev, ...prog.map((r) => r.lesson_id).filter(keepLesson)]));
+        if (prog) {
+          const remoteIds = prog.map((r) => r.lesson_id).filter(keepLesson);
+          const scores = {};
+          prog.forEach((r) => { if (r.score != null) scores[r.lesson_id] = r.score; });
+          setQuizScores((prev) => ({ ...scores, ...prev }));
+          if (flagGet(SYNCED_FLAG, uid)) {
+            // Once an account has synced once, a successful pull is
+            // authoritative (finding 23): an unmark on another device
+            // must clear here too, not union forever. Writes that
+            // have not reached the server yet sit in the pending
+            // queue and are applied on top, so nothing in flight is
+            // lost by the replace.
+            const next = new Set(remoteIds);
+            loadPending(uid).forEach((r) => {
+              if (r.done) next.add(r.lessonId); else next.delete(r.lessonId);
+            });
+            setCompleted(next);
+          } else if (remoteIds.length) {
+            setCompleted((prev) => new Set([...prev, ...remoteIds]));
+          }
+          flagSet(SYNCED_FLAG, uid);
+        }
         if (list?.length) setMyList((prev) => new Set([...prev, ...list.map((r) => r.course_id).filter((id) => KEEP_COURSES.has(id))]));
       } catch { /* tables may not exist yet, local state stands */ }
+      // Resume points sync (finding 23): the resume map used to be
+      // device-local. The resume_points table arrives with migration
+      // 20261222; until it exists this pull fails quietly and local
+      // resume stands, same as every other table here.
+      try {
+        const { data: resume, error } = await supabase
+          .from('resume_points')
+          .select('course_id,lesson_id')
+          .eq('user_id', uid);
+        if (!alive || error || !resume?.length) return;
+        const remoteMap = {};
+        resume.forEach((r) => {
+          if (KEEP_COURSES.has(r.course_id)) remoteMap[r.course_id] = r.lesson_id;
+        });
+        setLastLessonMap((prev) => {
+          // Local points the server has never seen go up; points the
+          // server has win, they are the cross-device truth.
+          Object.entries(prev).forEach(([courseId, lessonId]) => {
+            if (!(courseId in remoteMap)) {
+              supabase.from('resume_points')
+                .upsert(
+                  { user_id: uid, course_id: courseId, lesson_id: lessonId, updated_at: new Date().toISOString() },
+                  { onConflict: 'user_id,course_id' },
+                )
+                .then(() => {}, () => {});
+            }
+          });
+          return { ...prev, ...remoteMap };
+        });
+      } catch { /* table may not exist yet, local resume stands */ }
     };
     supabase.auth.getSession().then(({ data }) => pull(data.session?.user?.id ?? null)).catch(() => {});
     const { data: sub } = supabase.auth.onAuthStateChange((_e, sess) => pull(sess?.user?.id ?? null));
@@ -203,10 +337,53 @@ export function ProgressProvider({ children }) {
     }
   }, [lastLesson]);
 
-  const setLastLesson = (courseId, lessonId) =>
-    setLastLessonMap((prev) =>
-      prev[courseId] === lessonId ? prev : { ...prev, [courseId]: lessonId },
-    );
+  useEffect(() => {
+    try {
+      localStorage.setItem(keyFor(AUDIO_POS_KEY, scopeRef.current), JSON.stringify(audioPos));
+    } catch {
+      /* storage unavailable */
+    }
+  }, [audioPos]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(keyFor(STUDIED_KEY, scopeRef.current), JSON.stringify(studied));
+    } catch {
+      /* storage unavailable */
+    }
+  }, [studied]);
+
+  const setLastLesson = (courseId, lessonId) => {
+    setStudied((prev) => ({ ...prev, [courseId]: Date.now() }));
+    setLastLessonMap((prev) => {
+      if (prev[courseId] === lessonId) return prev;
+      // Carry the resume point to the account (finding 23) so a
+      // phone switch resumes in the same place. Fire-and-forget: the
+      // table may not exist until its migration runs, and a failed
+      // write must never break reading.
+      const uid = userIdRef.current;
+      if (uid) {
+        supabase.from('resume_points')
+          .upsert(
+            { user_id: uid, course_id: courseId, lesson_id: lessonId, updated_at: new Date().toISOString() },
+            { onConflict: 'user_id,course_id' },
+          )
+          .then(() => {}, () => {});
+      }
+      return { ...prev, [courseId]: lessonId };
+    });
+  };
+
+  // Narration position (finding 24): seconds into the lesson's audio,
+  // kept per lesson in the account scope. 0 clears the entry, a
+  // finished lesson starts over next time.
+  const setAudioPosition = (lessonId, secs) =>
+    setAudioPos((prev) => {
+      const next = { ...prev };
+      if (!secs || secs < 5) delete next[lessonId];
+      else next[lessonId] = Math.floor(secs);
+      return next;
+    });
 
   const toggleMyList = (courseId) => {
     const uid = userIdRef.current;
@@ -239,7 +416,8 @@ export function ProgressProvider({ children }) {
     const uid = userIdRef.current;
     if (!uid || flushingRef.current) return;
     const rows = loadPending(uid);
-    if (!rows.length) return;
+    const attempts = loadPendingAttempts(uid);
+    if (!rows.length && !attempts.length) return;
     flushingRef.current = true;
     const remaining = [];
     for (const r of rows) {
@@ -247,6 +425,16 @@ export function ProgressProvider({ children }) {
       catch { remaining.push(r); }
     }
     savePending(uid, remaining);
+    // Queued quiz attempts flush alongside completions (finding 22).
+    const remainingAttempts = [];
+    for (const a of attempts) {
+      try {
+        const { error } = await supabase.from('quiz_attempts')
+          .insert({ user_id: uid, lesson_id: a.lessonId, score: a.score, total: a.total, passed: a.passed });
+        if (error) throw error;
+      } catch { remainingAttempts.push(a); }
+    }
+    savePendingAttempts(uid, remainingAttempts);
     flushingRef.current = false;
   };
   const flushRef = useRef(flushPending);
@@ -312,10 +500,15 @@ export function ProgressProvider({ children }) {
   const recordQuizAttempt = (lessonId, score, total) => {
     const uid = userIdRef.current;
     if (!uid || !lessonId || !total) return;
+    const row = { lessonId, score, total, passed: score === total };
     supabase
       .from('quiz_attempts')
-      .insert({ user_id: uid, lesson_id: lessonId, score, total, passed: score === total })
-      .then(() => {}, () => {});
+      .insert({ user_id: uid, lesson_id: lessonId, score, total, passed: row.passed })
+      .then(({ error }) => {
+        // Offline attempts queue like completions do (finding 22)
+        // instead of vanishing.
+        if (error) queuePendingAttempt(uid, row);
+      }, () => queuePendingAttempt(uid, row));
   };
 
   const toggle = (lessonId) =>
@@ -329,6 +522,9 @@ export function ProgressProvider({ children }) {
 
   const markComplete = (lessonId, score) => {
     syncLesson(lessonId, true, score);
+    if (score != null) {
+      setQuizScores((prev) => (prev[lessonId] === score ? prev : { ...prev, [lessonId]: score }));
+    }
     // Persist locally right now, not just via the state effect: if the
     // OS kills the page while locked, the completion still survives.
     try {
@@ -345,6 +541,8 @@ export function ProgressProvider({ children }) {
       value={{
         completed, toggle, markComplete, myList, toggleMyList,
         lastLesson, setLastLesson, enrollInCourse, recordQuizAttempt,
+        quizScores, audioPositions: audioPos, setAudioPosition,
+        lastStudied: studied,
       }}
     >
       {children}
