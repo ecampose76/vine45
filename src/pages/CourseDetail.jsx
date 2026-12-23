@@ -7,6 +7,7 @@ import { IconCheck } from '../components/icons.jsx';
 import { getCourse, getRelated, courseLessons, courseQuizCount } from '../data/service.js';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
+import { courseIntentState, savePurchaseIntent } from '../lib/intent.js';
 import NotFound from './NotFound.jsx';
 
 // Course detail = sell/overview. CoursePage (/course/:id) = learning.
@@ -151,7 +152,7 @@ export default function CourseDetail() {
           )}
           {locked && (
             <p className="meta detail-lock-note">
-              This series is part of <Link to="/premium" className="text-link">Premium</Link>, which opens every series in the library.
+              This series is part of <Link to="/premium" state={courseIntentState(course)} onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })} className="text-link">Premium</Link>, which opens every series in the library.
             </p>
           )}
         </div>
@@ -212,6 +213,8 @@ export default function CourseDetail() {
         aboveTabBar
         to={startTo}
         label={startLabel}
+        state={locked ? courseIntentState(course) : undefined}
+        onNavigate={locked ? () => savePurchaseIntent({ courseId: course.id, courseTitle: course.title }) : undefined}
         saved={saved}
         onToggleSaved={() => toggleMyList(course.id)}
       />

@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { IconEye, IconEyeOff } from '../components/icons.jsx';
 import { useAuth } from '../state/auth.js';
 import { supabase } from '../lib/supabase.js';
+import { loadPurchaseIntent } from '../lib/intent.js';
 
 // Sign in / sign up, visual only. Supabase seam: onSubmit becomes
 // supabase.auth.signInWithPassword / signUp; the error state below maps to
@@ -40,7 +41,28 @@ function AuthForm({ mode }) {
         setError('Check your email to confirm your account, then sign in.');
         return;
       }
-      navigate(isSignup ? '/onboarding' : returnTo);
+      if (!isSignup) {
+        navigate(returnTo);
+        return;
+      }
+      // Signup used to drop everyone on onboarding, which severed a
+      // purchase in progress (2026-12-22 audit, friction 1). A visitor
+      // who arrived to pay keeps their plan and course: they land on
+      // the Premium page with the plan preselected, and onboarding
+      // waits until after checkout. Everyone else gets onboarding
+      // first, as before.
+      const intent = loadPurchaseIntent();
+      const wantsPremium = intent || returnTo === '/premium' || returnTo === '/checkout';
+      if (wantsPremium) {
+        const plan = intent?.plan;
+        navigate(plan ? `/premium?plan=${plan}` : '/premium', {
+          state: intent?.courseId
+            ? { courseId: intent.courseId, courseTitle: intent.courseTitle }
+            : undefined,
+        });
+      } else {
+        navigate('/onboarding');
+      }
     } catch {
       setError('Something went wrong. Try again.');
     } finally { setBusy(false); }
@@ -123,9 +145,9 @@ function AuthForm({ mode }) {
       )}
       <p className="meta auth-switch">
         {isSignup ? (
-          <>Already have an account? <Link to="/signin" className="text-link">Sign in</Link></>
+          <>Already have an account? <Link to="/signin" state={location.state} className="text-link">Sign in</Link></>
         ) : (
-          <>New to Vine45? <Link to="/signup" className="text-link">Create account</Link></>
+          <>New to Vine45? <Link to="/signup" state={location.state} className="text-link">Create account</Link></>
         )}
       </p>
       <p className="meta auth-switch">

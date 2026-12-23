@@ -24,6 +24,7 @@ import {
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 import { resolveAudioUrl, invalidateAudioUrl } from '../lib/supabase.js';
+import { courseIntentState, savePurchaseIntent } from '../lib/intent.js';
 
 // The LMS core: inside a series. Netflix discovery stops at the door,
 // here it's an online class. Reading-first lessons in a deliberate order,
@@ -1077,7 +1078,7 @@ export default function CoursePage() {
               />
               {locked && (
                 <p className="meta curriculum-lock-note">
-                  This series is part of <Link to="/premium" className="text-link">Premium</Link>.
+                  This series is part of <Link to="/premium" state={courseIntentState(course)} onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })} className="text-link">Premium</Link>.
                 </p>
               )}
             </>
@@ -1111,7 +1112,12 @@ export default function CoursePage() {
                   {course.title}, with narration, quizzes, and progress that follows you.
                 </p>
               </div>
-              <Link to="/premium" className="btn btn-primary">
+              <Link
+                to="/premium"
+                state={courseIntentState(course)}
+                onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })}
+                className="btn btn-primary"
+              >
                 See Premium
               </Link>
             </div>
@@ -1210,7 +1216,12 @@ export default function CoursePage() {
             )}
 
             {contentLocked ? (
-              <Link to="/premium" className="btn btn-ghost ab-btn ab-complete">
+              <Link
+                to="/premium"
+                state={courseIntentState(course)}
+                onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })}
+                className="btn btn-ghost ab-btn ab-complete"
+              >
                 Premium
               </Link>
             ) : isQuiz ? (
@@ -1247,6 +1258,8 @@ export default function CoursePage() {
         <ContinueBar
           className="continue-bar-lessons"
           to={locked ? '/premium' : lessonPath(seriesComplete ? lessons[0] : current)}
+          state={locked ? courseIntentState(course) : undefined}
+          onNavigate={locked ? () => savePurchaseIntent({ courseId: course.id, courseTitle: course.title }) : undefined}
           label={
             locked
               ? 'See Premium'
