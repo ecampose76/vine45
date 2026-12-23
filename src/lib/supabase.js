@@ -32,6 +32,13 @@ export function invalidateAudioUrl(lesson) {
   if (path) signedUrlCache.delete(path);
 }
 
+// Sign-out must not leave the previous account's signed Premium audio
+// URLs usable in memory (2026-12-22 full audit, finding 28). The lesson
+// content cache already clears on any auth change; this is its twin.
+export function clearSignedUrlCache() {
+  signedUrlCache.clear();
+}
+
 const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 // Mint a signed URL, retrying transient failures (network blip,

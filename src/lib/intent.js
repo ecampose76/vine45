@@ -44,6 +44,14 @@ export function loadPurchaseIntent() {
   }
 }
 
+// Replace instead of merge: a new payment attempt must never inherit
+// a course id from an earlier, abandoned attempt (2026-12-22 full
+// audit, finding 33).
+export function replacePurchaseIntent({ plan = null, courseId = null, courseTitle = null } = {}) {
+  clearPurchaseIntent();
+  savePurchaseIntent({ plan, courseId, courseTitle });
+}
+
 export function clearPurchaseIntent() {
   try {
     localStorage.removeItem(KEY);

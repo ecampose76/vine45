@@ -141,12 +141,23 @@ export function billingFailureMessage(result) {
   if (result?.code === 'payments_not_configured') {
     return 'Payments are opening soon. Premium checkout is not live yet, so nothing was charged. Check back shortly.';
   }
+  if (result?.code === 'already_subscribed') {
+    // The server refuses a second subscription (2026-12-22 full
+    // audit, finding 1): the fix is a card update, not a new purchase.
+    return 'You already have a subscription on this account, so nothing was charged. To fix a card or restart billing, use Manage billing in Settings.';
+  }
   return 'Payments are opening soon, or something hiccuped on the way to checkout. Nothing was charged. Try again in a bit.';
 }
 
 export function portalFailureMessage(result) {
   if (result?.code === 'payments_not_configured') {
     return 'Billing management is opening soon. Your Premium access is not affected.';
+  }
+  if (result?.code === 'no_billing_customer') {
+    // Premium granted without a checkout (a comp, a manual grant):
+    // there is no card on file, and retrying can never work, so say
+    // why instead of a generic try-again (finding 30).
+    return 'Your Premium was not bought through checkout, so there is no card or invoice to manage here. Write to support@vine45.co and we will sort out any billing question.';
   }
   return 'We could not open billing management just now. Your Premium access is not affected. Try again in a bit.';
 }
