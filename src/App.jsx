@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { Suspense, lazy, useEffect, useRef } from 'react';
+import { HashRouter, Navigate, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import Nav from './components/Nav.jsx';
 import TabBar from './components/TabBar.jsx';
 import Footer from './components/Footer.jsx';
@@ -28,13 +28,51 @@ const Terms = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.T
 const Privacy = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Privacy })));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 import { ProgressProvider } from './state/progress.jsx';
-import { AuthProvider } from './state/auth.js';
+import { AuthProvider, useAuth } from './state/auth.js';
+
+// Signed-in visitors do not belong on the sign-in, sign-up, or
+// forgot-password pages (finding 29): send them to their account
+// instead of letting them re-run an auth form they are past.
+// Reset-password is deliberately NOT guarded: a recovery session
+// exists precisely so that page can work.
+function GuestOnly({ children }) {
+  const { session, loading } = useAuth();
+  if (!loading && session) return <Navigate to="/my" replace />;
+  return children;
+}
+
+// Scroll memory (2026-12-22 full audit, finding 20): forward
+// navigation starts at the top; Back and Forward restore the
+// position the page was left at. The map lives for the session, so
+// the Home shelf no longer dumps the reader at the top on return.
+const scrollPositions = new Map();
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const navType = useNavigationType();
+  const key = pathname + search;
+  const prevKeyRef = useRef(key);
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const prevKey = prevKeyRef.current;
+    if (prevKey !== key) {
+      scrollPositions.set(prevKey, window.scrollY);
+      prevKeyRef.current = key;
+    }
+    if (navType === 'POP') {
+      const saved = scrollPositions.get(key);
+      // Two frames: the destination page has to render before the
+      // browser can scroll past its old height.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.scrollTo(0, saved ?? 0);
+      }));
+    } else {
+      window.scrollTo(0, 0);
+    }
+    const onScroll = () => scrollPositions.set(key, window.scrollY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [key, navType]);
   return null;
 }
 
@@ -63,9 +101,9 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/welcome" element={<Landing />} />
-          <Route path="/signin" element={<SignIn />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/signin" element={<GuestOnly><SignIn /></GuestOnly>} />
+          <Route path="/signup" element={<GuestOnly><SignUp /></GuestOnly>} />
+          <Route path="/forgot-password" element={<GuestOnly><ForgotPassword /></GuestOnly>} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/courses" element={<Courses />} />
