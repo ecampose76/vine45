@@ -31,7 +31,8 @@ const LABELS = [
 ];
 
 export default function Nav() {
-  const { user, loading } = useAuth();
+  const { user, session, loading } = useAuth();
+  const signedOut = !loading && !session;
   const { pathname } = useLocation();
   const label = LABELS.find(([re]) => re.test(pathname))?.[1] ?? 'Home';
   // Home hero runs under the header (Elias, 2026-12-19): the bar is
@@ -60,14 +61,29 @@ export default function Nav() {
         <NavLink to="/courses" className={({ isActive }) => (isActive ? 'active' : '')}>Courses</NavLink>
         <NavLink to="/search" className={({ isActive }) => (isActive ? 'active' : '')}>Search</NavLink>
         <NavLink to="/my" className={({ isActive }) => (isActive ? 'active' : '')}>My Vine45</NavLink>
+        {signedOut && (
+          <NavLink to="/premium" className={({ isActive }) => (isActive ? 'active' : '')}>Premium</NavLink>
+        )}
       </nav>
       <span className="spacer" />
+      {signedOut && (
+        <>
+          <Link to="/signin" className="nav-signin">Sign in</Link>
+          <Link to="/premium" className="nav-premium">Premium</Link>
+        </>
+      )}
       <Link to="/search" className="icon-btn" aria-label="Search courses">
         <IconSearch />
       </Link>
-      <Link to="/my" className="avatar" title={user.name} aria-label="My Vine45">
-        {loading ? '·' : user.initial}
-      </Link>
+      {/* The guest avatar steps aside once Sign in / Premium are in the
+          bar: at phone widths all five elements do not fit, and a "G"
+          circle means nothing to a new visitor. My Vine45 stays one
+          tap away in the tab bar and the desktop links. */}
+      {!signedOut && (
+        <Link to="/my" className="avatar" title={user.name} aria-label="My Vine45">
+          {loading ? '·' : user.initial}
+        </Link>
+      )}
     </header>
   );
 }

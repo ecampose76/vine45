@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SafeImage from './SafeImage.jsx';
 import { IconBookmark, IconCheck, IconChevronDown, IconLock, IconPlay } from './icons.jsx';
+import { courseIntentState, savePurchaseIntent } from '../lib/intent.js';
 
 // Streaming-style lesson list (Crunchyroll anatomy, Vine45 words): landscape
 // thumbnail + duration badge, numbered title, module headers like season
@@ -56,7 +57,13 @@ function LessonRow({ course, lesson, number, moduleTitle, done, isCurrent, locke
   );
   const cls = `ep-row${isCurrent ? ' current' : ''}${rowLocked ? ' locked' : ''}`;
   return rowLocked ? (
-    <Link to="/premium" className={cls} aria-label={`${lesson.title} (Premium)`}>
+    <Link
+      to="/premium"
+      state={courseIntentState(course)}
+      onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })}
+      className={cls}
+      aria-label={`${lesson.title} (Premium)`}
+    >
       {inner}
     </Link>
   ) : (
@@ -165,10 +172,10 @@ export function SeriesTabs({ tab, onChange, showMore = true }) {
 // Sticky bottom: big pale-yellow Continue pill + circular My List bookmark.
 // `aboveTabBar` lifts it over the floating tab bar (detail page); the
 // learning view hides the tab bar, so it sits at the safe-area bottom.
-export function ContinueBar({ to, label, saved, onToggleSaved, aboveTabBar = false, className = '' }) {
+export function ContinueBar({ to, label, saved, onToggleSaved, aboveTabBar = false, className = '', state, onNavigate }) {
   return (
     <div className={`continue-bar${aboveTabBar ? ' above-tabbar' : ''} ${className}`}>
-      <Link to={to} className="continue-pill">
+      <Link to={to} state={state} onClick={onNavigate} className="continue-pill">
         <IconPlay /> {label}
       </Link>
       <button
