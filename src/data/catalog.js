@@ -2071,6 +2071,100 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Grape Varieties 2026-12-23, built for Elias review, not deployed ----
+  series({
+   "id": "tempranillo",
+   "title": "Tempranillo",
+   "titleParts": [
+    "Tempranillo"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Spain's noble red under a dozen names: Tinto Fino, Cencibel, Tinta Roriz, Aragonez. Early ripening, gentle tannin, a genius for oak and age, from Rioja's elegance to Ribera's power and Toro's muscle.",
+   "outcomes": [
+    "Follow one grape through all its names, from Rioja to the Douro",
+    "Read Tempranillo at every age: bright cherry young, leather and tobacco old",
+    "Match the style to the table: Rioja for elegance, Ribera for power, Toro for muscle"
+   ],
+   "modules": [
+    [
+     "The grape",
+     [
+      "Understanding Tempranillo",
+      "In the Vineyard",
+      "Taste & Structure",
+      "In the Cellar"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "Rioja Tempranillo",
+      "Ribera del Duero and Toro",
+      "Beyond the Famous Names"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Tempranillo at the Table",
+      "QUIZ:Series check",
+      "Selling Tempranillo"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-23, built for Elias review, not deployed ----
+  series({
+   "id": "rioja",
+   "title": "Rioja",
+   "titleParts": [
+    "Rioja"
+   ],
+   "row": "Wine Regions",
+   "level": "Core",
+   "tier": "premium",
+   "synopsis": "Rioja is Spain's most famous wine name: a sheltered valley on the Ebro river where Atlantic and Mediterranean weather divide three zones, Alta in the high west, Alavesa on the Basque north bank, and Oriental in the warm east.",
+   "outcomes": [
+    "Read Rioja by its three zones: Alta elegance, Alavesa freshness, Oriental warmth",
+    "Explain the blend, the American oak, and the aging words the way a server uses them",
+    "Sell every Rioja style at the table, from fresh white and rosado to the long-aged reds"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Rioja"
+     ]
+    ],
+    [
+     "The three zones",
+     [
+      "Rioja Alta",
+      "Rioja Alavesa",
+      "Rioja Oriental"
+     ]
+    ],
+    [
+     "Grapes, oak, and time",
+     [
+      "The Rioja Blend",
+      "Oak and Time",
+      "White Rioja"
+     ]
+    ],
+    [
+     "Old and new, and the table",
+     [
+      "Rosado and the Modern Rioja",
+      "The Rest of the Map",
+      "QUIZ:Series check",
+      "Selling Rioja"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears

@@ -2300,5 +2300,87 @@ export const lessonMetadata = {
  "champagne-l11": {
   "minutes": 5,
   "hook": "Catch the moment early; the by the glass pour, cold and fresh, is the gateway sale."
+ },
+ "tempranillo-l1": {
+  "minutes": 6,
+  "hook": "One grape, many names: Tinto Fino, Tinta de Toro, Cencibel, Ull de Llebre, Tinta Roriz, Aragonez."
+ },
+ "tempranillo-l2": {
+  "minutes": 6,
+  "hook": "Named for temprano, early. A short season that beats the autumn rain."
+ },
+ "tempranillo-l3": {
+  "minutes": 6,
+  "hook": "Young: red cherry, strawberry, plum. Aged: fig, tobacco, leather, cedar."
+ },
+ "tempranillo-l4": {
+  "minutes": 6,
+  "hook": "The blend fixes the grape: Garnacha warms, Graciano lifts, Mazuelo firms."
+ },
+ "tempranillo-l5": {
+  "minutes": 6,
+  "hook": "Rioja blends grapes and ground to give Tempranillo acid, color, and age."
+ },
+ "tempranillo-l6": {
+  "minutes": 6,
+  "hook": "Ribera: Tinto Fino at 2,500 to 3,300 feet. Darker, denser, firmer than Rioja."
+ },
+ "tempranillo-l7": {
+  "minutes": 6,
+  "hook": "La Mancha: Cencibel on the largest vineyard on earth. Warm, generous, best value in Spain."
+ },
+ "tempranillo-l8": {
+  "minutes": 6,
+  "hook": "Lamb is the home match, from lechazo to grilled chops. Steak and smoke follow."
+ },
+ "tempranillo-l9": {
+  "minutes": 4
+ },
+ "tempranillo-l10": {
+  "minutes": 6,
+  "hook": "One grape covers the whole ladder, from weeknight value to icons."
+ },
+ "rioja-l1": {
+  "minutes": 5,
+  "hook": "Rioja is one river valley: the Ebro, three zones, 144 wine municipalities across three regions."
+ },
+ "rioja-l2": {
+  "minutes": 5,
+  "hook": "Alta is the highest, coolest zone, and its wines carry the region's acidity and age worthiness."
+ },
+ "rioja-l3": {
+  "minutes": 5,
+  "hook": "Alavesa is the smallest zone, on the north bank in Alava, sheltered by the Sierra de Cantabria."
+ },
+ "rioja-l4": {
+  "minutes": 5,
+  "hook": "Oriental is the lowest, warmest, driest zone, and its wines run riper and rounder."
+ },
+ "rioja-l5": {
+  "minutes": 5,
+  "hook": "Tempranillo leads nearly every blend, and its soft acidity is why partners exist."
+ },
+ "rioja-l6": {
+  "minutes": 5,
+  "hook": "American oak is Rioja's signature seasoning: vanilla, coconut, dill, sweet spice."
+ },
+ "rioja-l7": {
+  "minutes": 5,
+  "hook": "Viura leads white Rioja, with Malvasia and Garnacha Blanca behind it and Tempranillo Blanco as the new local discovery."
+ },
+ "rioja-l8": {
+  "minutes": 5,
+  "hook": "Rioja rosado is an old, Garnacha led tradition, deeper and sturdier than the Provence model."
+ },
+ "rioja-l9": {
+  "minutes": 5,
+  "hook": "The Sonsierra villages, San Vicente, Briones, Abalos, hold some of Rioja's finest Tempranillo slopes."
+ },
+ "rioja-l10": {
+  "minutes": 4
+ },
+ "rioja-l11": {
+  "minutes": 5,
+  "hook": "Rioja's name, readiness, and value make it the lowest risk great red on most lists."
  }
 };

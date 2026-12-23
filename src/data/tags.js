@@ -2879,4 +2879,156 @@ export const lessonTags = {
     "champagne"
    ]
   },
+  "tempranillo": {
+   "Understanding Tempranillo": [
+    "tempranillo",
+    "spain",
+    "synonyms",
+    "origins",
+    "red-wine",
+    "tinta-roriz"
+   ],
+   "In the Vineyard": [
+    "tempranillo",
+    "vineyard",
+    "viticulture",
+    "early-ripening",
+    "altitude",
+    "bush-vines"
+   ],
+   "Taste & Structure": [
+    "tempranillo",
+    "structure",
+    "tasting",
+    "tannin",
+    "acidity",
+    "aging"
+   ],
+   "In the Cellar": [
+    "tempranillo",
+    "cellar",
+    "blending",
+    "graciano",
+    "american-oak",
+    "french-oak"
+   ],
+   "Rioja Tempranillo": [
+    "tempranillo",
+    "rioja",
+    "blending",
+    "elegance",
+    "regions",
+    "spain"
+   ],
+   "Ribera del Duero and Toro": [
+    "tempranillo",
+    "ribera-del-duero",
+    "toro",
+    "tinto-fino",
+    "tinta-de-toro",
+    "altitude"
+   ],
+   "Beyond the Famous Names": [
+    "tempranillo",
+    "la-mancha",
+    "cencibel",
+    "navarra",
+    "douro",
+    "alentejo",
+    "portugal"
+   ],
+   "Tempranillo at the Table": [
+    "tempranillo",
+    "pairing",
+    "lamb",
+    "manchego",
+    "steakhouse",
+    "food"
+   ],
+   "Series check": [
+    "quiz",
+    "tempranillo"
+   ],
+   "Selling Tempranillo": [
+    "selling",
+    "capstone",
+    "tempranillo",
+    "rioja",
+    "ribera-del-duero",
+    "steakhouse"
+   ]
+  },
+  "rioja": {
+   "Understanding Rioja": [
+    "rioja",
+    "regions",
+    "spain",
+    "ebro",
+    "overview"
+   ],
+   "Rioja Alta": [
+    "rioja",
+    "rioja-alta",
+    "haro",
+    "tempranillo",
+    "regions"
+   ],
+   "Rioja Alavesa": [
+    "rioja",
+    "rioja-alavesa",
+    "laguardia",
+    "limestone",
+    "regions"
+   ],
+   "Rioja Oriental": [
+    "rioja",
+    "rioja-oriental",
+    "garnacha",
+    "navarra",
+    "regions"
+   ],
+   "The Rioja Blend": [
+    "rioja",
+    "blending",
+    "tempranillo",
+    "graciano",
+    "mazuelo"
+   ],
+   "Oak and Time": [
+    "rioja",
+    "oak",
+    "aging",
+    "crianza",
+    "reserva"
+   ],
+   "White Rioja": [
+    "rioja",
+    "white-wine",
+    "viura",
+    "tempranillo-blanco"
+   ],
+   "Rosado and the Modern Rioja": [
+    "rioja",
+    "rosado",
+    "modern",
+    "single-vineyard"
+   ],
+   "The Rest of the Map": [
+    "rioja",
+    "villages",
+    "sonsierra",
+    "camino",
+    "regions"
+   ],
+   "Series check": [
+    "quiz",
+    "rioja",
+    "regions"
+   ],
+   "Selling Rioja": [
+    "selling",
+    "capstone",
+    "rioja"
+   ]
+  },
 };
