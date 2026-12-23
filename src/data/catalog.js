@@ -287,8 +287,8 @@ export const courses = [
   }),
   series({
     id: 'from-vine-to-bottle',
-    title: 'Winemaking',
-    titleParts: ['Wine', 'making'],
+    title: 'The Winemaking Journey',
+    titleParts: ['The Winemaking', 'Journey'],
     row: 'Winemaking',
     level: 'All levels',
     tier: 'premium',
