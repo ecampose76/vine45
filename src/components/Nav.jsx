@@ -4,8 +4,8 @@ import { useAuth } from '../state/auth.js';
 import { IconSearch } from './icons.jsx';
 
 // Mobile-first top bar (Netflix pattern): wordmark + page label left,
-// search / notifications / avatar right. Text links appear on desktop,
-// where the floating tab bar is hidden.
+// search / avatar right. Text links appear on desktop, where the
+// floating tab bar is hidden.
 const LABELS = [
   [/^\/$/, ''],
   [/^\/welcome/, 'Welcome'],
@@ -31,10 +31,17 @@ const LABELS = [
 ];
 
 export default function Nav() {
-  const { user, session, loading } = useAuth();
+  const { user, session, loading, isPremium, profileLoading } = useAuth();
   const signedOut = !loading && !session;
   const { pathname } = useLocation();
-  const label = LABELS.find(([re]) => re.test(pathname))?.[1] ?? 'Home';
+  // An unmatched path is the 404 page, and the label says so
+  // (finding 45): it used to fall back to "Home" everywhere.
+  const label = LABELS.find(([re]) => re.test(pathname))?.[1] ?? 'Not found';
+  // Premium links show to anyone not on Premium, signed in or not
+  // (finding 45): signed-in free members are the buyers, and the old
+  // signed-out-only gate hid Premium from exactly them. Held while
+  // the profile loads so a member never flashes an upsell.
+  const showPremiumLinks = !loading && !isPremium && !profileLoading;
   // Home hero runs under the header (Elias, 2026-12-19): the bar is
   // transparent over the poster art at the top of the page and turns
   // solid once the hero has scrolled past, so it stays readable
@@ -61,16 +68,21 @@ export default function Nav() {
         <NavLink to="/courses" className={({ isActive }) => (isActive ? 'active' : '')}>Courses</NavLink>
         <NavLink to="/search" className={({ isActive }) => (isActive ? 'active' : '')}>Search</NavLink>
         <NavLink to="/my" className={({ isActive }) => (isActive ? 'active' : '')}>My Vine45</NavLink>
-        {signedOut && (
+        {showPremiumLinks && (
           <NavLink to="/premium" className={({ isActive }) => (isActive ? 'active' : '')}>Premium</NavLink>
         )}
       </nav>
       <span className="spacer" />
       {signedOut && (
         <>
-          <Link to="/signin" className="nav-signin">Sign in</Link>
+          {/* The return path rides along (finding 19), so signing in
+              from here lands back on this page. */}
+          <Link to="/signin" state={{ from: pathname }} className="nav-signin">Sign in</Link>
           <Link to="/premium" className="nav-premium">Premium</Link>
         </>
+      )}
+      {!signedOut && session && showPremiumLinks && (
+        <Link to="/premium" className="nav-premium">Premium</Link>
       )}
       <Link to="/search" className="icon-btn" aria-label="Search courses">
         <IconSearch />

@@ -4,6 +4,7 @@ import { TierNote } from './CourseCard.jsx';
 import { IconCheck } from './icons.jsx';
 import { useAuth } from '../state/auth.js';
 import { useProgress } from '../state/progress.jsx';
+import { courseIntentState, savePurchaseIntent } from '../lib/intent.js';
 
 // One portrait card for a single lesson, same anatomy as
 // CourseCard: poster + title + one muted meta line, quiet tier note.
@@ -18,6 +19,16 @@ export default function LessonCard({ episode }) {
   return (
     <Link
       to={locked ? '/premium' : episode.path}
+      // Locked lesson results carry the course intent into Premium
+      // like every other locked surface (finding 11): the member
+      // lands back on this lesson after paying, not on a generic
+      // library prompt.
+      state={locked
+        ? courseIntentState({ id: episode.courseId, title: episode.courseTitle })
+        : undefined}
+      onClick={locked
+        ? () => savePurchaseIntent({ courseId: episode.courseId, courseTitle: episode.courseTitle })
+        : undefined}
       className="card episode-card"
       aria-label={`${episode.title}, ${episode.courseTitle}${locked ? ' (Premium)' : ''}`}
     >

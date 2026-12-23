@@ -18,14 +18,9 @@ export function IconSearch() {
   );
 }
 
-export function IconBell() {
-  return (
-    <svg {...base}>
-      <path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z" />
-      <path d="M10 20a2.2 2.2 0 0 0 4 0" />
-    </svg>
-  );
-}
+// IconBell removed (finding 45): it was exported but never imported
+// anywhere; the header comment in Nav still promised notifications
+// the app does not have.
 
 export function IconHome() {
   return (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SafeImage from './SafeImage.jsx';
 import { IconBookmark, IconCheck, IconChevronDown, IconLock, IconPlay } from './icons.jsx';
@@ -80,14 +80,40 @@ function LessonRow({ course, lesson, number, moduleTitle, done, isCurrent, locke
 // Module headers collapse like season rows. Collapsed by default, only the
 // module holding the current (or next unfinished) lesson starts open.
 export function LessonList({ course, completed, locked = false, currentId = null }) {
-  const [collapsed, setCollapsed] = useState(() => {
+  const computeCollapsed = () => {
     const focusId =
       currentId ??
       course.modules.flatMap((m) => m.lessons).find((l) => !completed.has(l.id))?.id ??
       course.modules[0]?.lessons[0]?.id;
     const openModule = course.modules.find((m) => m.lessons.some((l) => l.id === focusId));
     return new Set(course.modules.filter((m) => m.id !== openModule?.id).map((m) => m.id));
-  });
+  };
+  const [collapsed, setCollapsed] = useState(computeCollapsed);
+  // Re-sync when the course or the current lesson changes (finding
+  // 17): the mount-only computation left the current lesson hidden
+  // inside a collapsed module after navigation, and reused the old
+  // course's module ids when switching series. A course switch
+  // recomputes from scratch; a lesson switch just opens its module,
+  // leaving the reader's own toggles alone.
+  const prevCourseRef = useRef(course.id);
+  useEffect(() => {
+    if (prevCourseRef.current !== course.id) {
+      prevCourseRef.current = course.id;
+      setCollapsed(computeCollapsed());
+      return;
+    }
+    if (!currentId) return;
+    const mod = course.modules.find((m) => m.lessons.some((l) => l.id === currentId));
+    if (mod) {
+      setCollapsed((prev) => {
+        if (!prev.has(mod.id)) return prev;
+        const next = new Set(prev);
+        next.delete(mod.id);
+        return next;
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course.id, currentId]);
   const toggleModule = (id) =>
     setCollapsed((prev) => {
       const next = new Set(prev);

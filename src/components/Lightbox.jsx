@@ -18,6 +18,9 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 export default function Lightbox({ src, alt, caption, credit, onClose }) {
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
+  // A broken image shows a message, not a silent black stage
+  // (finding 37): the close button stays available either way.
+  const [imgFailed, setImgFailed] = useState(false);
   const stageRef = useRef(null);
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
@@ -254,16 +257,23 @@ export default function Lightbox({ src, alt, caption, credit, onClose }) {
         onPointerUp={endPointer}
         onPointerCancel={endPointer}
       >
-        <img
-          className="lightbox-img"
-          src={src}
-          alt={alt}
-          draggable={false}
-          decoding="async"
-          style={{
-            transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
-          }}
-        />
+        {imgFailed ? (
+          <p className="lightbox-error" role="status">
+            This image could not load. Close and keep reading; the lesson text is complete without it.
+          </p>
+        ) : (
+          <img
+            className="lightbox-img"
+            src={src}
+            alt={alt}
+            draggable={false}
+            decoding="async"
+            onError={() => setImgFailed(true)}
+            style={{
+              transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
+            }}
+          />
+        )}
       </div>
 
       <button

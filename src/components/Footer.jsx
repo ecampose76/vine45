@@ -55,7 +55,11 @@ export default function Footer() {
           <div className="footer-col" key={col.title}>
             <h2 className="footer-col-title">{col.title}</h2>
             {col.links.map(([label, to]) => (
-              <Link key={to + label} to={to}>{label}</Link>
+              // The footer Sign in carries the return path too
+              // (finding 19), same as the header.
+              <Link key={to + label} to={to} state={to === '/signin' ? { from: pathname } : undefined}>
+                {label}
+              </Link>
             ))}
           </div>
         ))}

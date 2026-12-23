@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import SafeImage from './SafeImage.jsx';
-import { IconCheck, IconLock } from './icons.jsx';
+import { IconBookmark, IconCheck, IconLock } from './icons.jsx';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 
@@ -23,9 +23,10 @@ export function TierNote({ tier }) {
 // cards pass `to` to go straight back into the lesson. Finished courses
 // carry a check badge on the poster and "Finished" in the meta line, and
 // any started course shows its progress bar (Elias, 2026-12-17).
-export default function CourseCard({ course, showProgress = false, to }) {
-  const { completed } = useProgress();
+export default function CourseCard({ course, showProgress = false, to, listToggle = false }) {
+  const { completed, myList, toggleMyList } = useProgress();
   const { isPremium } = useAuth();
+  const inList = myList.has(course.id);
   const pct = coursePercent(course, completed);
   const finished = pct >= 100;
   const started = pct > 0;
@@ -49,6 +50,25 @@ export default function CourseCard({ course, showProgress = false, to }) {
           <span className="card-badge-done">
             <IconCheck /> Finished
           </span>
+        )}
+        {listToggle && (
+          // One-tap add/remove without opening the series (finding
+          // 36). Lives inside the Link, so it must never navigate:
+          // preventDefault + stopPropagation, and it is a real button
+          // for keyboard and screen readers.
+          <button
+            type="button"
+            className={`card-list-toggle${inList ? ' in-list' : ''}`}
+            aria-label={inList ? `Remove ${course.title} from My List` : `Save ${course.title} to My List`}
+            aria-pressed={inList}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleMyList(course.id);
+            }}
+          >
+            <IconBookmark filled={inList} />
+          </button>
         )}
         {(showProgress || started) && !finished && (
           <div className="progress-track" aria-hidden="true">

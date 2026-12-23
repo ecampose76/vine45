@@ -26,7 +26,7 @@
 // Unknown types render nothing. No video type: the MVP has no video,
 // lessons are read + audio (see DESIGN-SYSTEM.md).
 
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import SafeImage from './SafeImage.jsx';
 
 // Fullscreen viewer, loaded only when a lesson image is first tapped
@@ -40,6 +40,10 @@ const Lightbox = lazy(() => import('./Lightbox.jsx'));
 function ZoomableImage({ visual }) {
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
+  // A new image starts un-failed (finding 37): the latch was
+  // mount-only, so a src change after a failure kept the fallback
+  // panel and the disabled button for the new, healthy image.
+  useEffect(() => { setFailed(false); setOpen(false); }, [visual.src]);
   const label = visual.alt ?? visual.caption ?? visual.title ?? 'Lesson image';
   return (
     <>
