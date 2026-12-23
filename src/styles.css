@@ -105,6 +105,20 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 /* Desktop text nav, hidden on phones, tab bar covers it */
 .topbar .desk-links { display: none; }
+/* Signed-out entries (2026-12-22 signup audit): a plain Sign in link and
+   a quiet Premium pill, visible at every width so paying never starts
+   with a hunt through the footer. Same voices as the rest of the bar:
+   text link at desk-link weight, pill in the button violet. */
+.topbar .nav-signin {
+  font-size: 14.5px; font-weight: 600; opacity: .88; white-space: nowrap;
+  min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px;
+}
+.topbar .nav-premium {
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+  background: #7c3aed; color: #fff; border-radius: 999px;
+  min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px;
+}
+.topbar--overlay .nav-signin { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65); }
 
 /* ---------- Category chips ---------- */
 .chips {
