@@ -118,7 +118,17 @@ export function getHeroCoursesSync() {
     .filter((id) => !seen.has(id) && seen.add(id))
     .map((id) => courses.find((c) => c.id === id))
     .filter(Boolean)
-    .map((c) => (HERO_ART[c.id] ? { ...c, heroArt: HERO_ART[c.id] } : c));
+    // heroArtPortrait: a 3:4 crop of the same photo for the tall
+    // phone hero (2026-12-23). The landscape crop under object-fit:
+    // cover in a portrait window zooms into a narrow center strip;
+    // the portrait crop restores the full poster composition.
+    .map((c) => (HERO_ART[c.id]
+      ? {
+        ...c,
+        heroArt: HERO_ART[c.id],
+        heroArtPortrait: HERO_ART[c.id].replace(/\.jpg$/, '-portrait.jpg'),
+      }
+      : c));
 }
 
 export async function getRows() {
