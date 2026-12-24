@@ -17,6 +17,8 @@ import { useEffect, useState } from 'react';
 // small variant is what phones download. Unknown paths pass through.
 function variantSrcSet(src) {
   if (typeof src !== 'string') return undefined;
+  const heroArt = src.match(/^(assets\/hero\/.+)\.jpg$/);
+  if (heroArt && !/-960$/.test(heroArt[1])) return `${heroArt[1]}-960.jpg 960w, ${src} 1920w`;
   const poster = src.match(/^(assets\/posters\/.+)\.jpg$/);
   if (poster && !/-320$/.test(poster[1])) return `${poster[1]}-320.jpg 320w, ${src} 800w`;
   const series = src.match(/^(assets\/series\/.+)\.jpg$/);
@@ -34,6 +36,7 @@ function variantSrcSet(src) {
 }
 function defaultSizes(src) {
   if (typeof src !== 'string') return undefined;
+  if (src.includes('assets/hero/')) return '100vw';
   if (src.includes('assets/posters/')) return '(min-width: 900px) 190px, 32vw';
   if (src.includes('assets/series/')) return '(min-width: 900px) 1200px, 100vw';
   if (src.includes('assets/maps/napa-') || src.includes('assets/maps/sonoma-') || src.includes('assets/maps/paso-') || src.includes('assets/maps/bordeaux-') || src.includes('assets/maps/burgundy-') || src.includes('assets/maps/loire-') || src.includes('assets/maps/willamette-') || src.includes('assets/maps/tuscany-') || src.includes('assets/maps/champagne-') || src.includes('assets/maps/rioja-')) return '(min-width: 900px) 760px, 100vw';
