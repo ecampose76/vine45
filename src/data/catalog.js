@@ -2361,6 +2361,206 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Grape Varieties 2026-12-24 (Dec 25a pair), built for Elias review, not deployed ----
+  series({
+   "id": "chenin-blanc",
+   "title": "Chenin Blanc",
+   "titleParts": [
+    "Chenin",
+    "Blanc"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The Loire's thousand year white grape: sparkling, bone dry, off dry, and honeyed sweet from one vine, held upright by the highest natural acidity in the white wine world. The sommelier's darling, still priced like a secret.",
+   "outcomes": [
+    "Explain Chenin Blanc's signature in one line: quince and orchard fruit over a spine of acid that never leaves",
+    "Walk the Loire homes: Vouvray and Montlouis across the river, Savennieres the great dry wine, the Layon valley's sweet wines",
+    "Climb the sweetness ladder from sec to moelleux, pour the grape's second home in South Africa, and sell the whole meal in four styles"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Chenin Blanc"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "The Loire: Chenin's Home",
+      "South Africa: The Second Home",
+      "California and the Rest of the World"
+     ]
+    ],
+    [
+     "One grape, every style",
+     [
+      "The Many Styles: Bone Dry to Luscious",
+      "The Acid Spine",
+      "Built to Age"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste and Structure",
+      "QUIZ:Series check",
+      "Selling Chenin Blanc"
+     ]
+    ]
+   ]
+  }),
+  // ---- Grape Varieties 2026-12-24 (Dec 25a pair), built for Elias review, not deployed ----
+  series({
+   "id": "pinot-grigio",
+   "title": "Pinot Grigio",
+   "titleParts": [
+    "Pinot",
+    "Grigio"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "America's favorite imported white, taken seriously: the gray pink mutation of Pinot Noir that pours featherlight in the Veneto, alpine and crisp in Alto Adige, copper in Friuli, golden and spiced in Alsace, and ripe in Oregon. The crowd pleaser that funds the list, and the ladder up from it.",
+   "outcomes": [
+    "Explain the grape in one line: Pinot Gris, the gray pink mutation of Pinot Noir, named for its skin color in every language it travels to",
+    "Place the registers: Alto Adige and Friuli serious, the Veneto the people's pour, Alsace the heavyweight, Oregon the middle style",
+    "Pour the house glass with pride, climb the trade up ladder rung by rung, and sell ramato, the copper wine, by sight alone"
+   ],
+   "modules": [
+    [
+     "Understand it",
+     [
+      "Understanding Pinot Grigio",
+      "One Grape, Two Names"
+     ]
+    ],
+    [
+     "Where it lives",
+     [
+      "Alto Adige and Friuli: The Serious North",
+      "The Veneto: The People's Pour",
+      "Alsace: The Other Pinot Gris",
+      "Oregon: America's Gris"
+     ]
+    ],
+    [
+     "In the glass",
+     [
+      "Ramato: The Copper Wine",
+      "Taste and Structure"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Pinot Grigio"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-24 (Dec 25b pair), built for Elias review, not deployed ----
+  series({
+   "id": "piedmont",
+   "title": "Piedmont",
+   "titleParts": [
+    "Piedmont"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Italy's northwest pours a whole cellar from one set of hills: Barolo and Barbaresco for the big night, Barbera and Dolcetto for the weeknight table, Arneis and Gavi for the whites, and Moscato d'Asti to finish. Learn the fog, the villages, and which bottle fits which table.",
+   "outcomes": [
+    "Place any Piedmont wine in its hills and name its grape before the cork moves",
+    "Steer between Barolo's west and east, and offer Barbaresco when the table wants Nebbiolo tonight",
+    "Pair the whole region with the menu: braise and truffle, fat and tomato, seafood, and the sweet finish"
+   ],
+   "modules": [
+    [
+     "The land of fog and hills",
+     [
+      "Understanding Piedmont",
+      "The Langhe Hills and the Fog"
+     ]
+    ],
+    [
+     "The twin kings",
+     [
+      "Barolo, the King",
+      "Barbaresco, the Queen"
+     ]
+    ],
+    [
+     "The everyday Piedmont",
+     [
+      "Barbera of Asti and Alba",
+      "Dolcetto, the Daily Glass",
+      "Arneis and the Roero",
+      "Moscato d'Asti",
+      "Gavi, the White of the South"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste and Structure",
+      "QUIZ:Series check",
+      "Selling Piedmont"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-24 (Dec 25b pair), built for Elias review, not deployed ----
+  series({
+   "id": "mosel",
+   "title": "Mosel",
+   "titleParts": [
+    "Mosel"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Riesling grown on slate walls above a winding river: the great villages from Piesport to Erden, the cool Saar and Ruwer, sweetness decoded, and the light, bright pour that handles spice, sushi, and lunch.",
+   "outcomes": [
+    "Place any Mosel wine in its village and predict its accent, from heartland gold to tributary steel",
+    "Decode the Prädikat ladder at the table and answer the sweetness objection in one honest breath",
+    "Pair and sell Mosel Riesling with spice, sushi, and rich plates, and pour it as the low alcohol lunch glass"
+   ],
+   "modules": [
+    [
+     "The river and the rock",
+     [
+      "Understanding the Mosel",
+      "Slate, Stone, and Impossible Slopes"
+     ]
+    ],
+    [
+     "The great villages",
+     [
+      "Bernkastel and Piesport",
+      "The Sundial Villages: Wehlen, Ürzig, Erden",
+      "Saar and Ruwer: The Cool Tributaries"
+     ]
+    ],
+    [
+     "In the glass",
+     [
+      "Sweetness, Decoded",
+      "The Balance: Acid, Sugar, and Light"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste and Structure",
+      "QUIZ:Series check",
+      "Selling the Mosel"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears

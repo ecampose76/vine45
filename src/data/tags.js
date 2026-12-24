@@ -3400,4 +3400,295 @@ export const lessonTags = {
     "explanation"
    ]
   },
+  "chenin-blanc": {
+   "Understanding Chenin Blanc": [
+    "chenin-blanc",
+    "loire",
+    "white-wine",
+    "grape-varieties",
+    "origins",
+    "acidity"
+   ],
+   "The Loire: Chenin's Home": [
+    "chenin-blanc",
+    "loire",
+    "vouvray",
+    "savennieres",
+    "anjou",
+    "regions"
+   ],
+   "The Many Styles: Bone Dry to Luscious": [
+    "chenin-blanc",
+    "styles",
+    "sweet-wine",
+    "botrytis",
+    "sparkling",
+    "vouvray"
+   ],
+   "South Africa: The Second Home": [
+    "chenin-blanc",
+    "south-africa",
+    "steen",
+    "swartland",
+    "bush-vines",
+    "old-vines",
+    "regions"
+   ],
+   "California and the Rest of the World": [
+    "chenin-blanc",
+    "california",
+    "clarksburg",
+    "old-vines",
+    "regions"
+   ],
+   "The Acid Spine": [
+    "chenin-blanc",
+    "acidity",
+    "structure",
+    "tasting",
+    "food-pairing"
+   ],
+   "Built to Age": [
+    "chenin-blanc",
+    "aging",
+    "vouvray",
+    "savennieres",
+    "honey"
+   ],
+   "Taste and Structure": [
+    "chenin-blanc",
+    "tasting",
+    "structure",
+    "acidity",
+    "food-pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "chenin-blanc"
+   ],
+   "Selling Chenin Blanc": [
+    "chenin-blanc",
+    "selling",
+    "capstone",
+    "tableside",
+    "sommelier"
+   ]
+  },
+  "pinot-grigio": {
+   "Understanding Pinot Grigio": [
+    "pinot-grigio",
+    "pinot-gris",
+    "white-wine",
+    "grape-varieties",
+    "italy",
+    "selling"
+   ],
+   "One Grape, Two Names": [
+    "pinot-grigio",
+    "pinot-gris",
+    "pinot-noir",
+    "mutation",
+    "burgundy",
+    "origins"
+   ],
+   "Alto Adige and Friuli: The Serious North": [
+    "pinot-grigio",
+    "alto-adige",
+    "friuli",
+    "italy",
+    "regions",
+    "alpine"
+   ],
+   "The Veneto: The People's Pour": [
+    "pinot-grigio",
+    "veneto",
+    "delle-venezie",
+    "by-the-glass",
+    "italy",
+    "regions"
+   ],
+   "Alsace: The Other Pinot Gris": [
+    "pinot-gris",
+    "alsace",
+    "france",
+    "noble-grapes",
+    "regions"
+   ],
+   "Oregon: America's Gris": [
+    "pinot-gris",
+    "oregon",
+    "willamette-valley",
+    "regions",
+    "pioneers"
+   ],
+   "Ramato: The Copper Wine": [
+    "pinot-grigio",
+    "ramato",
+    "friuli",
+    "skin-contact",
+    "styles"
+   ],
+   "Taste and Structure": [
+    "pinot-grigio",
+    "pinot-gris",
+    "tasting",
+    "structure",
+    "food-pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "pinot-grigio"
+   ],
+   "Selling Pinot Grigio": [
+    "pinot-grigio",
+    "selling",
+    "capstone",
+    "tableside",
+    "trade-up"
+   ]
+  },
+  "piedmont": {
+   "Understanding Piedmont": [
+    "piedmont",
+    "italy",
+    "wine-regions",
+    "langhe",
+    "nebbiolo"
+   ],
+   "The Langhe Hills and the Fog": [
+    "piedmont",
+    "terroir",
+    "langhe",
+    "nebbiolo",
+    "monferrato"
+   ],
+   "Barolo, the King": [
+    "barolo",
+    "nebbiolo",
+    "piedmont",
+    "italy",
+    "langhe"
+   ],
+   "Barbaresco, the Queen": [
+    "barbaresco",
+    "nebbiolo",
+    "piedmont",
+    "italy",
+    "langhe"
+   ],
+   "Barbera of Asti and Alba": [
+    "barbera",
+    "piedmont",
+    "italy",
+    "monferrato",
+    "food-pairing"
+   ],
+   "Dolcetto, the Daily Glass": [
+    "dolcetto",
+    "piedmont",
+    "italy",
+    "langhe"
+   ],
+   "Arneis and the Roero": [
+    "arneis",
+    "roero",
+    "piedmont",
+    "italy",
+    "terroir"
+   ],
+   "Moscato d'Asti": [
+    "moscato",
+    "piedmont",
+    "italy",
+    "tasting"
+   ],
+   "Gavi, the White of the South": [
+    "gavi",
+    "piedmont",
+    "italy",
+    "food-pairing"
+   ],
+   "Taste and Structure": [
+    "tasting",
+    "food-pairing",
+    "piedmont",
+    "nebbiolo",
+    "terroir"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Piedmont": [
+    "selling",
+    "capstone",
+    "piedmont",
+    "food-pairing",
+    "nebbiolo"
+   ]
+  },
+  "mosel": {
+   "Understanding the Mosel": [
+    "mosel",
+    "germany",
+    "riesling",
+    "wine-regions",
+    "terroir"
+   ],
+   "Slate, Stone, and Impossible Slopes": [
+    "mosel",
+    "slate",
+    "terroir",
+    "steep-slopes"
+   ],
+   "Bernkastel and Piesport": [
+    "mosel",
+    "germany",
+    "riesling",
+    "wine-regions"
+   ],
+   "The Sundial Villages: Wehlen, Ürzig, Erden": [
+    "mosel",
+    "riesling",
+    "slate",
+    "wine-regions"
+   ],
+   "Saar and Ruwer: The Cool Tributaries": [
+    "mosel",
+    "saar",
+    "ruwer",
+    "riesling"
+   ],
+   "Sweetness, Decoded": [
+    "mosel",
+    "riesling",
+    "pradikat",
+    "kabinett",
+    "off-dry"
+   ],
+   "The Balance: Acid, Sugar, and Light": [
+    "mosel",
+    "riesling",
+    "kabinett",
+    "tasting",
+    "off-dry"
+   ],
+   "Taste and Structure": [
+    "mosel",
+    "tasting",
+    "food-pairing",
+    "riesling"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling the Mosel": [
+    "mosel",
+    "selling",
+    "capstone",
+    "food-pairing",
+    "kabinett"
+   ]
+  },
 };

@@ -2506,5 +2506,169 @@ export const lessonMetadata = {
  "natural-wine-l10": {
   "minutes": 6,
   "hook": "Sell in three beats: what it is, what this bottle tastes like, why it suits this table. Thirty seconds, then stop."
+ },
+ "chenin-blanc-l1": {
+  "minutes": 5,
+  "hook": "Chenin Blanc is the Loire's own white grape, grown there for over a thousand years."
+ },
+ "chenin-blanc-l2": {
+  "minutes": 5,
+  "hook": "The middle Loire, Angers to Tours, is Chenin's home. Tuffeau chalk near Tours, schist in Anjou."
+ },
+ "chenin-blanc-l3": {
+  "minutes": 5,
+  "hook": "South Africa grows more Chenin than France. It is the Cape's most planted white grape."
+ },
+ "chenin-blanc-l4": {
+  "minutes": 5,
+  "hook": "California once outplanted France with Chenin, then pulled most of it out for trendier grapes."
+ },
+ "chenin-blanc-l5": {
+  "minutes": 5,
+  "hook": "Sec, demi-sec, moelleux: dry, half dry, and sweet. A ladder, not three different wines."
+ },
+ "chenin-blanc-l6": {
+  "minutes": 5,
+  "hook": "Acidity is Chenin's defining trait. It survives ripeness and explains every style the grape makes."
+ },
+ "chenin-blanc-l7": {
+  "minutes": 5,
+  "hook": "Chenin ages as well as any white on earth. Sweet ones live for generations, dry ones for decades."
+ },
+ "chenin-blanc-l8": {
+  "minutes": 5,
+  "hook": "The signature: quince and orchard fruit, honey and beeswax behind it, a lifted finish under all of it."
+ },
+ "chenin-blanc-l9": {
+  "minutes": 4
+ },
+ "chenin-blanc-l10": {
+  "minutes": 5,
+  "hook": "Sell the door the guest is standing at: story, value, food range, or the sleeping old bottles."
+ },
+ "pinot-grigio-l1": {
+  "minutes": 5,
+  "hook": "Pinot Grigio is the most ordered imported white in America. Popularity is the point, not the problem."
+ },
+ "pinot-grigio-l2": {
+  "minutes": 5,
+  "hook": "Pinot Gris is a color mutation of Pinot Noir, born in Burgundy, where it was called Pinot Beurot."
+ },
+ "pinot-grigio-l3": {
+  "minutes": 5,
+  "hook": "Alto Adige is the alpine original: steep vineyards, cold nights, crisp and serious Grigio."
+ },
+ "pinot-grigio-l4": {
+  "minutes": 5,
+  "hook": "The Veneto plains and delle Venezie are the category's engine room: light, dry, and inexpensive by design."
+ },
+ "pinot-grigio-l5": {
+  "minutes": 5,
+  "hook": "Alsace Pinot Gris is a noble grape there: fuller, riper, spicier, sometimes off dry. A heavyweight."
+ },
+ "pinot-grigio-l6": {
+  "minutes": 5,
+  "hook": "David Lett planted the first American Pinot Gris in 1960s Oregon. King Estate carried it nationwide."
+ },
+ "pinot-grigio-l7": {
+  "minutes": 5,
+  "hook": "Ramato is Friuli's copper style: juice rested briefly on the grape's pink skins, as it was made for centuries."
+ },
+ "pinot-grigio-l8": {
+  "minutes": 5,
+  "hook": "Read the grape as two registers: pale, light, and citrus against gold, broad, and spiced. Oregon sits between."
+ },
+ "pinot-grigio-l9": {
+  "minutes": 4
+ },
+ "pinot-grigio-l10": {
+  "minutes": 5,
+  "hook": "Pinot Grigio funds the list. Sell it with pride and it returns loyal guests and healthy programs."
+ },
+ "piedmont-l1": {
+  "minutes": 5,
+  "hook": "Piedmont is Italy's northwest corner, a patchwork of hill towns at the foot of the Alps, each with its own grape."
+ },
+ "piedmont-l2": {
+  "minutes": 5,
+  "hook": "The Langhe is a mosaic of high, sun facing slopes on old seabed soils, each slope planted to the grape it suits best."
+ },
+ "piedmont-l3": {
+  "minutes": 5,
+  "hook": "Barolo is 100 percent Nebbiolo from eleven communes, DOCG since 1980, aged at least 38 months with 18 in wood; Riserva waits 62."
+ },
+ "piedmont-l4": {
+  "minutes": 5,
+  "hook": "Barbaresco is 100 percent Nebbiolo from four communes, aged at least 26 months with 9 in wood; Riserva waits 50."
+ },
+ "piedmont-l5": {
+  "minutes": 5,
+  "hook": "Barbera is Piedmont's most planted grape: dark cherry fruit, low tannin, and high, mouthwatering acid."
+ },
+ "piedmont-l6": {
+  "minutes": 5,
+  "hook": "Dolcetto means little sweet one, but the wines are dry: soft, dark fruited, early drinking, with a bitter almond finish."
+ },
+ "piedmont-l7": {
+  "minutes": 5,
+  "hook": "The Roero sits across the Tanaro from the Langhe on sandier soils, pouring lighter, brighter, more perfumed wines."
+ },
+ "piedmont-l8": {
+  "minutes": 5,
+  "hook": "Moscato d'Asti is Moscato Bianco stopped cold mid fermentation, about 5 percent alcohol, sweet and gently sparkling."
+ },
+ "piedmont-l9": {
+  "minutes": 5,
+  "hook": "Gavi is Cortese from around the town of Gavi in Alessandria province, an hour from the Ligurian coast at Genoa."
+ },
+ "piedmont-l10": {
+  "minutes": 5,
+  "hook": "Nebbiolo is the paradox: palest color, heaviest structure. Barbera trades grip for acid and fruit; Dolcetto for softness."
+ },
+ "piedmont-l11": {
+  "minutes": 4
+ },
+ "piedmont-l12": {
+  "minutes": 5,
+  "hook": "Piedmont is a whole cellar in one region: route by the table's occasion, not by the famous name."
+ },
+ "mosel-l1": {
+  "minutes": 5,
+  "hook": "The Mosel runs about 340 miles from France's Vosges mountains to the Rhine at Koblenz. The wine valley is its German stretch, downstream from Roman Trier."
+ },
+ "mosel-l2": {
+  "minutes": 5,
+  "hook": "The Mosel's vineyards are among the steepest farmed slopes on earth. The Bremmer Calmont, at about 65 degrees, is widely cited as the steepest of all."
+ },
+ "mosel-l3": {
+  "minutes": 5,
+  "hook": "Read a Mosel label village first, then vineyard: Piesport's Goldtröpfchen means golden droplet, and the wine pours as generously as it sounds."
+ },
+ "mosel-l4": {
+  "minutes": 5,
+  "hook": "Graach's Himmelreich and Domprobst carry the heartland style between Bernkastel and Wehlen: blue slate, fine fruit, a clean stony line."
+ },
+ "mosel-l5": {
+  "minutes": 5,
+  "hook": "The Saar, joining at Konz, and the Ruwer, joining just east of Trier, are the Mosel's cool tributaries. Their wines are leaner and steelier than the heartland's."
+ },
+ "mosel-l6": {
+  "minutes": 5,
+  "hook": "The Prädikat ladder in ripeness order: Kabinett, Spätlese, Auslese, Beerenauslese, Eiswein, Trockenbeerenauslese."
+ },
+ "mosel-l7": {
+  "minutes": 5,
+  "hook": "High natural acidity lets a Mosel Riesling carry noticeable sweetness and still taste crisp and nearly weightless."
+ },
+ "mosel-l8": {
+  "minutes": 5,
+  "hook": "The perfume runs in two layers, fruit and blossom over a stony, slate credited note, with accents that shift from blue slate purity to red slate spice to tributary steel."
+ },
+ "mosel-l9": {
+  "minutes": 4
+ },
+ "mosel-l10": {
+  "minutes": 5,
+  "hook": "Answer the sweetness fear with the course's three keys: the ladder measures ripeness, trocken and feinherb name the dry styles, and acidity keeps even sweet wines crisp."
  }
 };
