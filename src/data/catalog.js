@@ -498,44 +498,6 @@ export const courses = [
       ['At the table', ['QUIZ:Series check', 'Selling with Integrity']],
     ],
   }),
-  // ---- Hospitality & Guest Experience ----------------------------------
-  // Reading people and recovery; Tableside owns mechanics, Selling owns
-  // the conversation and the close. Cross-tagged, not repeated.
-  series({
-    id: 'hospitality-guest-experience',
-    title: 'Hospitality & Guest Experience',
-    titleParts: ['Hospitality &', 'Guest Experience'],
-    row: 'Hospitality & Guest Experience',
-    level: 'All levels',
-    tier: 'premium',
-    synopsis:
-      'Service is what you do; hospitality is how it lands. Read the occasion, the mood, and the person in front of you, and recover gracefully when the evening goes wrong.',
-    outcomes: [
-      'Read any table in seconds: occasion, mood, pace, who decides',
-      'Handle the nervous guest, the expert, and the quiet table with ease',
-      'Own a mistake before the guest has to name it, and recover the evening',
-    ],
-    modules: [
-      ['Understand it', ['Understanding Hospitality', 'Reading the Table', 'Occasions & Moods']],
-      [
-        'The guest in front of you',
-        [
-          'Budget Signals',
-          'The Nervous Guest',
-          'The Wine Expert at the Table',
-          'The Celebration Table',
-          'The Business Table',
-          'Regulars & First-Timers',
-          'The Quiet Table',
-        ],
-      ],
-      [
-        'When it goes wrong',
-        ['When Things Go Wrong', 'Complaints with Grace', 'Difficult Moments'],
-      ],
-      ['At the table', ['QUIZ:Series check', 'Selling to the Guest in Front of You']],
-    ],
-  }),
   // ---- Overnight 2026-12-18, built for Elias review, not deployed ----
   series({
    "id": "chardonnay",
@@ -1128,60 +1090,6 @@ export const courses = [
      [
       "QUIZ:Series check",
       "Selling Blind Confidence"
-     ]
-    ]
-   ]
-  }),
-  series({
-   "id": "reading-the-table",
-   "title": "Reading the Table",
-   "titleParts": [
-    "Reading",
-    "the Table"
-   ],
-   "row": "Hospitality & Guest Experience",
-   "level": "All levels",
-   "tier": "premium",
-   "synopsis": "The field craft of hospitality: read the arrival, the occasion, the pace, and the decider, then let every recommendation, recovery, and farewell fit the table in front of you.",
-   "outcomes": [
-    "Read any table in the first thirty seconds: occasion, pace, who decides",
-    "Match language and guidance to wine confidence, allergies, kids, and non-drinkers",
-    "Spot trouble early, de-escalate with calm, and close with a farewell that brings guests back"
-   ],
-   "modules": [
-    [
-     "Read it fast",
-     [
-      "The First Thirty Seconds",
-      "Naming the Occasion",
-      "Body Language and Eye Contact",
-      "Pacing Signals",
-      "Who Decides"
-     ]
-    ],
-    [
-     "Read the needs",
-     [
-      "Wine Confidence, Read Right",
-      "Allergies Without Awkwardness",
-      "Kids and Non-Drinkers, Fully Included"
-     ]
-    ],
-    [
-     "Read the turn",
-     [
-      "Spotting Trouble Early",
-      "De-escalating Difficult Moments",
-      "Regulars and First Timers in Practice"
-     ]
-    ],
-    [
-     "At the table",
-     [
-      "The Check Moment",
-      "The Farewell and the Invitation Back",
-      "QUIZ:Series check",
-      "Selling by Reading the Table"
      ]
     ]
    ]
@@ -2178,7 +2086,6 @@ export const rowOrder = [
   'Wine & Food Pairing',
   'Wine Service',
   'Wine Sales Techniques',
-  'Hospitality & Guest Experience',
 ];
 
 // Curated on-ramp rail: the best first steps into the library.

@@ -196,23 +196,6 @@ export const lessonTags = {
     'Series check': ['quiz', 'wine-sales'],
     'Selling with Integrity': ['selling', 'capstone', 'integrity', 'responsible-service'],
   },
-  'hospitality-guest-experience': {
-    'Understanding Hospitality': ['hospitality', 'foundation'],
-    'Reading the Table': ['reading-the-guest', 'hospitality'],
-    'Occasions & Moods': ['reading-the-guest', 'occasions', 'hospitality'],
-    'Budget Signals': ['reading-the-guest', 'budget', 'price-objections'],
-    'The Nervous Guest': ['reading-the-guest', 'hospitality', 'confidence'],
-    'The Wine Expert at the Table': ['reading-the-guest', 'hospitality'],
-    'The Celebration Table': ['reading-the-guest', 'celebration', 'occasions'],
-    'The Business Table': ['reading-the-guest', 'business', 'occasions'],
-    'Regulars & First-Timers': ['reading-the-guest', 'regulars', 'hospitality'],
-    'The Quiet Table': ['reading-the-guest', 'hospitality'],
-    'When Things Go Wrong': ['recovery', 'hospitality'],
-    'Complaints with Grace': ['recovery', 'complaints', 'hospitality'],
-    'Difficult Moments': ['recovery', 'difficult-guest', 'responsible-service'],
-    'Series check': ['quiz', 'hospitality'],
-    'Selling to the Guest in Front of You': ['selling', 'capstone', 'hospitality', 'reading-the-guest'],
-  },
   "chardonnay": {
    "Understanding Chardonnay": [
     "chardonnay",
@@ -1159,83 +1142,6 @@ export const lessonTags = {
     "capstone",
     "blind-tasting",
     "tasting"
-   ]
-  },
-  "reading-the-table": {
-   "The First Thirty Seconds": [
-    "reading-the-guest",
-    "first-impressions",
-    "hospitality"
-   ],
-   "Naming the Occasion": [
-    "reading-the-guest",
-    "occasions",
-    "hospitality"
-   ],
-   "Body Language and Eye Contact": [
-    "reading-the-guest",
-    "body-language",
-    "hospitality"
-   ],
-   "Pacing Signals": [
-    "reading-the-guest",
-    "pacing",
-    "hospitality"
-   ],
-   "Who Decides": [
-    "reading-the-guest",
-    "host-dynamics",
-    "hospitality"
-   ],
-   "Wine Confidence, Read Right": [
-    "reading-the-guest",
-    "confidence",
-    "describing-wine"
-   ],
-   "Allergies Without Awkwardness": [
-    "allergies",
-    "hospitality",
-    "recovery"
-   ],
-   "Kids and Non-Drinkers, Fully Included": [
-    "inclusion",
-    "non-drinkers",
-    "hospitality"
-   ],
-   "Spotting Trouble Early": [
-    "recovery",
-    "reading-the-guest",
-    "hospitality"
-   ],
-   "De-escalating Difficult Moments": [
-    "recovery",
-    "difficult-guest",
-    "responsible-service"
-   ],
-   "Regulars and First Timers in Practice": [
-    "regulars",
-    "reading-the-guest",
-    "hospitality"
-   ],
-   "The Check Moment": [
-    "check",
-    "hospitality",
-    "reading-the-guest"
-   ],
-   "The Farewell and the Invitation Back": [
-    "farewell",
-    "regulars",
-    "hospitality"
-   ],
-   "Series check": [
-    "quiz",
-    "hospitality"
-   ],
-   "Selling by Reading the Table": [
-    "selling",
-    "capstone",
-    "hospitality",
-    "reading-the-guest"
    ]
   },
   "sauvignon-blanc": {

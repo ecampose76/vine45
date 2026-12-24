@@ -42,7 +42,6 @@ const OVERRIDES = {
   'sparkling-wines': 'I', // Elias approved narrator I 2026-12-15
   'pairing-principles': 'B', // Elias approved narrator B 2026-12-15 (rotation would repeat I)
   'selling-on-the-floor': 'G', // rotation repeats H after Tableside Service
-  'hospitality-guest-experience': 'B', // Elias/plan pick 2026-12-15 (rotation gives I)
   'chardonnay': 'B', // overnight 2026-12-18
   'paso-robles': 'G', // overnight 2026-12-18
   'oak-aging-and-the-cellar': 'H', // overnight 2026-12-18
@@ -54,7 +53,6 @@ const OVERRIDES = {
   'handling-objections': 'H', // split 2026-12-18
   'the-second-bottle': 'B', // split 2026-12-18
   'blind-tasting-method': 'I', // overnight 2026-12-18
-  'reading-the-table': 'B', // overnight 2026-12-18
   'sauvignon-blanc': 'G', // grapes 2026-12-18
   'riesling': 'H', // grapes 2026-12-18
   'pinot-noir': 'I', // grapes 2026-12-18

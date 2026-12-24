@@ -660,65 +660,6 @@ export const lessonMetadata = {
   "minutes": 5,
   "hook": "Discovery, honest range, flavor, story, and timing are one craft, practiced together."
  },
- "hospitality-guest-experience-l1": {
-  "minutes": 5,
-  "hook": "Service is the task; hospitality is how it lands."
- },
- "hospitality-guest-experience-l2": {
-  "minutes": 5,
-  "hook": "Scan for occasion, mood, pace, and who decides."
- },
- "hospitality-guest-experience-l3": {
-  "minutes": 5,
-  "hook": "Date night wants shelter; celebration wants shared energy."
- },
- "hospitality-guest-experience-l4": {
-  "minutes": 5,
-  "hook": "Budget is spoken in signals, never announced aloud."
- },
- "hospitality-guest-experience-l5": {
-  "minutes": 5,
-  "hook": "Nervous guests fear embarrassment, not the wine itself."
- },
- "hospitality-guest-experience-l6": {
-  "minutes": 5,
-  "hook": "Treat expertise as a gift, never a rivalry."
- },
- "hospitality-guest-experience-l7": {
-  "minutes": 5,
-  "hook": "Recognize the joy, add ceremony, then step back."
- },
- "hospitality-guest-experience-l8": {
-  "minutes": 5,
-  "hook": "Discretion and seamless timing are the service."
- },
- "hospitality-guest-experience-l9": {
-  "minutes": 5,
-  "hook": "The second visit is earned on the first."
- },
- "hospitality-guest-experience-l10": {
-  "minutes": 5,
-  "hook": "Quiet often means contentment, not a problem."
- },
- "hospitality-guest-experience-l11": {
-  "minutes": 5,
-  "hook": "Name the miss before the guest must."
- },
- "hospitality-guest-experience-l12": {
-  "minutes": 5,
-  "hook": "Listen fully before responding or defending anything."
- },
- "hospitality-guest-experience-l13": {
-  "minutes": 5,
-  "hook": "Meet unhappiness with steadiness, never matching energy."
- },
- "hospitality-guest-experience-l14": {
-  "minutes": 4
- },
- "hospitality-guest-experience-l15": {
-  "minutes": 5,
-  "hook": "See the person and occasion before the order."
- },
  "chardonnay-l1": {
   "minutes": 6,
   "hook": "Chardonnay changes accent by place. Lean in Chablis, rich in California."
@@ -1327,65 +1268,6 @@ export const lessonMetadata = {
  "blind-tasting-method-l15": {
   "minutes": 5,
   "hook": "Sell sensation and fit, not fame and price."
- },
- "reading-the-table-l1": {
-  "minutes": 5,
-  "hook": "Reading starts at the door, not at the order."
- },
- "reading-the-table-l2": {
-  "minutes": 5,
-  "hook": "Serve the purpose of the evening, not just the order."
- },
- "reading-the-table-l3": {
-  "minutes": 5,
-  "hook": "A held glance is a request. Be findable."
- },
- "reading-the-table-l4": {
-  "minutes": 5,
-  "hook": "Ask about time early, then obey the answer."
- },
- "reading-the-table-l5": {
-  "minutes": 5,
-  "hook": "Watch where eyes travel when a question lands."
- },
- "reading-the-table-l6": {
-  "minutes": 5,
-  "hook": "Confidence is a spectrum. Read it before speaking."
- },
- "reading-the-table-l7": {
-  "minutes": 5,
-  "hook": "Ask early, ask the whole table, ask lightly."
- },
- "reading-the-table-l8": {
-  "minutes": 5,
-  "hook": "Children included become calm participants."
- },
- "reading-the-table-l9": {
-  "minutes": 5,
-  "hook": "Trouble whispers first: quiet, untouched, scanning."
- },
- "reading-the-table-l10": {
-  "minutes": 5,
-  "hook": "Slow down, lower volume, listen all the way through."
- },
- "reading-the-table-l11": {
-  "minutes": 5,
-  "hook": "First timers are auditioning you. Guide, do not overwhelm."
- },
- "reading-the-table-l12": {
-  "minutes": 5,
-  "hook": "The table signals who pays and how. Read it early."
- },
- "reading-the-table-l13": {
-  "minutes": 5,
-  "hook": "The ending is half the memory. Craft it."
- },
- "reading-the-table-l14": {
-  "minutes": 4
- },
- "reading-the-table-l15": {
-  "minutes": 5,
-  "hook": "The recommendation is the reading, spoken aloud."
  },
  "sauvignon-blanc-l1": {
   "minutes": 6,
