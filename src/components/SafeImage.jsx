@@ -34,6 +34,17 @@ function variantSrcSet(src) {
   if (napaMap && !/-800$/.test(napaMap[1])) return `${napaMap[1]}-800.jpg 800w, ${src} 1600w`;
   return undefined;
 }
+// Portrait hero variants (2026-12-23): hero art ships a 3:4 phone
+// crop beside the landscape file, <id>-portrait.jpg at 1200w with a
+// 600w <id>-portrait-600.jpg. Used through the portraitSrc prop,
+// which renders a <picture> so narrow screens get the portrait crop
+// and wider screens keep the landscape file untouched.
+function portraitSrcSet(src) {
+  if (typeof src !== 'string') return undefined;
+  const m = src.match(/^(assets\/hero\/.+)-portrait\.jpg$/);
+  if (m) return `${m[1]}-portrait-600.jpg 600w, ${src} 1200w`;
+  return undefined;
+}
 function defaultSizes(src) {
   if (typeof src !== 'string') return undefined;
   if (src.includes('assets/hero/')) return '100vw';
@@ -45,6 +56,7 @@ function defaultSizes(src) {
 
 export default function SafeImage({
   src,
+  portraitSrc,
   alt = '',
   fallbackTitle,
   className,
@@ -76,7 +88,7 @@ export default function SafeImage({
     );
   }
 
-  return (
+  const img = (
     <img
       src={src}
       srcSet={variantSrcSet(src)}
@@ -92,5 +104,17 @@ export default function SafeImage({
         onError?.();
       }}
     />
+  );
+
+  // With a portrait variant, narrow screens take the 3:4 crop via
+  // <picture>; the img (landscape srcset) stays the default, so
+  // desktop rendering is byte-for-byte the pre-picture markup.
+  const pSrcSet = portraitSrcSet(portraitSrc);
+  if (!pSrcSet) return img;
+  return (
+    <picture>
+      <source media="(max-width: 760px)" srcSet={pSrcSet} sizes="100vw" />
+      {img}
+    </picture>
   );
 }
