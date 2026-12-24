@@ -28,7 +28,10 @@ import './home-hero.css';
 // arrow keys when focus is inside the hero; each resets the timer
 // and pauses rotation briefly. Hero slides use dedicated
 // high-resolution landscape art where a course has it
-// (service.js HERO_ART).
+// (service.js HERO_ART), with a 3:4 portrait crop of the same
+// photo on narrow screens via SafeImage's portraitSrc: the phone
+// hero is a tall portrait window, and cover-fitting the landscape
+// crop there zooms into a narrow center strip.
 const HERO_MS = 4000;
 
 // Per-course focal crop for the poster art. The poster title sits in
@@ -334,6 +337,7 @@ function Hero({ courses }) {
             key={course.id}
             className={`hh-art-img${i === index ? ' is-active' : ''}`}
             src={course.heroArt ?? course.poster ?? course.artwork}
+            portraitSrc={course.heroArtPortrait}
             alt=""
             style={course.heroArt
               ? { objectPosition: HERO_ART_POS[course.id] ?? '50% 0%' }
