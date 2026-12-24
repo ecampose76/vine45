@@ -20,8 +20,16 @@ import './home-hero.css';
 // timer bars. No category chips on Home, no invented ranking, no
 // play icon (there is no video). Rotation pauses on hover, focus,
 // touch, and while the tab is hidden; prefers-reduced-motion turns
-// auto-rotation off.
-const HERO_MS = 7000;
+// auto-rotation off. Manual navigation (2026-12-23): the whole hero
+// surface is swipeable (any press that does not start on a link or
+// button, tracked with pointer capture so a drag ending outside the
+// hero still counts, and the trailing click after a swipe is
+// swallowed), plus prev/next chevrons, clickable segment bars, and
+// arrow keys when focus is inside the hero; each resets the timer
+// and pauses rotation briefly. Hero slides use dedicated
+// high-resolution landscape art where a course has it
+// (service.js HERO_ART).
+const HERO_MS = 4000;
 
 // Per-course focal crop for the poster art. The poster title sits in
 // a different place on every poster (top on Cabernet, low on the
@@ -44,6 +52,40 @@ const HERO_FOCAL = {
   // Title low right: keep the sommelier's face clear of the header.
   'selling-on-the-floor': { objectPosition: '64% 0%', transform: 'scale(1.1)', transformOrigin: '64% 0%' },
 };
+
+// Hero-art crops (2026-12-23): courses with dedicated landscape hero
+// art need no transform scaling, the focal framing is baked into the
+// crop. Only the cover-fit anchor remains, echoing the poster focal
+// intent above (subject high in frame, face clear of the header).
+const HERO_ART_POS = {
+  'cabernet-sauvignon': '50% 0%',
+  'napa-valley': '50% 0%',
+  'structure-of-wine': '50% 0%',
+  chardonnay: '50% 0%',
+  'sparkling-wines': '62% 0%',
+  // The sommelier stands left of center in this crop; the shifted
+  // anchor keeps his face inside the narrow phone window (desktop
+  // shows the full width, so it is unaffected).
+  'selling-on-the-floor': '20% 0%',
+};
+
+function IconChevron({ dir }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={dir === 'prev' ? 'M14.5 5.5 8 12l6.5 6.5' : 'M9.5 5.5 16 12l-6.5 6.5'} />
+    </svg>
+  );
+}
 
 const rowId = (name) => `row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
@@ -74,6 +116,20 @@ function Hero({ courses }) {
   const elapsedRef = useRef(0);
   const generationRef = useRef(0);
   const touchTimerRef = useRef(null);
+  // Set when a swipe completes: the click the drag would otherwise
+  // deliver to whatever it ends over (Start Learning, My List) is
+  // swallowed once by onClickCapture. Cleared by a timeout if no
+  // click follows. Declared with the other refs, before the
+  // early return below.
+  const swallowClickRef = useRef(false);
+  const swallowTimerRef = useRef(null);
+  const clearSwallow = useCallback(() => {
+    swallowClickRef.current = false;
+    if (swallowTimerRef.current) {
+      window.clearTimeout(swallowTimerRef.current);
+      swallowTimerRef.current = null;
+    }
+  }, []);
 
   const paused = hoverPaused || focusPaused || touchPaused || hidden;
   const count = courses.length;
@@ -94,6 +150,7 @@ function Hero({ courses }) {
       document.removeEventListener('visibilitychange', onVisibility);
       mq.removeEventListener?.('change', onMotion);
       if (touchTimerRef.current) window.clearTimeout(touchTimerRef.current);
+      if (swallowTimerRef.current) window.clearTimeout(swallowTimerRef.current);
     };
   }, []);
 
@@ -151,8 +208,102 @@ function Hero({ courses }) {
     touchTimerRef.current = window.setTimeout(() => setTouchPaused(false), 4000);
   };
 
+  // Manual navigation (2026-12-23): chevrons, segment bars, arrow
+  // keys, and swipe all land here. goTo resets the timer; the brief
+  // touch-pause keeps the chosen slide from rotating away while it
+  // is being read, same mechanism as the touch pause above.
+  const pauseBriefly = useCallback(() => {
+    if (touchTimerRef.current) window.clearTimeout(touchTimerRef.current);
+    setTouchPaused(true);
+    touchTimerRef.current = window.setTimeout(() => setTouchPaused(false), 4000);
+  }, []);
+  const navigate = useCallback((next) => {
+    goTo(next);
+    pauseBriefly();
+  }, [goTo, pauseBriefly]);
+
+  // Swipe/drag: the whole hero surface is swipeable (Elias,
+  // 2026-12-23: nobody knows to touch the timer bar). A press
+  // anywhere that does not start on a link or button - artwork,
+  // title, meta line, hook, empty shade - begins a potential swipe;
+  // a mostly-horizontal drag past ~48px moves one slide. Drags
+  // starting on Start Learning, My List, the chevrons, and the
+  // segment bars are left alone so those taps keep working;
+  // touch-action: pan-y (home-hero.css) keeps vertical page
+  // scroll native.
+  const dragRef = useRef(null);
+  const pendingFocusRef = useRef(null);
+  const sectionRef = useRef(null);
+  const onPointerDown = (e) => {
+    // A fresh press means any pending swallow is stale.
+    clearSwallow();
+    if (e.target.closest?.('a, button')) {
+      dragRef.current = null;
+      return;
+    }
+    dragRef.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    // Capture the pointer on the section so the drag keeps
+    // tracking as one gesture and the release is delivered here
+    // even when it lands outside the hero (past the bottom edge,
+    // off a side, a fast flick). Without this, only releases over
+    // the hero itself completed a swipe.
+    try {
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    } catch {
+      // Pointer already gone; the drag simply never completes.
+    }
+  };
+  const onPointerUp = (e) => {
+    const drag = dragRef.current;
+    dragRef.current = null;
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      clearSwallow();
+      swallowClickRef.current = true;
+      swallowTimerRef.current = window.setTimeout(clearSwallow, 500);
+      navigate(index + (dx < 0 ? 1 : -1));
+    }
+  };
+  const onPointerCancel = () => {
+    dragRef.current = null;
+  };
+  const onClickCapture = (e) => {
+    if (!swallowClickRef.current) return;
+    clearSwallow();
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  const onKeyDown = (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    // Focus on a control inside the outgoing slide would be dropped
+    // when that slide hides; move it to the same control on the new
+    // slide so repeated arrowing keeps working. Focus on the
+    // chevrons or segment bars (outside the slides) is left alone.
+    const inner = e.target.closest?.('.hh-slide')
+      ? e.target.closest('a, button')?.className.match(/hh-(start|list-btn)/)?.[1]
+      : null;
+    if (inner) pendingFocusRef.current = inner;
+    navigate(index + (e.key === 'ArrowRight' ? 1 : -1));
+  };
+
+  // After a keyboard slide change, move focus to the same control
+  // on the new slide (post-commit, so the browser does not drop it
+  // when the old slide hides). See pendingFocusRef in onKeyDown.
+  useEffect(() => {
+    const inner = pendingFocusRef.current;
+    if (!inner) return;
+    pendingFocusRef.current = null;
+    sectionRef.current
+      ?.querySelector(`.hh-slide.is-active .hh-${inner}`)
+      ?.focus({ preventScroll: true });
+  }, [index]);
+
   return (
     <section
+      ref={sectionRef}
       className="hh-hero"
       aria-roledescription="carousel"
       aria-label="Featured courses"
@@ -171,23 +322,51 @@ function Hero({ courses }) {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       onTouchCancel={onTouchEnd}
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerCancel}
+      onClickCapture={onClickCapture}
+      onKeyDown={onKeyDown}
     >
       <div className="hh-art" aria-hidden="true">
         {courses.map((course, i) => (
           <SafeImage
             key={course.id}
             className={`hh-art-img${i === index ? ' is-active' : ''}`}
-            src={course.poster ?? course.artwork}
+            src={course.heroArt ?? course.poster ?? course.artwork}
             alt=""
-            style={HERO_FOCAL[course.id]}
+            style={course.heroArt
+              ? { objectPosition: HERO_ART_POS[course.id] ?? '50% 0%' }
+              : HERO_FOCAL[course.id]}
             fallbackTitle={course.title}
             loading={i === 0 ? 'eager' : 'lazy'}
             fetchPriority={i === 0 ? 'high' : undefined}
-            sizes="(min-width: 900px) 1360px, 100vw"
+            sizes={course.heroArt ? '100vw' : '(min-width: 900px) 1360px, 100vw'}
           />
         ))}
         <div className="hh-shade" />
       </div>
+
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            className="hh-nav hh-nav-prev"
+            onClick={() => navigate(index - 1)}
+            aria-label="Previous"
+          >
+            <IconChevron dir="prev" />
+          </button>
+          <button
+            type="button"
+            className="hh-nav hh-nav-next"
+            onClick={() => navigate(index + 1)}
+            aria-label="Next"
+          >
+            <IconChevron dir="next" />
+          </button>
+        </>
+      )}
 
       {courses.map((course, i) => {
         const isActive = i === index;
@@ -252,7 +431,7 @@ function Hero({ courses }) {
             key={course.id}
             type="button"
             className="hh-segment"
-            onClick={() => goTo(i)}
+            onClick={() => navigate(i)}
             aria-label={`Show ${course.title}`}
             aria-current={i === index ? 'true' : undefined}
           >

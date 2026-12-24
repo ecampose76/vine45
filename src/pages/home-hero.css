@@ -56,12 +56,17 @@ header.topbar > .desk-links a {
   overflow: hidden;
   background: #000;
   isolation: isolate;
+  /* Vertical page scroll stays native; horizontal drags reach the
+     hero's pointer handlers for swipe navigation. */
+  touch-action: pan-y;
 }
 
 .hh-hero .hh-art {
   position: absolute;
   inset: 0;
   z-index: 0;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .hh-hero .hh-art-img {
   position: absolute;
@@ -72,6 +77,7 @@ header.topbar > .desk-links a {
   display: block;
   opacity: 0;
   transition: opacity 700ms ease;
+  -webkit-user-drag: none;
 }
 .hh-hero .hh-art-img.is-active {
   opacity: 1;
@@ -207,9 +213,56 @@ header.topbar > .desk-links a {
 }
 .hh-hero .hh-start:focus-visible,
 .hh-hero .hh-list-btn:focus-visible,
-.hh-hero .hh-segment:focus-visible {
+.hh-hero .hh-segment:focus-visible,
+.hh-hero .hh-nav:focus-visible {
   outline: 2px solid var(--yellow, #f7f3c3);
   outline-offset: 3px;
+}
+
+/* Prev/next chevrons (2026-12-23): same visual language as the My
+   List button (flat dark circle, cream ring and glyph, no glow, no
+   gradient). Always rendered; on touch they sit subtle, on hover
+   devices they appear when the hero is hovered or holds focus. */
+.hh-hero .hh-nav {
+  position: absolute;
+  top: 34%;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(242, 236, 217, 0.85);
+  background: rgba(0, 0, 0, 0.35);
+  color: #f2ecd9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+}
+.hh-hero .hh-nav-prev {
+  left: 10px;
+}
+.hh-hero .hh-nav-next {
+  right: 10px;
+}
+@media (hover: hover) {
+  .hh-hero .hh-nav {
+    opacity: 0;
+  }
+  .hh-hero:hover .hh-nav,
+  .hh-hero:focus-within .hh-nav {
+    opacity: 1;
+  }
+}
+@media (min-width: 700px) {
+  .hh-hero .hh-nav-prev {
+    left: 20px;
+  }
+  .hh-hero .hh-nav-next {
+    right: 20px;
+  }
 }
 
 /* Segment timer bars: one per hero course, active fills over the
@@ -232,6 +285,7 @@ header.topbar > .desk-links a {
   background: transparent;
   display: flex;
   align-items: center;
+  cursor: pointer;
 }
 .hh-hero .hh-segment-track {
   display: block;
@@ -320,6 +374,7 @@ header.topbar > .desk-links a {
 @media (prefers-reduced-motion: reduce) {
   .hh-hero .hh-art-img,
   .hh-hero .hh-slide,
+  .hh-hero .hh-nav,
   .hh-home .hh-trend-item {
     transition: none;
   }
