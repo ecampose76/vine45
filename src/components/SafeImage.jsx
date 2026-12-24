@@ -30,7 +30,7 @@ function variantSrcSet(src) {
   // the lightbox opens. The Dec 20 slugs are listed explicitly so the older
   // grape-course maps sharing those prefixes (bordeaux-right-bank,
   // burgundy-chardonnay, loire-sancerre-pouilly, ...) keep passing through.
-  const napaMap = src.match(/^(assets\/maps\/(?:(?:napa|sonoma|paso)-.+|bordeaux-(?:intro|margaux|pauillac|saint-julien|saint-estephe|haut-medoc|pessac-leognan|pomerol|saint-emilion|sauternes|entre-deux-mers)|burgundy-(?:intro|chablis|cote-de-nuits|cote-de-beaune|cote-chalonnaise|maconnais|beaujolais)|loire-(?:intro|river|muscadet|anjou|saumur|touraine|vouvray|chinon|bourgueil|sancerre|pouilly-fume|menetou-salon)|willamette-(?:intro|dundee-hills|eola-amity-hills|yamhill-carlton|chehalem-mountains)|tuscany-(?:intro|chianti-classico|montalcino|montepulciano|bolgheri|maremma)|champagne-(?:intro|montagne-de-reims|vallee-de-la-marne|cote-des-blancs|cote-des-bar)|rioja-(?:intro|alta|alavesa|oriental|towns)|rhone-(?:intro|north|south|chateauneuf)))\.jpg$/);
+  const napaMap = src.match(/^(assets\/maps\/(?:(?:napa|sonoma|paso)-.+|bordeaux-(?:intro|margaux|pauillac|saint-julien|saint-estephe|haut-medoc|pessac-leognan|pomerol|saint-emilion|sauternes|entre-deux-mers)|burgundy-(?:intro|chablis|cote-de-nuits|cote-de-beaune|cote-chalonnaise|maconnais|beaujolais)|loire-(?:intro|river|muscadet|anjou|saumur|touraine|vouvray|chinon|bourgueil|sancerre|pouilly-fume|menetou-salon)|willamette-(?:intro|dundee-hills|eola-amity-hills|yamhill-carlton|chehalem-mountains)|tuscany-(?:intro|chianti-classico|montalcino|montepulciano|bolgheri|maremma)|champagne-(?:intro|montagne-de-reims|vallee-de-la-marne|cote-des-blancs|cote-des-bar)|rioja-(?:intro|alta|alavesa|oriental|towns)|rhone-(?:intro|north|south|chateauneuf)|piedmont-(?:intro|barolo|barbaresco|gavi)|mosel-(?:intro|middle)))\.jpg$/);
   if (napaMap && !/-800$/.test(napaMap[1])) return `${napaMap[1]}-800.jpg 800w, ${src} 1600w`;
   return undefined;
 }
@@ -50,7 +50,7 @@ function defaultSizes(src) {
   if (src.includes('assets/hero/')) return '100vw';
   if (src.includes('assets/posters/')) return '(min-width: 900px) 190px, 32vw';
   if (src.includes('assets/series/')) return '(min-width: 900px) 1200px, 100vw';
-  if (src.includes('assets/maps/napa-') || src.includes('assets/maps/sonoma-') || src.includes('assets/maps/paso-') || src.includes('assets/maps/bordeaux-') || src.includes('assets/maps/burgundy-') || src.includes('assets/maps/loire-') || src.includes('assets/maps/willamette-') || src.includes('assets/maps/tuscany-') || src.includes('assets/maps/champagne-') || src.includes('assets/maps/rioja-') || src.includes('assets/maps/rhone-')) return '(min-width: 900px) 760px, 100vw';
+  if (src.includes('assets/maps/napa-') || src.includes('assets/maps/sonoma-') || src.includes('assets/maps/paso-') || src.includes('assets/maps/bordeaux-') || src.includes('assets/maps/burgundy-') || src.includes('assets/maps/loire-') || src.includes('assets/maps/willamette-') || src.includes('assets/maps/tuscany-') || src.includes('assets/maps/champagne-') || src.includes('assets/maps/rioja-') || src.includes('assets/maps/rhone-') || src.includes('assets/maps/piedmont-') || src.includes('assets/maps/mosel-')) return '(min-width: 900px) 760px, 100vw';
   return undefined;
 }
 
