@@ -2264,5 +2264,87 @@ export const lessonMetadata = {
  "rioja-l11": {
   "minutes": 5,
   "hook": "Rioja's name, readiness, and value make it the lowest risk great red on most lists."
+ },
+ "art-of-blending-l1": {
+  "minutes": 5,
+  "hook": "Most great wines are blends of grapes, places, years, or lots. The varietal bottle is the modern exception."
+ },
+ "art-of-blending-l2": {
+  "minutes": 5,
+  "hook": "Five jobs fill every blend: structure, fruit, acidity, color, perfume. No grape does all five well."
+ },
+ "art-of-blending-l3": {
+  "minutes": 5,
+  "hook": "Left bank leads with Cabernet: structure first, built to age. Right bank leads with Merlot: flesh first, generous sooner."
+ },
+ "art-of-blending-l4": {
+  "minutes": 5,
+  "hook": "The south blends from necessity: Grenache alone runs pale, soft, and hot in a warm climate."
+ },
+ "art-of-blending-l5": {
+  "minutes": 5,
+  "hook": "Champagne blends grapes, villages, and years at once. The assemblage is the house's real product."
+ },
+ "art-of-blending-l6": {
+  "minutes": 5,
+  "hook": "A field blend is decided at planting: many varieties in one plot, picked on one day, fermented as one wine."
+ },
+ "art-of-blending-l7": {
+  "minutes": 5,
+  "hook": "A lot is one block, picking day, tank, or barrel kept apart. The blender's real choices are among lots."
+ },
+ "art-of-blending-l8": {
+  "minutes": 5,
+  "hook": "Single vineyard is the claim of place: distinctive, exposed, and unable to hide a weak year."
+ },
+ "art-of-blending-l9": {
+  "minutes": 5,
+  "hook": "Read any blend in order: name the lead grape, then find who was hired to fix what it lacks."
+ },
+ "art-of-blending-l10": {
+  "minutes": 4
+ },
+ "art-of-blending-l11": {
+  "minutes": 5,
+  "hook": "Answer the suspicion with authorship: a blend is the most deliberately made wine on the list."
+ },
+ "orange-wine-l1": {
+  "minutes": 6,
+  "hook": "White grapes, red wine method: the juice ferments on the skins for days, weeks, or months."
+ },
+ "orange-wine-l2": {
+  "minutes": 6,
+  "hook": "Georgia is the oldest home of winemaking, and its everyday method was always white grapes on their skins."
+ },
+ "orange-wine-l3": {
+  "minutes": 6,
+  "hook": "The revival began in Oslavia, Friuli: Radikon returned to skin contact in 1995, Gravner adopted the qvevri in 2001."
+ },
+ "orange-wine-l4": {
+  "minutes": 6,
+  "hook": "Skins give color, tannin, texture, and aroma. Skin contact is red wine extraction on white grapes."
+ },
+ "orange-wine-l5": {
+  "minutes": 6,
+  "hook": "Time on skins is the dial: days pour pale and bright, months pour deep and savory."
+ },
+ "orange-wine-l6": {
+  "minutes": 6,
+  "hook": "Ramato is Friuli's copper colored original: pink skinned Pinot Grigio fermented on its skins."
+ },
+ "orange-wine-l7": {
+  "minutes": 6,
+  "hook": "Europe repossessed the style region by region: Jura, Loire, Alsace, Spain, and beyond."
+ },
+ "orange-wine-l8": {
+  "minutes": 6,
+  "hook": "Serve cool, not cold: about 50 to 57 degrees Fahrenheit, warmer as the wine deepens, in a generous glass."
+ },
+ "orange-wine-l9": {
+  "minutes": 4
+ },
+ "orange-wine-l10": {
+  "minutes": 6,
+  "hook": "Sell in three beats: what it is, what it tastes like, why it suits this table. Thirty seconds, then stop."
  }
 };

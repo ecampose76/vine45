@@ -2937,4 +2937,160 @@ export const lessonTags = {
     "rioja"
    ]
   },
+  "art-of-blending": {
+   "Understanding Blending": [
+    "blending",
+    "wine-fundamentals",
+    "winemaking",
+    "wine-history"
+   ],
+   "What Each Grape Is Hired to Do": [
+    "blending",
+    "grape-roles",
+    "structure",
+    "tannin",
+    "acidity"
+   ],
+   "Bordeaux, the Original Blueprint": [
+    "bordeaux",
+    "cabernet-sauvignon",
+    "merlot",
+    "cabernet-franc",
+    "left-bank",
+    "right-bank"
+   ],
+   "The Rhône Recipe": [
+    "rhone",
+    "grenache",
+    "syrah",
+    "mourvedre",
+    "gsm",
+    "chateauneuf-du-pape"
+   ],
+   "Champagne and the Blend Across Years": [
+    "champagne",
+    "assemblage",
+    "reserve-wines",
+    "non-vintage",
+    "blending"
+   ],
+   "Field Blends and Co-Fermentation": [
+    "field-blend",
+    "co-fermentation",
+    "gemischter-satz",
+    "cote-rotie",
+    "old-vines"
+   ],
+   "Blending Lots, Not Just Grapes": [
+    "lots",
+    "barrels",
+    "selection",
+    "grand-vin",
+    "winemaking"
+   ],
+   "Single Vineyard Versus Blend": [
+    "single-vineyard",
+    "terroir",
+    "blending",
+    "wine-labels"
+   ],
+   "Reading a Blend at the Table": [
+    "tasting",
+    "blending",
+    "selling-wine",
+    "tableside"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling the Blend": [
+    "selling-wine",
+    "blending",
+    "guest-objections",
+    "tableside",
+    "capstone"
+   ]
+  },
+  "orange-wine": {
+   "Understanding Orange Wine": [
+    "orange-wine",
+    "skin-contact",
+    "wine-styles",
+    "amber-wine",
+    "definition",
+    "fourth-color"
+   ],
+   "Georgia and the Qvevri": [
+    "orange-wine",
+    "georgia",
+    "qvevri",
+    "kakheti",
+    "amber-wine",
+    "unesco",
+    "origins"
+   ],
+   "The Modern Revival": [
+    "orange-wine",
+    "friuli",
+    "gravner",
+    "radikon",
+    "ribolla-gialla",
+    "revival",
+    "italy"
+   ],
+   "How Skin Contact Changes the Glass": [
+    "orange-wine",
+    "skin-contact",
+    "tannin",
+    "structure",
+    "tasting",
+    "texture"
+   ],
+   "The Spectrum, Light to Deep": [
+    "orange-wine",
+    "spectrum",
+    "maceration",
+    "skin-contact",
+    "color",
+    "tasting"
+   ],
+   "Grapes That Love Their Skins": [
+    "orange-wine",
+    "ramato",
+    "pinot-grigio",
+    "ribolla-gialla",
+    "rkatsiteli",
+    "gewurztraminer",
+    "grapes"
+   ],
+   "Orange Wine Around the World": [
+    "orange-wine",
+    "georgia",
+    "friuli",
+    "california",
+    "australia",
+    "regions",
+    "armenia"
+   ],
+   "Serving and Pairing": [
+    "orange-wine",
+    "serving",
+    "pairing",
+    "temperature",
+    "food",
+    "glassware"
+   ],
+   "Series check": [
+    "quiz",
+    "orange-wine"
+   ],
+   "Selling Orange Wine": [
+    "selling",
+    "capstone",
+    "orange-wine",
+    "tableside",
+    "explanation"
+   ]
+  },
 };

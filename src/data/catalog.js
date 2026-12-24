@@ -2073,6 +2073,101 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Winemaking 2026-12-24 (Dec 25 pair), built for Elias review, not deployed ----
+  series({
+   "id": "art-of-blending",
+   "title": "The Art of Blending",
+   "titleParts": [
+    "The Art of",
+    "Blending"
+   ],
+   "row": "Winemaking",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Most of the world's great wines are blends, and this course teaches the decisions behind them: what each grape is hired to do, how Bordeaux and the Rhone cast their recipes, how Champagne blends across years, and how to sell the blend with confidence.",
+   "outcomes": [
+    "Name the job each grape does in a blend: structure, fruit, acidity, color, perfume",
+    "Explain Bordeaux's two banks, the Rhone recipe, and Champagne's reserve wines in plain table language",
+    "Read any blend in thirty seconds and answer the guest who thinks blends are lesser wines"
+   ],
+   "modules": [
+    [
+     "Why wines are blended",
+     [
+      "Understanding Blending",
+      "What Each Grape Is Hired to Do"
+     ]
+    ],
+    [
+     "The great recipes",
+     [
+      "Bordeaux, the Original Blueprint",
+      "The Rhône Recipe",
+      "Champagne and the Blend Across Years"
+     ]
+    ],
+    [
+     "Older ways, finer cuts",
+     [
+      "Field Blends and Co-Fermentation",
+      "Blending Lots, Not Just Grapes"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Single Vineyard Versus Blend",
+      "Reading a Blend at the Table",
+      "QUIZ:Series check",
+      "Selling the Blend"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Styles 2026-12-24 (Dec 25 pair), built for Elias review, not deployed ----
+  series({
+   "id": "orange-wine",
+   "title": "Orange Wine",
+   "titleParts": [
+    "Orange Wine"
+   ],
+   "row": "Wine Styles",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "White grapes fermented on their skins, the way red wine is made: Georgia's buried clay qvevri, the Friuli revival, a spectrum from pale gold to deep amber, and the thirty second explanation that sells it.",
+   "outcomes": [
+    "Explain orange wine in thirty seconds: white grapes, red wine method, color from the skins",
+    "Read the shade in the glass and know where a bottle sits, light and bright or deep and savory",
+    "Serve and pair it with confidence, from cured meats to the table that cannot agree"
+   ],
+   "modules": [
+    [
+     "The style",
+     [
+      "Understanding Orange Wine",
+      "Georgia and the Qvevri",
+      "The Modern Revival"
+     ]
+    ],
+    [
+     "In the glass",
+     [
+      "How Skin Contact Changes the Glass",
+      "The Spectrum, Light to Deep",
+      "Grapes That Love Their Skins"
+     ]
+    ],
+    [
+     "Around the world and the table",
+     [
+      "Orange Wine Around the World",
+      "Serving and Pairing",
+      "QUIZ:Series check",
+      "Selling Orange Wine"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
