@@ -96,6 +96,20 @@ const HERO_IDS = [
   'sparkling-wines',
   'selling-on-the-floor',
 ];
+// Dedicated high-resolution hero art (2026-12-23): the poster files
+// top out at 800w, which the full-bleed hero upscales into blur.
+// Each hero course gets a landscape crop baked from the original
+// full-resolution photo behind its poster (no lettering in frame;
+// the HTML title overlays it). Courses without an entry fall back
+// to their poster in the Hero.
+const HERO_ART = {
+  'cabernet-sauvignon': 'assets/hero/cabernet-sauvignon.jpg',
+  'napa-valley': 'assets/hero/napa-valley.jpg',
+  'structure-of-wine': 'assets/hero/structure-of-wine.jpg',
+  chardonnay: 'assets/hero/chardonnay.jpg',
+  'sparkling-wines': 'assets/hero/sparkling-wines.jpg',
+  'selling-on-the-floor': 'assets/hero/selling-on-the-floor.jpg',
+};
 export function getHeroCoursesSync() {
   const featured = getFeaturedCourseSync();
   const ordered = [featured?.id, ...HERO_IDS].filter(Boolean);
@@ -103,7 +117,8 @@ export function getHeroCoursesSync() {
   return ordered
     .filter((id) => !seen.has(id) && seen.add(id))
     .map((id) => courses.find((c) => c.id === id))
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((c) => (HERO_ART[c.id] ? { ...c, heroArt: HERO_ART[c.id] } : c));
 }
 
 export async function getRows() {
