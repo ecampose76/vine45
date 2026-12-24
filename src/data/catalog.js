@@ -2168,6 +2168,199 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Wine Regions 2026-12-24 (Dec 24b pair), built for Elias review, not deployed ----
+  series({
+   "id": "rhone-valley",
+   "title": "Rhône Valley",
+   "titleParts": [
+    "Rhône Valley"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "One river, two wine worlds: the steep granite north pouring Syrah alone from Côte-Rôtie to Cornas, and the wide sunny south pouring Grenache led blends from Châteauneuf-du-Pape to the Côtes du Rhône on your by the glass list.",
+   "outcomes": [
+    "Place any Rhône wine north or south and predict its character before the cork moves",
+    "Walk a guest up the ladder from Côtes du Rhône to the crus, at any budget",
+    "Pair the valley with the steakhouse menu: lamb for the north, the grilled middle for the south"
+   ],
+   "modules": [
+    [
+     "One river, two Rhônes",
+     [
+      "Understanding the Rhône",
+      "The River, the Wind, and the Stones"
+     ]
+    ],
+    [
+     "The Northern Rhône",
+     [
+      "Côte-Rôtie and Condrieu",
+      "Hermitage and Crozes-Hermitage",
+      "Cornas, Saint-Joseph, and Saint-Péray"
+     ]
+    ],
+    [
+     "The Southern Rhône",
+     [
+      "Châteauneuf-du-Pape",
+      "Gigondas and Vacqueyras",
+      "Côtes du Rhône"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste and Structure",
+      "QUIZ:Series check",
+      "Selling the Rhône"
+     ]
+    ]
+   ]
+  }),
+  // ---- Grape Varieties 2026-12-24 (Dec 24b pair), built for Elias review, not deployed ----
+  series({
+   "id": "grenache",
+   "title": "Grenache",
+   "titleParts": [
+    "Grenache"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The sun loving grape behind Garnacha, Chateauneuf-du-Pape, Cannonau, and Tavel. Pale color, warm red fruit, century old vines, and a family that pours red, white, and pink.",
+   "outcomes": [
+    "Explain Grenache's signature in one line: pale color, ripe red fruit, soft tannin, real warmth",
+    "Place the grape at home: Aragon and Priorat, the southern Rhone, Sardinia, Barossa, and the Rhone Rangers' California",
+    "Answer the guest who judges by color, and climb the Grenache ladder from glass pour to Priorat"
+   ],
+   "modules": [
+    [
+     "The grape",
+     [
+      "Understanding Grenache"
+     ]
+    ],
+    [
+     "Where it rules",
+     [
+      "Garnacha, Born in Spain",
+      "The Southern Rhône: Grenache in the Blend",
+      "Cannonau and the Mediterranean"
+     ]
+    ],
+    [
+     "The New World",
+     [
+      "Australia's Old Vines",
+      "California and the Rhone Rangers"
+     ]
+    ],
+    [
+     "In the glass and at the table",
+     [
+      "The Family: Blanc, Gris, and Rosé",
+      "Taste and Structure",
+      "QUIZ:Series check",
+      "Selling Grenache"
+     ]
+    ]
+   ]
+  }),
+  // ---- Winemaking 2026-12-24 (Dec 24a pair), built for Elias review, not deployed ----
+  series({
+   "id": "wine-faults",
+   "title": "Wine Faults",
+   "titleParts": [
+    "Wine Faults"
+   ],
+   "row": "Winemaking",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "How to spot a faulty bottle before your guest does: cork taint, oxidation, volatile acidity, Brett, heat, light, reduction, refermentation, and the mousiness you can only catch on the finish, plus the table ritual that turns a bad bottle into great service.",
+   "outcomes": [
+    "Run the diagnostic order on any suspect bottle: look, smell, taste, then wait for the finish",
+    "Name the major faults by their signatures, from TCA and volatile acidity to reduction and mousiness",
+    "Handle a faulty bottle at the table with a clean replacement ritual and language that keeps the guest's trust"
+   ],
+   "modules": [
+    [
+     "The nose knows",
+     [
+      "Understanding Wine Faults",
+      "Corked: TCA and the Musty Bottle",
+      "Oxidation: The Tired Bottle"
+     ]
+    ],
+    [
+     "Microbes and chemistry",
+     [
+      "Volatile Acidity: Vinegar at the Edges",
+      "Brettanomyces: Barnyard or Character?",
+      "Reduction: The Sulfur Family",
+      "Refermentation and Other Spoilage"
+     ]
+    ],
+    [
+     "Storage sins and the table",
+     [
+      "Heat Damage and Light Strike",
+      "QUIZ:Series check",
+      "Handling a Faulty Bottle at the Table"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Styles 2026-12-24 (Dec 24a pair), built for Elias review, not deployed ----
+  series({
+   "id": "natural-wine",
+   "title": "Natural Wine",
+   "titleParts": [
+    "Natural",
+    "Wine"
+   ],
+   "row": "Wine Styles",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Wine with the safety net removed: carefully farmed fruit, native yeast, nothing added and nothing taken away, from Chauvet and the Gang of Four in Beaujolais to pet-nat, the great debate, and the thirty second explanation that sells it.",
+   "outcomes": [
+    "Give the working definition in one breath: farmed fruit, native yeast, nothing added or taken away, little or no sulfur",
+    "Tell the origin story with its people: Chauvet, the Gang of Four, the Paris bars, and the fairs that carried it worldwide",
+    "Buy, store, serve, and sell it honestly, judging the bottle in front of you rather than the banner over it"
+   ],
+   "modules": [
+    [
+     "The idea",
+     [
+      "Understanding Natural Wine",
+      "Where Natural Wine Came From"
+     ]
+    ],
+    [
+     "How it is made",
+     [
+      "From Vineyard to Cellar Door",
+      "Fermentation and the Sulfur Question",
+      "Pét-Nat: The Movement's Flagship"
+     ]
+    ],
+    [
+     "In the glass",
+     [
+      "What Natural Wine Tastes Like",
+      "The Great Debate"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Buying, Storing, and Serving",
+      "QUIZ:Series check",
+      "Selling Natural Wine"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears

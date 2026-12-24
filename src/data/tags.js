@@ -3093,4 +3093,311 @@ export const lessonTags = {
     "explanation"
    ]
   },
+  "rhone-valley": {
+   "Understanding the Rhône": [
+    "rhone",
+    "syrah",
+    "grenache",
+    "wine-regions",
+    "france"
+   ],
+   "The River, the Wind, and the Stones": [
+    "rhone",
+    "terroir",
+    "mistral",
+    "granite",
+    "galets"
+   ],
+   "Côte-Rôtie and Condrieu": [
+    "cote-rotie",
+    "condrieu",
+    "syrah",
+    "viognier",
+    "northern-rhone"
+   ],
+   "Hermitage and Crozes-Hermitage": [
+    "hermitage",
+    "crozes-hermitage",
+    "syrah",
+    "northern-rhone"
+   ],
+   "Cornas, Saint-Joseph, and Saint-Péray": [
+    "cornas",
+    "saint-joseph",
+    "saint-peray",
+    "syrah",
+    "marsanne"
+   ],
+   "Châteauneuf-du-Pape": [
+    "chateauneuf-du-pape",
+    "grenache",
+    "southern-rhone",
+    "galets"
+   ],
+   "Gigondas and Vacqueyras": [
+    "gigondas",
+    "vacqueyras",
+    "grenache",
+    "southern-rhone"
+   ],
+   "Côtes du Rhône": [
+    "cotes-du-rhone",
+    "grenache",
+    "value-wines",
+    "southern-rhone"
+   ],
+   "Taste and Structure": [
+    "tasting",
+    "food-pairing",
+    "syrah",
+    "grenache",
+    "service"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling the Rhône": [
+    "selling-wine",
+    "rhone",
+    "food-pairing",
+    "tableside",
+    "capstone"
+   ]
+  },
+  "grenache": {
+   "Understanding Grenache": [
+    "grenache",
+    "garnacha",
+    "red-wine",
+    "grape-varieties",
+    "origins",
+    "mediterranean"
+   ],
+   "Garnacha, Born in Spain": [
+    "garnacha",
+    "grenache",
+    "spain",
+    "aragon",
+    "priorat",
+    "llicorella",
+    "regions"
+   ],
+   "The Southern Rhône: Grenache in the Blend": [
+    "grenache",
+    "southern-rhone",
+    "gsm",
+    "chateauneuf-du-pape",
+    "blending",
+    "regions"
+   ],
+   "Cannonau and the Mediterranean": [
+    "grenache",
+    "cannonau",
+    "sardinia",
+    "italy",
+    "roussillon",
+    "mediterranean",
+    "regions"
+   ],
+   "Australia's Old Vines": [
+    "grenache",
+    "australia",
+    "barossa",
+    "mclaren-vale",
+    "old-vines",
+    "gsm",
+    "regions"
+   ],
+   "California and the Rhone Rangers": [
+    "grenache",
+    "california",
+    "rhone-rangers",
+    "paso-robles",
+    "randall-grahm",
+    "regions"
+   ],
+   "The Family: Blanc, Gris, and Rosé": [
+    "grenache",
+    "grenache-blanc",
+    "grenache-gris",
+    "rose",
+    "tavel"
+   ],
+   "Taste and Structure": [
+    "grenache",
+    "tasting",
+    "structure",
+    "tannin",
+    "acidity",
+    "food-pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Grenache": [
+    "grenache",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "old-vines"
+   ]
+  },
+  "wine-faults": {
+   "Understanding Wine Faults": [
+    "wine-faults",
+    "recognition",
+    "diagnosis",
+    "flaw-vs-fault",
+    "tasting",
+    "winemaking"
+   ],
+   "Corked: TCA and the Musty Bottle": [
+    "wine-faults",
+    "tca",
+    "cork-taint",
+    "musty",
+    "closures",
+    "recognition"
+   ],
+   "Oxidation: The Tired Bottle": [
+    "wine-faults",
+    "oxidation",
+    "acetaldehyde",
+    "oxygen",
+    "by-the-glass",
+    "recognition"
+   ],
+   "Volatile Acidity: Vinegar at the Edges": [
+    "wine-faults",
+    "volatile-acidity",
+    "acetic-acid",
+    "ethyl-acetate",
+    "spoilage",
+    "limits"
+   ],
+   "Brettanomyces: Barnyard or Character?": [
+    "wine-faults",
+    "brettanomyces",
+    "brett",
+    "volatile-phenols",
+    "barnyard",
+    "character"
+   ],
+   "Heat Damage and Light Strike": [
+    "wine-faults",
+    "heat-damage",
+    "light-strike",
+    "storage",
+    "cooked",
+    "prevention"
+   ],
+   "Reduction: The Sulfur Family": [
+    "wine-faults",
+    "reduction",
+    "hydrogen-sulfide",
+    "mercaptans",
+    "sulfur",
+    "aeration"
+   ],
+   "Refermentation and Other Spoilage": [
+    "wine-faults",
+    "refermentation",
+    "mousiness",
+    "spoilage",
+    "stability",
+    "finish"
+   ],
+   "Series check": [
+    "quiz",
+    "wine-faults"
+   ],
+   "Handling a Faulty Bottle at the Table": [
+    "selling",
+    "capstone",
+    "wine-faults",
+    "tableside",
+    "recovery",
+    "service"
+   ]
+  },
+  "natural-wine": {
+   "Understanding Natural Wine": [
+    "natural-wine",
+    "definition",
+    "wine-styles",
+    "low-intervention",
+    "zero-zero",
+    "vin-methode-nature"
+   ],
+   "Where Natural Wine Came From": [
+    "natural-wine",
+    "beaujolais",
+    "jules-chauvet",
+    "gang-of-four",
+    "lapierre",
+    "paris",
+    "history"
+   ],
+   "From Vineyard to Cellar Door": [
+    "natural-wine",
+    "harvest",
+    "sorting",
+    "vineyard",
+    "hygiene",
+    "low-intervention"
+   ],
+   "Fermentation and the Sulfur Question": [
+    "natural-wine",
+    "native-yeast",
+    "fermentation",
+    "sulfur",
+    "sulfites",
+    "nothing-added"
+   ],
+   "Pét-Nat: The Movement's Flagship": [
+    "natural-wine",
+    "pet-nat",
+    "petillant-naturel",
+    "ancestral-method",
+    "sparkling",
+    "limoux"
+   ],
+   "What Natural Wine Tastes Like": [
+    "natural-wine",
+    "tasting",
+    "haze",
+    "sediment",
+    "variation",
+    "flavor"
+   ],
+   "The Great Debate": [
+    "natural-wine",
+    "debate",
+    "faults",
+    "transparency",
+    "criticism",
+    "funk"
+   ],
+   "Buying, Storing, and Serving": [
+    "natural-wine",
+    "buying",
+    "storage",
+    "serving",
+    "temperature",
+    "importers"
+   ],
+   "Series check": [
+    "quiz",
+    "natural-wine"
+   ],
+   "Selling Natural Wine": [
+    "selling",
+    "capstone",
+    "natural-wine",
+    "tableside",
+    "explanation"
+   ]
+  },
 };

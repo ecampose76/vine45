@@ -2346,5 +2346,165 @@ export const lessonMetadata = {
  "orange-wine-l10": {
   "minutes": 6,
   "hook": "Sell in three beats: what it is, what it tastes like, why it suits this table. Thirty seconds, then stop."
+ },
+ "rhone-valley-l1": {
+  "minutes": 5,
+  "hook": "One river, two valleys: the steep granite north speaks through Syrah alone, the wide sunny south through Grenache led blends."
+ },
+ "rhone-valley-l2": {
+  "minutes": 5,
+  "hook": "The north farms steep granite terraces above a narrow corridor: costly work, lean and firm wines."
+ },
+ "rhone-valley-l3": {
+  "minutes": 5,
+  "hook": "Côte-Rôtie is the north's elegant Syrah: a sun roasted terraced slope above Ampuis, perfumed and silky."
+ },
+ "rhone-valley-l4": {
+  "minutes": 5,
+  "hook": "Hermitage is the north's monument: one granite hill over Tain, Syrah of power and long patience."
+ },
+ "rhone-valley-l5": {
+  "minutes": 5,
+  "hook": "Cornas is the purist: Syrah alone by rule, dark and wild from a sun baked granite bowl."
+ },
+ "rhone-valley-l6": {
+  "minutes": 5,
+  "hook": "Châteauneuf-du-Pape is the south's famous name: the Avignon popes' village, Grenache led, grown on heat storing stones."
+ },
+ "rhone-valley-l7": {
+  "minutes": 5,
+  "hook": "Gigondas, a cru since 1971, pours Châteauneuf's generosity with altitude's firmer, fresher frame."
+ },
+ "rhone-valley-l8": {
+  "minutes": 5,
+  "hook": "Côtes du Rhône is the valley's wide base and the bottle your guests will drink most often."
+ },
+ "rhone-valley-l9": {
+  "minutes": 5,
+  "hook": "North: dark, savory, linear Syrah built on grip and acidity. South: warm, rounded Grenache led curves of fruit and herb."
+ },
+ "rhone-valley-l10": {
+  "minutes": 4
+ },
+ "rhone-valley-l11": {
+  "minutes": 5,
+  "hook": "North or south is the one question that routes every Rhône sale: dark and savory, or warm and generous."
+ },
+ "grenache-l1": {
+  "minutes": 5,
+  "hook": "Grenache is Garnacha in Spain, born in Aragon. It ripens late and loves heat and drought."
+ },
+ "grenache-l2": {
+  "minutes": 5,
+  "hook": "Garnacha was born in Aragon and thrives as low bush vines in hot, dry, poor ground."
+ },
+ "grenache-l3": {
+  "minutes": 5,
+  "hook": "In the southern Rhone, Grenache leads the blend. Syrah adds color and spice, Mourvedre adds depth."
+ },
+ "grenache-l4": {
+  "minutes": 5,
+  "hook": "Grenache circles the Mediterranean. In Sardinia it is Cannonau, the island's signature red."
+ },
+ "grenache-l5": {
+  "minutes": 5,
+  "hook": "Phylloxera never reached South Australia, so some Grenache vines still grow on their own roots."
+ },
+ "grenache-l6": {
+  "minutes": 5,
+  "hook": "The Rhone Rangers, a 1980s California movement around Randall Grahm, championed Rhone grapes."
+ },
+ "grenache-l7": {
+  "minutes": 5,
+  "hook": "Grenache is a family: Noir the red, Blanc the white, Gris the pink grey middle."
+ },
+ "grenache-l8": {
+  "minutes": 5,
+  "hook": "The fingerprint: ripe strawberry and raspberry, warm spice, soft tannin, a warm finish."
+ },
+ "grenache-l9": {
+  "minutes": 4
+ },
+ "grenache-l10": {
+  "minutes": 5,
+  "hook": "Answer the pale color head on: thin skins pour light, flavor does not follow color."
+ },
+ "wine-faults-l1": {
+  "minutes": 6,
+  "hook": "A fault masks the intended wine. Some are faults at any level, others are a matter of dose and intent."
+ },
+ "wine-faults-l2": {
+  "minutes": 6,
+  "hook": "TCA smells of wet cardboard and damp basement, and it strips the fruit. The color stays normal and the fault never blows off."
+ },
+ "wine-faults-l3": {
+  "minutes": 6,
+  "hook": "Oxidation browns the color, dulls the fruit, and brings bruised apple, walnut, and sherry like notes. The palate goes flat and hollow."
+ },
+ "wine-faults-l4": {
+  "minutes": 6,
+  "hook": "VA is acetic acid: vinegar and pickle sharpness that starts as a lift and ends by evicting the fruit."
+ },
+ "wine-faults-l5": {
+  "minutes": 6,
+  "hook": "Brett smells of barnyard, Band-Aid, leather, and smoked spice, and it dries the palate while the fruit thins."
+ },
+ "wine-faults-l6": {
+  "minutes": 6,
+  "hook": "Reduction is too little oxygen: hydrogen sulfide first, then mercaptans, then stubborn disulfides, each rung worse than the last."
+ },
+ "wine-faults-l7": {
+  "minutes": 6,
+  "hook": "Refermentation is yeast or bacteria eating leftover sugar or malic acid in bottle: spritz, haze, pressure, and sour, yeasty drift."
+ },
+ "wine-faults-l8": {
+  "minutes": 6,
+  "hook": "Heat cooks wine: pushed corks, seepage, stewed fruit, caramel, and early browning. Store cool and steady, around 55 degrees Fahrenheit."
+ },
+ "wine-faults-l9": {
+  "minutes": 4
+ },
+ "wine-faults-l10": {
+  "minutes": 6,
+  "hook": "Never argue. Run look, smell, taste, wait, in a clean glass, away from the table when you need certainty."
+ },
+ "natural-wine-l1": {
+  "minutes": 6,
+  "hook": "Natural wine has no legal definition in the US or the EU. The word describes a way of working, not a certificate."
+ },
+ "natural-wine-l2": {
+  "minutes": 6,
+  "hook": "Jules Chauvet, a Beaujolais chemist, supplied the science: healthy fruit, strict hygiene, native yeast, little or no sulfur."
+ },
+ "natural-wine-l3": {
+  "minutes": 6,
+  "hook": "With no corrections waiting downstream, the fruit has to arrive right: healthy, ripe, hand picked, and sorted."
+ },
+ "natural-wine-l4": {
+  "minutes": 6,
+  "hook": "Native yeast is a choice about voice: more complexity and variation, less control and consistency."
+ },
+ "natural-wine-l5": {
+  "minutes": 6,
+  "hook": "Pet-nat is the ancestral method: one fermentation, finished in the bottle, the oldest documented sparkling style, recorded at Limoux in 1531."
+ },
+ "natural-wine-l6": {
+  "minutes": 6,
+  "hook": "Natural wines taste unmediated: vivid fruit, exposed structure, savory edges. Drinkers call it alive, and the word earns its place."
+ },
+ "natural-wine-l7": {
+  "minutes": 6,
+  "hook": "The defense: transparency, place, living flavor, and farming without synthetic chemicals. The best bottles make the case alone."
+ },
+ "natural-wine-l8": {
+  "minutes": 6,
+  "hook": "Buy the supply chain: a trusted importer on the back label and a shop that stores cool beat any front label claim."
+ },
+ "natural-wine-l9": {
+  "minutes": 4
+ },
+ "natural-wine-l10": {
+  "minutes": 6,
+  "hook": "Sell in three beats: what it is, what this bottle tastes like, why it suits this table. Thirty seconds, then stop."
  }
 };
