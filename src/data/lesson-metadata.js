@@ -2830,5 +2830,157 @@ export const lessonMetadata = {
  "douro-valley-l10": {
   "minutes": 5,
   "hook": "The dry red is the steakhouse weapon: ribeye weight and tannin at a yes friendly price, introduced by story, not geography."
+ },
+ "barossa-valley-l1": {
+  "minutes": 5,
+  "hook": "Barossa is two regions in one zone: the warm Barossa Valley floor at 800 to 1,100 feet and cool Eden Valley at up to 2,000 feet."
+ },
+ "barossa-valley-l2": {
+  "minutes": 5,
+  "hook": "Silesian Lutheran settlers founded the Barossa's villages from 1842, farming vines as one crop among many on small mixed farms."
+ },
+ "barossa-valley-l3": {
+  "minutes": 5,
+  "hook": "The valley floor runs from Lyndoch to Nuriootpa along the North Para River, warm and dry, ripening from late January."
+ },
+ "barossa-valley-l4": {
+  "minutes": 5,
+  "hook": "Eden Valley sits 1,000 feet above the valley floor: cooler, rockier, and up to a month later at harvest, with about 2,100 hectares of vines."
+ },
+ "barossa-valley-l5": {
+  "minutes": 5,
+  "hook": "Valley floor Shiraz is the world benchmark style: dark fruit, chocolate, plush tannin, and generous warmth."
+ },
+ "barossa-valley-l6": {
+  "minutes": 5,
+  "hook": "GSM blends Grenache's perfume, Shiraz's dark weight, and Mataro's earthy structure, all from the valley's fortified era plantings."
+ },
+ "barossa-valley-l7": {
+  "minutes": 5,
+  "hook": "Barossa Cabernet runs firmer and more perfumed than Shiraz, blackcurrant and cedar with a bush mint edge, finest toward Eden."
+ },
+ "barossa-valley-l8": {
+  "minutes": 5,
+  "hook": "The Barossa's first century ran on fortified wine for the British market; the old vines and the GSM grapes are that era's inheritance."
+ },
+ "barossa-valley-l9": {
+  "minutes": 4
+ },
+ "barossa-valley-l10": {
+  "minutes": 5,
+  "hook": "Valley floor Shiraz is the ribeye certainty; GSM is its perfumed, friendlier priced understudy for the whole table."
+ },
+ "zinfandel-l1": {
+  "minutes": 5,
+  "hook": "Zinfandel, Primitivo, and Crljenak Kastelanski are one grape, proven by DNA in 1994 and traced to Croatia in 2001."
+ },
+ "zinfandel-l2": {
+  "minutes": 5,
+  "hook": "Old Zinfandel vines, many planted before 1900, crop small and ripen evenly, trading fruit bomb gloss for depth and place."
+ },
+ "zinfandel-l3": {
+  "minutes": 5,
+  "hook": "Dry Creek Valley is Zinfandel's benchmark address: hot days, a coastal cool down through the Russian River gap, red benchland soils, and farming families who never left."
+ },
+ "zinfandel-l4": {
+  "minutes": 5,
+  "hook": "Lodi's sandy Tokay soils blocked phylloxera cold, so own rooted Zinfandel from the 1880s still farms there today, much of it under the same family names that planted it."
+ },
+ "zinfandel-l5": {
+  "minutes": 5,
+  "hook": "Paso's westside grows Zinfandel on limestone with the Templeton Gap's huge day night swing, and its old plantings, Dusi from 1926 and Ueberroth from 1885, anchor the style."
+ },
+ "zinfandel-l6": {
+  "minutes": 5,
+  "hook": "Primitivo is Zinfandel, named for ripening first, grown in Puglia for centuries before the DNA proof arrived, and farmed as free standing alberello bush vines in red earth."
+ },
+ "zinfandel-l7": {
+  "minutes": 5,
+  "hook": "White Zinfandel began as a 1972 saignee experiment and a 1975 stuck fermentation at Sutter Home, and within a decade became America's best selling premium wine by an enormous margin."
+ },
+ "zinfandel-l8": {
+  "minutes": 5,
+  "hook": "Zinfandel ripens unevenly, raisins beside green berries in the very same bunch, so its wines carry richness and freshness together, alcohols run high, and the harvest call is always a judgment rather than a date."
+ },
+ "zinfandel-l9": {
+  "minutes": 4
+ },
+ "zinfandel-l10": {
+  "minutes": 5,
+  "hook": "Beat the two prejudices, pink and fruit bomb, with the identity story first and a pour shaped to the guest's usual wine second."
+ },
+ "marlborough-l1": {
+  "minutes": 5,
+  "hook": "Marlborough, at the top of the South Island, holds roughly three quarters of New Zealand's vines."
+ },
+ "marlborough-l2": {
+  "minutes": 5,
+  "hook": "The Wairau is the heartland: Blenheim, Renwick, the river, and the first plantings of 1973."
+ },
+ "marlborough-l3": {
+  "minutes": 5,
+  "hook": "The Awatere is the valley apart: Seddon, terraces, wind, and a watching mountain."
+ },
+ "marlborough-l4": {
+  "minutes": 5,
+  "hook": "The Southern Valleys braid south off the plain: Omaka, Fairhall, Brancott, Ben Morven, Waihopai."
+ },
+ "marlborough-l5": {
+  "minutes": 5,
+  "hook": "The famous style is a range: Wairau tropical, Awatere savory, Southern Valleys textured."
+ },
+ "marlborough-l6": {
+  "minutes": 5,
+  "hook": "Pinot Noir is the second grape, Southern Valleys grown, brighter and finer than Central Otago's style."
+ },
+ "marlborough-l7": {
+  "minutes": 5,
+  "hook": "A Champagne family planted the sparkling seed in 1980; No.1 Family Estate bet everything on it."
+ },
+ "marlborough-l8": {
+  "minutes": 5,
+  "hook": "The law's floor is eighty five percent; Marlborough has been a registered Geographical Indication since 2018."
+ },
+ "marlborough-l9": {
+  "minutes": 4
+ },
+ "marlborough-l10": {
+  "minutes": 5,
+  "hook": "Open with a question, not a bottle: tropical and ripe, or lean and herbal picks the valley."
+ },
+ "gamay-l1": {
+  "minutes": 5,
+  "hook": "Gamay Noir a Jus Blanc: black skin, white juice, thin skins, low tannin, high acid, early ripening."
+ },
+ "gamay-l2": {
+  "minutes": 5,
+  "hook": "Nouveau is the party wine: weeks old, released the third Thursday of November, drunk by spring."
+ },
+ "gamay-l3": {
+  "minutes": 5,
+  "hook": "Chiroubles is the highest, lightest, and brightest cru; Fleurie is the perfume, all flowers and silk."
+ },
+ "gamay-l4": {
+  "minutes": 5,
+  "hook": "Morgon, from the schist of the Cote du Py, ages toward Pinot's depth; its growers coined a verb for it."
+ },
+ "gamay-l5": {
+  "minutes": 5,
+  "hook": "The Loire is Gamay's second home: solo, blended with Franc and Cot, leaner and more savory."
+ },
+ "gamay-l6": {
+  "minutes": 5,
+  "hook": "Gamay reads pale ruby, cherry, raspberry, and violet, with a granite thread underneath."
+ },
+ "gamay-l7": {
+  "minutes": 5,
+  "hook": "Chill Gamay to about 55 degrees Fahrenheit: the fruit sharpens and the tannin vanishes."
+ },
+ "gamay-l8": {
+  "minutes": 4
+ },
+ "gamay-l9": {
+  "minutes": 5,
+  "hook": "Sell the frame first: Pinot's child, a joyful glass, a friendly price, poured lightly chilled."
  }
 };

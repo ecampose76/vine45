@@ -3983,4 +3983,286 @@ export const lessonTags = {
     "portugal"
    ]
   },
+
+  "barossa-valley": {
+   "Understanding the Barossa": [
+    "barossa",
+    "australia",
+    "wine-regions",
+    "old-vines",
+    "eden-valley"
+   ],
+   "Old Vines and the German Settlers": [
+    "barossa",
+    "old-vines",
+    "history",
+    "australia",
+    "settlers"
+   ],
+   "The Valley Floor": [
+    "barossa",
+    "barossa-valley",
+    "terroir",
+    "australia",
+    "shiraz"
+   ],
+   "Eden Valley, the High Country": [
+    "eden-valley",
+    "barossa",
+    "riesling",
+    "australia",
+    "altitude"
+   ],
+   "Shiraz from the Place Side": [
+    "shiraz",
+    "barossa",
+    "old-vines",
+    "australia"
+   ],
+   "GSM, the Barossa Blend": [
+    "gsm",
+    "grenache",
+    "barossa",
+    "blends",
+    "old-vines"
+   ],
+   "Cabernet and the Whites": [
+    "cabernet-sauvignon",
+    "semillon",
+    "barossa",
+    "blends",
+    "australia"
+   ],
+   "Fortified Roots": [
+    "fortified",
+    "tawny",
+    "barossa",
+    "australia",
+    "seppeltsfield"
+   ],
+   "Series check": [
+    "quiz",
+    "barossa"
+   ],
+   "Selling the Barossa": [
+    "selling",
+    "capstone",
+    "barossa",
+    "australia"
+   ]
+  },
+  "zinfandel": {
+   "The Identity Story": [
+    "zinfandel",
+    "primitivo",
+    "crljenak kastelanski",
+    "dna",
+    "carole meredith",
+    "croatia",
+    "history"
+   ],
+   "Old Vines and Field Blends": [
+    "old vines",
+    "field blend",
+    "petite sirah",
+    "carignane",
+    "geyserville",
+    "seghesio"
+   ],
+   "Dry Creek Valley": [
+    "dry creek valley",
+    "sonoma",
+    "old vines",
+    "black pepper",
+    "benchland"
+   ],
+   "Lodi, the Old Vine Capital": [
+    "lodi",
+    "old vines",
+    "tokay soil",
+    "mokelumne river",
+    "jessie's grove"
+   ],
+   "Paso Robles and the Westside": [
+    "paso robles",
+    "dusi vineyard",
+    "templeton gap",
+    "limestone",
+    "westside"
+   ],
+   "Primitivo in Puglia": [
+    "primitivo",
+    "puglia",
+    "manduria",
+    "gioia del colle",
+    "italy"
+   ],
+   "White Zinfandel, Honestly": [
+    "white zinfandel",
+    "sutter home",
+    "bob trinchero",
+    "deaver vineyard",
+    "rose"
+   ],
+   "Ripeness, Alcohol, and the Table": [
+    "alcohol",
+    "ripeness",
+    "pairing",
+    "barbecue",
+    "thanksgiving",
+    "spice"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Zinfandel": [
+    "selling",
+    "by the glass",
+    "value",
+    "storytelling"
+   ]
+  },
+  "marlborough": {
+   "Understanding Marlborough": [
+    "marlborough",
+    "new-zealand",
+    "sauvignon-blanc",
+    "regions",
+    "climate",
+    "soils"
+   ],
+   "Wairau Valley": [
+    "marlborough",
+    "wairau",
+    "new-zealand",
+    "river",
+    "soils",
+    "regions"
+   ],
+   "Awatere Valley": [
+    "marlborough",
+    "awatere",
+    "new-zealand",
+    "climate",
+    "regions"
+   ],
+   "Southern Valleys": [
+    "marlborough",
+    "southern-valleys",
+    "new-zealand",
+    "clay",
+    "pinot-noir",
+    "regions"
+   ],
+   "The Sauvignon Style, Explained by Place": [
+    "marlborough",
+    "sauvignon-blanc",
+    "styles",
+    "thiols",
+    "tasting"
+   ],
+   "Pinot Noir and Chardonnay": [
+    "marlborough",
+    "pinot-noir",
+    "chardonnay",
+    "pinot-gris",
+    "riesling",
+    "new-zealand"
+   ],
+   "The Sparkling Side": [
+    "marlborough",
+    "sparkling",
+    "sparkling-wine",
+    "chardonnay",
+    "pinot-noir",
+    "new-zealand"
+   ],
+   "Reading the Label": [
+    "marlborough",
+    "labels",
+    "wine-labels",
+    "appellations",
+    "screwcap"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Marlborough": [
+    "marlborough",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "food-pairing"
+   ]
+  },
+  "gamay": {
+   "Understanding Gamay": [
+    "gamay",
+    "beaujolais",
+    "dna",
+    "origins",
+    "red-wine",
+    "grape-varieties"
+   ],
+   "Nouveau, Villages, Crus: The Three Shelves": [
+    "gamay",
+    "beaujolais",
+    "nouveau",
+    "villages",
+    "cru-beaujolais",
+    "maceration"
+   ],
+   "The Light Crus: Perfume and Lift": [
+    "gamay",
+    "beaujolais",
+    "cru-beaujolais",
+    "fleurie",
+    "chilling",
+    "light-reds"
+   ],
+   "The Firm Crus: Structure and Patience": [
+    "gamay",
+    "beaujolais",
+    "cru-beaujolais",
+    "morgon",
+    "granite",
+    "age"
+   ],
+   "Gamay Beyond Beaujolais": [
+    "gamay",
+    "loire",
+    "switzerland",
+    "oregon",
+    "willamette-valley",
+    "regions"
+   ],
+   "Taste and Structure": [
+    "gamay",
+    "tasting",
+    "structure",
+    "acidity",
+    "tannin",
+    "food-pairing"
+   ],
+   "At the Table: Food and the Chill": [
+    "gamay",
+    "food-pairing",
+    "serving-temperature",
+    "chilling",
+    "tableside"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Gamay": [
+    "gamay",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "food-pairing"
+   ]
+  },
 };

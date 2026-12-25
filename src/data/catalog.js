@@ -2760,6 +2760,197 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Wine Regions 2026-12-25 (Dec 27b pair), built for Elias review, not deployed ----
+  series({
+   "id": "barossa-valley",
+   "title": "Barossa Valley",
+   "titleParts": [
+    "Barossa",
+    "Valley"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Two valleys an hour from Adelaide, settled by Silesian farm families in the 1840s and never touched by phylloxera: the warm valley floor and the high Eden country, Shiraz from vines planted in 1843, the GSM blends, and a tawny that waited a hundred years. The oldest living wine landscape on earth, taught for the steakhouse floor.",
+   "outcomes": [
+    "Read the two valleys apart: floor against Eden, plush against fine, and pour each where it belongs",
+    "Sell old vine Shiraz, GSM, and the Cabernet Shiraz blend on age, story, and value against Napa and Bordeaux",
+    "Close the evening with Eden Riesling's patience or a glass of aged Barossa tawny"
+   ],
+   "modules": [
+    [
+     "Two valleys, one name",
+     [
+      "Understanding the Barossa",
+      "Old Vines and the German Settlers",
+      "The Valley Floor",
+      "Eden Valley, the High Country"
+     ]
+    ],
+    [
+     "The wines of the place",
+     [
+      "Shiraz from the Place Side",
+      "GSM, the Barossa Blend",
+      "Cabernet and the Whites",
+      "Fortified Roots"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling the Barossa"
+     ]
+    ]
+   ]
+  }),
+  // ---- Grape Varieties 2026-12-25 (Dec 27b pair), built for Elias review, not deployed ----
+  series({
+   "id": "zinfandel",
+   "title": "Zinfandel",
+   "titleParts": [
+    "Zinfandel"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The mystery grape that hid its name for a hundred fifty years: a medieval Croatian vine fingerprinted by DNA, planted across Gold Rush California, saved by a sweet pink wine, and still pouring from vineyards older than the state fair. Dry Creek, Lodi, Paso, and Puglia, plus the honest conversations about old vines and alcohol.",
+   "outcomes": [
+    "Tell the identity story cold: Primitivo, Crljenak Kastelanski, and the nine vines that solved the case",
+    "Pour Dry Creek, Lodi, Paso, and Primitivo as four distinct styles and match each to its guest",
+    "Handle the alcohol and White Zinfandel conversations honestly, and sell the grape as the list's value engine"
+   ],
+   "modules": [
+    [
+     "The mystery grape",
+     [
+      "The Identity Story",
+      "Old Vines and Field Blends"
+     ]
+    ],
+    [
+     "Where it grows",
+     [
+      "Dry Creek Valley",
+      "Lodi, the Old Vine Capital",
+      "Paso Robles and the Westside",
+      "Primitivo in Puglia"
+     ]
+    ],
+    [
+     "The honest conversations",
+     [
+      "White Zinfandel, Honestly",
+      "Ripeness, Alcohol, and the Table"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Zinfandel"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-25 (Dec 27a pair), built for Elias review, not deployed ----
+  series({
+   "id": "marlborough",
+   "title": "Marlborough",
+   "titleParts": [
+    "Marlborough"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The sunny plain at the top of New Zealand's South Island that taught the world a white wine style: three valleys pouring three accents of Sauvignon Blanc, plus a Pinot Noir, a Chardonnay, and a sparkling wine the fame has been hiding.",
+   "outcomes": [
+    "Explain the recipe in one line: long sunshine, cold nights, and free draining stony soils",
+    "Read the map at the table: Wairau tropical, Awatere lean and herbal, Southern Valleys round and textured",
+    "Sell past the famous name: the Pinot Noir bench, the two Chardonnay builds, and a methode sparkling with a Champagne family's name on it"
+   ],
+   "modules": [
+    [
+     "The place",
+     [
+      "Understanding Marlborough",
+      "Wairau Valley",
+      "Awatere Valley",
+      "Southern Valleys"
+     ]
+    ],
+    [
+     "The glasses",
+     [
+      "The Sauvignon Style, Explained by Place",
+      "Pinot Noir and Chardonnay"
+     ]
+    ],
+    [
+     "Bubbles and fine print",
+     [
+      "The Sparkling Side",
+      "Reading the Label"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Marlborough"
+     ]
+    ]
+   ]
+  }),
+  // ---- Grape Varieties 2026-12-25 (Dec 27a pair), built for Elias review, not deployed ----
+  series({
+   "id": "gamay",
+   "title": "Gamay",
+   "titleParts": [
+    "Gamay"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Pinot Noir's own child and the beating heart of Beaujolais: a black grape with white juice pouring the lightest red in the business, from the November party wine to crus that age like Burgundy, with a second life from the Loire to Oregon.",
+   "outcomes": [
+    "Tell the family story in one line: DNA proved Gamay is Pinot crossed with Gouais Blanc, Chardonnay's full sibling",
+    "Work the three shelves: Nouveau for the party, Villages for the bistro, and ten crus pouring place",
+    "Pour it like a professional: lightly chilled at about 55 degrees, beside almost any plate on the menu"
+   ],
+   "modules": [
+    [
+     "The grape",
+     [
+      "Understanding Gamay"
+     ]
+    ],
+    [
+     "Beaujolais, three shelves",
+     [
+      "Nouveau, Villages, Crus: The Three Shelves",
+      "The Light Crus: Perfume and Lift",
+      "The Firm Crus: Structure and Patience"
+     ]
+    ],
+    [
+     "The wider world",
+     [
+      "Gamay Beyond Beaujolais",
+      "Taste and Structure"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "At the Table: Food and the Chill",
+      "QUIZ:Series check",
+      "Selling Gamay"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
