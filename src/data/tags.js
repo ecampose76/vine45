@@ -3691,4 +3691,296 @@ export const lessonTags = {
     "kabinett"
    ]
   },
+  "cabernet-franc": {
+   "Understanding Cabernet Franc": [
+    "cabernet-franc",
+    "cabernet-sauvignon",
+    "origins",
+    "dna",
+    "red-wine",
+    "grape-varieties"
+   ],
+   "The Loire: Its Solo Stage": [
+    "cabernet-franc",
+    "loire",
+    "chinon",
+    "bourgueil",
+    "saumur",
+    "limestone",
+    "regions"
+   ],
+   "Saint-Émilion and Cheval Blanc": [
+    "cabernet-franc",
+    "saint-emilion",
+    "right-bank",
+    "bordeaux",
+    "clay",
+    "regions"
+   ],
+   "The Blender's Craft": [
+    "cabernet-franc",
+    "blending",
+    "bordeaux",
+    "left-bank",
+    "right-bank",
+    "grape-roles"
+   ],
+   "Virginia and the Finger Lakes": [
+    "cabernet-franc",
+    "virginia",
+    "finger-lakes",
+    "climate",
+    "regions",
+    "early-ripening"
+   ],
+   "The Green Edge: Pyrazines": [
+    "cabernet-franc",
+    "pyrazines",
+    "aroma",
+    "ripening",
+    "climate"
+   ],
+   "Cool Elegance, Warm Plush": [
+    "cabernet-franc",
+    "climate",
+    "styles",
+    "loire",
+    "virginia",
+    "tasting"
+   ],
+   "Taste and Structure": [
+    "cabernet-franc",
+    "tasting",
+    "structure",
+    "acidity",
+    "tannin",
+    "food-pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Cabernet Franc": [
+    "cabernet-franc",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "food-pairing"
+   ]
+  },
+  "malbec": {
+   "Understanding Malbec": [
+    "malbec",
+    "cahors",
+    "argentina",
+    "origins",
+    "red-wine",
+    "grape-varieties"
+   ],
+   "Cahors: The Black Wine": [
+    "malbec",
+    "cahors",
+    "france",
+    "history",
+    "limestone",
+    "regions"
+   ],
+   "The Crossing to Argentina": [
+    "malbec",
+    "argentina",
+    "mendoza",
+    "history",
+    "regions"
+   ],
+   "Altitude: The Flavor Engine": [
+    "malbec",
+    "altitude",
+    "mendoza",
+    "argentina",
+    "climate",
+    "tannin"
+   ],
+   "The Inky Style and Its Tannins": [
+    "malbec",
+    "tannin",
+    "color",
+    "aroma",
+    "styles"
+   ],
+   "Salta: The Extreme Heights": [
+    "malbec",
+    "salta",
+    "altitude",
+    "argentina",
+    "regions"
+   ],
+   "Cahors vs Mendoza: The Two Faces": [
+    "malbec",
+    "cahors",
+    "mendoza",
+    "styles",
+    "tasting"
+   ],
+   "Taste and Structure": [
+    "malbec",
+    "tasting",
+    "structure",
+    "tannin",
+    "acidity",
+    "food-pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Malbec": [
+    "malbec",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "steakhouse",
+    "value"
+   ]
+  },
+  "veneto": {
+   "Understanding Veneto": [
+    "veneto",
+    "italy",
+    "wine-regions",
+    "verona",
+    "lake-garda"
+   ],
+   "Valpolicella, the Valley of Many Cellars": [
+    "valpolicella",
+    "corvina",
+    "veneto",
+    "italy",
+    "ripasso"
+   ],
+   "Amarone and the Drying Loft": [
+    "amarone",
+    "appassimento",
+    "valpolicella",
+    "corvina",
+    "veneto"
+   ],
+   "Soave, the White of the Hills": [
+    "soave",
+    "garganega",
+    "veneto",
+    "italy",
+    "classico"
+   ],
+   "Prosecco Country": [
+    "prosecco",
+    "glera",
+    "veneto",
+    "italy",
+    "sparkling"
+   ],
+   "Bardolino and Lake Garda": [
+    "bardolino",
+    "lake-garda",
+    "corvina",
+    "veneto",
+    "rose"
+   ],
+   "Lugana, the Lake's White": [
+    "lugana",
+    "turbiana",
+    "lake-garda",
+    "veneto",
+    "italy"
+   ],
+   "The Venetian Table": [
+    "venice",
+    "cicchetti",
+    "spritz",
+    "veneto",
+    "aperitivo"
+   ],
+   "Taste and Structure": [
+    "tasting",
+    "structure",
+    "veneto",
+    "valpolicella",
+    "soave"
+   ],
+   "Series check": [
+    "quiz",
+    "veneto"
+   ],
+   "Selling Veneto": [
+    "selling",
+    "capstone",
+    "veneto",
+    "italy"
+   ]
+  },
+  "douro-valley": {
+   "Understanding the Douro": [
+    "douro",
+    "portugal",
+    "wine-regions",
+    "port",
+    "river"
+   ],
+   "Schist, Terraces, and Patamares": [
+    "douro",
+    "terroir",
+    "schist",
+    "terraces",
+    "portugal"
+   ],
+   "Three Zones, Three Accents": [
+    "douro",
+    "portugal",
+    "pinhao",
+    "subzones"
+   ],
+   "The Grapes of the Douro": [
+    "douro",
+    "touriga-nacional",
+    "portugal",
+    "old-vines",
+    "field-blend"
+   ],
+   "Quintas and the Harvest": [
+    "douro",
+    "quintas",
+    "harvest",
+    "portugal",
+    "lagares"
+   ],
+   "Port in Passing": [
+    "port",
+    "douro",
+    "fortified",
+    "tawny",
+    "portugal"
+   ],
+   "The Table Wine Turn": [
+    "douro",
+    "table-wine",
+    "douro-boys",
+    "portugal",
+    "barca-velha"
+   ],
+   "Taste and Structure": [
+    "tasting",
+    "structure",
+    "douro",
+    "portugal"
+   ],
+   "Series check": [
+    "quiz",
+    "douro"
+   ],
+   "Selling the Douro": [
+    "selling",
+    "capstone",
+    "douro",
+    "portugal"
+   ]
+  },
 };

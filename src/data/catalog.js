@@ -2561,6 +2561,205 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Grape Varieties 2026-12-24 (Dec 26a pair), built for Elias review, not deployed ----
+  series({
+   "id": "cabernet-franc",
+   "title": "Cabernet Franc",
+   "titleParts": [
+    "Cabernet",
+    "Franc"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The father of Cabernet Sauvignon: solo star of the Loire, perfume inside Bordeaux's great blends, and the sommelier's red. Bright, herbal, earlier ripening, and the most food flexible Cabernet of all.",
+   "outcomes": [
+    "Tell the family story in one line: Cabernet Franc is the parent of Cabernet Sauvignon, Merlot, and Carmenere",
+    "Place the grape at home: Chinon and the Loire, Cheval Blanc in Saint-Émilion, Virginia, and the Finger Lakes",
+    "Judge the green edge like a professional, graphite and herbs versus raw bell pepper, and sell it as a signature"
+   ],
+   "modules": [
+    [
+     "The grape",
+     [
+      "Understanding Cabernet Franc"
+     ]
+    ],
+    [
+     "Where it stars",
+     [
+      "The Loire: Its Solo Stage",
+      "Saint-Émilion and Cheval Blanc",
+      "Virginia and the Finger Lakes"
+     ]
+    ],
+    [
+     "The signature",
+     [
+      "The Blender's Craft",
+      "The Green Edge: Pyrazines",
+      "Cool Elegance, Warm Plush"
+     ]
+    ],
+    [
+     "In the glass and at the table",
+     [
+      "Taste and Structure",
+      "QUIZ:Series check",
+      "Selling Cabernet Franc"
+     ]
+    ]
+   ]
+  }),
+  // ---- Grape Varieties 2026-12-24 (Dec 26a pair), built for Elias review, not deployed ----
+  series({
+   "id": "malbec",
+   "title": "Malbec",
+   "titleParts": [
+    "Malbec"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The black wine of Cahors that crossed an ocean in 1853 and climbed the Andes: inky color, plush dark fruit, altitude for freshness, and the steakhouse's favorite red at every price.",
+   "outcomes": [
+    "Tell the two homelands apart in one line: Cahors pours firm and earthy, Mendoza pours plush and ripe",
+    "Explain altitude as the flavor engine: thick skins, deep color, cold nights, fresh acidity",
+    "Sell Malbec at every tier, the glass pour, the high altitude discovery, and the old vine rarity"
+   ],
+   "modules": [
+    [
+     "The grape",
+     [
+      "Understanding Malbec"
+     ]
+    ],
+    [
+     "France first",
+     [
+      "Cahors: The Black Wine",
+      "The Crossing to Argentina"
+     ]
+    ],
+    [
+     "Argentina",
+     [
+      "Altitude: The Flavor Engine",
+      "The Inky Style and Its Tannins",
+      "Salta: The Extreme Heights"
+     ]
+    ],
+    [
+     "In the glass and at the table",
+     [
+      "Cahors vs Mendoza: The Two Faces",
+      "Taste and Structure",
+      "QUIZ:Series check",
+      "Selling Malbec"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-24 (Dec 26b pair), built for Elias review, not deployed ----
+  series({
+   "id": "veneto",
+   "title": "Veneto",
+   "titleParts": [
+    "Veneto"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Italy's biggest wine region pours the whole evening from one border: Prosecco from the UNESCO hills to start, Soave and Lugana for the whites, the Valpolicella staircase from lunch red to Amarone, and a Venetian table culture that invented the by the glass pour. Learn the map and one corner of Italy covers your list.",
+   "outcomes": [
+    "Place any Veneto wine on the map: lake, Verona hills, Prosecco hills, or lagoon",
+    "Climb the Valpolicella staircase with a guest: Valpolicella, Ripasso, Amarone, one step at a time",
+    "Pour the DOCG hills over the flat DOC, read Brut against Extra Dry, and close with Recioto"
+   ],
+   "modules": [
+    [
+     "One region, many valleys",
+     [
+      "Understanding Veneto",
+      "Valpolicella, the Valley of Many Cellars",
+      "Amarone and the Drying Loft"
+     ]
+    ],
+    [
+     "The white hills and the bubbles",
+     [
+      "Soave, the White of the Hills",
+      "Prosecco Country"
+     ]
+    ],
+    [
+     "The lake and the lagoon",
+     [
+      "Bardolino and Lake Garda",
+      "Lugana, the Lake's White",
+      "The Venetian Table"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Taste and Structure",
+      "QUIZ:Series check",
+      "Selling Veneto"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-24 (Dec 26b pair), built for Elias review, not deployed ----
+  series({
+   "id": "douro-valley",
+   "title": "Douro Valley",
+   "titleParts": [
+    "Douro",
+    "Valley"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "A terraced gorge in northern Portugal, fenced in 1756 and farmed by hand ever since: the schist, the three zones from gentle Regua to the fierce border country, the great quintas around Pinhao, and the dry reds that turned Port's valley into a whole cellar. The steakhouse red your guests have not discovered yet.",
+   "outcomes": [
+    "Walk the valley west to east: Baixo Corgo, Cima Corgo, Douro Superior, and say what changes at each bend",
+    "Sell the dry reds against Napa and Bordeaux on structure, story, and price, and bridge Spanish wine lovers across the border",
+    "Close the night with tawny Port by the glass, the valley's second ambassador"
+   ],
+   "modules": [
+    [
+     "The river and the rock",
+     [
+      "Understanding the Douro",
+      "Schist, Terraces, and Patamares",
+      "Three Zones, Three Accents"
+     ]
+    ],
+    [
+     "The valley at work",
+     [
+      "The Grapes of the Douro",
+      "Quintas and the Harvest",
+      "Port in Passing"
+     ]
+    ],
+    [
+     "The new Douro",
+     [
+      "The Table Wine Turn",
+      "Taste and Structure"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling the Douro"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears

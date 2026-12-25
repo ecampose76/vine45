@@ -2670,5 +2670,165 @@ export const lessonMetadata = {
  "mosel-l10": {
   "minutes": 5,
   "hook": "Answer the sweetness fear with the course's three keys: the ladder measures ripeness, trocken and feinherb name the dry styles, and acidity keeps even sweet wines crisp."
+ },
+ "cabernet-franc-l1": {
+  "minutes": 5,
+  "hook": "Cabernet Franc is the parent of Cabernet Sauvignon, Merlot, and Carmenere. The children got the fame."
+ },
+ "cabernet-franc-l2": {
+  "minutes": 5,
+  "hook": "The Loire pours Franc solo: Chinon, Bourgueil, Saint-Nicolas-de-Bourgueil, Saumur-Champigny."
+ },
+ "cabernet-franc-l3": {
+  "minutes": 5,
+  "hook": "Cheval Blanc is roughly half Cabernet Franc, the Right Bank's great exception."
+ },
+ "cabernet-franc-l4": {
+  "minutes": 5,
+  "hook": "Virginia's signature red is Cabernet Franc, its most planted red grape."
+ },
+ "cabernet-franc-l5": {
+  "minutes": 5,
+  "hook": "In Bordeaux, Franc's day job is the blend, from a whisper on the Left Bank to the lead at Cheval Blanc."
+ },
+ "cabernet-franc-l6": {
+  "minutes": 5,
+  "hook": "Pyrazines are Franc's inheritance, the bell pepper compound it shares with Sauvignon Blanc."
+ },
+ "cabernet-franc-l7": {
+  "minutes": 5,
+  "hook": "Cool climate Franc: pale, bright, herbal, built for food. Elegance is the build, not a compliment."
+ },
+ "cabernet-franc-l8": {
+  "minutes": 5,
+  "hook": "Franc reads as ruby, raspberry, violet, and graphite, with acidity a step brighter than Cabernet Sauvignon."
+ },
+ "cabernet-franc-l9": {
+  "minutes": 4
+ },
+ "cabernet-franc-l10": {
+  "minutes": 5,
+  "hook": "Sell it as the sommelier's own red: place, food, and value in one bottle."
+ },
+ "malbec-l1": {
+  "minutes": 5,
+  "hook": "Malbec is French by birth, called Cot in Cahors, and Argentine by fame. One grape, two faces."
+ },
+ "malbec-l2": {
+  "minutes": 5,
+  "hook": "Cahors is Malbec's birthplace, where it is called Cot and was famed as the black wine."
+ },
+ "malbec-l3": {
+  "minutes": 5,
+  "hook": "Michel Pouget brought Malbec cuttings to Argentina in 1853, at the government's invitation."
+ },
+ "malbec-l4": {
+  "minutes": 5,
+  "hook": "Mendoza's vines climb from about two thousand feet, the Uco Valley past three thousand."
+ },
+ "malbec-l5": {
+  "minutes": 5,
+  "hook": "Malbec pours deep purple with a violet rim, then blackberry, plum, and violet on the nose."
+ },
+ "malbec-l6": {
+  "minutes": 5,
+  "hook": "Salta's Cafayate sits around five thousand five hundred feet. The highest vines approach ten thousand."
+ },
+ "malbec-l7": {
+  "minutes": 5,
+  "hook": "Cahors pours firm, earthy, and patient. Mendoza pours plush, ripe, and ready."
+ },
+ "malbec-l8": {
+  "minutes": 5,
+  "hook": "Malbec reads deep purple, blackberry and violet, full bodied, with moderate acidity."
+ },
+ "malbec-l9": {
+  "minutes": 4
+ },
+ "malbec-l10": {
+  "minutes": 5,
+  "hook": "Confirm the guest's steak instinct out loud, then improve it with the ladder."
+ },
+ "veneto-l1": {
+  "minutes": 5,
+  "hook": "The Veneto is Italy's biggest wine region, running from Lake Garda to Venice and pouring every style a list needs."
+ },
+ "veneto-l2": {
+  "minutes": 5,
+  "hook": "Valpolicella is a fan of valleys northwest of Verona, built on Corvina, pouring pale, cherry bright reds."
+ },
+ "veneto-l3": {
+  "minutes": 5,
+  "hook": "Amarone is made by appassimento: bunches dry in lofts for a hundred days or more, losing about a third of their weight."
+ },
+ "veneto-l4": {
+  "minutes": 5,
+  "hook": "Soave is Garganega's white from the hills east of Verona, a DOC since 1968, at least 70 percent Garganega in every bottle."
+ },
+ "veneto-l5": {
+  "minutes": 5,
+  "hook": "Prosecco is a place, not a grape: the grape is Glera, renamed in 2009 when the name was reserved for the wine."
+ },
+ "veneto-l6": {
+  "minutes": 5,
+  "hook": "Bardolino grows Corvina on Lake Garda's moraine hills, a DOC since 1968, pouring lighter and fresher than Valpolicella."
+ },
+ "veneto-l7": {
+  "minutes": 5,
+  "hook": "Lugana is Turbiana's white from Lake Garda's south shore, a DOC since 1967, at least 90 percent Turbiana."
+ },
+ "veneto-l8": {
+  "minutes": 5,
+  "hook": "The bacaro is Venice's standing wine bar, and the ombra, its small glass, is the original by the glass pour."
+ },
+ "veneto-l9": {
+  "minutes": 5,
+  "hook": "The reds climb a staircase on one grape family: Bardolino, Valpolicella, Ripasso, Amarone, cherry and almond throughout."
+ },
+ "veneto-l10": {
+  "minutes": 4
+ },
+ "veneto-l11": {
+  "minutes": 5,
+  "hook": "Hold the map and you answer the table's three questions fast: Prosecco to start, Soave or Lugana white, the Valpolicella staircase red."
+ },
+ "douro-valley-l1": {
+  "minutes": 5,
+  "hook": "The Douro is a terraced river gorge in northern Portugal, running from the Spanish border down to Porto and the Atlantic."
+ },
+ "douro-valley-l2": {
+  "minutes": 5,
+  "hook": "The Douro farms schist, a vertically split stone that lets roots dive deep for water and returns the day's heat at night."
+ },
+ "douro-valley-l3": {
+  "minutes": 5,
+  "hook": "West to east the valley dries and heats: Baixo Corgo pours lightest, Cima Corgo holds the famous heart, Douro Superior is the hot frontier."
+ },
+ "douro-valley-l4": {
+  "minutes": 5,
+  "hook": "Touriga Nacional is the flagship: tiny berries, tiny yields, violet perfume, and the structure in both Port and dry reds."
+ },
+ "douro-valley-l5": {
+  "minutes": 5,
+  "hook": "The quinta is the valley's unit: an estate farm whose name on a label promises a specific set of slopes."
+ },
+ "douro-valley-l6": {
+  "minutes": 5,
+  "hook": "Port is the valley's fortified original, aged in Gaia; its styles have their own course. Here it gets its bow and its one pour."
+ },
+ "douro-valley-l7": {
+  "minutes": 5,
+  "hook": "Barca Velha, first made in 1952, proved the valley could make a great dry red, decades before the valley followed."
+ },
+ "douro-valley-l8": {
+  "minutes": 5,
+  "hook": "Douro reds: dark fruit, high firm tannin, warm alcohol, held acid, and a stony finish. Built for fat, protein, and time."
+ },
+ "douro-valley-l9": {
+  "minutes": 4
+ },
+ "douro-valley-l10": {
+  "minutes": 5,
+  "hook": "The dry red is the steakhouse weapon: ribeye weight and tannin at a yes friendly price, introduced by story, not geography."
  }
 };
