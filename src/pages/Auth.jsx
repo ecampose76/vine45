@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { IconEye, IconEyeOff } from '../components/icons.jsx';
 import { useAuth } from '../state/auth.js';
 import { supabase } from '../lib/supabase.js';
+import { friendlyError } from '../lib/friendlyError.js';
 import { loadPurchaseIntent } from '../lib/intent.js';
 
 // Sign in / sign up, visual only. Supabase seam: onSubmit becomes
@@ -36,7 +37,7 @@ function AuthForm({ mode }) {
       const { data, error: err } = isSignup
         ? await signUp(email, password, name.trim())
         : await signIn(email, password);
-      if (err) { setError(err.message); return; }
+      if (err) { setError(friendlyError(err)); return; }
       if (isSignup && !data.session) {
         setError('Check your email to confirm your account, then sign in.');
         return;
@@ -194,7 +195,7 @@ export function ForgotPassword() {
     setBusy(true); setError('');
     try {
       const { error: err } = await requestPasswordReset(email.trim());
-      if (err) { setError(err.message); return; }
+      if (err) { setError(friendlyError(err)); return; }
       setSent(true);
     } catch {
       setError('Something went wrong. Check your connection and try again.');
@@ -237,7 +238,7 @@ export function ForgotPassword() {
             setBusy(true); setError('');
             try {
               const { error: err } = await requestPasswordReset(email.trim());
-              if (err) setError(err.message);
+              if (err) setError(friendlyError(err));
             } catch {
               setError('Something went wrong. Check your connection and try again.');
             } finally { setBusy(false); }
@@ -307,7 +308,7 @@ export function ResetPassword() {
     setBusy(true); setError('');
     try {
       const { error: err } = await setNewPassword(password);
-      if (err) { setError(err.message); return; }
+      if (err) { setError(friendlyError(err)); return; }
       navigate('/my', { replace: true });
     } catch {
       setError('Something went wrong. Check your connection and try again.');

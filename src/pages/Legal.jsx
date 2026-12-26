@@ -8,7 +8,7 @@ const TERMS = [
   ['3. Free and Premium plans', 'A free account can browse the catalog. Premium is a recurring subscription that opens the full catalog while active. Prices are shown before purchase and may change with notice.'],
   // Prices come from the single pricing source (finding 35): a
   // hardcoded copy here would silently drift from the checkout price.
-  ['4. Billing and cancellation', `Premium is ${PREMIUM_PRICE_MONTHLY} per month or ${PREMIUM_PRICE_YEARLY} per year after a 7-day free trial, and renews automatically until canceled. Cancel anytime in Settings; access continues until the end of the paid period. Payments are non-refundable except where required by law.`],
+  ['4. Billing and cancellation', `Your first Premium subscription starts with a 7-day free trial. After the trial, Premium is ${PREMIUM_PRICE_MONTHLY} per month or ${PREMIUM_PRICE_YEARLY} per year, and it renews automatically until canceled. Cancel anytime in Settings; access continues until the end of the paid period. Payments are non-refundable except where required by law.`],
   ['5. Acceptable use', 'Do not copy, redistribute, or resell course content, scrape the catalog, or interfere with the service. Accounts that do may be suspended.'],
   ['6. Content and liability', 'We work to keep course material accurate but cannot guarantee it. Wine is alcohol: please drink responsibly. Vine45 is not liable for decisions made from course content.'],
   ['7. Changes', 'We may update these terms. Material changes will be announced in the app or by email before they take effect.'],

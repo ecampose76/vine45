@@ -34,7 +34,7 @@ import NotFound from './NotFound.jsx';
 // tab bar. Desktop: sticky curriculum sidebar, actions under the lesson.
 
 // No video in the MVP: legacy 'video' lessons are read lessons with audio.
-const TYPE_LABEL = { read: 'Read', quiz: 'Quiz', video: 'Read' };
+const TYPE_LABEL = { read: 'Read', quiz: 'Series check', video: 'Read' };
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 // Thin reading-progress bar under the top bar, filling as you scroll.

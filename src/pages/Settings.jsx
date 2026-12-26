@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../state/auth.js';
 import { openBillingPortal, portalFailureMessage } from '../lib/billing.js';
+import { friendlyError } from '../lib/friendlyError.js';
 
 // Account settings. Everything here does what it says: name persists to
 // the profile row, email is read-only (changing it goes through support
@@ -73,7 +74,7 @@ export default function Settings() {
       const { error } = await updateDisplayName(trimmed);
       if (error) {
         setSaveState('error');
-        setSaveError(error.message || 'Could not save. Try again.');
+        setSaveError(friendlyError(error, 'Your changes could not be saved. Check your connection and try again.'));
         return;
       }
       setSaveState('saved');
