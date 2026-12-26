@@ -69,7 +69,7 @@ export default function Search() {
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder="Try “Cabernet”, “Napa”, “selling”…"
-          aria-label="Search series and lessons"
+          aria-label="Search courses and lessons"
           autoFocus={!coarsePointer}
         />
         {query && (
@@ -102,14 +102,14 @@ export default function Search() {
       )}
       {nothing ? (
         <p className="empty-note">
-          Nothing for “{query}”, yet. Try a grape, a region, or a method.
+          Nothing for “{query}”, yet. Try a grape, a region, or a topic.
         </p>
       ) : (
         <>
           {series.length > 0 && (
-            <section aria-label="Series results">
+            <section aria-label="Course results">
               <h2 className="search-group-title">
-                {searching ? `Series (${series.length})` : 'All series'}
+                {searching ? `Courses (${series.length})` : 'All courses'}
               </h2>
               <div className="poster-grid">
                 {series.map((c) => (

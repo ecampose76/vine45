@@ -364,7 +364,7 @@ function Hero({ courses }) {
             type="button"
             className="hh-nav hh-nav-prev"
             onClick={() => navigate(index - 1)}
-            aria-label="Previous"
+            aria-label="Previous course"
           >
             <IconChevron dir="prev" />
           </button>
@@ -372,7 +372,7 @@ function Hero({ courses }) {
             type="button"
             className="hh-nav hh-nav-next"
             onClick={() => navigate(index + 1)}
-            aria-label="Next"
+            aria-label="Next course"
           >
             <IconChevron dir="next" />
           </button>
@@ -417,7 +417,7 @@ function Hero({ courses }) {
                 className="hh-start"
                 tabIndex={isActive ? undefined : -1}
               >
-                Start Learning
+                Start learning
               </Link>
               <button
                 type="button"

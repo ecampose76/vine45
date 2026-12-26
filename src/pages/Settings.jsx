@@ -29,7 +29,7 @@ function planSubline(isPremium, billing) {
   if (status === 'past_due') {
     return 'There is a problem with your last payment. Update your card to keep Premium.';
   }
-  const parts = ['Every series is open'];
+  const parts = ['Every course is open'];
   if (endLabel) {
     parts.push(billing.cancelAtPeriodEnd ? `access until ${endLabel}` : `renews ${endLabel}`);
   }
@@ -155,7 +155,7 @@ export default function Settings() {
           <div>
             <div className="setting-label">
               {isPremium
-                ? 'V45 Premium'
+                ? 'Premium'
                 : billing?.hasPriorSubscription
                   ? 'Premium (ended)'
                   : 'Free plan'}
@@ -192,7 +192,7 @@ export default function Settings() {
         {isPremium && (
           <p className="setting-sub billing-settings-note">
             Manage billing opens Stripe, where you can update your card, switch between
-            monthly and yearly, download invoices, or cancel. Cancelling keeps access
+            monthly and yearly, download invoices, or cancel. Canceling keeps access
             until the period you paid for ends.
           </p>
         )}

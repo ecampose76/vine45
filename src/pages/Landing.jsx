@@ -67,14 +67,14 @@ export default function Landing() {
             Take the Tannin lesson in The Structure of Wine. In about five minutes,
             reading or listening with the text following along, you learn what tannin
             feels like in the glass, why it matters with a fatty cut of meat, and how
-            to explain it without wine-speak. At the end of the series there is a
+            to explain it without wine-speak. At the end of the course there is a
             quick check, so you find out what actually stuck.
           </p>
         </div>
         <div className="step-card" style={{ maxWidth: 640, marginTop: 10 }}>
           <div className="step-title">Leave with a line you can say</div>
           <p>
-            Series end at the table. For a guest eyeing a Cabernet with their steak,
+            Every course ends at the table. For a guest eyeing a Cabernet with their steak,
             that can sound like: &ldquo;This one is firm enough to stand up to the
             fat in the steak, and it softens as it sits in the glass.&rdquo; No
             lecture, just a reason to order it.
@@ -103,9 +103,9 @@ export default function Landing() {
       <section className="page" style={{ paddingTop: 0 }}>
         <div className="premium-teaser">
           <div>
-            <div className="step-title">V45 Premium</div>
+            <div className="step-title">Premium</div>
             <p>
-              Premium opens every series in the library for {PREMIUM_PRICE}/month
+              Premium opens every course in the library for {PREMIUM_PRICE}/month
               after a 7-day free trial. Start with The Structure of Wine for the
               foundation, or go straight to the grape on your list tonight.
             </p>

@@ -48,7 +48,7 @@ export default function Checkout() {
     return (
       <main className="page auth-page">
         <Link to="/premium" className="back-link">‹ Premium</Link>
-        <h1 className="page-title">Checkout cancelled</h1>
+        <h1 className="page-title">Checkout canceled</h1>
         <p className="meta auth-sub">
           No charge was made. Your plan pick is saved, pick up right where you left off
           whenever you are ready.
@@ -66,7 +66,7 @@ export default function Checkout() {
   // Success return. If the member arrived from a course, the button
   // takes them back to it now that it is open; otherwise the library.
   const courseTo = intent?.courseId ? `/course/${intent.courseId}` : null;
-  const courseLabel = intent?.courseTitle ? `Start ${intent.courseTitle}` : 'Start the series';
+  const courseLabel = intent?.courseTitle ? `Start ${intent.courseTitle}` : 'Start the course';
 
   return (
     <main className="page auth-page">
@@ -75,7 +75,7 @@ export default function Checkout() {
       {isPremium ? (
         <>
           <p className="meta auth-sub">
-            Premium is confirmed. Every series is open.
+            Premium is confirmed. Every course is open.
           </p>
           {courseTo ? (
             <Link to={courseTo} className="btn btn-primary form-submit">

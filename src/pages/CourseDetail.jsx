@@ -21,7 +21,7 @@ import NotFound from './NotFound.jsx';
 // hash so a course always shows the same card and the set spreads evenly.
 const FOUNDER_NOTES = [
   'I built Vine45 because wine training never fit the job. Too long, too academic, nothing you could use on tonight’s shift. So we made lessons short, practical, and ready for the floor.',
-  '15 years in hospitality taught me this: guests do not need a lecture, they need confidence. Series end with what to say at the table, because that is where wine gets sold.',
+  '15 years in hospitality taught me this: guests do not need a lecture, they need confidence. Courses end with what to say at the table, because that is where wine gets sold.',
   'Wine has a language problem. Vine45 teaches it the way I explain it across the bar, plain words first, fancy terms only when they earn their place.',
   'Vine45 is built for people who sell wine for a living, servers, bartenders, sommeliers, reps. If it does not help you on your next shift, it does not make the cut.',
   'Most lessons take about five minutes. Learn one thing well, use it tonight, come back tomorrow for the next. Small lessons, real confidence.',
@@ -146,7 +146,7 @@ export default function CourseDetail() {
   }, [courseId]);
 
   if (notFound) return <NotFound />;
-  if (!course) return <main className="course-header">Loading…</main>;
+  if (!course) return <main className="course-header">Loading course…</main>;
 
   const lessons = courseLessons(course);
   const pct = coursePercent(course, completed);
@@ -171,7 +171,7 @@ export default function CourseDetail() {
   const startLabel = locked
     ? 'See Premium plans'
     : pct === 100
-      ? 'Review the series'
+      ? 'Review the course'
       : pct === 0
         ? 'Start Lesson 1'
         : `Continue Lesson ${resumeNumber}`;
@@ -191,7 +191,7 @@ export default function CourseDetail() {
           <Link to="/courses" className="back-link">‹ All courses</Link>
           <h1 className="two-tone">{course.title}</h1>
           <div className="kicker">
-            {getCourseTierSync(course) ?? course.level} · {lessons.length} lessons · {courseQuizCount(course)} quizzes
+            {getCourseTierSync(course) ?? course.level} · {lessons.length} lessons · {courseQuizCount(course)} {courseQuizCount(course) === 1 ? 'quiz' : 'quizzes'}
             <span className="kicker-tier">· <TierNote tier={course.tier} /></span>
           </div>
           {pct > 0 && (
@@ -204,7 +204,7 @@ export default function CourseDetail() {
           )}
           {locked && (
             <p className="meta detail-lock-note">
-              This series is part of <Link to="/premium" state={courseIntentState(course)} onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })} className="text-link">Premium</Link>, which opens every series in the library.
+              This course is part of <Link to="/premium" state={courseIntentState(course)} onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })} className="text-link">Premium</Link>, which opens every course in the library.
             </p>
           )}
         </div>

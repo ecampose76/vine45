@@ -67,7 +67,7 @@ function AuthForm({ mode }) {
         navigate('/onboarding', { replace: true });
       }
     } catch {
-      setError('Something went wrong. Try again.');
+      setError('Something went wrong. Check your connection and try again.');
     } finally { setBusy(false); }
   };
 
@@ -95,7 +95,7 @@ function AuthForm({ mode }) {
               aria-invalid={touched && !nameOk}
               aria-describedby={touched && !nameOk ? 'name-error' : undefined}
             />
-            {touched && !nameOk && <span className="field-error" id="name-error">We need your name.</span>}
+            {touched && !nameOk && <span className="field-error" id="name-error">Enter your name.</span>}
           </label>
         )}
         <label className="field">

@@ -164,7 +164,7 @@ function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel, previousScore
             )}
             {perfect && (
               <button type="button" className="btn btn-ghost" onClick={retry}>
-                Run it back
+                Take it again
               </button>
             )}
           </div>
@@ -1065,7 +1065,7 @@ export default function CoursePage() {
   if (notFound || lessonNotFound) {
     return <NotFound />;
   }
-  if (!course || !current) return <main className="course-header">Loading…</main>;
+  if (!course || !current) return <main className="course-header">Loading course…</main>;
 
   const pct = coursePercent(course, completed);
   const doneCount = lessons.filter((l) => completed.has(l.id)).length;
@@ -1127,7 +1127,7 @@ export default function CoursePage() {
           <Link
             to={`/course/${course.id}/detail`}
             className="back-link lms-back"
-            aria-label="Back to series overview"
+            aria-label="Back to course overview"
           >
             ‹
           </Link>
@@ -1172,7 +1172,7 @@ export default function CoursePage() {
       </div>
 
       <div className="course-body" data-view={view}>
-        <aside className="curriculum" aria-label="Series curriculum">
+        <aside className="curriculum" aria-label="Course curriculum">
           <SeriesTabs tab={listTab} onChange={setListTab} showMore={related.length > 0} />
           {listTab === 'more' && related.length > 0 ? (
             <div className="ep-more">
@@ -1190,7 +1190,7 @@ export default function CoursePage() {
               />
               {locked && (
                 <p className="meta curriculum-lock-note">
-                  This series is part of <Link to="/premium" state={courseIntentState(course)} onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })} className="text-link">Premium</Link>.
+                  This course is part of <Link to="/premium" state={courseIntentState(course)} onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })} className="text-link">Premium</Link>.
                 </p>
               )}
             </>
@@ -1220,7 +1220,7 @@ export default function CoursePage() {
               <div>
                 <div className="step-title">This lesson is part of Premium</div>
                 <p>
-                  Browse every series free. Premium opens all {lessons.length} lessons in{' '}
+                  Browse every course free. Premium opens all {lessons.length} lessons in{' '}
                   {course.title}, with narration, quizzes, and progress that follows you.
                 </p>
               </div>
@@ -1307,7 +1307,7 @@ export default function CoursePage() {
               <span className="series-complete-icon">
                 <IconAward />
               </span>
-              <h3 className="series-complete-title">Series complete</h3>
+              <h3 className="series-complete-title">Course complete</h3>
               <p className="series-complete-copy">
                 {capstone
                   ? `You finished with “${capstone.title}”, and that is the part that pays. The knowledge is yours.`
@@ -1408,7 +1408,7 @@ export default function CoursePage() {
             locked
               ? 'See Premium'
               : seriesComplete
-                ? 'Review the series'
+                ? 'Review the course'
                 : doneCount === 0
                   ? 'Start Lesson 1'
                   : `Continue Lesson ${lessonNumber}`

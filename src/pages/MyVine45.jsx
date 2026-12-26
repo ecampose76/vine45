@@ -91,7 +91,7 @@ export default function MyVine45() {
                 {/* A member who cancelled still has Premium until the
                     period ends, and the badge says so (finding 12). */}
                 {isPremium
-                  ? (premiumUntilLabel ? `Premium until ${premiumUntilLabel}` : 'V45 Premium')
+                  ? (premiumUntilLabel ? `Premium until ${premiumUntilLabel}` : 'Premium')
                   : 'Free plan'}
               </span>
             </div>
@@ -104,7 +104,7 @@ export default function MyVine45() {
             </div>
             <div className="stat">
               <span className="stat-num">{finished.length}</span>
-              <span className="stat-label">Series finished</span>
+              <span className="stat-label">Courses finished</span>
             </div>
             <div className="stat">
               <span className="stat-num">{inProgress.length}</span>
@@ -172,7 +172,7 @@ export default function MyVine45() {
       {finished.length > 0 && (
         <section className="row-section">
           <h2 className="row-title">
-            Finished series
+            Finished courses
             <span className="finished-check"><IconCheck /></span>
           </h2>
           <div className="row-scroll">
@@ -202,7 +202,7 @@ export default function MyVine45() {
             {!isPremium && (
               <Link to="/premium" className="menu-row">
                 <span className="menu-icon"><IconSparkle /></span>
-                <span className="menu-label">V45 Premium</span>
+                <span className="menu-label">Premium</span>
                 <span className="menu-chev">›</span>
               </Link>
             )}

@@ -144,9 +144,9 @@ export default function Premium() {
 
   return (
     <main className="page">
-      <h1 className="page-title">V45 Premium</h1>
+      <h1 className="page-title">Premium</h1>
       <p className="meta auth-sub">
-        A free account browses the library. Premium opens every series in it, for one
+        A free account browses the library. Premium opens every course in it, for one
         monthly or yearly price.
       </p>
 
@@ -176,12 +176,12 @@ export default function Premium() {
       )}
       {checkoutStatus === 'success' && isPremium && (
         <p className="billing-banner" role="status">
-          You are in. Premium is confirmed and every series is open.
+          You are in. Premium is confirmed and every course is open.
         </p>
       )}
       {checkoutStatus === 'cancel' && (
         <p className="billing-banner" role="status">
-          Checkout cancelled, no charge was made. Premium will be here when you are ready.
+          Checkout canceled, no charge was made. Premium will be here when you are ready.
         </p>
       )}
 
@@ -209,9 +209,9 @@ export default function Premium() {
           <li><span className="outcome-check"><IconCheck /></span>{returning
             ? 'Premium restarts the day you check out, cancel anytime'
             : '7 days free, full Premium, cancel before day 7 and pay nothing'}</li>
-          <li><span className="outcome-check"><IconCheck /></span>Every series, grapes, regions, winemaking, sparkling</li>
-          <li><span className="outcome-check"><IconCheck /></span>Narration and follow along text on the lessons</li>
-          <li><span className="outcome-check"><IconCheck /></span>A selling capstone at the end of every series</li>
+          <li><span className="outcome-check"><IconCheck /></span>Every course in the library, grapes, regions, winemaking, sparkling, and more</li>
+          <li><span className="outcome-check"><IconCheck /></span>Narration with Follow along text on every lesson</li>
+          <li><span className="outcome-check"><IconCheck /></span>A selling capstone at the end of every course</li>
         </ul>
         {session && profileLoading ? (
           // The profile is still arriving: showing the free checkout
@@ -222,12 +222,12 @@ export default function Premium() {
           <>
             {cancelledButActive ? (
               <p className="meta">
-                Premium until {periodEndLabel ?? 'the end of this period'}. Every series
+                Premium until {periodEndLabel ?? 'the end of this period'}. Every course
                 stays open until then. Changed your mind? Reactivate in billing and
                 nothing lapses.
               </p>
             ) : (
-              <p className="meta">You are in. Every series is open, enjoy.</p>
+              <p className="meta">You are in. Every course is open.</p>
             )}
             <button
               type="button"
@@ -272,7 +272,7 @@ export default function Premium() {
             )}
             <div className="order-summary">
               <div className="order-row">
-                <span>V45 Premium, {selected.label.toLowerCase()}</span>
+                <span>Premium, {selected.label.toLowerCase()}</span>
                 <span>{selected.price}/{selected.per}</span>
               </div>
               {returning ? (
@@ -332,7 +332,7 @@ export default function Premium() {
               </label>
               {termsTouched && !termsAccepted && (
                 <p className="field-error" role="alert">
-                  Please tick the box to agree to the Terms before checkout.
+                  Check the box to agree to the Terms before checkout.
                 </p>
               )}
               {payNote && <p className="billing-banner" role="status">{payNote}</p>}
