@@ -50,8 +50,8 @@ export default function Checkout() {
         <Link to="/premium" className="back-link">‹ Premium</Link>
         <h1 className="page-title">Checkout canceled</h1>
         <p className="meta auth-sub">
-          No charge was made. Your plan pick is saved, pick up right where you left off
-          whenever you are ready.
+          No charge was made. Whenever you are ready, you can pick up right where you
+          left off.
         </p>
         <Link
           to={plan ? `/premium?plan=${plan}` : '/premium'}
@@ -75,7 +75,7 @@ export default function Checkout() {
       {isPremium ? (
         <>
           <p className="meta auth-sub">
-            Premium is confirmed. Every course is open.
+            Premium is confirmed, and your whole library is open.
           </p>
           {courseTo ? (
             <Link to={courseTo} className="btn btn-primary form-submit">
@@ -100,7 +100,7 @@ export default function Checkout() {
       ) : (
         <>
           <p className="meta auth-sub">
-            Payment received, thank you. We are confirming your Premium access now, it may
+            Payment received, thank you. We are confirming your Premium access now. It may
             take a moment. This page updates on its own once confirmation lands.
           </p>
           <button

@@ -30,7 +30,7 @@ const STEPS = [
   {
     key: 'level',
     title: 'Where are you starting?',
-    sub: 'This helps suggest where to start.',
+    sub: 'Your answer points you to a good first course.',
     multi: false,
     options: ['Complete beginner', 'I know the basics', 'Confident taster', 'Industry professional'],
   },
@@ -44,7 +44,7 @@ const STEPS = [
   {
     key: 'goal',
     title: 'What is your goal?',
-    sub: 'Saved to your profile, and used to suggest where to start.',
+    sub: 'Saved to your profile, so your starting point fits your goal.',
     multi: false,
     options: ['Order with confidence', 'Build a cellar', 'Pass an exam', 'Grow at work', 'Pure curiosity'],
   },

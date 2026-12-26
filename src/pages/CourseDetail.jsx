@@ -204,7 +204,7 @@ export default function CourseDetail() {
           )}
           {locked && (
             <p className="meta detail-lock-note">
-              This course is part of <Link to="/premium" state={courseIntentState(course)} onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })} className="text-link">Premium</Link>, which opens every course in the library.
+              Premium opens this course, and every other course in the library. See <Link to="/premium" state={courseIntentState(course)} onClick={() => savePurchaseIntent({ courseId: course.id, courseTitle: course.title })} className="text-link">Premium</Link>.
             </p>
           )}
         </div>

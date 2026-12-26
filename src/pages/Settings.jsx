@@ -14,7 +14,7 @@ import { openBillingPortal, portalFailureMessage } from '../lib/billing.js';
 function planSubline(isPremium, billing) {
   if (!isPremium) {
     if (billing?.hasPriorSubscription) return 'Your Premium ended. Restart it any time.';
-    return 'Free to browse. Premium opens every lesson.';
+    return 'Free to browse. Premium opens every course.';
   }
   const status = billing?.subscriptionStatus;
   const end = billing?.currentPeriodEnd ? new Date(billing.currentPeriodEnd) : null;
@@ -29,11 +29,10 @@ function planSubline(isPremium, billing) {
   if (status === 'past_due') {
     return 'There is a problem with your last payment. Update your card to keep Premium.';
   }
-  const parts = ['Every course is open'];
-  if (endLabel) {
-    parts.push(billing.cancelAtPeriodEnd ? `access until ${endLabel}` : `renews ${endLabel}`);
-  }
-  return parts.join(' · ');
+  if (!endLabel) return 'Every course is open.';
+  return billing.cancelAtPeriodEnd
+    ? `Every course stays open until ${endLabel}.`
+    : `Every course is open. Your plan renews on ${endLabel}.`;
 }
 
 export default function Settings() {
@@ -96,7 +95,7 @@ export default function Settings() {
   };
 
   if (authLoading) {
-    return <main className="page"><p className="meta">Loading…</p></main>;
+    return <main className="page"><p className="meta">Loading your account…</p></main>;
   }
 
   if (!session) {
@@ -191,9 +190,9 @@ export default function Settings() {
         </div>
         {isPremium && (
           <p className="setting-sub billing-settings-note">
-            Manage billing opens Stripe, where you can update your card, switch between
-            monthly and yearly, download invoices, or cancel. Canceling keeps access
-            until the period you paid for ends.
+            Manage billing takes you to Stripe, where you can update your card, switch
+            between monthly and yearly, see your invoices, or cancel. If you cancel,
+            you keep Premium until the period you paid for ends.
           </p>
         )}
         {!isPremium && billing?.hasStripeCustomer && (
@@ -232,7 +231,7 @@ export default function Settings() {
                 ? `Reset link sent to ${user.email}.`
                 : resetState === 'error'
                   ? 'Could not send the link. Try again in a moment.'
-                  : 'We email you a link to set a new one'}
+                  : 'We email you a link to set a new one.'}
             </div>
           </div>
           <button

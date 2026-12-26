@@ -64,10 +64,10 @@ export default function Landing() {
         <div className="step-card">
           <div className="step-title">Start with tannin, not a textbook</div>
           <p>
-            Take the Tannin lesson in The Structure of Wine. In about five minutes,
-            reading or listening with the text following along, you learn what tannin
+            Take the Tannin lesson in The Structure of Wine. Five minutes of reading,
+            or listening with the text following along, and you know what tannin
             feels like in the glass, why it matters with a fatty cut of meat, and how
-            to explain it without wine-speak. At the end of the course there is a
+            to explain it without wine-speak. Near the end of the course there is a
             quick check, so you find out what actually stuck.
           </p>
         </div>
@@ -105,8 +105,8 @@ export default function Landing() {
           <div>
             <div className="step-title">Premium</div>
             <p>
-              Premium opens every course in the library for {PREMIUM_PRICE}/month
-              after a 7-day free trial. Start with The Structure of Wine for the
+              Premium opens every course in the library. Try it free for 7 days,
+              then {PREMIUM_PRICE}/month. Start with The Structure of Wine for the
               foundation, or go straight to the grape on your list tonight.
             </p>
           </div>

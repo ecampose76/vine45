@@ -78,6 +78,7 @@ export default function Premium() {
     ? { courseId: location.state.courseId, courseTitle: location.state.courseTitle }
     : null;
   const returning = Boolean(billing?.hasPriorSubscription);
+  const trialing = billing?.subscriptionStatus === 'trialing';
   const periodEndLabel = formatDate(billing?.currentPeriodEnd);
   const cancelledButActive = isPremium && billing?.cancelAtPeriodEnd;
 
@@ -140,14 +141,14 @@ export default function Premium() {
     });
   };
 
-  if (authLoading) return <main className="page"><p className="meta">Loading…</p></main>;
+  if (authLoading) return <main className="page"><p className="meta">Loading your account…</p></main>;
 
   return (
     <main className="page">
       <h1 className="page-title">Premium</h1>
       <p className="meta auth-sub">
-        A free account browses the library. Premium opens every course in it, for one
-        monthly or yearly price.
+        Explore wine without limits. Premium opens every course and every lesson in
+        the library, ready when you are.
       </p>
 
       {session && profileError && (
@@ -166,8 +167,8 @@ export default function Premium() {
 
       {checkoutStatus === 'success' && !isPremium && (
         <p className="billing-banner" role="status">
-          Payment received, thank you. We are confirming your Premium access now, it may take a
-          moment. If it does not switch on within a minute,{' '}
+          Payment received, thank you. We are confirming your Premium access now. It may
+          take a moment. If it does not switch on within a minute,{' '}
           <button type="button" className="text-link" onClick={() => refreshProfile()}>
             check again
           </button>{' '}
@@ -176,7 +177,7 @@ export default function Premium() {
       )}
       {checkoutStatus === 'success' && isPremium && (
         <p className="billing-banner" role="status">
-          You are in. Premium is confirmed and every course is open.
+          You are in. Premium is confirmed, and your whole library is open.
         </p>
       )}
       {checkoutStatus === 'cancel' && (
@@ -206,12 +207,18 @@ export default function Premium() {
           </span>
         </div>
         <ul className="outcome-list">
-          <li><span className="outcome-check"><IconCheck /></span>{returning
-            ? 'Premium restarts the day you check out, cancel anytime'
-            : '7 days free, full Premium, cancel before day 7 and pay nothing'}</li>
-          <li><span className="outcome-check"><IconCheck /></span>Every course in the library, grapes, regions, winemaking, sparkling, and more</li>
-          <li><span className="outcome-check"><IconCheck /></span>Narration with Follow along text on every lesson</li>
-          <li><span className="outcome-check"><IconCheck /></span>A selling capstone at the end of every course</li>
+          <li><span className="outcome-check"><IconCheck /></span>{trialing
+            ? 'You are on your free trial. Your card is charged when it ends, unless you cancel'
+            : cancelledButActive
+              ? `Your plan is set to end on ${periodEndLabel ?? 'the last day of this period'}. Reactivate in billing to keep it going`
+              : isPremium
+                ? 'Your plan renews automatically. Cancel anytime in billing'
+                : returning
+                  ? 'Premium restarts today, the moment you check out. Cancel anytime'
+                  : 'Enjoy 7 days of Premium free. Cancel before the trial ends and you will not be charged'}</li>
+          <li><span className="outcome-check"><IconCheck /></span>Explore the whole library, from grape varieties and wine regions to winemaking, sparkling wines, and food pairing</li>
+          <li><span className="outcome-check"><IconCheck /></span>Listen and follow along with narration and the full lesson text</li>
+          <li><span className="outcome-check"><IconCheck /></span>Finish every course with a selling challenge that puts your knowledge to work</li>
         </ul>
         {session && profileLoading ? (
           // The profile is still arriving: showing the free checkout
@@ -222,12 +229,12 @@ export default function Premium() {
           <>
             {cancelledButActive ? (
               <p className="meta">
-                Premium until {periodEndLabel ?? 'the end of this period'}. Every course
-                stays open until then. Changed your mind? Reactivate in billing and
+                Your Premium runs until {periodEndLabel ?? 'the end of this period'}. Every
+                course stays open until then. Changed your mind? Reactivate in billing and
                 nothing lapses.
               </p>
             ) : (
-              <p className="meta">You are in. Every course is open.</p>
+              <p className="meta">You are enjoying Premium. Your whole library is open.</p>
             )}
             <button
               type="button"
@@ -239,8 +246,8 @@ export default function Premium() {
             </button>
             {portalNote && <p className="meta" role="status">{portalNote}</p>}
             <p className="meta auth-fine">
-              Update your card, switch plan, see invoices, reactivate, or cancel, all in
-              one place. Account details live in{' '}
+              Update your card, switch plan, see invoices, reactivate, or cancel in the
+              billing portal. Account details live in{' '}
               <Link to="/settings" className="text-link">Settings</Link>.
             </p>
           </>
@@ -278,7 +285,7 @@ export default function Premium() {
               {returning ? (
                 <>
                   <div className="order-row muted-row">
-                    <span>Welcome back. Your free trial was used on your first membership</span>
+                    <span>Welcome back. Your free trial came with your first membership</span>
                     <span>Cancel anytime</span>
                   </div>
                   <div className="order-row order-total">
@@ -293,7 +300,7 @@ export default function Premium() {
               ) : (
                 <>
                   <div className="order-row muted-row">
-                    <span>7-day free trial, full Premium</span>
+                    <span>7-day free trial, every course included</span>
                     <span>Cancel anytime</span>
                   </div>
                   <div className="order-row order-total">
@@ -301,7 +308,7 @@ export default function Premium() {
                     <span>$0</span>
                   </div>
                   <div className="order-row muted-row">
-                    <span>After 7 days</span>
+                    <span>After the trial</span>
                     <span>{selected.price}/{selected.per}</span>
                   </div>
                 </>
@@ -313,7 +320,7 @@ export default function Premium() {
                 : ''}
               {returning
                 ? `Your card is charged ${selected.price} today. `
-                : 'Your card is collected now and charged when the trial ends. Cancel before day 7 and you pay nothing. '}
+                : 'Your card is charged when the trial ends, not before. Cancel before day 7 and you pay nothing. '}
               Taxes may be added depending on where you live.
               Your plan renews automatically each {selected.per} until you cancel, and you
               keep access until the period you paid for ends.
@@ -341,11 +348,11 @@ export default function Premium() {
               </button>
             </form>
             <p className="meta auth-fine">
-              Have a promo code? You will add it on the payment page.
+              Have a promo code? You can add it on the payment page.
             </p>
             <p className="meta auth-fine">
-              You will finish on Stripe's secure checkout. Vine45 never sees your card number.
-              Payments are processed by Stripe. See <Link to="/terms" className="text-link">Terms</Link>{' '}
+              You will finish on Stripe's secure checkout, and Vine45 never sees your card
+              number. See <Link to="/terms" className="text-link">Terms</Link>{' '}
               and <Link to="/privacy" className="text-link">Privacy Policy</Link>.
             </p>
           </>
@@ -360,7 +367,7 @@ export default function Premium() {
               Create a free account first
             </Link>
             <p className="meta auth-fine">
-              Premium attaches to your account, so it follows your progress.
+              Premium belongs to your account, so it follows your progress.
               Already have one?{' '}
               <Link to="/signin" state={{ from: '/premium' }} onClick={rememberIntent} className="text-link">Sign in</Link>.
             </p>

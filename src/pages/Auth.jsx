@@ -77,7 +77,7 @@ function AuthForm({ mode }) {
       <h1 className="page-title">{isSignup ? 'Join Vine45' : 'Sign in'}</h1>
       <p className="meta auth-sub">
         {isSignup
-          ? 'A free account lets you browse the library. Premium opens the lessons.'
+          ? 'A free account lets you browse the library and save your progress. Premium opens every course.'
           : 'Sign in to continue to your courses.'}
       </p>
 
@@ -110,7 +110,7 @@ function AuthForm({ mode }) {
             aria-invalid={touched && !emailOk}
             aria-describedby={touched && !emailOk ? 'email-error' : undefined}
           />
-          {touched && !emailOk && <span className="field-error" id="email-error">That email doesn’t look right.</span>}
+          {touched && !emailOk && <span className="field-error" id="email-error">Enter a valid email address.</span>}
         </label>
         <label className="field">
           <span>Password</span>
@@ -243,7 +243,7 @@ export function ForgotPassword() {
             } finally { setBusy(false); }
           }}
         >
-          {busy ? 'Sending…' : 'Did not get it? Send again'}
+          {busy ? 'Sending…' : 'Didn’t get it? Send again'}
         </button>
       )}
       {sent && error && <p className="form-error" role="alert">{error}</p>}

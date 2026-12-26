@@ -146,8 +146,8 @@ function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel, previousScore
           </div>
           <p className="quiz-result-copy">
             {perfect
-              ? 'All correct. Marked complete. Next is the capstone.'
-              : 'Not marked complete yet. Review the questions you missed, then try again.'}
+              ? 'All correct. This check is complete.'
+              : 'Not complete yet. Review the questions you missed, then try again.'}
           </p>
           <div className="quiz-result-actions">
             {!perfect && (
@@ -178,7 +178,7 @@ function QuizBlock({ lesson, onPass, onAttempt, nextTo, nextLabel, previousScore
       {previousScore != null && (
         <p className="quiz-result-copy">
           You scored {previousScore} of {questions.length} on this check. It counts as
-          complete; run it again anytime.
+          complete; take it again anytime.
         </p>
       )}
       <div className="quiz-progress" aria-label={`Question ${index + 1} of ${questions.length}`}>
@@ -1200,7 +1200,7 @@ export default function CoursePage() {
         <section className={`lesson-pane${karaoke?.playing ? ' karaoke-playing' : ''}`}>
           {current.capstone && (
             <div className="capstone-badge">
-              <IconTarget /> Capstone: sell it
+              <IconTarget /> Final lesson: sell it
             </div>
           )}
           <h2 className="lesson-title"><KaraokeText text={current.title} karaoke={karaoke} /></h2>
@@ -1221,7 +1221,8 @@ export default function CoursePage() {
                 <div className="step-title">This lesson is part of Premium</div>
                 <p>
                   Browse every course free. Premium opens all {lessons.length} lessons in{' '}
-                  {course.title}, with narration, quizzes, and progress that follows you.
+                  {course.title}, narration and Follow along included, with your place
+                  saved as you go.
                 </p>
               </div>
               <Link
@@ -1242,7 +1243,7 @@ export default function CoursePage() {
                 <p>
                   {contentState.status === 'error'
                     ? 'Check your connection and try again. Your progress is safe.'
-                    : 'Loading the lesson.'}
+                    : 'Just a moment.'}
                 </p>
               </div>
               {contentState.status === 'error' && (
@@ -1293,7 +1294,7 @@ export default function CoursePage() {
                     onPass={(score) => markComplete(current.id, score)}
                     onAttempt={(score, total) => recordQuizAttempt(current.id, score, total)}
                     nextTo={next ? lessonPath(next) : undefined}
-                    nextLabel={next?.capstone ? 'The capstone' : 'Next lesson'}
+                    nextLabel={next?.capstone ? 'The final lesson' : 'Next lesson'}
                   />
                 </>
               ) : (
@@ -1383,7 +1384,7 @@ export default function CoursePage() {
               </span>
             ) : next ? (
               <Link to={lessonPath(next)} className="btn btn-primary ab-btn">
-                <span>{next.capstone ? 'Capstone' : 'Next'}</span> <IconArrowRight />
+                <span>{next.capstone ? 'Final lesson' : 'Next'}</span> <IconArrowRight />
               </Link>
             ) : seriesComplete ? (
               <Link to="/my" className="btn btn-primary ab-btn">

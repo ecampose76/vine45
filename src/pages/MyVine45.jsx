@@ -68,7 +68,7 @@ export default function MyVine45() {
   // The badge waits for the profile too (finding 5): a paying member
   // used to read "Free plan" here on every cold load.
   if (authLoading || profileLoading) {
-    return <main className="my-page"><p className="meta">Loading…</p></main>;
+    return <main className="my-page"><p className="meta">Loading your account…</p></main>;
   }
 
   const premiumUntil = isPremium && billing?.cancelAtPeriodEnd && billing?.currentPeriodEnd

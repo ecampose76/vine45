@@ -31,7 +31,7 @@ export default function About() {
         <p>
           So the lessons here are built for that moment. Each one takes about five
           minutes to read or listen to, and each course ends at the table, with a quick
-          check and a selling capstone on what to actually say to a guest. The catalog
+          check and a final lesson on what to actually say to a guest. The catalog
           is built professionals-first, for servers, bartenders, sommeliers, and wine
           reps. If you simply love wine, you will get the same lessons they do.
         </p>
