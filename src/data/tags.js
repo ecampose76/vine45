@@ -4522,4 +4522,243 @@ export const lessonTags = {
     "seafood"
    ]
   },
+  "tokaj": {
+   "Understanding Tokaj": [
+    "tokaj",
+    "hungary",
+    "botrytis",
+    "rivers",
+    "wine-regions"
+   ],
+   "Furmint and Hárslevelű": [
+    "tokaj",
+    "furmint",
+    "harslevelu",
+    "hungary",
+    "grapes"
+   ],
+   "Dry Tokaj": [
+    "tokaj",
+    "furmint",
+    "dry-wine",
+    "hungary",
+    "wine-regions"
+   ],
+   "Noble Rot, Tokaj Style": [
+    "tokaj",
+    "botrytis",
+    "aszu",
+    "harvest",
+    "cellars"
+   ],
+   "Aszú and the Puttonyos Scale": [
+    "tokaj",
+    "aszu",
+    "puttonyos",
+    "sweet-wine",
+    "label"
+   ],
+   "Szamorodni and Late Harvest": [
+    "tokaj",
+    "szamorodni",
+    "late-harvest",
+    "sweet-wine",
+    "hungary"
+   ],
+   "Reading the Label": [
+    "tokaj",
+    "label",
+    "aszu",
+    "hungary",
+    "wine-regions"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Tokaj": [
+    "tokaj",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "aszu"
+   ]
+  },
+  "gruner-veltliner": {
+   "Austria's Own Grape": [
+    "gruner-veltliner",
+    "austria",
+    "grapes",
+    "weinviertel"
+   ],
+   "The Pepper Signature": [
+    "gruner-veltliner",
+    "austria",
+    "pepper",
+    "tasting"
+   ],
+   "The Wachau Terraces": [
+    "gruner-veltliner",
+    "wachau",
+    "danube",
+    "terraces",
+    "austria"
+   ],
+   "Kamptal and Kremstal": [
+    "gruner-veltliner",
+    "kamptal",
+    "kremstal",
+    "dac",
+    "austria"
+   ],
+   "Three Words on a Wachau Label": [
+    "gruner-veltliner",
+    "wachau",
+    "label",
+    "smaragd",
+    "federspiel"
+   ],
+   "The Vegetable Test": [
+    "gruner-veltliner",
+    "pairing",
+    "vegetables",
+    "serving",
+    "austria"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Grüner Veltliner": [
+    "gruner-veltliner",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "austria"
+   ]
+  },
+  "stellenbosch": {
+   "Understanding Stellenbosch": [
+    "stellenbosch",
+    "south-africa",
+    "wine-regions",
+    "coastal-region",
+    "cape-town"
+   ],
+   "The Wards": [
+    "stellenbosch",
+    "wards",
+    "simonsberg",
+    "polkadraai-hills",
+    "banghoek"
+   ],
+   "Cabernet and the Bordeaux Blends": [
+    "stellenbosch",
+    "cabernet-sauvignon",
+    "bordeaux-blends",
+    "kanonkop",
+    "meerlust"
+   ],
+   "Pinotage": [
+    "stellenbosch",
+    "pinotage",
+    "south-africa",
+    "kanonkop",
+    "perold"
+   ],
+   "The Whites": [
+    "stellenbosch",
+    "sauvignon-blanc",
+    "chardonnay",
+    "whites",
+    "south-africa"
+   ],
+   "Old Vines and the Modern Reset": [
+    "stellenbosch",
+    "old-vines",
+    "heritage",
+    "old-vine-project"
+   ],
+   "Reading the Label": [
+    "stellenbosch",
+    "wine-of-origin",
+    "label",
+    "south-africa",
+    "wards"
+   ],
+   "Series check": [
+    "quiz",
+    "stellenbosch"
+   ],
+   "Selling Stellenbosch": [
+    "selling",
+    "capstone",
+    "stellenbosch",
+    "tableside"
+   ]
+  },
+  "sweet-wine": {
+   "Understanding Sweet Wine": [
+    "sweet-wine",
+    "residual-sugar",
+    "wine-styles",
+    "sweetness",
+    "moscato-d-asti"
+   ],
+   "Botrytis, the Noble Rot": [
+    "sweet-wine",
+    "botrytis",
+    "noble-rot",
+    "sauternes",
+    "bordeaux"
+   ],
+   "Late Harvest": [
+    "sweet-wine",
+    "late-harvest",
+    "spatlese",
+    "auslese",
+    "alsace",
+    "riesling"
+   ],
+   "Dried Grapes": [
+    "sweet-wine",
+    "appassimento",
+    "passito",
+    "recioto",
+    "vin-santo",
+    "italy"
+   ],
+   "Icewine": [
+    "sweet-wine",
+    "icewine",
+    "eiswein",
+    "canada",
+    "vqa"
+   ],
+   "The Classic Names": [
+    "sweet-wine",
+    "sauternes",
+    "classics",
+    "wine-styles",
+    "names"
+   ],
+   "Balance and Acid": [
+    "sweet-wine",
+    "acidity",
+    "balance",
+    "serving",
+    "temperature"
+   ],
+   "Series check": [
+    "quiz",
+    "sweet-wine"
+   ],
+   "Selling Sweet Wine": [
+    "selling",
+    "capstone",
+    "sweet-wine",
+    "half-bottle",
+    "tableside"
+   ]
+  },
 };

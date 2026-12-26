@@ -3130,5 +3130,141 @@ export const lessonMetadata = {
  "albarino-l9": {
   "minutes": 5,
   "hook": "Albariño is the easiest premium white yes on the list: aromatic like a crowd pleaser, structured like a classic, priced below the guest's habits."
+ },
+ "tokaj-l1": {
+  "minutes": 5,
+  "hook": "Tokaj is 27 villages in northeast Hungary where the Bodrog meets the Tisza, under the Zemplén hills."
+ },
+ "tokaj-l2": {
+  "minutes": 5,
+  "hook": "Furmint is about two thirds of Tokaj: late ripening, high acid, built for both dry wine and noble rot."
+ },
+ "tokaj-l3": {
+  "minutes": 5,
+  "hook": "Dry Furmint, the region's modern first pour, took off around 2000 and now drives Tokaj's energy."
+ },
+ "tokaj-l4": {
+  "minutes": 5,
+  "hook": "Noble rot is botrytis kept noble by Tokaj's rhythm of wet mornings and dry afternoons."
+ },
+ "tokaj-l5": {
+  "minutes": 5,
+  "hook": "Aszú is aszú berry paste macerated in base wine, aged at least 18 months in barrel before a delayed release."
+ },
+ "tokaj-l6": {
+  "minutes": 5,
+  "hook": "Szamorodni is whole bunches, sound and botrytised together: száraz is dry, édes is sweet, read the label first."
+ },
+ "tokaj-l7": {
+  "minutes": 5,
+  "hook": "Four words run the label: Tokaji, Aszú, puttonyos, and the vintage; száraz and édes settle any Szamorodni."
+ },
+ "tokaj-l8": {
+  "minutes": 4
+ },
+ "tokaj-l9": {
+  "minutes": 5,
+  "hook": "Sell the story in the guest's direction: kings and 1737, fog and honey, or the arithmetic of the picking."
+ },
+ "gruner-veltliner-l1": {
+  "minutes": 5,
+  "hook": "Grüner Veltliner is Austria's signature: about a third of the national vineyard, at every price and weight."
+ },
+ "gruner-veltliner-l2": {
+  "minutes": 5,
+  "hook": "White pepper is Grüner's signature, and the one note a guest can learn in a single pour."
+ },
+ "gruner-veltliner-l3": {
+  "minutes": 5,
+  "hook": "The Wachau is twenty miles of terraced Danube bank between Melk and Krems, on primary rock with dry stone walls."
+ },
+ "gruner-veltliner-l4": {
+  "minutes": 5,
+  "hook": "Kremstal and Kamptal flank Krems and complete the Danube triangle with the Wachau."
+ },
+ "gruner-veltliner-l5": {
+  "minutes": 5,
+  "hook": "Steinfeder (to 11.5 percent), Federspiel (11.5 to 12.5) and Smaragd (12.5 and up) grade Wachau wines by weight."
+ },
+ "gruner-veltliner-l6": {
+  "minutes": 5,
+  "hook": "Grüner passes the vegetable test: acid for vinegar, green notes for green food, no oak to turn bitter."
+ },
+ "gruner-veltliner-l7": {
+  "minutes": 4
+ },
+ "gruner-veltliner-l8": {
+  "minutes": 5,
+  "hook": "Defuse the name first, then hand over a retellable fact: pepper, asparagus, the sommeliers' bottle."
+ },
+ "stellenbosch-l1": {
+  "minutes": 5,
+  "hook": "Stellenbosch, a Wine of Origin district in the Coastal Region, is South Africa's wine capital, about 31 miles east of Cape Town."
+ },
+ "stellenbosch-l2": {
+  "minutes": 5,
+  "hook": "Eight wards divide the district: Simonsberg-Stellenbosch, Jonkershoek Valley, Banghoek, Bottelary, Devon Valley, Papegaaiberg, Polkadraai Hills, and Vlottenburg."
+ },
+ "stellenbosch-l3": {
+  "minutes": 5,
+  "hook": "Cabernet is Stellenbosch's most planted red because granite slopes plus the Cape Doctor give it ripeness and freshness in the same harvest."
+ },
+ "stellenbosch-l4": {
+  "minutes": 5,
+  "hook": "Pinotage is Stellenbosch's own invention: Perold's 1924 cross of Pinot Noir and Cinsault, seeds planted 1925, first wine made in 1941."
+ },
+ "stellenbosch-l5": {
+  "minutes": 5,
+  "hook": "Stellenbosch is red country with serious whites, grown by reading the map for cold corners: sea air for Sauvignon, altitude for Chardonnay."
+ },
+ "stellenbosch-l6": {
+  "minutes": 5,
+  "hook": "Stellenbosch holds South Africa's largest area of old vines, including Pinotage bush vines from 1953 and Bottelary blocks from the 1940s."
+ },
+ "stellenbosch-l7": {
+  "minutes": 5,
+  "hook": "Wine of Origin certifies 100 percent of grapes from the named area: Western Cape, Coastal Region, Stellenbosch, then the ward."
+ },
+ "stellenbosch-l8": {
+  "minutes": 4
+ },
+ "stellenbosch-l9": {
+  "minutes": 5,
+  "hook": "Sell the founding story first: a 1679 wine town, granite mountains, ocean wind, and flagship reds priced below Bordeaux and Napa."
+ },
+ "sweet-wine-l1": {
+  "minutes": 5,
+  "hook": "Sweet wine is grape sugar that survives fermentation, called residual sugar and measured in grams per liter; sweet starts at 45 grams under European law."
+ },
+ "sweet-wine-l2": {
+  "minutes": 5,
+  "hook": "Botrytis cinerea turns noble when misty mornings alternate with dry, sunny afternoons: it punctures ripe skins, water evaporates, and sugar, acid, and flavor concentrate."
+ },
+ "sweet-wine-l3": {
+  "minutes": 5,
+  "hook": "Late harvest concentrates grapes on the vine by time alone: sugar climbs, berries shrivel gently, and the grower gambles against rain, birds, and rot."
+ },
+ "sweet-wine-l4": {
+  "minutes": 5,
+  "hook": "Appassimento dries picked grapes on mats, racks, or rafters for weeks to months; losing a third to half their weight in water concentrates everything else."
+ },
+ "sweet-wine-l5": {
+  "minutes": 5,
+  "hook": "Icewine presses grapes while frozen, leaving the water behind as ice and running off a fraction of the normal juice, intensely concentrated."
+ },
+ "sweet-wine-l6": {
+  "minutes": 5,
+  "hook": "Sort the classics by method: the botrytis shelf pours honeyed and rich, the late harvest shelf turns on picking words, the dried shelf tastes of the loft, and the ice shelf pours pure fruit."
+ },
+ "sweet-wine-l7": {
+  "minutes": 5,
+  "hook": "Acid, concentrated alongside sugar by every method in this course, is what keeps sweet wine fresh rather than syrupy; balance is the taste, sugar only the number."
+ },
+ "sweet-wine-l8": {
+  "minutes": 4
+ },
+ "sweet-wine-l9": {
+  "minutes": 5,
+  "hook": "Sweet wine sells by the suggestion, not the list: a ten second offer when the dessert menu lands is the whole difference."
  }
 };

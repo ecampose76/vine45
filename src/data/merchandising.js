@@ -139,7 +139,7 @@ export const learningPaths = [
       'pinot-grigio',
       'chenin-blanc',
       'gewurztraminer',
-      'albarino',
+      'albarino', 'gruner-veltliner',
     ],
   },
   {
@@ -665,6 +665,26 @@ export const learnNext = {
     { id: 'pinot-grigio', reason: 'The quiet counterpoint, a neutral white that teaches by contrast.' },
     { id: 'chenin-blanc', reason: 'Another white that runs from bone dry to sweet, and says so on the label.' },
   ],
+  tokaj: [
+    { id: 'fortified-wine', reason: 'The other great tradition of wines built to last.' },
+    { id: 'mosel', reason: 'Another river valley where a noble grape walks the sweet-dry line on acid.' },
+    { id: 'chenin-blanc', reason: 'The other great white that runs from bone dry to lusciously sweet.' },
+  ],
+  'gruner-veltliner': [
+    { id: 'riesling', reason: 'The neighbor grape on the same terraces, leaner and more electric.' },
+    { id: 'gewurztraminer', reason: 'The other aromatic white guests order by name, all perfume to Grüner pepper.' },
+    { id: 'albarino', reason: 'Another saline, food first white from a green corner of its country.' },
+  ],
+  'stellenbosch': [
+    { id: "cabernet-sauvignon", reason: "The grape behind the blends, in its own course." },
+    { id: "bordeaux", reason: "The French original Stellenbosch measures itself against." },
+    { id: "chenin-blanc", reason: "The white grape named in these vineyards, taught in full." },
+  ],
+  'sweet-wine': [
+    { id: "fortified-wine", reason: "The other sweet shelf, where the sweetness comes from spirit." },
+    { id: "riesling", reason: "The grape behind the late harvest classics." },
+    { id: "chenin-blanc", reason: "The Loire grape that noble rot loves." },
+  ]
 };
 
 // ---- Add dates -------------------------------------------------------
@@ -687,5 +707,5 @@ export const addedOn = {
     'malbec',
   ],
   '2026-12-25': ['marlborough', 'gamay', 'barossa-valley', 'zinfandel'],
-  '2026-12-26': ['ribera-del-duero', 'albarino', 'mendoza', 'gewurztraminer'],
+  '2026-12-26': ['ribera-del-duero', 'albarino', 'mendoza', 'gewurztraminer', 'tokaj', 'gruner-veltliner', 'stellenbosch', 'sweet-wine'],
 };

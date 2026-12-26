@@ -95,6 +95,10 @@ const OVERRIDES = {
   'gewurztraminer': 'G', // overnight 2026-12-26 (Dec 28a pair), narrator set for this course
   'ribera-del-duero': 'B', // overnight 2026-12-26 (Dec 28b pair), narrator set for this course
   'albarino': 'H', // overnight 2026-12-26 (Dec 28b pair), narrator set for this course
+  'tokaj': 'H', // overnight 2026-12-26 (Dec 29a pair), narrator set for this course
+  'gruner-veltliner': 'B', // overnight 2026-12-26 (Dec 29a pair), narrator set for this course
+  'stellenbosch': 'G', // overnight 2026-12-26 (Dec 29b pair), narrator set for this course
+  'sweet-wine': 'I', // overnight 2026-12-26 (Dec 29b pair), narrator set for this course
 };
 
 // FNV-1a hash of the series id → stable pseudo-random rotation slot.

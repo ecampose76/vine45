@@ -3142,6 +3142,184 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Wine Regions 2026-12-26 (Dec 29a pair), built for Elias review, not deployed ----
+  series({
+   "id": "tokaj",
+   "title": "Tokaj",
+   "titleParts": [
+    "Tokaj"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Hungary's volcanic northeast, where the Bodrog meets the Tisza: Furmint and Hárslevelű, the modern dry turn, noble rot, Aszú and the puttonyos scale as Tokaj itself uses it, and the small bottle that outlives its buyer.",
+   "outcomes": [
+    "Read any Tokaj label cold: style word, sweetness words, puttonyos, and what the vintage promises",
+    "Pour the region in order: dry Furmint to open, Szamorodni for tradition, Aszú for the summit",
+    "Sell the fog sentence: two rivers, berry by berry picking, and sweetness cut by Furmint's acid"
+   ],
+   "modules": [
+    [
+     "The place",
+     [
+      "Understanding Tokaj"
+     ]
+    ],
+    [
+     "The grapes and the dry turn",
+     [
+      "Furmint and Hárslevelű",
+      "Dry Tokaj"
+     ]
+    ],
+    [
+     "The sweet system",
+     [
+      "Noble Rot, Tokaj Style",
+      "Aszú and the Puttonyos Scale",
+      "Szamorodni and Late Harvest"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Reading the Label",
+      "QUIZ:Series check",
+      "Selling Tokaj"
+     ]
+    ]
+   ]
+  }),
+  // ---- Grape Varieties 2026-12-26 (Dec 29a pair), built for Elias review, not deployed ----
+  series({
+   "id": "gruner-veltliner",
+   "title": "Grüner Veltliner",
+   "titleParts": [
+    "Grüner",
+    "Veltliner"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Austria's own grape, a third of the country's vineyard: the white pepper signature, the Wachau's terraces and its three label words, Kamptal and Kremstal, and the one white that passes the vegetable test.",
+   "outcomes": [
+    "Spot Grüner blind by its signature: green fruit, citrus, and white pepper from the rotundone in its skin",
+    "Read the Wachau ladder cold: Steinfeder, Federspiel, and Smaragd as weights, never sweetness",
+    "Sell it as the table's utility white: asparagus, spice, fried food, and four-way orders"
+   ],
+   "modules": [
+    [
+     "The grape",
+     [
+      "Austria's Own Grape",
+      "The Pepper Signature"
+     ]
+    ],
+    [
+     "Along the Danube",
+     [
+      "The Wachau Terraces",
+      "Kamptal and Kremstal",
+      "Three Words on a Wachau Label"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "The Vegetable Test",
+      "QUIZ:Series check",
+      "Selling Grüner Veltliner"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-26 (Dec 29b pair), built for Elias review, not deployed ----
+  series({
+   "id": "stellenbosch",
+   "title": "Stellenbosch",
+   "titleParts": [
+    "Stellenbosch"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "South Africa's wine capital: a 1679 town in a bowl of granite mountains, cooled by False Bay wind. Its eight wards, its Cabernet led Bordeaux blends, the grape it invented, Pinotage, its sea side whites, its old vines, and how to read its labels and sell it, taught for the floor.",
+   "outcomes": [
+    "Place any Stellenbosch bottle on the map: the eight wards, mountain granite against sea air, and why Helderberg is not a ward",
+    "Pour the district's ladder with confidence, from maritime Sauvignon Blanc to ward Cabernet to the Paul Sauer and Rubicon flagships",
+    "Read a South African label cold: the 100 percent Wine of Origin promise, the neck seal, and the 85 percent variety and vintage rules"
+   ],
+   "modules": [
+    [
+     "The place",
+     [
+      "Understanding Stellenbosch",
+      "The Wards"
+     ]
+    ],
+    [
+     "In the glass",
+     [
+      "Cabernet and the Bordeaux Blends",
+      "Pinotage",
+      "The Whites"
+     ]
+    ],
+    [
+     "Heritage and the table",
+     [
+      "Old Vines and the Modern Reset",
+      "Reading the Label",
+      "QUIZ:Series check",
+      "Selling Stellenbosch"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Styles 2026-12-26 (Dec 29b pair), built for Elias review, not deployed ----
+  series({
+   "id": "sweet-wine",
+   "title": "Sweet Wine",
+   "titleParts": [
+    "Sweet",
+    "Wine"
+   ],
+   "row": "Wine Styles",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Where sweetness comes from: the grape and the method, never added spirit. Noble rot, late harvest, dried grapes, and frozen grapes, the classic names sorted by method, the acid that keeps it all fresh, and the half bottle sell, taught for the floor.",
+   "outcomes": [
+    "Explain where sweetness comes from, the grape and the method, and sort the classic names by how the water left the grape",
+    "Read the label words that matter: Spatlese and Auslese grade the picking, Vendanges Tardives promises concentration, VQA guarantees the freeze",
+    "Serve it right and sell it: well chilled, small pours, the half bottle as the server's friend, and acid as the answer to the too sweet objection"
+   ],
+   "modules": [
+    [
+     "Where sweetness comes from",
+     [
+      "Understanding Sweet Wine",
+      "Botrytis, the Noble Rot",
+      "Late Harvest"
+     ]
+    ],
+    [
+     "Concentration and the classics",
+     [
+      "Dried Grapes",
+      "Icewine",
+      "The Classic Names"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Balance and Acid",
+      "QUIZ:Series check",
+      "Selling Sweet Wine"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
