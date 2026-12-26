@@ -20,8 +20,8 @@ const LABELS = [
   // No label on My Vine45: wordmark + avatar + tab bar already say it,
   // and "Vine45 My Vine45" truncated on phones.
   [/^\/my/, ''],
-  [/^\/course\/[^/]+\/detail/, 'Series'],
-  [/^\/course\//, 'Series'],
+  [/^\/course\/[^/]+\/detail/, 'Course'],
+  [/^\/course\//, 'Course'],
   [/^\/premium/, 'Premium'],
   [/^\/checkout/, 'Checkout'],
   [/^\/settings/, 'Settings'],
