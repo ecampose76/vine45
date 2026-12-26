@@ -51,7 +51,7 @@ function LessonRow({ course, lesson, number, moduleTitle, done, isCurrent, locke
           {number}. {lesson.title}
         </span>
         <span className="ep-meta">{hookFor(lesson, moduleTitle)}</span>
-        {lesson.capstone && <span className="ep-capstone">Capstone: sell it</span>}
+        {lesson.capstone && <span className="ep-capstone">Final lesson: sell it</span>}
       </span>
     </>
   );
