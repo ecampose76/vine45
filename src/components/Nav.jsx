@@ -15,6 +15,7 @@ const LABELS = [
   [/^\/reset-password/, 'New password'],
   [/^\/onboarding/, 'Getting started'],
   [/^\/courses/, 'Courses'],
+  [/^\/path\//, 'Learning path'],
   [/^\/search/, 'Search'],
   // No label on My Vine45: wordmark + avatar + tab bar already say it,
   // and "Vine45 My Vine45" truncated on phones.
