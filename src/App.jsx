@@ -9,6 +9,7 @@ import Home from './pages/Home.jsx';
 // landing route and stays in the entry chunk; every other page loads
 // on demand instead of shipping in the first download.
 const Courses = lazy(() => import('./pages/Courses.jsx'));
+const PathPage = lazy(() => import('./pages/PathPage.jsx'));
 const Search = lazy(() => import('./pages/Search.jsx'));
 const MyVine45 = lazy(() => import('./pages/MyVine45.jsx'));
 const CoursePage = lazy(() => import('./pages/CoursePage.jsx'));
@@ -107,6 +108,7 @@ export default function App() {
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/courses" element={<Courses />} />
+          <Route path="/path/:pathId" element={<PathPage />} />
           <Route path="/search" element={<Search />} />
           <Route path="/my" element={<MyVine45 />} />
           <Route path="/course/:courseId/detail" element={<CourseDetail />} />
