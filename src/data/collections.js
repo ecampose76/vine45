@@ -20,7 +20,7 @@ export const collections = [
   {
     id: 'start-selling',
     title: 'Start Selling',
-    subtitle: 'capstones from across the library',
+    subtitle: 'the selling lessons from across the library',
     tag: 'selling',
   },
   {

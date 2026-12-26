@@ -6,15 +6,15 @@ export const FAQS = [
   },
   {
     q: 'How much time does a course take?',
-    a: 'Less than you think. Lessons are short, focused reads, most under ten minutes, with narration when you’d rather listen, and a quick check at the end of each course. Finish a course and keep the knowledge.',
+    a: 'Less than you think. Lessons are short, focused reads, most under ten minutes, with narration when you’d rather listen. Near the end of each course, a quick check shows you what stuck.',
   },
   {
     q: 'What does Premium include?',
-    a: 'Everything: every course in the library, grapes, regions, winemaking, and sparkling wines, each ending in how to sell it.',
+    a: 'Every course in the library, from grape varieties and wine regions to winemaking, sparkling wine, and food pairing, with narration to listen to and a selling lesson at the end of every course.',
   },
   {
     q: 'Can I cancel Premium anytime?',
-    a: 'Yes. Go to Settings and tap Manage billing, which opens the Stripe billing portal, where you can cancel. You keep access until your current period ends, and your progress stays on your account either way.',
+    a: 'Yes. Open Settings and tap Manage billing to reach the billing portal, where you can cancel in a few taps. You keep Premium until the end of the period you paid for, and your progress stays on your account either way.',
   },
   {
     q: 'I work in restaurants. Is this for me?',

@@ -426,7 +426,7 @@ export const courses = [
     level: 'All levels',
     tier: 'premium',
     synopsis:
-      'The craft between the cellar and the guest, presentation, opening, pouring, temperature, glassware, decanting, and recovering gracefully when a bottle goes wrong.',
+      'The craft between the cellar and the guest: presenting, opening, and pouring a bottle properly, serving it at the right temperature, and recovering gracefully when a bottle goes wrong.',
     outcomes: [
       'Open still and sparkling wine cleanly, every time',
       'Pour, portion, and temperature-control like a sommelier',
