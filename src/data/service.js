@@ -532,7 +532,9 @@ async function fetchLessonContentOnce(lesson) {
   return {
     body: data.body ?? [],
     sections: data.sections ?? [],
-    callout: data.callout ?? null,
+    callout: typeof data.callout === 'string'
+      ? { label: 'Worth knowing', text: data.callout }
+      : (data.callout ?? null),
     tasteThis: data.taste_this ?? null,
     takeaways: data.takeaways ?? [],
     audio: data.audio_path ? `audio/${data.audio_path}` : lesson.audio,
