@@ -4,7 +4,11 @@ import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import { ContinueBar, LessonList, SeriesTabs } from '../components/LessonList.jsx';
 import SafeImage from '../components/SafeImage.jsx';
 import { IconCheck } from '../components/icons.jsx';
-import { getCourse, getRelated, courseLessons, courseQuizCount } from '../data/service.js';
+import {
+  getCourse, getRelated, courseLessons, courseQuizCount,
+  getCourseTierSync, getLearnNextSync, getPathMembershipSync,
+} from '../data/service.js';
+import LearnNextItem from '../components/LearnNextItem.jsx';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 import { courseIntentState, savePurchaseIntent } from '../lib/intent.js';
@@ -79,6 +83,43 @@ function SequenceNotes({ course }) {
 }
 
 
+// Path badge (merchandising plan, Decision 7): when a course sits
+// in a learning path, say so under the same calm note styling as the
+// sequence nudges, and link to the path. Guidance, never a gate.
+function PathBadge({ courseId }) {
+  const membership = getPathMembershipSync(courseId);
+  if (!membership) return null;
+  const { path, position, total } = membership;
+  return (
+    <aside className="sequence-note">
+      <Link to={`/path/${path.id}`} className="sequence-note-title sequence-note-link">
+        Part of {path.title} <span aria-hidden="true">›</span>
+      </Link>
+      <p className="sequence-note-text">
+        Course {position} of {total} in this path. {path.promise}
+      </p>
+    </aside>
+  );
+}
+
+// Learn next rail (Decision 5): the hand-authored next steps for
+// this course, each with its reason, under the lesson list. Renders
+// nothing for a course with no mapped steps.
+function LearnNextRail({ courseId }) {
+  const steps = getLearnNextSync(courseId);
+  if (!steps.length) return null;
+  return (
+    <section className="row-section" aria-label="Learn next">
+      <h2 className="row-title">Learn next</h2>
+      <div className="row-scroll">
+        {steps.map((s) => (
+          <LearnNextItem key={s.course.id} course={s.course} reason={s.reason} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function CourseDetail() {
   const { courseId } = useParams();
   const [course, setCourse] = useState(null);
@@ -150,7 +191,7 @@ export default function CourseDetail() {
           <Link to="/courses" className="back-link">‹ All courses</Link>
           <h1 className="two-tone">{course.title}</h1>
           <div className="kicker">
-            {course.level} · {lessons.length} lessons · {courseQuizCount(course)} quizzes
+            {getCourseTierSync(course) ?? course.level} · {lessons.length} lessons · {courseQuizCount(course)} quizzes
             <span className="kicker-tier">· <TierNote tier={course.tier} /></span>
           </div>
           {pct > 0 && (
@@ -185,6 +226,7 @@ export default function CourseDetail() {
         <>
           <section className="page" style={{ paddingTop: 0 }}>
             <SequenceNotes course={course} />
+            <PathBadge courseId={course.id} />
             <p className="detail-synopsis">{course.synopsis}</p>
             {course.outcomes?.length > 0 && (
               <>
@@ -204,6 +246,8 @@ export default function CourseDetail() {
                 first incomplete lesson. */}
             <LessonList course={course} completed={completed} locked={locked} currentId={resume?.id ?? null} />
           </section>
+
+          <LearnNextRail courseId={course.id} />
 
           <section className="page" style={{ paddingTop: 0 }}>
             <div className="instructor-card founder-card">

@@ -7,8 +7,15 @@ import {
   courseLessons,
   getFirstFiveSync,
   getHeroCoursesSync,
+  getHomeCollectionsSync,
+  getJustAddedSync,
+  getLearnNextSync,
+  getPathsSync,
   getRowsSync,
 } from '../data/service.js';
+import PathsRow from '../components/PathsRow.jsx';
+import CollectionRow from '../components/CollectionRow.jsx';
+import LearnNextItem from '../components/LearnNextItem.jsx';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 import './home-hero.css';
@@ -463,17 +470,44 @@ export default function Home() {
   const [heroCourses] = useState(getHeroCoursesSync);
   const [rows] = useState(getRowsSync);
   const [firstFive] = useState(getFirstFiveSync);
+  const [paths] = useState(getPathsSync);
+  const [justAdded] = useState(getJustAddedSync);
+  const [homeCollections] = useState(() => getHomeCollectionsSync());
   const { completed, lastStudied } = useProgress();
 
   const allCourses = rows.flatMap((r) => r.courses);
-  // Most recently studied first (finding 46): catalog order put the
-  // series studied longest ago at the front of the resume row.
+  const pctOf = (c) => coursePercent(c, completed);
+  // Continue learning (merchandising plan, Decision 6): almost
+  // finished first, so the next completion is always the closest
+  // one; recency breaks ties (finding 46).
   const inProgress = allCourses
     .filter((c) => {
-      const pct = coursePercent(c, completed);
+      const pct = pctOf(c);
       return pct > 0 && pct < 100;
     })
+    .sort((a, b) => pctOf(b) - pctOf(a) || (lastStudied[b.id] ?? 0) - (lastStudied[a.id] ?? 0));
+
+  const finishedCourses = allCourses.filter((c) => pctOf(c) >= 100);
+  // Recommended for beginners retires once the first course is
+  // finished (Decision 6): the Foundation Path takes over the
+  // on-ramp job from there. Signed-out visitors have finished
+  // nothing, so they keep the row.
+  const showBeginners = finishedCourses.length === 0;
+
+  // Because you finished: the most recently studied finished course
+  // whose editorial next steps still hold something unfinished.
+  let because = null;
+  const byRecency = [...finishedCourses]
     .sort((a, b) => (lastStudied[b.id] ?? 0) - (lastStudied[a.id] ?? 0));
+  for (const c of byRecency) {
+    const steps = getLearnNextSync(c.id).filter((s) => pctOf(s.course) < 100);
+    if (steps.length) {
+      because = { course: c, steps };
+      break;
+    }
+  }
+
+  const { featured, more, extra } = homeCollections;
 
   return (
     <main className="hh-home">
@@ -496,8 +530,9 @@ export default function Home() {
           numerals; here they mean position in the path, not a rank
           earned from viewing data. Cards are the standard CourseCard,
           so finished/progress states and the quiet Premium note come
-          with them. */}
-      {firstFive.length > 0 && (
+          with them. Retires after the first finished course
+          (merchandising plan, Decision 6). */}
+      {showBeginners && firstFive.length > 0 && (
         <section className="row-section">
           <RowTitle name="Recommended for beginners" />
           <div className="row-scroll">
@@ -513,10 +548,41 @@ export default function Home() {
         </section>
       )}
 
-      {/* Courses only (Elias, 2026-12-15): no episode or collection
-          rows on Home, and no category chips (2026-12-19). Future
-          rows are tag queries, see data/collections.js and
-          data/tags.js. Single lessons stay findable via search. */}
+      <PathsRow paths={paths} />
+
+      {justAdded.length > 0 && (
+        <section className="row-section">
+          <RowTitle name="Just added" />
+          <div className="row-scroll">
+            {justAdded.map((c) => (
+              <CourseCard key={c.id} course={c} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {featured && <CollectionRow collection={featured} featured />}
+
+      {because && (
+        <section className="row-section" aria-label={`Because you finished ${because.course.title}`}>
+          <RowTitle name={`Because you finished ${because.course.title}`} />
+          <div className="row-scroll">
+            {because.steps.map((s) => (
+              <LearnNextItem key={s.course.id} course={s.course} reason={s.reason} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {more.map((c) => (
+        <CollectionRow key={c.id} collection={c} />
+      ))}
+      {extra.map((c) => (
+        <CollectionRow key={c.id} collection={c} />
+      ))}
+
+      {/* The category rows close the page: the full library as a
+          reference index, one scroll away (Decision 1 and 6). */}
 
       {rows.map((row) => (
         <section className="row-section" key={row.name} id={rowId(row.name)}>

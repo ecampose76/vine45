@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import CourseCard from '../components/CourseCard.jsx';
-import { getRowsSync } from '../data/service.js';
+import PathsRow from '../components/PathsRow.jsx';
+import { getPathsSync, getRowsSync } from '../data/service.js';
 
 // Full catalog, grouped by category, poster grid, mobile-first.
 // Rows come from the bundled catalog only: the async refresh this
@@ -10,6 +11,7 @@ const rowId = (name) => `row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 export default function Courses() {
   const [rows] = useState(() => getRowsSync());
+  const [paths] = useState(() => getPathsSync());
 
   // Jump to a category instead of scrolling the whole catalog
   // (finding 31). Buttons, not hash links: the HashRouter owns the
@@ -43,6 +45,10 @@ export default function Courses() {
               </button>
             ))}
           </div>
+          {/* Paths sit in the library index too (merchandising plan,
+              Decision 3): the guided way through sits above the
+              category shelves it draws from. */}
+          <PathsRow paths={paths} />
           {rows.map((row) => (
             <section className="row-section" key={row.name} id={rowId(row.name)} aria-label={row.name}>
               <h2 className="row-title">{row.name}</h2>
