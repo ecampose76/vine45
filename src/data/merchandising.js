@@ -645,6 +645,26 @@ export const learnNext = {
     { id: 'burgundy', reason: "Beaujolais sits at Burgundy's southern door." },
     { id: 'loire-valley', reason: 'Gamay grows there too, beside the Loire reds.' },
   ],
+  'ribera-del-duero': [
+    { id: 'rioja', reason: 'The other great Tempranillo region, softer and oak-led.' },
+    { id: 'tempranillo', reason: 'The grape behind Ribera, in depth.' },
+    { id: 'douro-valley', reason: 'Another Iberian valley where one river shapes the wine.' },
+  ],
+  albarino: [
+    { id: 'chenin-blanc', reason: 'Another white grape with a second life on lees and with age.' },
+    { id: 'riesling', reason: 'The other benchmark for acidity and aroma in a white wine.' },
+    { id: 'pinot-grigio', reason: 'Another white ordered by name; see how different the glasses are.' },
+  ],
+  mendoza: [
+    { id: 'malbec', reason: 'The grape Mendoza is famous for, told from the vine up.' },
+    { id: 'barossa-valley', reason: 'Another New World valley that ripens reds under a big sky.' },
+    { id: 'cabernet-sauvignon', reason: 'The other red on the Mendoza labels guests ask about.' },
+  ],
+  gewurztraminer: [
+    { id: 'riesling', reason: 'The other great aromatic white, leaner and sharper.' },
+    { id: 'pinot-grigio', reason: 'The quiet counterpoint, a neutral white that teaches by contrast.' },
+    { id: 'chenin-blanc', reason: 'Another white that runs from bone dry to sweet, and says so on the label.' },
+  ],
 };
 
 // ---- Add dates -------------------------------------------------------
@@ -667,4 +687,5 @@ export const addedOn = {
     'malbec',
   ],
   '2026-12-25': ['marlborough', 'gamay', 'barossa-valley', 'zinfandel'],
+  '2026-12-26': ['ribera-del-duero', 'albarino', 'mendoza', 'gewurztraminer'],
 };

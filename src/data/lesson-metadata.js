@@ -2982,5 +2982,153 @@ export const lessonMetadata = {
  "gamay-l9": {
   "minutes": 5,
   "hook": "Sell the frame first: Pinot's child, a joyful glass, a friendly price, poured lightly chilled."
+ },
+ "mendoza-l1": {
+  "minutes": 5,
+  "hook": "Mendoza is a high desert at the foot of the Andes holding about seventy percent of Argentina's vines."
+ },
+ "mendoza-l2": {
+  "minutes": 5,
+  "hook": "Two rivers divide the map: the Mendoza waters the Primera Zona, the Tunuyan waters the Uco Valley."
+ },
+ "mendoza-l3": {
+  "minutes": 5,
+  "hook": "Lujan de Cuyo is the Primera Zona's heart: commercial wine began here, and old vines are its treasure."
+ },
+ "mendoza-l4": {
+  "minutes": 5,
+  "hook": "Maipu is the Primera Zona's warm half: lower, earlier ripening, rounder and softer wines."
+ },
+ "mendoza-l5": {
+  "minutes": 5,
+  "hook": "The Uco Valley joins Tupungato, Tunuyan, and San Carlos under one indication, at 3,300 to nearly 5,000 feet."
+ },
+ "mendoza-l6": {
+  "minutes": 5,
+  "hook": "Gualtallary, the highest famous district, pours structure and a chalky grip from carbonate rich soils."
+ },
+ "mendoza-l7": {
+  "minutes": 5,
+  "hook": "From the place side, Malbec pours three ways: Maipu ripe and round, Lujan velvet, Uco taut and mineral."
+ },
+ "mendoza-l8": {
+  "minutes": 5,
+  "hook": "Cabernet Sauvignon is Mendoza's old second grape: Bordeaux structure at altitude, from Agrelo to Altamira."
+ },
+ "mendoza-l9": {
+  "minutes": 5,
+  "hook": "Read the address wide to narrow: province, department, district. The district line predicts the glass."
+ },
+ "mendoza-l10": {
+  "minutes": 4
+ },
+ "mendoza-l11": {
+  "minutes": 5,
+  "hook": "Sell the altitude sentence first: desert, snowmelt, and vineyards past 5,000 feet, all checkable on the label."
+ },
+ "gewurztraminer-l1": {
+  "minutes": 5,
+  "hook": "Gewurz means spice: the name is the tasting note, and Traminer points to Tramin in Alto Adige."
+ },
+ "gewurztraminer-l2": {
+  "minutes": 5,
+  "hook": "Lychee and rose are the signature pair, and the lychee is literal: the grape shares the fruit's aroma compounds."
+ },
+ "gewurztraminer-l3": {
+  "minutes": 5,
+  "hook": "Alsace is the grape's home: second most planted there, and one of the four noble grapes."
+ },
+ "gewurztraminer-l4": {
+  "minutes": 5,
+  "hook": "Vendanges Tardives always pours sweet; Grains Nobles sweeter. No harvest words means check further."
+ },
+ "gewurztraminer-l5": {
+  "minutes": 5,
+  "hook": "Alto Adige is the birthplace: Tramin gave the grape its name, and its alpine version pours fresher and leaner."
+ },
+ "gewurztraminer-l6": {
+  "minutes": 5,
+  "hook": "Spice is the home pairing: Thai, Indian, Sichuan, and Vietnamese food meet spice with spice and sweetness against heat."
+ },
+ "gewurztraminer-l7": {
+  "minutes": 5,
+  "hook": "Pour it at 46 to 50 degrees Fahrenheit and keep the bottle in the bucket. Cold is the recipe, not a preference."
+ },
+ "gewurztraminer-l8": {
+  "minutes": 4
+ },
+ "gewurztraminer-l9": {
+  "minutes": 5,
+  "hook": "Sell the smell, not the name: lychee, rose, and ginger open the door the fourteen letters close."
+ },
+ "ribera-del-duero-l1": {
+  "minutes": 5,
+  "hook": "Ribera del Duero is a 70 mile wine strip along the Duero: 82 municipalities in four provinces, Burgos at its heart, DO granted in 1982."
+ },
+ "ribera-del-duero-l2": {
+  "minutes": 5,
+  "hook": "The region reads east to west: Soria's old vines at the gate, the Burgos heart around Aranda and Roa, the famous Valladolid estates at the western end."
+ },
+ "ribera-del-duero-l3": {
+  "minutes": 5,
+  "hook": "Tinto Fino is the plateau's own name for Tempranillo: smaller, thicker skinned berries, black fruit, firm tannin, and freshness held by cold nights."
+ },
+ "ribera-del-duero-l4": {
+  "minutes": 5,
+  "hook": "Most Ribera rides the generic back label, including its most famous wines; Cosecha on a bottle just names the vintage year."
+ },
+ "ribera-del-duero-l5": {
+  "minutes": 5,
+  "hook": "Vega Sicilia (1864) made Unico from 1915 and carried the valley's name alone for a century; the Alvarez family bought it in 1982, the year of the DO."
+ },
+ "ribera-del-duero-l6": {
+  "minutes": 5,
+  "hook": "Altitude explains the contrast: Rioja's softer river valley against Ribera's extreme plateau, red fruit and silk against black fruit and grip."
+ },
+ "ribera-del-duero-l7": {
+  "minutes": 5,
+  "hook": "The front label sells the maker and the place; the grape is usually unnamed, because a red Ribera is Tinto Fino by law and by custom."
+ },
+ "ribera-del-duero-l8": {
+  "minutes": 4
+ },
+ "ribera-del-duero-l9": {
+  "minutes": 5,
+  "hook": "Ribera is the steakhouse's Spanish power pour: Roble by the glass at the door, Crianza beside the ribeye, Gran Reserva for the celebration."
+ },
+ "albarino-l1": {
+  "minutes": 5,
+  "hook": "Albariño is the aromatic white grape of Galicia and the Portuguese Minho: peach, apricot, citrus, blossom, and a saline finish over high natural acidity."
+ },
+ "albarino-l2": {
+  "minutes": 5,
+  "hook": "Rías Baixas, created in 1988, wraps the drowned river inlets of the Galician coast: mild, wet Atlantic country averaging about 63 inches of rain a year."
+ },
+ "albarino-l3": {
+  "minutes": 5,
+  "hook": "The region grows on granite that weathers into xabre, a free draining sand: 63 inches of rain a year, and summer drought in the same vineyard."
+ },
+ "albarino-l4": {
+  "minutes": 5,
+  "hook": "Val do Salnés is the largest, oldest, coolest subzone and the Albariño benchmark: citrus, acidity, and salt from the coast around Cambados."
+ },
+ "albarino-l5": {
+  "minutes": 5,
+  "hook": "Albariño and Alvarinho are one variety by DNA, divided only by the Miño Minho river and its two spellings."
+ },
+ "albarino-l6": {
+  "minutes": 5,
+  "hook": "The classic Albariño is stainless, unoaked, and young; its acidity and extract also give it a serious second life with age."
+ },
+ "albarino-l7": {
+  "minutes": 5,
+  "hook": "Albariño and Galician seafood grew up in the same inlets: mussels from the rafts, scallops, percebes, and octopus are its native table."
+ },
+ "albarino-l8": {
+  "minutes": 4
+ },
+ "albarino-l9": {
+  "minutes": 5,
+  "hook": "Albariño is the easiest premium white yes on the list: aromatic like a crowd pleaser, structured like a classic, priced below the guest's habits."
  }
 };

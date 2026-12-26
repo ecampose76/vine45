@@ -4265,4 +4265,261 @@ export const lessonTags = {
     "food-pairing"
    ]
   },
+  "mendoza": {
+   "Understanding Mendoza": [
+    "mendoza",
+    "argentina",
+    "altitude",
+    "andes",
+    "wine-regions"
+   ],
+   "Water in the Desert": [
+    "mendoza",
+    "argentina",
+    "irrigation",
+    "rivers",
+    "water"
+   ],
+   "Luján de Cuyo: The First Zone": [
+    "mendoza",
+    "lujan-de-cuyo",
+    "malbec",
+    "old-vines",
+    "doc"
+   ],
+   "Maipú: The Warm Neighbor": [
+    "mendoza",
+    "maipu",
+    "heritage",
+    "value",
+    "wine-regions"
+   ],
+   "The Uco Valley": [
+    "mendoza",
+    "uco-valley",
+    "altitude",
+    "argentina",
+    "wine-regions"
+   ],
+   "Three Districts of the Uco": [
+    "mendoza",
+    "uco-valley",
+    "gualtallary",
+    "paraje-altamira",
+    "san-pablo"
+   ],
+   "Malbec from the Place Side": [
+    "mendoza",
+    "malbec",
+    "altitude",
+    "terroir",
+    "wine-regions"
+   ],
+   "Cabernet, Franc, and the Whites": [
+    "mendoza",
+    "cabernet-franc",
+    "cabernet-sauvignon",
+    "chardonnay",
+    "semillon"
+   ],
+   "Reading the Label": [
+    "mendoza",
+    "label",
+    "argentina",
+    "aging",
+    "wine-regions"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Mendoza": [
+    "mendoza",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "altitude"
+   ]
+  },
+  "gewurztraminer": {
+   "Understanding Gewürztraminer": [
+    "gewurztraminer",
+    "traminer",
+    "origins",
+    "white-wine",
+    "grape-varieties"
+   ],
+   "The Aroma Nobody Mistakes": [
+    "gewurztraminer",
+    "aroma",
+    "lychee",
+    "tasting",
+    "structure"
+   ],
+   "Alsace: The Grape at Home": [
+    "gewurztraminer",
+    "alsace",
+    "grand-cru",
+    "france",
+    "white-wine"
+   ],
+   "Dry or Sweet: Reading the Bottle": [
+    "gewurztraminer",
+    "alsace",
+    "label",
+    "sweetness",
+    "buying"
+   ],
+   "Alto Adige and the Wider World": [
+    "gewurztraminer",
+    "alto-adige",
+    "new-zealand",
+    "washington",
+    "regions"
+   ],
+   "At the Table: Spice Meets Its Match": [
+    "gewurztraminer",
+    "food-pairing",
+    "spice",
+    "asian-food",
+    "tableside"
+   ],
+   "Serving Gewürztraminer": [
+    "gewurztraminer",
+    "serving-temperature",
+    "glassware",
+    "tableside",
+    "white-wine"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Gewürztraminer": [
+    "gewurztraminer",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "alsace"
+   ]
+  },
+  "ribera-del-duero": {
+   "Understanding Ribera del Duero": [
+    "ribera-del-duero",
+    "spain",
+    "wine-regions",
+    "duero",
+    "altitude"
+   ],
+   "The River Corridor": [
+    "ribera-del-duero",
+    "duero",
+    "golden-mile",
+    "penafiel",
+    "aranda"
+   ],
+   "Tinto Fino from the Place Side": [
+    "tinto-fino",
+    "tempranillo",
+    "ribera-del-duero",
+    "old-vines",
+    "spain"
+   ],
+   "The Aging Words, Ribera Style": [
+    "ribera-del-duero",
+    "roble",
+    "crianza",
+    "aging",
+    "labels"
+   ],
+   "The Famous Names": [
+    "ribera-del-duero",
+    "vega-sicilia",
+    "pingus",
+    "pesquera",
+    "protos"
+   ],
+   "Ribera vs Rioja at the Table": [
+    "ribera-del-duero",
+    "rioja",
+    "comparison",
+    "tempranillo",
+    "selling"
+   ],
+   "Reading the Label": [
+    "ribera-del-duero",
+    "labels",
+    "spain",
+    "back-label"
+   ],
+   "Series check": [
+    "quiz",
+    "ribera-del-duero"
+   ],
+   "Selling Ribera del Duero": [
+    "selling",
+    "capstone",
+    "ribera-del-duero",
+    "spain"
+   ]
+  },
+  "albarino": {
+   "Understanding Albariño": [
+    "albarino",
+    "galicia",
+    "white-grapes",
+    "rias-baixas",
+    "aromatics"
+   ],
+   "Rías Baixas, the Atlantic Home": [
+    "rias-baixas",
+    "galicia",
+    "albarino",
+    "atlantic",
+    "cooperatives"
+   ],
+   "Granite and Sea Air": [
+    "albarino",
+    "granite",
+    "parral",
+    "terroir",
+    "rias-baixas"
+   ],
+   "The Five Subzones": [
+    "rias-baixas",
+    "subzones",
+    "val-do-salnes",
+    "o-rosal",
+    "albarino"
+   ],
+   "Alvarinho Across the Border": [
+    "alvarinho",
+    "vinho-verde",
+    "portugal",
+    "moncao-e-melgaco"
+   ],
+   "Lees and Time": [
+    "albarino",
+    "lees",
+    "sobre-lias",
+    "aging",
+    "styles"
+   ],
+   "Seafood and the Serve": [
+    "albarino",
+    "seafood",
+    "pairing",
+    "serving"
+   ],
+   "Series check": [
+    "quiz",
+    "albarino"
+   ],
+   "Selling Albariño": [
+    "selling",
+    "capstone",
+    "albarino",
+    "seafood"
+   ]
+  },
 };

@@ -2951,6 +2951,197 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Wine Regions 2026-12-26 (Dec 28a pair), built for Elias review, not deployed ----
+  series({
+   "id": "mendoza",
+   "title": "Mendoza",
+   "titleParts": [
+    "Mendoza"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Argentina's high desert at the foot of the Andes, farmed on snowmelt: the historic Primera Zona of Luján de Cuyo and Maipú, the mile high Uco Valley and its limestone districts, and the words on the label that carry legal promises.",
+   "outcomes": [
+    "Read any Mendoza label cold: province, department, district, and the aging words the law stands behind",
+    "Pour the province in contrast: Luján's ripe velvet against the Uco Valley's firm, mineral frame",
+    "Sell the altitude sentence: desert sun, snowmelt water, and vineyards past 5,000 feet"
+   ],
+   "modules": [
+    [
+     "The place",
+     [
+      "Understanding Mendoza",
+      "Water in the Desert"
+     ]
+    ],
+    [
+     "The first zone",
+     [
+      "Luján de Cuyo: The First Zone",
+      "Maipú: The Warm Neighbor"
+     ]
+    ],
+    [
+     "The Uco Valley",
+     [
+      "The Uco Valley",
+      "Three Districts of the Uco"
+     ]
+    ],
+    [
+     "In the glass",
+     [
+      "Malbec from the Place Side",
+      "Cabernet, Franc, and the Whites"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Reading the Label",
+      "QUIZ:Series check",
+      "Selling Mendoza"
+     ]
+    ]
+   ]
+  }),
+  // ---- Grape Varieties 2026-12-26 (Dec 28a pair), built for Elias review, not deployed ----
+  series({
+   "id": "gewurztraminer",
+   "title": "Gewürztraminer",
+   "titleParts": [
+    "Gewürztraminer"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The pink grape that pours gold and smells like lychee and roses: Alsace at home, the dry to sweet puzzle and how to read it off the label, Alto Adige and the wider world, and the spice table it was born to serve.",
+   "outcomes": [
+    "Name the grape blind from one smell, lychee, rose, and ginger, and say why the lychee note is chemistry",
+    "Read any Alsace bottle's sweetness off the label before you pour: the harvest words, the printed scale, the producer",
+    "Pour it properly cold beside spice, smoke, and Munster, and sell the smell instead of the name"
+   ],
+   "modules": [
+    [
+     "The grape",
+     [
+      "Understanding Gewürztraminer",
+      "The Aroma Nobody Mistakes"
+     ]
+    ],
+    [
+     "Alsace and the label",
+     [
+      "Alsace: The Grape at Home",
+      "Dry or Sweet: Reading the Bottle"
+     ]
+    ],
+    [
+     "The wider world",
+     [
+      "Alto Adige and the Wider World"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "At the Table: Spice Meets Its Match",
+      "Serving Gewürztraminer",
+      "QUIZ:Series check",
+      "Selling Gewürztraminer"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Regions 2026-12-26 (Dec 28b pair), built for Elias review, not deployed ----
+  series({
+   "id": "ribera-del-duero",
+   "title": "Ribera del Duero",
+   "titleParts": [
+    "Ribera",
+    "Del",
+    "Duero"
+   ],
+   "row": "Wine Regions",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Spain's high plateau red: Tinto Fino farmed at up to 3,600 feet along the Duero, where frost can strike in June and harvest nights fall thirty degrees. The river corridor from San Esteban to the Golden Mile, Vega Sicilia and Pingus, Roble to Gran Reserva, and the head to head with Rioja, taught for the steakhouse floor.",
+   "outcomes": [
+    "Place any Ribera on the river, east, center, or Golden Mile west, and know the shape of the wine before it pours",
+    "Read the back label like the Consejo wrote it: Roble's three month floor, the Crianza to Gran Reserva ladder, and the great names that skip it",
+    "Pour Ribera against Rioja with one sorting question, and sell the plateau's power beside char and fat"
+   ],
+   "modules": [
+    [
+     "The high plateau",
+     [
+      "Understanding Ribera del Duero",
+      "The River Corridor",
+      "Tinto Fino from the Place Side"
+     ]
+    ],
+    [
+     "Words and names",
+     [
+      "The Aging Words, Ribera Style",
+      "The Famous Names",
+      "Ribera vs Rioja at the Table",
+      "Reading the Label"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Ribera del Duero"
+     ]
+    ]
+   ]
+  }),
+  // ---- Grape Varieties 2026-12-26 (Dec 28b pair), built for Elias review, not deployed ----
+  series({
+   "id": "albarino",
+   "title": "Albariño",
+   "titleParts": [
+    "Albariño"
+   ],
+   "row": "Grape Varieties",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "The white grape of the Galician rías: peach, citrus, and blossom over a line of salt, grown on granite pergolas above the Atlantic inlets. Its five subzones, its lees aged second life, its Portuguese self Alvarinho across the Minho, and the seafood sell, taught for the floor.",
+   "outcomes": [
+    "Name the grape's signature in one breath, peach, citrus, blossom, salt, and pour it at the temperature that keeps the perfume alive",
+    "Work the map a guest can use: Salnés the benchmark, O Rosal and Condado the blenders, Soutomaior the footnote, Ulla the frontier",
+    "Sell the ladder from young and salty to lees aged and long kept, and cross the river to Alvarinho when the guest wants more body"
+   ],
+   "modules": [
+    [
+     "The grape and its home",
+     [
+      "Understanding Albariño",
+      "Rías Baixas, the Atlantic Home",
+      "Granite and Sea Air"
+     ]
+    ],
+    [
+     "The map and the border",
+     [
+      "The Five Subzones",
+      "Alvarinho Across the Border"
+     ]
+    ],
+    [
+     "Styles and the table",
+     [
+      "Lees and Time",
+      "Seafood and the Serve",
+      "QUIZ:Series check",
+      "Selling Albariño"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
