@@ -558,7 +558,7 @@ export const courses = [
    "row": "Wine Regions",
    "level": "Intermediate",
    "tier": "premium",
-   "synopsis": "Cool limestone hills in the west, warm open plains in the east, and Cabernet, Rhone blends, and old vine Zinfandel along one dial. Know which Paso is in the glass.",
+   "synopsis": "Cool limestone hills in the west, warm open plains in the east, and Cabernet, Rhône blends, and old vine Zinfandel along one dial. Know which Paso is in the glass.",
    "outcomes": [
     "Know the 7 core districts apart in the glass",
     "Read the west to east dial in any Paso bottle",
@@ -2084,10 +2084,10 @@ export const courses = [
    "row": "Winemaking",
    "level": "All levels",
    "tier": "premium",
-   "synopsis": "Most of the world's great wines are blends, and this course teaches the decisions behind them: what each grape is hired to do, how Bordeaux and the Rhone cast their recipes, how Champagne blends across years, and how to sell the blend with confidence.",
+   "synopsis": "Most of the world's great wines are blends, and this course teaches the decisions behind them: what each grape is hired to do, how Bordeaux and the Rhône cast their recipes, how Champagne blends across years, and how to sell the blend with confidence.",
    "outcomes": [
     "Name the job each grape does in a blend: structure, fruit, acidity, color, perfume",
-    "Explain Bordeaux's two banks, the Rhone recipe, and Champagne's reserve wines in plain table language",
+    "Explain Bordeaux's two banks, the Rhône recipe, and Champagne's reserve wines in plain table language",
     "Read any blend in thirty seconds and answer the guest who thinks blends are lesser wines"
    ],
    "modules": [
@@ -2228,10 +2228,10 @@ export const courses = [
    "row": "Grape Varieties",
    "level": "Intermediate",
    "tier": "premium",
-   "synopsis": "The sun loving grape behind Garnacha, Chateauneuf-du-Pape, Cannonau, and Tavel. Pale color, warm red fruit, century old vines, and a family that pours red, white, and pink.",
+   "synopsis": "The sun loving grape behind Garnacha, Châteauneuf-du-Pape, Cannonau, and Tavel. Pale color, warm red fruit, century old vines, and a family that pours red, white, and pink.",
    "outcomes": [
     "Explain Grenache's signature in one line: pale color, ripe red fruit, soft tannin, real warmth",
-    "Place the grape at home: Aragon and Priorat, the southern Rhone, Sardinia, Barossa, and the Rhone Rangers' California",
+    "Place the grape at home: Aragon and Priorat, the southern Rhône, Sardinia, Barossa, and the Rhone Rangers' California",
     "Answer the guest who judges by color, and climb the Grenache ladder from glass pour to Priorat"
    ],
    "modules": [
@@ -2721,7 +2721,7 @@ export const courses = [
    "row": "Wine Regions",
    "level": "Intermediate",
    "tier": "premium",
-   "synopsis": "A terraced gorge in northern Portugal, fenced in 1756 and farmed by hand ever since: the schist, the three zones from gentle Regua to the fierce border country, the great quintas around Pinhao, and the dry reds that turned Port's valley into a whole cellar. The steakhouse red your guests have not discovered yet.",
+   "synopsis": "A terraced gorge in northern Portugal, fenced in 1756 and farmed by hand ever since: the schist, the three zones from gentle Régua to the fierce border country, the great quintas around Pinhão, and the dry reds that turned Port's valley into a whole cellar. The steakhouse red your guests have not discovered yet.",
    "outcomes": [
     "Walk the valley west to east: Baixo Corgo, Cima Corgo, Douro Superior, and say what changes at each bend",
     "Sell the dry reds against Napa and Bordeaux on structure, story, and price, and bridge Spanish wine lovers across the border",

@@ -6,11 +6,11 @@ export const FAQS = [
   },
   {
     q: 'How much time does a course take?',
-    a: 'Less than you think. Lessons are short, focused reads, most under ten minutes, with narration when you’d rather listen, and a quick check at the end of each series. Finish a course and keep the knowledge.',
+    a: 'Less than you think. Lessons are short, focused reads, most under ten minutes, with narration when you’d rather listen, and a quick check at the end of each course. Finish a course and keep the knowledge.',
   },
   {
     q: 'What does Premium include?',
-    a: 'Everything: every series in the library, grapes, regions, winemaking, and sparkling wines, each ending in how to sell it.',
+    a: 'Everything: every course in the library, grapes, regions, winemaking, and sparkling wines, each ending in how to sell it.',
   },
   {
     q: 'Can I cancel Premium anytime?',
@@ -18,7 +18,7 @@ export const FAQS = [
   },
   {
     q: 'I work in restaurants. Is this for me?',
-    a: 'Especially. Vine45 is built professionals-first, servers, bartenders, sommeliers, and wine reps, with every series ending in how to sell and serve it. Wine lovers are just as welcome.',
+    a: 'Especially. Vine45 is built professionals-first, servers, bartenders, sommeliers, and wine reps, with every course ending in how to sell and serve it. Wine lovers are just as welcome.',
   },
 ];
 
