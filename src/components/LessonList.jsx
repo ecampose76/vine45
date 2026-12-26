@@ -12,7 +12,7 @@ import { courseIntentState, savePurchaseIntent } from '../lib/intent.js';
 // filled element; violet appears only as the active-tab underline.
 
 // No video in the MVP: legacy 'video' lessons are read lessons with audio.
-const TYPE_LABEL = { read: 'Read', quiz: 'Quiz', video: 'Read' };
+const TYPE_LABEL = { read: 'Read', quiz: 'Series check', video: 'Read' };
 
 // One-line hook under the title: the lesson's first takeaway when it's real
 // copy (Cabernet), otherwise quiet type/module meta, never placeholder text.
