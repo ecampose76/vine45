@@ -4,6 +4,13 @@
 // component changes. All functions are async-shaped for that reason.
 import { courses as bundled, firstFiveIds, rowOrder, trendingIds } from './catalog.js';
 import { collections } from './collections.js';
+import {
+  addedOn,
+  courseTiers,
+  learnNext,
+  learningPaths,
+  merchCollections,
+} from './merchandising.js';
 import { supabase } from '../lib/supabase.js';
 
 // Catalog source: the bundled catalog is public metadata only (titles,
@@ -368,6 +375,97 @@ export async function searchLessons(query, limit = 48) {
 
 export function courseQuizCount(course) {
   return courseLessons(course).filter((l) => l.type === 'quiz').length;
+}
+
+// ---- Merchandising layer (data/merchandising.js) -------------------------
+// Editorial structure over the catalog: level tiers, learning paths,
+// curated collections, the Learn next map, and real add dates. Every
+// resolver filters ids against the live catalog, so entries naming a
+// course that has not landed yet stay hidden until it exists, and
+// only finished courses ever surface.
+
+const byId = (id) => courses.find((c) => c.id === id);
+const resolveIds = (ids) => (ids ?? []).map(byId).filter(Boolean);
+
+// Level tier for display, preferred over the catalog level label.
+export function getCourseTierSync(courseOrId) {
+  const id = typeof courseOrId === 'string' ? courseOrId : courseOrId?.id;
+  return courseTiers[id] ?? null;
+}
+
+// A path renders once at least this many of its courses are live.
+const PATH_MIN_COURSES = 3;
+
+export function getPathsSync() {
+  return learningPaths
+    .map((p) => ({ ...p, courses: resolveIds(p.courseIds) }))
+    .filter((p) => p.courses.length >= PATH_MIN_COURSES);
+}
+
+export function getPathSync(pathId) {
+  return getPathsSync().find((p) => p.id === pathId) ?? null;
+}
+
+// The first visible path a course belongs to, with its position in
+// that path (positions count live courses only, so the badge never
+// points past a course that has not landed).
+export function getPathMembershipSync(courseId) {
+  for (const path of getPathsSync()) {
+    const idx = path.courses.findIndex((c) => c.id === courseId);
+    if (idx >= 0) return { path, position: idx + 1, total: path.courses.length };
+  }
+  return null;
+}
+
+// A shelf renders once it holds at least minCourses live courses
+// (default 3; Sweet, Fortified, and Faulted carries its own floor).
+export function getMerchCollectionsSync() {
+  return merchCollections
+    .map((c) => ({ ...c, courses: resolveIds(c.courseIds) }))
+    .filter((c) => c.courses.length >= (c.minCourses ?? 3));
+}
+
+// Featured rotation: one launch collection per ISO week, picked by
+// week number so the slot turns over on a fixed editorial schedule.
+// The two shelves after it in the rotation follow as regular rows,
+// and any non-launch shelf that qualifies (the pairing shelves, once
+// their courses land) renders after those.
+function isoWeekNumber(date) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
+}
+
+export function getHomeCollectionsSync(now = new Date()) {
+  const all = getMerchCollectionsSync();
+  const launch = all.filter((c) => c.launch);
+  const extra = all.filter((c) => !c.launch);
+  if (!launch.length) return { featured: null, more: [], extra };
+  const start = isoWeekNumber(now) % launch.length;
+  const rotated = launch.map((_, i) => launch[(start + i) % launch.length]);
+  return { featured: rotated[0], more: rotated.slice(1, 3), extra };
+}
+
+// Learn next steps for a course: editorial next courses with their
+// reasons, resolved against the live catalog.
+export function getLearnNextSync(courseId) {
+  return (learnNext[courseId] ?? [])
+    .map((step) => ({ course: byId(step.id), reason: step.reason }))
+    .filter((s) => s.course);
+}
+
+// Just added: the courses from the newest recorded add date that is
+// actually present in the catalog, in catalog order.
+export function getJustAddedSync() {
+  const dates = Object.keys(addedOn).sort().reverse();
+  for (const date of dates) {
+    const present = new Set(resolveIds(addedOn[date]).map((c) => c.id));
+    const found = courses.filter((c) => present.has(c.id));
+    if (found.length) return found;
+  }
+  return [];
 }
 
 // ---- Premium lesson content ----------------------------------------------
