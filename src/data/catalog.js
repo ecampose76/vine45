@@ -3805,6 +3805,55 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Wine Styles 2026-12-27 (final course), built for Elias review, not deployed ----
+  series({
+   "id": "organic-and-biodynamic",
+   "title": "Organic and Biodynamic Wine",
+   "titleParts": [
+    "Organic and",
+    "Biodynamic Wine"
+   ],
+   "row": "Wine Styles",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Wine that starts in the soil: what organic certification actually requires in the vineyard, the two rulebooks behind the label and how to read its seals, Steiner's biodynamic farm with its preparations and calendar, and the honest answers for the table.",
+   "outcomes": [
+    "State what organic certification requires in the vineyard, and what the permitted copper and sulfur are doing there",
+    "Read any label cold: the USDA tiers, the European rules, the Demeter and Biodyvin seals, and the uncertified claims",
+    "Answer the taste, health, headache, and price questions honestly, in one breath each"
+   ],
+   "modules": [
+    [
+     "The farming",
+     [
+      "Farming First",
+      "Organic in the Vineyard"
+     ]
+    ],
+    [
+     "The rules",
+     [
+      "Two Rulebooks",
+      "Reading the Label"
+     ]
+    ],
+    [
+     "Biodynamics",
+     [
+      "Biodynamics: The Farm as an Organism",
+      "The Preparations and the Calendar"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Does It Taste Different?",
+      "QUIZ:Series check",
+      "Sell It at the Table"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears

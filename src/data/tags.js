@@ -5424,4 +5424,67 @@ export const lessonTags = {
     "budget"
    ]
   },
+  "organic-and-biodynamic": {
+   "Farming First": [
+    "organic-and-biodynamic",
+    "farming",
+    "vineyard",
+    "organic"
+   ],
+   "Organic in the Vineyard": [
+    "organic-and-biodynamic",
+    "organic",
+    "certification",
+    "copper",
+    "sulfur",
+    "cover-crops"
+   ],
+   "Two Rulebooks": [
+    "organic-and-biodynamic",
+    "organic",
+    "usda",
+    "eu",
+    "sulfites",
+    "label"
+   ],
+   "Reading the Label": [
+    "organic-and-biodynamic",
+    "label",
+    "certification",
+    "demeter",
+    "biodyvin",
+    "ecocert"
+   ],
+   "Biodynamics: The Farm as an Organism": [
+    "organic-and-biodynamic",
+    "biodynamic",
+    "steiner",
+    "demeter",
+    "farm"
+   ],
+   "The Preparations and the Calendar": [
+    "organic-and-biodynamic",
+    "biodynamic",
+    "preparations",
+    "calendar",
+    "maria-thun"
+   ],
+   "Does It Taste Different?": [
+    "organic-and-biodynamic",
+    "tasting",
+    "biodynamic",
+    "estates"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Sell It at the Table": [
+    "organic-and-biodynamic",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "sulfites"
+   ]
+  },
 };

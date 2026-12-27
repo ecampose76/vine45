@@ -3635,5 +3635,40 @@ export const lessonMetadata = {
  "selling-wine-by-budget-l8": {
   "minutes": 5,
   "hook": "The named, hinted, and silent budgets all get the same full service."
+ },
+ "organic-and-biodynamic-l1": {
+  "minutes": 5,
+  "hook": "Everything in the glass starts in the vineyard; the cellar refines what farming delivered."
+ },
+ "organic-and-biodynamic-l2": {
+  "minutes": 5,
+  "hook": "Organic certification bans synthetic pesticides, herbicides, and fungicides in the vineyard, and an inspector checks the records."
+ },
+ "organic-and-biodynamic-l3": {
+  "minutes": 5,
+  "hook": "USDA organic wine means organically grown grapes and no added sulfites; made with organic grapes allows added sulfites up to 100 parts per million."
+ },
+ "organic-and-biodynamic-l4": {
+  "minutes": 5,
+  "hook": "A seal means an audit: USDA Organic and European certifiers such as Ecocert check records and rows every year."
+ },
+ "organic-and-biodynamic-l5": {
+  "minutes": 5,
+  "hook": "Biodynamics began with Steiner's 1924 lectures and treats the farm as one self-sustaining organism."
+ },
+ "organic-and-biodynamic-l6": {
+  "minutes": 5,
+  "hook": "Preparations 500 and 501 are horn manure for the soil and horn silica for the vines, used in small, scheduled doses."
+ },
+ "organic-and-biodynamic-l7": {
+  "minutes": 5,
+  "hook": "There is no organic or biodynamic flavor; farming shows up as fruit quality and site expression."
+ },
+ "organic-and-biodynamic-l8": {
+  "minutes": 4
+ },
+ "organic-and-biodynamic-l9": {
+  "minutes": 5,
+  "hook": "The explanation is one breath: farmed without synthetic sprays, checked by an inspector, priced by the work."
  }
 };

@@ -110,6 +110,7 @@ const OVERRIDES = {
   'cheese-and-charcuterie': 'B', // overnight 2026-12-26 (Dec 31b half), narrator set for this course
   'pairing-with-dessert': 'G', // overnight 2026-12-26 (Dec 31b half), narrator set for this course
   'selling-wine-by-budget': 'H', // overnight 2026-12-26 (Dec 31b half), narrator set for this course
+  'organic-and-biodynamic': 'I', // overnight 2026-12-27 (final course), narrator set for this course
 };
 
 // FNV-1a hash of the series id → stable pseudo-random rotation slot.

@@ -90,7 +90,7 @@ export const courseTiers = {
   'sweet-wine': 'Core',
   'selling-wine-by-budget': 'Core',
   fermentation: 'Core',
-  'sustainable-organic-and-biodynamic': 'Core',
+  'organic-and-biodynamic': 'Core',
   'pairing-with-italian-food': 'Core',
   'pairing-with-french-food': 'Core',
   'pairing-with-japanese-food': 'Core',
@@ -581,9 +581,9 @@ export const learnNext = {
     { id: 'fortified-wine', reason: 'Wines built to resist the faults you just learned.' },
   ],
   'natural-wine': [
+    { id: 'organic-and-biodynamic', reason: 'The farming half of the story: how the fruit was raised before the cellar left it alone.' },
     { id: 'orange-wine', reason: "Skin-contact whites, natural wine's closest relative." },
     { id: 'wine-faults', reason: 'Know the line between funky and faulty.' },
-    { id: 'from-vine-to-bottle', reason: 'Compare the conventional cellar, step by step.' },
   ],
   'chenin-blanc': [
     { id: 'loire-valley', reason: "Vouvray and Savennières, Chenin's home river." },
@@ -740,6 +740,11 @@ export const learnNext = {
     { id: 'handling-objections', reason: 'When the answer is no: the respectful recovery.' },
     { id: 'the-second-bottle', reason: 'The natural next sale once the first bottle lands well.' },
   ],
+  'organic-and-biodynamic': [
+    { id: 'natural-wine', reason: 'The cellar half of the low intervention story: this course raised the fruit, that one leaves it alone.' },
+    { id: 'from-vine-to-bottle', reason: 'The conventional journey from vine to bottle, step by step, for contrast.' },
+    { id: 'wine-faults', reason: 'Where farming and cellar problems surface in the glass, and how to call them.' },
+  ],
 };
 
 // ---- Add dates -------------------------------------------------------
@@ -763,4 +768,5 @@ export const addedOn = {
   ],
   '2026-12-25': ['marlborough', 'gamay', 'barossa-valley', 'zinfandel'],
   '2026-12-26': ['ribera-del-duero', 'albarino', 'mendoza', 'gewurztraminer', 'tokaj', 'gruner-veltliner', 'stellenbosch', 'sweet-wine', 'pairing-with-italian-food', 'pairing-with-french-food', 'pairing-with-japanese-food', 'pairing-with-mexican-food', 'pairing-with-chinese-food', 'pairing-with-indian-food', 'pairing-with-spicy-cuisines', 'pairing-with-seafood', 'cheese-and-charcuterie', 'pairing-with-dessert', 'selling-wine-by-budget'],
+  '2026-12-27': ['organic-and-biodynamic'],
 };
