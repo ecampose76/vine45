@@ -9,11 +9,13 @@ export const supabase = createClient(url, anonKey);
 
 // Audio lives in the private Cloudflare R2 bucket vine45-audio at
 // <course-id>/<file>.mp3, served through presigned URLs minted by the
-// audio-url Edge Function for Premium accounts. The Supabase 'audio'
-// bucket copy remains as a signed-URL fallback if R2 or the function
-// fails. Lesson metadata carries the same path prefixed with 'audio/';
-// that prefix is stripped to derive the storage path. There is no
-// public copy: narration is part of the paid content.
+// audio-url Edge Function: Premium accounts for premium courses,
+// anyone for free courses (2026-12-27). The Supabase 'audio' bucket
+// copy remains as a signed-URL fallback if R2 or the function fails;
+// its storage policies split by course tier the same way. Lesson
+// metadata carries the same path prefixed with 'audio/'; that prefix
+// is stripped to derive the storage path. There is no public copy of
+// premium-course narration: it is part of the paid content.
 export function audioStoragePath(lesson) {
   const meta = lesson?.audio;
   if (!meta) return null;
