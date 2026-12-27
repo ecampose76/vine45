@@ -15,7 +15,7 @@ import { friendlyError } from '../lib/friendlyError.js';
 function planSubline(isPremium, billing) {
   if (!isPremium) {
     if (billing?.hasPriorSubscription) return 'Your Premium ended. Restart it any time.';
-    return 'Free to browse. Premium opens every course.';
+    return 'Free courses are fully open. Premium opens every course.';
   }
   const status = billing?.subscriptionStatus;
   const end = billing?.currentPeriodEnd ? new Date(billing.currentPeriodEnd) : null;

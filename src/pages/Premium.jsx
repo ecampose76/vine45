@@ -23,9 +23,10 @@ function formatDate(iso) {
   });
 }
 
-// Premium page + paywall destination. Quiet by design. All current
-// courses are Premium; a free account browses the library. Prices are
-// display values from content.js, the real charge is set in Stripe.
+// Premium page + paywall destination. Quiet by design. Most courses
+// are Premium; the free courses are open in full to everyone
+// (2026-12-27). Prices are display values from content.js, the real
+// charge is set in Stripe.
 //
 // Since the 2026-12-22 signup audit this page is also the checkout
 // step: plan toggle, order summary, Terms checkbox, and the button

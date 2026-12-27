@@ -78,7 +78,7 @@ function AuthForm({ mode }) {
       <h1 className="page-title">{isSignup ? 'Join Vine45' : 'Sign in'}</h1>
       <p className="meta auth-sub">
         {isSignup
-          ? 'A free account lets you browse the library and save your progress. Premium opens every course.'
+          ? 'A free account lets you learn the free courses in full and save your progress. Premium opens every course.'
           : 'Sign in to continue to your courses.'}
       </p>
 

@@ -5,7 +5,7 @@ import { PREMIUM_PRICE_MONTHLY, PREMIUM_PRICE_YEARLY } from '../data/content.js'
 const TERMS = [
   ['1. The service', 'Vine45 provides online wine education courses and quizzes. Course content is for your personal learning; it does not replace formal qualifications.'],
   ['2. Accounts', 'You are responsible for your account and password. Tell us promptly about any unauthorized use. You must be of legal drinking age in your jurisdiction to use Vine45.'],
-  ['3. Free and Premium plans', 'A free account can browse the catalog. Premium is a recurring subscription that opens the full catalog while active. Prices are shown before purchase and may change with notice.'],
+  ['3. Free and Premium plans', 'A free account can browse the catalog and take the free courses in full. Premium is a recurring subscription that opens the full catalog while active. Prices are shown before purchase and may change with notice.'],
   // Prices come from the single pricing source (finding 35): a
   // hardcoded copy here would silently drift from the checkout price.
   ['4. Billing and cancellation', `Your first Premium subscription starts with a 7-day free trial. After the trial, Premium is ${PREMIUM_PRICE_MONTHLY} per month or ${PREMIUM_PRICE_YEARLY} per year, and it renews automatically until canceled. Cancel anytime in Settings; access continues until the end of the paid period. Payments are non-refundable except where required by law.`],
