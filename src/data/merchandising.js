@@ -684,6 +684,36 @@ export const learnNext = {
     { id: "fortified-wine", reason: "The other sweet shelf, where the sweetness comes from spirit." },
     { id: "riesling", reason: "The grape behind the late harvest classics." },
     { id: "chenin-blanc", reason: "The Loire grape that noble rot loves." },
+  ],
+  'pairing-with-italian-food': [
+    { id: 'pairing-with-french-food', reason: 'The other great European table, where the sauce makes the call.' },
+    { id: 'sangiovese', reason: 'The grape behind half the matches in this course, in full.' },
+    { id: 'pairing-at-the-steakhouse', reason: 'The same instincts, aimed at the steakhouse menu.' },
+  ],
+  'pairing-with-french-food': [
+    { id: 'pairing-with-italian-food', reason: 'Across the Alps, tomato and olive oil take over from butter and cream.' },
+    { id: 'burgundy', reason: 'The region behind the cooked-in-wine classics, vineyard by vineyard.' },
+    { id: 'bordeaux', reason: 'The home of the roast-meat table this course keeps returning to.' },
+  ],
+  'pairing-with-japanese-food': [
+    { id: 'riesling', reason: 'The pour this course reaches for most, in full.' },
+    { id: 'sparkling-wines', reason: 'Bubbles are the other great answer to salt and delicacy.' },
+    { id: 'pairing-with-chinese-food', reason: 'Another umami-first table, with heat in the mix.' },
+  ],
+  'pairing-with-mexican-food': [
+    { id: "pairing-with-indian-food", reason: "Another table where heat is one note among many, answered with acid and a little sweetness." },
+    { id: "albarino", reason: "The pour the ceviche lesson reaches for, in full." },
+    { id: "pairing-principles", reason: "The levers under every match in this course, taught in full." },
+  ],
+  'pairing-with-chinese-food': [
+    { id: "pairing-with-japanese-food", reason: "The neighboring table: delicacy, salt, and the same love of Riesling." },
+    { id: "riesling", reason: "The pour this course reaches for most, in full." },
+    { id: "gewurztraminer", reason: "The aromatic answer to Sichuan spice, grape by grape." },
+  ],
+  'pairing-with-indian-food': [
+    { id: "pairing-with-mexican-food", reason: "Another heat table, where lime and acid do the work sweetness does here." },
+    { id: "rose-wines", reason: "The pour that splits the difference across a mixed Indian table." },
+    { id: "pairing-principles", reason: "The levers under every match in this course, taught in full." },
   ]
 };
 
@@ -707,5 +737,5 @@ export const addedOn = {
     'malbec',
   ],
   '2026-12-25': ['marlborough', 'gamay', 'barossa-valley', 'zinfandel'],
-  '2026-12-26': ['ribera-del-duero', 'albarino', 'mendoza', 'gewurztraminer', 'tokaj', 'gruner-veltliner', 'stellenbosch', 'sweet-wine'],
+  '2026-12-26': ['ribera-del-duero', 'albarino', 'mendoza', 'gewurztraminer', 'tokaj', 'gruner-veltliner', 'stellenbosch', 'sweet-wine', 'pairing-with-italian-food', 'pairing-with-french-food', 'pairing-with-japanese-food', 'pairing-with-mexican-food', 'pairing-with-chinese-food', 'pairing-with-indian-food'],
 };

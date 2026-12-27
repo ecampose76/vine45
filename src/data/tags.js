@@ -4761,4 +4761,378 @@ export const lessonTags = {
     "tableside"
    ]
   },
+  "pairing-with-italian-food": {
+   "The Italian Table": [
+    "pairing-with-italian-food",
+    "italian-food",
+    "pairing",
+    "olive-oil",
+    "italy"
+   ],
+   "Pasta Is a Sauce Problem": [
+    "pairing-with-italian-food",
+    "pasta",
+    "sauce",
+    "pairing",
+    "italy"
+   ],
+   "Tomato Changes Everything": [
+    "pairing-with-italian-food",
+    "tomato",
+    "barbera",
+    "chianti",
+    "acid",
+    "pairing"
+   ],
+   "Pizza Night": [
+    "pairing-with-italian-food",
+    "pizza",
+    "lambrusco",
+    "prosecco",
+    "pairing"
+   ],
+   "The Rich North": [
+    "pairing-with-italian-food",
+    "risotto",
+    "nebbiolo",
+    "barolo",
+    "polenta",
+    "pairing"
+   ],
+   "From the Grill": [
+    "pairing-with-italian-food",
+    "grill",
+    "chianti",
+    "brunello",
+    "osso-buco",
+    "pairing"
+   ],
+   "Italian Seafood": [
+    "pairing-with-italian-food",
+    "seafood",
+    "vermentino",
+    "verdicchio",
+    "fritto-misto",
+    "pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Sell the Italian Table": [
+    "pairing-with-italian-food",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "italy"
+   ]
+  },
+  "pairing-with-french-food": {
+   "Sauce Is the Dish": [
+    "pairing-with-french-food",
+    "french-food",
+    "pairing",
+    "sauce"
+   ],
+   "Cooked in Wine": [
+    "pairing-with-french-food",
+    "french-food",
+    "burgundy",
+    "pairing",
+    "braise"
+   ],
+   "The Bordeaux Table": [
+    "pairing-with-french-food",
+    "french-food",
+    "bordeaux",
+    "lamb",
+    "duck"
+   ],
+   "The Loire Garden": [
+    "pairing-with-french-food",
+    "french-food",
+    "loire",
+    "goat-cheese",
+    "pairing"
+   ],
+   "The Rich East": [
+    "pairing-with-french-food",
+    "french-food",
+    "alsace",
+    "riesling",
+    "pairing"
+   ],
+   "The Sunny South": [
+    "pairing-with-french-food",
+    "french-food",
+    "provence",
+    "rose",
+    "pairing"
+   ],
+   "The Hard Cases": [
+    "pairing-with-french-food",
+    "french-food",
+    "pairing",
+    "vegetables",
+    "cheese"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Sell the French Table": [
+    "pairing-with-french-food",
+    "french-food",
+    "selling-wine",
+    "capstone",
+    "tableside"
+   ]
+  },
+  "pairing-with-japanese-food": {
+   "Delicacy Is the Rule": [
+    "pairing-with-japanese-food",
+    "japanese-food",
+    "pairing",
+    "umami",
+    "dashi"
+   ],
+   "Sushi, Fish by Fish": [
+    "pairing-with-japanese-food",
+    "sushi",
+    "nigiri",
+    "pairing",
+    "japanese-food"
+   ],
+   "Sashimi, Pure and Cold": [
+    "pairing-with-japanese-food",
+    "sashimi",
+    "pairing",
+    "japanese-food"
+   ],
+   "The Roll Canon": [
+    "pairing-with-japanese-food",
+    "sushi",
+    "rolls",
+    "pairing",
+    "japanese-food"
+   ],
+   "Fried and Crisp": [
+    "pairing-with-japanese-food",
+    "tempura",
+    "katsu",
+    "pairing",
+    "japanese-food"
+   ],
+   "Off the Grill": [
+    "pairing-with-japanese-food",
+    "yakitori",
+    "robata",
+    "pairing",
+    "japanese-food"
+   ],
+   "Noodles and Broths": [
+    "pairing-with-japanese-food",
+    "ramen",
+    "soba",
+    "shabu-shabu",
+    "pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Sell the Japanese Table": [
+    "pairing-with-japanese-food",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "japanese-food"
+   ]
+  },
+  "pairing-with-mexican-food": {
+   "The Flavor Logic of the Mexican Table": [
+    "pairing-with-mexican-food",
+    "mexican-food",
+    "pairing",
+    "flavor-logic",
+    "lime"
+   ],
+   "Tacos: Al Pastor and Baja Fish": [
+    "pairing-with-mexican-food",
+    "mexican-food",
+    "tacos",
+    "al-pastor",
+    "fish-tacos"
+   ],
+   "Moles: The Deep Sauces": [
+    "pairing-with-mexican-food",
+    "mexican-food",
+    "mole",
+    "puebla",
+    "oaxaca"
+   ],
+   "Ceviche and Aguachile": [
+    "pairing-with-mexican-food",
+    "mexican-food",
+    "ceviche",
+    "aguachile",
+    "seafood"
+   ],
+   "The Slow Dishes: Birria, Pozole, Nogada": [
+    "pairing-with-mexican-food",
+    "mexican-food",
+    "birria",
+    "pozole",
+    "chiles-en-nogada"
+   ],
+   "The Hard Cases": [
+    "pairing-with-mexican-food",
+    "mexican-food",
+    "salsa",
+    "queso-fundido",
+    "elotes"
+   ],
+   "Reading the Guest's Order": [
+    "pairing-with-mexican-food",
+    "mexican-food",
+    "pairing",
+    "tableside",
+    "mixed-table"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Wine with Mexican Food": [
+    "pairing-with-mexican-food",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "mexican-food"
+   ]
+  },
+  "pairing-with-chinese-food": {
+   "One Cuisine, Many Kitchens": [
+    "pairing-with-chinese-food",
+    "chinese-food",
+    "pairing",
+    "regions",
+    "balance"
+   ],
+   "Cantonese: Dim Sum and Delicate Seafood": [
+    "pairing-with-chinese-food",
+    "cantonese",
+    "dim-sum",
+    "seafood",
+    "sparkling"
+   ],
+   "Sichuan: Mala and the Dishes That Bite Back": [
+    "pairing-with-chinese-food",
+    "sichuan",
+    "mala",
+    "chili",
+    "riesling"
+   ],
+   "Peking Duck and the Rich Roasts": [
+    "pairing-with-chinese-food",
+    "peking-duck",
+    "roasts",
+    "pinot-noir",
+    "sparkling"
+   ],
+   "Shanghai: Sweet, Savory, and Slow": [
+    "pairing-with-chinese-food",
+    "shanghai",
+    "xiaolongbao",
+    "red-braising",
+    "riesling"
+   ],
+   "Hot Pot and the Shared Table": [
+    "pairing-with-chinese-food",
+    "hot-pot",
+    "chongqing",
+    "sharing",
+    "riesling"
+   ],
+   "One Bottle, Six Dishes": [
+    "pairing-with-chinese-food",
+    "family-style",
+    "tea",
+    "baijiu",
+    "tableside"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Wine with Chinese Food": [
+    "pairing-with-chinese-food",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "chinese-food"
+   ]
+  },
+  "pairing-with-indian-food": {
+   "Heat Is Only One Note": [
+    "pairing-with-indian-food",
+    "indian-food",
+    "pairing",
+    "heat",
+    "spice"
+   ],
+   "From the Tandoor": [
+    "pairing-with-indian-food",
+    "indian-food",
+    "tandoor",
+    "pairing",
+    "sparkling"
+   ],
+   "The Creamy Tomato Curries": [
+    "pairing-with-indian-food",
+    "indian-food",
+    "curry",
+    "riesling",
+    "gewurztraminer"
+   ],
+   "Biryani and the Rice Dishes": [
+    "pairing-with-indian-food",
+    "indian-food",
+    "biryani",
+    "pairing",
+    "riesling"
+   ],
+   "The South: Dosa, Coconut, and Tamarind": [
+    "pairing-with-indian-food",
+    "indian-food",
+    "dosa",
+    "pairing",
+    "tamarind"
+   ],
+   "The Vegetarian Table": [
+    "pairing-with-indian-food",
+    "indian-food",
+    "vegetarian",
+    "chaat",
+    "pairing"
+   ],
+   "The Hard Cases": [
+    "pairing-with-indian-food",
+    "indian-food",
+    "heat",
+    "pairing",
+    "tableside"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Wine with Indian Food": [
+    "pairing-with-indian-food",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "indian-food"
+   ]
+  },
 };

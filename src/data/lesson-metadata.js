@@ -3266,5 +3266,215 @@ export const lessonMetadata = {
  "sweet-wine-l9": {
   "minutes": 5,
   "hook": "Sweet wine sells by the suggestion, not the list: a ten second offer when the dessert menu lands is the whole difference."
+ },
+ "pairing-with-italian-food-l1": {
+  "minutes": 5,
+  "hook": "Italian food leads with acidity and olive oil, so Italian wines are built bright to match it."
+ },
+ "pairing-with-italian-food-l2": {
+  "minutes": 5,
+  "hook": "Pair the sauce, not the noodle: the pasta shape is a vehicle, the sauce decides the wine."
+ },
+ "pairing-with-italian-food-l3": {
+  "minutes": 5,
+  "hook": "The wine needs at least as much acidity as the tomato dish, and tannin should stay moderate."
+ },
+ "pairing-with-italian-food-l4": {
+  "minutes": 5,
+  "hook": "Margherita wants tomato level acidity: Barbera, bright Chianti, Lambrusco, or Prosecco."
+ },
+ "pairing-with-italian-food-l5": {
+  "minutes": 5,
+  "hook": "Butter, rice, and polenta replace olive oil and dried pasta in the north, so pour for structure and lift."
+ },
+ "pairing-with-italian-food-l6": {
+  "minutes": 5,
+  "hook": "Bistecca and tagliata belong to Sangiovese: Chianti Classico for the table, Brunello for the occasion."
+ },
+ "pairing-with-italian-food-l7": {
+  "minutes": 5,
+  "hook": "Italian seafood pours white, dry, and coastal almost every time; oak and hard tannin step on delicate fish."
+ },
+ "pairing-with-italian-food-l8": {
+  "minutes": 4
+ },
+ "pairing-with-italian-food-l9": {
+  "minutes": 5,
+  "hook": "Translate the plate: plain words for the dish, then the wine, then the one reason it fits."
+ },
+ "pairing-with-french-food-l1": {
+  "minutes": 5,
+  "hook": "In French cooking the sauce is the dish: pair the sauce, not the protein under it."
+ },
+ "pairing-with-french-food-l2": {
+  "minutes": 5,
+  "hook": "Wine braises want the wine they were cooked in, or its neighbor, poured one shelf up."
+ },
+ "pairing-with-french-food-l3": {
+  "minutes": 5,
+  "hook": "Pauillac roast lamb takes left bank, Cabernet led Bordeaux: tannin for the fat, savor for the garlic."
+ },
+ "pairing-with-french-food-l4": {
+  "minutes": 5,
+  "hook": "Loire goat cheese and Loire Sauvignon Blanc are the classic grows together match: tang for tang, chalk for chalk."
+ },
+ "pairing-with-french-food-l5": {
+  "minutes": 5,
+  "hook": "Choucroute takes dry Alsace Riesling: acid for the fermented cabbage, freshness for the pork fat."
+ },
+ "pairing-with-french-food-l6": {
+  "minutes": 5,
+  "hook": "Bouillabaisse takes dry Provencal rose: red fruit weight with white wine freshness for saffron and rouille."
+ },
+ "pairing-with-french-food-l7": {
+  "minutes": 5,
+  "hook": "Asparagus and artichokes take crisp, unoaked, high acid whites whose green flavors rhyme with the vegetable."
+ },
+ "pairing-with-french-food-l8": {
+  "minutes": 4
+ },
+ "pairing-with-french-food-l9": {
+  "minutes": 5,
+  "hook": "Ask about the sauce first, then the region: the sauce picks the family, the hometown picks the bottle."
+ },
+ "pairing-with-japanese-food-l1": {
+  "minutes": 5,
+  "hook": "Japanese flavor is built on restraint: dashi, umami, measured salt, and small, precise portions of fat."
+ },
+ "pairing-with-japanese-food-l2": {
+  "minutes": 5,
+  "hook": "Nigiri is fish plus vinegared rice, soy, and wasabi in one bite, and the wine pairs with all of it."
+ },
+ "pairing-with-japanese-food-l3": {
+  "minutes": 5,
+  "hook": "Sashimi is raw fish with no rice buffer, served cold, and it demands the coldest, cleanest pours on the list."
+ },
+ "pairing-with-japanese-food-l4": {
+  "minutes": 5,
+  "hook": "The canon is California, spicy tuna, salmon avocado, and Philadelphia rolls, and nearly all of them are packages of fat."
+ },
+ "pairing-with-japanese-food-l5": {
+  "minutes": 5,
+  "hook": "Tempura is delicate frying: light batter, gentle dip, and a pour to match, crisp dry whites or sparkling wine."
+ },
+ "pairing-with-japanese-food-l6": {
+  "minutes": 5,
+  "hook": "Robata smoke and char are the boldest flavors in the course, and cooked food finally welcomes light, low tannin reds."
+ },
+ "pairing-with-japanese-food-l7": {
+  "minutes": 5,
+  "hook": "Ramen is wine's hardest Japanese pour: light broths take crisp whites, heavy tonkotsu and miso take bubbles or an honest pass."
+ },
+ "pairing-with-japanese-food-l8": {
+  "minutes": 4
+ },
+ "pairing-with-japanese-food-l9": {
+  "minutes": 5,
+  "hook": "Sell the arc, not the dish: a dry bottle for the raw course, a fruitier bottle for rolls, glazes, and the grill."
+ },
+ "pairing-with-mexican-food-l1": {
+  "minutes": 5,
+  "hook": "Mexican flavor is brightness first: lime, freshness and salt over corn, smoke and earthy dried chile, with heat usually a warm edge."
+ },
+ "pairing-with-mexican-food-l2": {
+  "minutes": 5,
+  "hook": "Al pastor is sweet, fatty, earthy and fresh at once: dry rose first, off dry Riesling second, tannin last."
+ },
+ "pairing-with-mexican-food-l3": {
+  "minutes": 5,
+  "hook": "Mole is a sauce family, not a dish: dried chiles, nuts, seeds and spices, rich and warm with almost no acid on the plate."
+ },
+ "pairing-with-mexican-food-l4": {
+  "minutes": 5,
+  "hook": "Ceviche is the highest acid plate in the course: the wine must match the lime, pour cold, and stay light and unoaked."
+ },
+ "pairing-with-mexican-food-l5": {
+  "minutes": 5,
+  "hook": "Birria is rich, warm and savory: fruit first reds with soft tannin, cold Lambrusco, or a full dry rose."
+ },
+ "pairing-with-mexican-food-l6": {
+  "minutes": 5,
+  "hook": "Ask about the salsa before the wine: heat lives in the spoon, and sweetness, low alcohol and cold are the tools that manage it."
+ },
+ "pairing-with-mexican-food-l7": {
+  "minutes": 5,
+  "hook": "Pair to the anchor dish, and choose a bottle that fights nothing else on the table."
+ },
+ "pairing-with-mexican-food-l8": {
+  "minutes": 4
+ },
+ "pairing-with-mexican-food-l9": {
+  "minutes": 5,
+  "hook": "Sell the first glass, not the bottle: cold, crisp and by the glass is how beer drinkers become wine drinkers at this table."
+ },
+ "pairing-with-chinese-food-l1": {
+  "minutes": 5,
+  "hook": "Chinese cooking balances sweet, sour, salty, bitter and savory at once, with texture counted as a flavor."
+ },
+ "pairing-with-chinese-food-l2": {
+  "minutes": 5,
+  "hook": "Dim sum is yum cha, a tea meal of small plates, and its flavors are delicate by design."
+ },
+ "pairing-with-chinese-food-l3": {
+  "minutes": 5,
+  "hook": "Mala fuses Sichuan pepper's numb tingle with chili heat over a bass note of fermented chili bean paste."
+ },
+ "pairing-with-chinese-food-l4": {
+  "minutes": 5,
+  "hook": "Peking duck, roasted in Beijing since the 1400s, pairs richness and sweetness in a single bite."
+ },
+ "pairing-with-chinese-food-l5": {
+  "minutes": 5,
+  "hook": "Xiaolongbao carry broth that starts as aspic; black vinegar and ginger call for a fruity, high acid pour."
+ },
+ "pairing-with-chinese-food-l6": {
+  "minutes": 5,
+  "hook": "Hot pot diners cook their own bites in shared broth, so the wine refreshes many palates, not one dish."
+ },
+ "pairing-with-chinese-food-l7": {
+  "minutes": 5,
+  "hook": "One bottle for six dishes must be a diplomat: the hottest and sweetest dishes set its floor."
+ },
+ "pairing-with-chinese-food-l8": {
+  "minutes": 4
+ },
+ "pairing-with-chinese-food-l9": {
+  "minutes": 5,
+  "hook": "Replace the old memory with a working bite and sip; lead with the pour, never the argument."
+ },
+ "pairing-with-indian-food-l1": {
+  "minutes": 5,
+  "hook": "Indian dishes are built in layers of spice; heat is one note among many, not the dish itself."
+ },
+ "pairing-with-indian-food-l2": {
+  "minutes": 5,
+  "hook": "Tandoori food is charred, smoky and sauce free, so the glass has to supply the moisture and the lift."
+ },
+ "pairing-with-indian-food-l3": {
+  "minutes": 5,
+  "hook": "Butter chicken is rich before it is hot: cream and butter up front, tomato acidity under, gentle warmth."
+ },
+ "pairing-with-indian-food-l4": {
+  "minutes": 5,
+  "hook": "Biryani is a complete meal in one pot, seasoned to the grain, with raita as its built in counterweight."
+ },
+ "pairing-with-indian-food-l5": {
+  "minutes": 5,
+  "hook": "The southern plate runs on contrasts: fermented tang, coconut richness, tamarind sourness, moderate heat."
+ },
+ "pairing-with-indian-food-l6": {
+  "minutes": 5,
+  "hook": "Vegetarian dishes are the cuisine's center, built by the same sauce and fat logic as the meat dishes."
+ },
+ "pairing-with-indian-food-l7": {
+  "minutes": 5,
+  "hook": "Alcohol and tannin make chile burn worse; sweetness, cold and bubbles calm it. Pour low and off dry for heat."
+ },
+ "pairing-with-indian-food-l8": {
+  "minutes": 4
+ },
+ "pairing-with-indian-food-l9": {
+  "minutes": 5,
+  "hook": "Retire the belief that wine fails here: the wrong wine fails loudly, which makes the right one a discovery."
  }
 };

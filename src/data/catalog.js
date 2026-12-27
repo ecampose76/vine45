@@ -3320,6 +3320,275 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 30a half), built for Elias review, not deployed ----
+  series({
+   "id": "pairing-with-italian-food",
+   "title": "Pairing with Italian Food",
+   "titleParts": [
+    "Pairing with",
+    "Italian Food"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Italian food through its wine: the acidity and olive oil that run the table, pasta paired by its sauce, tomato and pizza, the butter and rice north, grilled meats, and coastal seafood, plate by plate.",
+   "outcomes": [
+    "Pair pasta by its sauce, not its shape, across tomato, cream, oil and herb, and meat families",
+    "Pour for tomato and pizza with confidence: high acid reds, Lambrusco, and Prosecco",
+    "Match the rich north, the grill, and Italian seafood to the regional wines that grew up beside them"
+   ],
+   "modules": [
+    [
+     "How Italian food thinks",
+     [
+      "The Italian Table",
+      "Pasta Is a Sauce Problem",
+      "Tomato Changes Everything"
+     ]
+    ],
+    [
+     "Plates that decide the wine",
+     [
+      "Pizza Night",
+      "The Rich North",
+      "From the Grill",
+      "Italian Seafood"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Sell the Italian Table"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 30a half), built for Elias review, not deployed ----
+  series({
+   "id": "pairing-with-french-food",
+   "title": "Pairing with French Food",
+   "titleParts": [
+    "Pairing with",
+    "French Food"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "France pairs by sauce and by hometown: the mother sauces, Burgundy's wine braises, Bordeaux's lamb and duck, the Loire's goat cheese and beurre blanc, Alsace's rich east, Provence's rose, and the hard cases that fight back.",
+   "outcomes": [
+    "Pair the sauce, not the protein: cream, butter, and wine sauces each name their wine family",
+    "Pour the region the dish came from, from Sancerre with goat cheese to Bandol with the daube",
+    "Handle the hard cases cold: asparagus, artichokes, vinaigrette, eggs, and washed rind cheese"
+   ],
+   "modules": [
+    [
+     "The French way",
+     [
+      "Sauce Is the Dish",
+      "Cooked in Wine"
+     ]
+    ],
+    [
+     "Region by region",
+     [
+      "The Bordeaux Table",
+      "The Loire Garden",
+      "The Rich East",
+      "The Sunny South"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "The Hard Cases",
+      "QUIZ:Series check",
+      "Sell the French Table"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 30a half), built for Elias review, not deployed ----
+  series({
+   "id": "pairing-with-japanese-food",
+   "title": "Pairing with Japanese Food",
+   "titleParts": [
+    "Pairing with",
+    "Japanese Food"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Wine for the Japanese table, dish by dish: the delicacy rule and why tannin dies here, the sushi fish ladder from lean to toro, sashimi at its purest, the roll canon, tempura and katsu, the robata grill and its glazes, noodles and broths, and the two pour arc that sells it all.",
+   "outcomes": [
+    "Pour up the fish ladder: crisp dry whites for lean nigiri and sashimi, sparkling or textured whites for toro",
+    "Handle the rich canon: off dry Riesling for rolls, eel sauce, katsu sauce, and tare glazed yakitori",
+    "Sell the arc at a Japanese table: a dry pour for the raw course, a fruitier pour for the cooked courses"
+   ],
+   "modules": [
+    [
+     "The logic",
+     [
+      "Delicacy Is the Rule"
+     ]
+    ],
+    [
+     "Raw and rolled",
+     [
+      "Sushi, Fish by Fish",
+      "Sashimi, Pure and Cold",
+      "The Roll Canon"
+     ]
+    ],
+    [
+     "Cooked",
+     [
+      "Fried and Crisp",
+      "Off the Grill",
+      "Noodles and Broths"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Sell the Japanese Table"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 30b half), built for Elias review, not deployed ----
+  series({
+   "id": "pairing-with-mexican-food",
+   "title": "Pairing with Mexican Food",
+   "titleParts": [
+    "Pairing with",
+    "Mexican Food"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Lime, corn, smoke and warm chile, paired dish by dish: tacos al pastor and Baja fish, the deep moles, ceviche and aguachile, birria, pozole and chiles en nogada, the hard cases, and the pours that carry a mixed Mexican table.",
+   "outcomes": [
+    "Read any Mexican plate by its forces: lime brightness, corn, smoke, freshness, and where the heat actually lives",
+    "Pour the right wine for tacos, moles, ceviche, birria, pozole and chiles en nogada without reaching for tannin",
+    "Cover a table that orders in four directions: the anchor dish, the dry rose, and the bottle and a glass play"
+   ],
+   "modules": [
+    [
+     "The cuisine",
+     [
+      "The Flavor Logic of the Mexican Table",
+      "Tacos: Al Pastor and Baja Fish"
+     ]
+    ],
+    [
+     "The deep and the bright",
+     [
+      "Moles: The Deep Sauces",
+      "Ceviche and Aguachile",
+      "The Slow Dishes: Birria, Pozole, Nogada"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "The Hard Cases",
+      "Reading the Guest's Order",
+      "QUIZ:Series check",
+      "Selling Wine with Mexican Food"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 30b half), built for Elias review, not deployed ----
+  series({
+   "id": "pairing-with-chinese-food",
+   "title": "Pairing with Chinese Food",
+   "titleParts": [
+    "Pairing with",
+    "Chinese Food"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "One cuisine, many kitchens: the balance and umami logic under Chinese cooking, Cantonese dim sum, Sichuan mala, Peking duck, Shanghai red braising, hot pot, and the one bottle that serves six dishes at a family style table.",
+   "outcomes": [
+    "Read any Chinese order by region and pour for its weight, heat and sweetness before the food lands",
+    "Pair the great dishes cold: dim sum with sparkling wine, mala with off dry Riesling, Peking duck with bubbles or Pinot Noir",
+    "Solve the family style table: one diplomat bottle, poured alongside tea, that keeps six dishes and six guests happy"
+   ],
+   "modules": [
+    [
+     "First, the map",
+     [
+      "One Cuisine, Many Kitchens",
+      "Cantonese: Dim Sum and Delicate Seafood",
+      "Sichuan: Mala and the Dishes That Bite Back"
+     ]
+    ],
+    [
+     "The great dishes",
+     [
+      "Peking Duck and the Rich Roasts",
+      "Shanghai: Sweet, Savory, and Slow",
+      "Hot Pot and the Shared Table"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "One Bottle, Six Dishes",
+      "QUIZ:Series check",
+      "Selling Wine with Chinese Food"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 30b half), built for Elias review, not deployed ----
+  series({
+   "id": "pairing-with-indian-food",
+   "title": "Pairing with Indian Food",
+   "titleParts": [
+    "Pairing with",
+    "Indian Food"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Indian food through a wine glass: the flavor logic of spice layering and heat, the tandoor, the creamy tomato curries, biryani, the coconut and tamarind south, the vegetarian table, and the pours that carry all of it.",
+   "outcomes": [
+    "Read any Indian dish by its sauce, its fat, and its heat, and name the pour before you reach the table",
+    "Pair the canon dish by dish: tandoori, butter chicken, biryani, dosa, paneer, dal, and chaat",
+    "Handle the hard cases, the vindaloo order and the mixed grill, with one bottle the whole table can share"
+   ],
+   "modules": [
+    [
+     "The cuisine",
+     [
+      "Heat Is Only One Note"
+     ]
+    ],
+    [
+     "Dish by dish",
+     [
+      "From the Tandoor",
+      "The Creamy Tomato Curries",
+      "Biryani and the Rice Dishes",
+      "The South: Dosa, Coconut, and Tamarind",
+      "The Vegetarian Table"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "The Hard Cases",
+      "QUIZ:Series check",
+      "Selling Wine with Indian Food"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
