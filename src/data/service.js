@@ -468,12 +468,14 @@ export function getJustAddedSync() {
   return [];
 }
 
-// ---- Premium lesson content ----------------------------------------------
+// ---- Protected lesson content --------------------------------------------
 // Bodies, callouts, takeaways, Follow along sentences, and quiz questions
-// live in Supabase (lesson_content / quiz_questions) behind premium-only
-// RLS. Free and signed-out visitors get zero rows, which the lesson page
-// renders as the Premium panel. Answers never reach the client at all:
-// grading goes through the grade_quiz_question() RPC.
+// live in Supabase (lesson_content / quiz_questions) behind the tier
+// gate (can_read_lesson: free courses open to everyone, premium
+// courses Premium-only). A visitor who may not read a lesson gets
+// zero rows, which the lesson page renders as the Premium panel.
+// Answers never reach the client at all: grading goes through the
+// grade_quiz_question() RPC.
 //
 // Session cache: one fetch per lesson per signed-in identity. The cache
 // clears on any auth change so a free attempt can never mask content

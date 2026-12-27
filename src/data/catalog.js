@@ -96,7 +96,7 @@ export const courses = [
     titleParts: ['The Structure', 'of Wine'],
     row: 'Wine Tasting & Evaluation',
     level: 'All levels',
-    tier: 'premium',
+    tier: 'free',
     synopsis:
       'Sweetness, acidity, tannin, alcohol, body, the architecture inside every glass, and the language that makes pairing make sense.',
     outcomes: [
@@ -385,7 +385,7 @@ export const courses = [
     titleParts: ['Pairing', 'Principles'],
     row: 'Wine & Food Pairing',
     level: 'All levels',
-    tier: 'premium',
+    tier: 'free',
     synopsis:
       'Why some bottles sing beside a dish and others fall flat, the levers of acid, fat, salt, sweet, heat, and umami, and how to pull them at the table.',
     outcomes: [
@@ -424,7 +424,7 @@ export const courses = [
     titleParts: ['Tableside', 'Service'],
     row: 'Wine Service',
     level: 'All levels',
-    tier: 'premium',
+    tier: 'free',
     synopsis:
       'The craft between the cellar and the guest: presenting, opening, and pouring a bottle properly, serving it at the right temperature, and recovering gracefully when a bottle goes wrong.',
     outcomes: [
@@ -1205,7 +1205,7 @@ export const courses = [
    ],
    "row": "Grape Varieties",
    "level": "Intermediate",
-   "tier": "premium",
+   "tier": "free",
    "synopsis": "The heartbreak grape, home by home. Burgundy to Oregon to Central Otago, and how to sell perfume over power.",
    "outcomes": [
     "Place any Pinot Noir by home, from Côte de Nuits villages to Central Otago",
@@ -1472,7 +1472,7 @@ export const courses = [
    ],
    "row": "Wine Styles",
    "level": "All levels",
-   "tier": "premium",
+   "tier": "free",
    "synopsis": "Red wine by style, not by grape: light and chillable, bright, smooth, bold, tannic, and aged, and how to match each one to the plate.",
    "outcomes": [
     "Read any red wine by its style family in seconds",
@@ -2032,7 +2032,7 @@ export const courses = [
    ],
    "row": "Wine Regions",
    "level": "Core",
-   "tier": "premium",
+   "tier": "free",
    "synopsis": "Rioja is Spain's most famous wine name: a sheltered valley on the Ebro river where Atlantic and Mediterranean weather divide three zones, Alta in the high west, Alavesa on the Basque north bank, and Oriental in the warm east.",
    "outcomes": [
     "Read Rioja by its three zones: Alta elegance, Alavesa freshness, Oriental warmth",
