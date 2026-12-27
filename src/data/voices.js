@@ -105,6 +105,11 @@ const OVERRIDES = {
   'pairing-with-mexican-food': 'I', // overnight 2026-12-26 (Dec 30b half), narrator set for this course
   'pairing-with-chinese-food': 'B', // overnight 2026-12-26 (Dec 30b half), narrator set for this course
   'pairing-with-indian-food': 'G', // overnight 2026-12-26 (Dec 30b half), narrator set for this course
+  'pairing-with-spicy-cuisines': 'H', // overnight 2026-12-26 (Dec 31a half), narrator set for this course
+  'pairing-with-seafood': 'I', // overnight 2026-12-26 (Dec 31a half), narrator set for this course
+  'cheese-and-charcuterie': 'B', // overnight 2026-12-26 (Dec 31b half), narrator set for this course
+  'pairing-with-dessert': 'G', // overnight 2026-12-26 (Dec 31b half), narrator set for this course
+  'selling-wine-by-budget': 'H', // overnight 2026-12-26 (Dec 31b half), narrator set for this course
 };
 
 // FNV-1a hash of the series id → stable pseudo-random rotation slot.

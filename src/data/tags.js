@@ -5135,4 +5135,293 @@ export const lessonTags = {
     "indian-food"
    ]
   },
+  "pairing-with-spicy-cuisines": {
+   "Heat Is an Ingredient": [
+    "pairing-with-spicy-cuisines",
+    "spicy-food",
+    "capsaicin",
+    "heat",
+    "pairing"
+   ],
+   "Capsaicin and Alcohol": [
+    "pairing-with-spicy-cuisines",
+    "capsaicin",
+    "alcohol",
+    "sparkling",
+    "pairing"
+   ],
+   "Sugar as a Tool": [
+    "pairing-with-spicy-cuisines",
+    "residual-sugar",
+    "riesling",
+    "off-dry",
+    "pairing"
+   ],
+   "Tannin Turns Bitter": [
+    "pairing-with-spicy-cuisines",
+    "tannin",
+    "red-wine",
+    "capsaicin",
+    "pairing"
+   ],
+   "Whites That Work": [
+    "pairing-with-spicy-cuisines",
+    "white-wine",
+    "riesling",
+    "gewurztraminer",
+    "pairing"
+   ],
+   "Reds That Survive": [
+    "pairing-with-spicy-cuisines",
+    "red-wine",
+    "gamay",
+    "lambrusco",
+    "pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling the Spicy Table": [
+    "pairing-with-spicy-cuisines",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "spicy-food"
+   ]
+  },
+  "pairing-with-seafood": {
+   "Why Seafood Is Its Own Problem": [
+    "pairing-with-seafood",
+    "seafood",
+    "fish",
+    "iron",
+    "pairing"
+   ],
+   "The Raw Bar": [
+    "pairing-with-seafood",
+    "oysters",
+    "raw-bar",
+    "muscadet",
+    "chablis",
+    "pairing"
+   ],
+   "Lean White Fish": [
+    "pairing-with-seafood",
+    "white-fish",
+    "branzino",
+    "albarino",
+    "pairing"
+   ],
+   "Oily Fish": [
+    "pairing-with-seafood",
+    "salmon",
+    "oily-fish",
+    "rose",
+    "pairing"
+   ],
+   "Shellfish and Butter": [
+    "pairing-with-seafood",
+    "shellfish",
+    "shrimp",
+    "butter",
+    "chardonnay",
+    "pairing"
+   ],
+   "The Red-Wine Exceptions": [
+    "pairing-with-seafood",
+    "tuna",
+    "pinot-noir",
+    "red-wine",
+    "pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling the Seafood Course": [
+    "pairing-with-seafood",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "seafood"
+   ]
+  },
+  "cheese-and-charcuterie": {
+   "The Board, Not the Country": [
+    "cheese-and-charcuterie",
+    "cheese",
+    "charcuterie",
+    "pairing",
+    "boards"
+   ],
+   "The Cheese Families": [
+    "cheese-and-charcuterie",
+    "cheese",
+    "pairing",
+    "goat-cheese",
+    "aging"
+   ],
+   "Bloomy and Washed Rinds": [
+    "cheese-and-charcuterie",
+    "brie",
+    "washed-rind",
+    "sparkling-wine",
+    "pairing"
+   ],
+   "Hard and Aged": [
+    "cheese-and-charcuterie",
+    "parmesan",
+    "aged-cheese",
+    "tannin",
+    "pairing"
+   ],
+   "Blue Cheese": [
+    "cheese-and-charcuterie",
+    "blue-cheese",
+    "sweet-wine",
+    "salt",
+    "pairing"
+   ],
+   "Cured Meats": [
+    "cheese-and-charcuterie",
+    "charcuterie",
+    "prosciutto",
+    "salami",
+    "rose",
+    "pairing"
+   ],
+   "Building the Board": [
+    "cheese-and-charcuterie",
+    "boards",
+    "pairing",
+    "service",
+    "portions"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling the Board": [
+    "cheese-and-charcuterie",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "boards"
+   ]
+  },
+  "pairing-with-dessert": {
+   "The Sweeter-Than Rule": [
+    "pairing-with-dessert",
+    "dessert",
+    "sweet-wine",
+    "pairing",
+    "sweetness"
+   ],
+   "Fruit Desserts": [
+    "pairing-with-dessert",
+    "dessert",
+    "fruit",
+    "moscato",
+    "riesling",
+    "pairing"
+   ],
+   "Chocolate": [
+    "pairing-with-dessert",
+    "dessert",
+    "chocolate",
+    "port",
+    "banyuls",
+    "pairing"
+   ],
+   "Caramel and Nuts": [
+    "pairing-with-dessert",
+    "dessert",
+    "caramel",
+    "tawny-port",
+    "madeira",
+    "pairing"
+   ],
+   "Coffee and Digestifs": [
+    "pairing-with-dessert",
+    "dessert",
+    "coffee",
+    "digestif",
+    "amaro",
+    "pairing"
+   ],
+   "The Half-Bottle Close": [
+    "pairing-with-dessert",
+    "dessert",
+    "half-bottle",
+    "selling-wine",
+    "pairing"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling Dessert Wine": [
+    "pairing-with-dessert",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "dessert"
+   ]
+  },
+  "selling-wine-by-budget": {
+   "Hearing the Number": [
+    "selling-wine-by-budget",
+    "selling-wine",
+    "budget",
+    "listening",
+    "tableside"
+   ],
+   "Anchoring Without Awkward": [
+    "selling-wine-by-budget",
+    "selling-wine",
+    "anchoring",
+    "budget",
+    "wine-list"
+   ],
+   "The Good-Better-Best Ladder": [
+    "selling-wine-by-budget",
+    "selling-wine",
+    "ladder",
+    "recommendation",
+    "budget"
+   ],
+   "By the Glass as a Budget Tool": [
+    "selling-wine-by-budget",
+    "selling-wine",
+    "by-the-glass",
+    "budget",
+    "tableside"
+   ],
+   "The Step-Up That Feels Like Value": [
+    "selling-wine-by-budget",
+    "selling-wine",
+    "step-up",
+    "trust",
+    "budget"
+   ],
+   "The Small-Budget Guest": [
+    "selling-wine-by-budget",
+    "selling-wine",
+    "budget",
+    "hospitality",
+    "regulars"
+   ],
+   "Series check": [
+    "quiz",
+    "review"
+   ],
+   "Selling at Every Budget": [
+    "selling-wine-by-budget",
+    "selling-wine",
+    "capstone",
+    "tableside",
+    "budget"
+   ]
+  },
 };

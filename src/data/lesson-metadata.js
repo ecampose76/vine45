@@ -3476,5 +3476,164 @@ export const lessonMetadata = {
  "pairing-with-indian-food-l9": {
   "minutes": 5,
   "hook": "Retire the belief that wine fails here: the wrong wine fails loudly, which makes the right one a discovery."
+ },
+ "pairing-with-spicy-cuisines-l1": {
+  "minutes": 5,
+  "hook": "Heat is an ingredient with its own rules, and it is the same opponent in every cuisine."
+ },
+ "pairing-with-spicy-cuisines-l2": {
+  "minutes": 5,
+  "hook": "Alcohol amplifies capsaicin's burn because both ride the same heat-sensing nerve channel."
+ },
+ "pairing-with-spicy-cuisines-l3": {
+  "minutes": 5,
+  "hook": "A little residual sugar rounds the burn and shortens it; sugar is a cushion, never the headline."
+ },
+ "pairing-with-spicy-cuisines-l4": {
+  "minutes": 5,
+  "hook": "Heat makes tannin read as bitterness and metal; tannin makes the next bite burn harder. The clash runs both ways."
+ },
+ "pairing-with-spicy-cuisines-l5": {
+  "minutes": 5,
+  "hook": "Riesling, Gewürztraminer, Moscato, and Albariño cover nearly every hot plate, each for a stated reason."
+ },
+ "pairing-with-spicy-cuisines-l6": {
+  "minutes": 5,
+  "hook": "Red is filtered at a spicy table, not forbidden: light body, low tannin, modest alcohol, bright fruit."
+ },
+ "pairing-with-spicy-cuisines-l7": {
+  "minutes": 4
+ },
+ "pairing-with-spicy-cuisines-l8": {
+  "minutes": 5,
+  "hook": "Ask the heat question before choosing the wine; the guest's level, not the dish's name, picks the pour."
+ },
+ "pairing-with-seafood-l1": {
+  "minutes": 5,
+  "hook": "Seafood is the most delicate protein on the menu; the wine's job is aim, not power."
+ },
+ "pairing-with-seafood-l2": {
+  "minutes": 5,
+  "hook": "Raw seafood is brine and delicacy; the pour must be cold, dry, and lean, with nothing oaky or heavy."
+ },
+ "pairing-with-seafood-l3": {
+  "minutes": 5,
+  "hook": "Lean white fish is the mildest flesh in the case; restraint in the glass is the default."
+ },
+ "pairing-with-seafood-l4": {
+  "minutes": 5,
+  "hook": "Oily fish are rich and assertive; they need wines with both body and acidity, never delicacy alone."
+ },
+ "pairing-with-seafood-l5": {
+  "minutes": 5,
+  "hook": "Shellfish is delicate and sweet, but its butter sauces are pure richness; the wine must answer both halves."
+ },
+ "pairing-with-seafood-l6": {
+  "minutes": 5,
+  "hook": "The red exceptions are a profile, not a loophole: low tannin, high acid, modest alcohol, low iron, served cool."
+ },
+ "pairing-with-seafood-l7": {
+  "minutes": 4
+ },
+ "pairing-with-seafood-l8": {
+  "minutes": 5,
+  "hook": "Sell seafood as a two-pour arc: lean and cold for the raw start, fuller for the cooked finish."
+ },
+ "cheese-and-charcuterie-l1": {
+  "minutes": 5,
+  "hook": "Read a board by texture and intensity, not by country: fat, salt, and funk decide the wine."
+ },
+ "cheese-and-charcuterie-l2": {
+  "minutes": 5,
+  "hook": "Six families cover the case: fresh, bloomy, washed, semi-soft, hard and aged, and blue."
+ },
+ "cheese-and-charcuterie-l3": {
+  "minutes": 5,
+  "hook": "Bloomy rinds coat the palate with fat, so acidity and bubbles are the answers and tannin stays away."
+ },
+ "cheese-and-charcuterie-l4": {
+  "minutes": 5,
+  "hook": "Age drives out moisture and concentrates salt and flavor, so hard cheeses need structure in the glass."
+ },
+ "cheese-and-charcuterie-l5": {
+  "minutes": 5,
+  "hook": "Blue is the strongest family: heavy salt plus pungent mold intensity, the hardest seat on the board."
+ },
+ "cheese-and-charcuterie-l6": {
+  "minutes": 5,
+  "hook": "Cured meats are concentrated salt and fat, sliced thin so both arrive in the first seconds of the bite."
+ },
+ "cheese-and-charcuterie-l7": {
+  "minutes": 5,
+  "hook": "Build a path: one cheese per family, mild to strong, with contrast in texture and milk."
+ },
+ "cheese-and-charcuterie-l8": {
+  "minutes": 4
+ },
+ "cheese-and-charcuterie-l9": {
+  "minutes": 5,
+  "hook": "Offer the board early and frame it by its job: starter, bridge, or dessert course."
+ },
+ "pairing-with-dessert-l1": {
+  "minutes": 5,
+  "hook": "The wine must be at least as sweet as the dessert; sweeter is safer, drier is punished instantly."
+ },
+ "pairing-with-dessert-l2": {
+  "minutes": 5,
+  "hook": "Fruit desserts carry acid with their sugar, so light, bright sweet wines are the classic answers."
+ },
+ "pairing-with-dessert-l3": {
+  "minutes": 5,
+  "hook": "Chocolate is bitter plus sweet plus fat, and each of the three disqualifies a different kind of wine."
+ },
+ "pairing-with-dessert-l4": {
+  "minutes": 5,
+  "hook": "Brown flavors want brown wines: caramel and nuts harmonize with tawny, oxidative pours."
+ },
+ "pairing-with-dessert-l5": {
+  "minutes": 5,
+  "hook": "Coffee desserts are bitter like chocolate but louder; echo them with coffee liqueur or a dark rich pour."
+ },
+ "pairing-with-dessert-l6": {
+  "minutes": 5,
+  "hook": "The half bottle solves commitment: five small pours that finish when the dessert finishes."
+ },
+ "pairing-with-dessert-l7": {
+  "minutes": 4
+ },
+ "pairing-with-dessert-l8": {
+  "minutes": 5,
+  "hook": "Guests skip dessert over size and risk; the half bottle and the sweeter-than rule answer both."
+ },
+ "selling-wine-by-budget-l1": {
+  "minutes": 5,
+  "hook": "Every wine conversation has a budget; your first job is hearing it, not recommending."
+ },
+ "selling-wine-by-budget-l2": {
+  "minutes": 5,
+  "hook": "The first recommendation frames the sale; anchor near the guest's number, not above it."
+ },
+ "selling-wine-by-budget-l3": {
+  "minutes": 5,
+  "hook": "Build ladders in advance: good, better, and best inside one style family."
+ },
+ "selling-wine-by-budget-l4": {
+  "minutes": 5,
+  "hook": "Change the unit to change the problem: glasses let every guest drink at their own level."
+ },
+ "selling-wine-by-budget-l5": {
+  "minutes": 5,
+  "hook": "Sell what changes in the glass, vineyard, age, texture, never the size of the number."
+ },
+ "selling-wine-by-budget-l6": {
+  "minutes": 5,
+  "hook": "Know the low end cold and pour it proudly; find the bottle there that overdelivers."
+ },
+ "selling-wine-by-budget-l7": {
+  "minutes": 4
+ },
+ "selling-wine-by-budget-l8": {
+  "minutes": 5,
+  "hook": "The named, hinted, and silent budgets all get the same full service."
  }
 };

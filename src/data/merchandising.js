@@ -714,7 +714,32 @@ export const learnNext = {
     { id: "pairing-with-mexican-food", reason: "Another heat table, where lime and acid do the work sweetness does here." },
     { id: "rose-wines", reason: "The pour that splits the difference across a mixed Indian table." },
     { id: "pairing-principles", reason: "The levers under every match in this course, taught in full." },
-  ]
+  ],
+  'pairing-with-spicy-cuisines': [
+    { id: 'pairing-with-seafood', reason: 'The other ingredient-led table: delicate where this one is loud.' },
+    { id: 'pairing-with-mexican-food', reason: 'One cuisine and its hot table in full, after the cross-cuisine playbook.' },
+    { id: 'riesling', reason: 'The pour this course reaches for first, in full.' },
+  ],
+  'pairing-with-seafood': [
+    { id: 'pairing-with-spicy-cuisines', reason: 'From the quietest plates to the loudest: heat gets its own playbook.' },
+    { id: 'pairing-with-japanese-food', reason: 'The table that owns sushi and sashimi, paired fish by fish.' },
+    { id: 'sparkling-wines', reason: 'Bubbles are the other great answer to salt and delicacy at the raw bar.' },
+  ],
+  'cheese-and-charcuterie': [
+    { id: 'pairing-with-dessert', reason: 'The other end of the meal: the sweet course, taught plate first.' },
+    { id: 'sweet-wine', reason: 'The pours the blue lesson reaches for, taught wine by wine.' },
+    { id: 'sparkling-wines', reason: 'Bubbles cut every rind on the board; here is the full sparkling map.' },
+  ],
+  'pairing-with-dessert': [
+    { id: 'sweet-wine', reason: 'The wines this course pours, taught method by method.' },
+    { id: 'cheese-and-charcuterie', reason: 'Cheese as dessert lives here, on the board.' },
+    { id: 'pairing-principles', reason: 'The levers under every rule in this course, in one place.' },
+  ],
+  'selling-wine-by-budget': [
+    { id: 'selling-on-the-floor', reason: 'The full recommendation conversation this money thread runs inside.' },
+    { id: 'handling-objections', reason: 'When the answer is no: the respectful recovery.' },
+    { id: 'the-second-bottle', reason: 'The natural next sale once the first bottle lands well.' },
+  ],
 };
 
 // ---- Add dates -------------------------------------------------------
@@ -737,5 +762,5 @@ export const addedOn = {
     'malbec',
   ],
   '2026-12-25': ['marlborough', 'gamay', 'barossa-valley', 'zinfandel'],
-  '2026-12-26': ['ribera-del-duero', 'albarino', 'mendoza', 'gewurztraminer', 'tokaj', 'gruner-veltliner', 'stellenbosch', 'sweet-wine', 'pairing-with-italian-food', 'pairing-with-french-food', 'pairing-with-japanese-food', 'pairing-with-mexican-food', 'pairing-with-chinese-food', 'pairing-with-indian-food'],
+  '2026-12-26': ['ribera-del-duero', 'albarino', 'mendoza', 'gewurztraminer', 'tokaj', 'gruner-veltliner', 'stellenbosch', 'sweet-wine', 'pairing-with-italian-food', 'pairing-with-french-food', 'pairing-with-japanese-food', 'pairing-with-mexican-food', 'pairing-with-chinese-food', 'pairing-with-indian-food', 'pairing-with-spicy-cuisines', 'pairing-with-seafood', 'cheese-and-charcuterie', 'pairing-with-dessert', 'selling-wine-by-budget'],
 };

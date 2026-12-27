@@ -3589,6 +3589,222 @@ export const courses = [
     ]
    ]
   }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 31a half), built for Elias review, not deployed ----
+  series({
+   "id": "pairing-with-spicy-cuisines",
+   "title": "Pairing with Spicy Cuisines",
+   "titleParts": [
+    "Pairing with",
+    "Spicy Cuisines"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Heat itself, from the table: what capsaicin does to wine, why alcohol turns the burn up, sugar as the cushion, tannin as the enemy, and the whites and reds that survive, for every spicy cuisine on the menu.",
+   "outcomes": [
+    "Explain what capsaicin does in the mouth and why alcohol, sugar, fat, and tannin each change the burn",
+    "Pour the working whites and the surviving reds for any heat level, sorted by the guest's own number",
+    "Ask the heat question, run a two-pour arc, and honestly name beer when beer is the best glass"
+   ],
+   "modules": [
+    [
+     "Heat itself",
+     [
+      "Heat Is an Ingredient",
+      "Capsaicin and Alcohol",
+      "Sugar as a Tool"
+     ]
+    ],
+    [
+     "What survives the burn",
+     [
+      "Tannin Turns Bitter",
+      "Whites That Work",
+      "Reds That Survive"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling the Spicy Table"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 31a half), built for Elias review, not deployed ----
+  series({
+   "id": "pairing-with-seafood",
+   "title": "Pairing with Seafood",
+   "titleParts": [
+    "Pairing with",
+    "Seafood"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "Intermediate",
+   "tier": "premium",
+   "synopsis": "Fish and shellfish as their own pairing subject: the iron problem, the raw bar, lean and oily fish, shellfish in butter, the red wines that break the rule, and the two-pour arc that sells the seafood course.",
+   "outcomes": [
+    "Explain the iron reaction that makes most red wine clash with fish, and pour around it",
+    "Match the raw bar, lean fish, oily fish, and buttered shellfish to their working wines by preparation, not just species",
+    "Serve the red-wine exceptions on purpose, and sell a seafood meal as a two-pour arc from raw to cooked"
+   ],
+   "modules": [
+    [
+     "The fish lens",
+     [
+      "Why Seafood Is Its Own Problem",
+      "The Raw Bar",
+      "Lean White Fish"
+     ]
+    ],
+    [
+     "Weight and richness",
+     [
+      "Oily Fish",
+      "Shellfish and Butter",
+      "The Red-Wine Exceptions"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling the Seafood Course"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 31b half), built for Elias review, not deployed ----
+  series({
+   "id": "cheese-and-charcuterie",
+   "title": "Cheese and Charcuterie",
+   "titleParts": [
+    "Cheese and",
+    "Charcuterie"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "The board as a pairing subject in itself: the cheese families, bloomy and washed rinds, hard and aged, blue, cured meats, and how to build a board and pour along its path from mild to strong.",
+   "outcomes": [
+    "Read any board by family, milk, and age, and predict its wine before tasting it",
+    "Pour for salt and fat family by family: bubbles for bloomy, tannin at the aged end, sweetness at the blue",
+    "Build a board as a path and sell it as a course, starter, bridge, or finale"
+   ],
+   "modules": [
+    [
+     "The board",
+     [
+      "The Board, Not the Country",
+      "The Cheese Families",
+      "Bloomy and Washed Rinds"
+     ]
+    ],
+    [
+     "Family by family",
+     [
+      "Hard and Aged",
+      "Blue Cheese",
+      "Cured Meats"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "Building the Board",
+      "QUIZ:Series check",
+      "Selling the Board"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine & Food Pairing 2026-12-26 (Dec 31b half), built for Elias review, not deployed ----
+  series({
+   "id": "pairing-with-dessert",
+   "title": "Pairing with Dessert",
+   "titleParts": [
+    "Pairing with",
+    "Dessert"
+   ],
+   "row": "Wine & Food Pairing",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "Dessert taught from the plate side: the sweeter-than rule, fruit desserts, chocolate, caramel and nuts, coffee and digestifs, the half-bottle close, and how to sell the sweet course.",
+   "outcomes": [
+    "Apply the sweeter-than rule to any dessert and sort plates by sweetness before flavor",
+    "Pour for the hard cases: citrus, dark chocolate, and coffee desserts",
+    "Close the meal with the half bottle and the small, sweet, shared sell"
+   ],
+   "modules": [
+    [
+     "The sweet course",
+     [
+      "The Sweeter-Than Rule",
+      "Fruit Desserts",
+      "Chocolate"
+     ]
+    ],
+    [
+     "Plate by plate",
+     [
+      "Caramel and Nuts",
+      "Coffee and Digestifs",
+      "The Half-Bottle Close"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling Dessert Wine"
+     ]
+    ]
+   ]
+  }),
+  // ---- Wine Sales Techniques 2026-12-26 (Dec 31b half), built for Elias review, not deployed ----
+  series({
+   "id": "selling-wine-by-budget",
+   "title": "Selling Wine by Budget",
+   "titleParts": [
+    "Selling Wine",
+    "by Budget"
+   ],
+   "row": "Wine Sales Techniques",
+   "level": "All levels",
+   "tier": "premium",
+   "synopsis": "The money conversation at the table, taught with respect: hearing the budget named, hinted, or silent, anchoring without awkward, the good-better-best ladder, by the glass as a budget tool, and the honest step-up.",
+   "outcomes": [
+    "Hear a budget in all three forms, named, hinted, and silent, and honor it exactly",
+    "Anchor near the guest's number and offer two options described by the glass, never by the price",
+    "Sell at every level with the same fluency and ceremony, including the proud low end of the list"
+   ],
+   "modules": [
+    [
+     "Hearing the budget",
+     [
+      "Hearing the Number",
+      "Anchoring Without Awkward",
+      "The Good-Better-Best Ladder"
+     ]
+    ],
+    [
+     "Tools that fit the budget",
+     [
+      "By the Glass as a Budget Tool",
+      "The Step-Up That Feels Like Value",
+      "The Small-Budget Guest"
+     ]
+    ],
+    [
+     "At the table",
+     [
+      "QUIZ:Series check",
+      "Selling at Every Budget"
+     ]
+    ]
+   ]
+  }),
 ];
 
 // Library categories with finished courses, in order. A category appears
