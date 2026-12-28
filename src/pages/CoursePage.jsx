@@ -875,6 +875,18 @@ export default function CoursePage() {
   }, [lessonId]);
   useEffect(() => { viewRef.current = view; }, [view]);
 
+  // While a lesson is showing, the page ends with the in-flow menu
+  // pill, not the floating tab bar, so the body's floating-bar
+  // clearance (styles.css) would sit under the pill as dead space.
+  // The .lesson-view body class shrinks it to a small margin; the
+  // cleanup restores the clearance when the view changes to the
+  // curriculum and when leaving the page. (Elias, 2026-12-28.)
+  useEffect(() => {
+    if (view !== 'lesson') return;
+    document.body.classList.add('lesson-view');
+    return () => document.body.classList.remove('lesson-view');
+  }, [view]);
+
   const lessons = useMemo(() => (course ? courseLessons(course) : []), [course]);
 
   // A lesson id that matches nothing is a bad link, not a reason to
