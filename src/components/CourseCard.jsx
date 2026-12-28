@@ -4,9 +4,12 @@ import { IconBookmark, IconCheck, IconLock } from './icons.jsx';
 import { coursePercent, useProgress } from '../state/progress.jsx';
 import { useAuth } from '../state/auth.js';
 
-// Quiet tier indicator under the title (Prime Video style): poster stays
-// clean, no bright PREMIUM/FREE pills on artwork. Premium members see no
-// lock at all (Elias, 2026-12-17): the lock is a paywall cue, not a label.
+// Quiet tier indicator for the two places that still name the tier
+// in a meta line: the course header inside CoursePage and the kicker
+// on CourseDetail. Cards no longer use it (Elias, 2026-12-28): the
+// repeated "Premium"/"Free" word under every card was tiring, so a
+// locked course is marked only by the yellow lock on its poster
+// (see .card-lock) and a free course carries no mark at all.
 export function TierNote({ tier }) {
   const { isPremium } = useAuth();
   if (tier === 'free') return <span className="tier-note tier-free">Free</span>;
@@ -22,11 +25,15 @@ export function TierNote({ tier }) {
 // Taps land on the course detail (sell/overview) page; Continue learning
 // cards pass `to` to go straight back into the lesson. Finished courses
 // carry a check badge on the poster and "Finished" in the meta line, and
-// any started course shows its progress bar (Elias, 2026-12-17).
+// any started course shows its progress bar (Elias, 2026-12-17). A
+// locked course (Premium tier, viewer not on Premium) carries one
+// small yellow lock at the poster's top right and no text label;
+// free courses and Premium members see no tier mark (Elias, 2026-12-28).
 export default function CourseCard({ course, showProgress = false, to, listToggle = false }) {
   const { completed, myList, toggleMyList } = useProgress();
   const { isPremium } = useAuth();
   const inList = myList.has(course.id);
+  const locked = course.tier === 'premium' && !isPremium;
   const pct = coursePercent(course, completed);
   const finished = pct >= 100;
   const started = pct > 0;
@@ -46,6 +53,14 @@ export default function CourseCard({ course, showProgress = false, to, listToggl
           fallbackTitle={course.title}
           loading="lazy"
         />
+        {locked && (
+          <span
+            className={`card-lock${listToggle ? ' card-lock--offset' : ''}`}
+            aria-hidden="true"
+          >
+            <IconLock />
+          </span>
+        )}
         {finished && (
           <span className="card-badge-done">
             <IconCheck /> Finished
@@ -76,9 +91,11 @@ export default function CourseCard({ course, showProgress = false, to, listToggl
           </div>
         )}
       </div>
-      {/* Title lives in the poster art; meta line only underneath. */}
+      {/* Title lives in the poster art; meta line only underneath.
+          No tier text here anymore (Elias, 2026-12-28): the lock on
+          the poster carries the locked state, and the aria-label
+          above still names the tier for screen readers. */}
       <div className="card-meta">
-        <TierNote tier={course.tier} />
         {finished ? (
           <span className="card-finished">Finished</span>
         ) : showProgress || started ? (

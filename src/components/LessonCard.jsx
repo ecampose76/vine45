@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import SafeImage from './SafeImage.jsx';
-import { TierNote } from './CourseCard.jsx';
-import { IconCheck } from './icons.jsx';
+import { IconCheck, IconLock } from './icons.jsx';
 import { useAuth } from '../state/auth.js';
 import { useProgress } from '../state/progress.jsx';
 import { courseIntentState, savePurchaseIntent } from '../lib/intent.js';
 
 // One portrait card for a single lesson, same anatomy as
-// CourseCard: poster + title + one muted meta line, quiet tier note.
+// CourseCard: poster + title + one muted meta line. Locked lessons
+// carry the same yellow lock at the poster's top right and no tier
+// text underneath (Elias, 2026-12-28, same rule as course cards).
 // Tap goes straight into that lesson, lessons are completable anytime,
 // not only in series order. Premium lesson + free user detours to
 // /premium, same gating as starting a premium series.
@@ -40,6 +41,11 @@ export default function LessonCard({ episode }) {
           loading="lazy"
           style={episode.imagePosition ? { objectPosition: episode.imagePosition } : undefined}
         />
+        {locked && (
+          <span className="card-lock" aria-hidden="true">
+            <IconLock />
+          </span>
+        )}
         {done && (
           <span className="ep-badge ep-badge-done episode-done">
             <IconCheck /> Done
@@ -48,8 +54,7 @@ export default function LessonCard({ episode }) {
       </div>
       <div className="card-title">{episode.title}</div>
       <div className="card-meta">
-        <TierNote tier={episode.tier} />
-        <span>· {episode.minutes}m</span>
+        <span>{episode.minutes}m</span>
       </div>
       <div className="card-meta episode-from">{episode.courseTitle}</div>
     </Link>
