@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import CourseCard, { TierNote } from '../components/CourseCard.jsx';
+import CourseCard from '../components/CourseCard.jsx';
 import SafeImage from '../components/SafeImage.jsx';
 import { IconPlus, IconCheck } from '../components/icons.jsx';
 import {
@@ -17,7 +17,6 @@ import PathsRow from '../components/PathsRow.jsx';
 import CollectionRow from '../components/CollectionRow.jsx';
 import LearnNextItem from '../components/LearnNextItem.jsx';
 import { coursePercent, useProgress } from '../state/progress.jsx';
-import { useAuth } from '../state/auth.js';
 import './home-hero.css';
 
 // Rotating hero (approved mock, 2026-12-19): the exact title-in-art
@@ -112,7 +111,6 @@ function hookLine(course) {
 
 function Hero({ courses }) {
   const { myList, toggleMyList } = useProgress();
-  const { isPremium } = useAuth();
   const [index, setIndex] = useState(0);
   const [hoverPaused, setHoverPaused] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
@@ -382,7 +380,6 @@ function Hero({ courses }) {
       {courses.map((course, i) => {
         const isActive = i === index;
         const saved = myList.has(course.id);
-        const showTier = course.tier === 'free' || !isPremium;
         const lessons = courseLessons(course).length;
         return (
           <div
@@ -403,12 +400,6 @@ function Hero({ courses }) {
               <span>{course.level}</span>
               <span aria-hidden="true"> · </span>
               <span>{lessons} {lessons === 1 ? 'lesson' : 'lessons'}</span>
-              {showTier && (
-                <>
-                  <span aria-hidden="true"> · </span>
-                  <TierNote tier={course.tier} />
-                </>
-              )}
             </p>
             <p className="hh-hook">{hookLine(course)}</p>
             <div className="hh-actions">

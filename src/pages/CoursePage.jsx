@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
+import TabBar from '../components/TabBar.jsx';
 import { ContinueBar, LessonList, SeriesTabs } from '../components/LessonList.jsx';
 import { LessonVisual } from '../components/LessonVisuals.jsx';
 import {
@@ -1396,6 +1397,12 @@ export default function CoursePage() {
               </span>
             )}
           </div>
+
+          {/* The menu pill lives at the very bottom of the lesson,
+              under the action bar (Elias, 2026-12-28): the floating
+              tab bar stays hidden on course routes, so without this a
+              reader had to scroll all the way back up to leave. */}
+          <TabBar inFlow />
         </section>
       </div>
 
