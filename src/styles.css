@@ -35,21 +35,30 @@
 }
 
 * { box-sizing: border-box; }
-/* Backstop only (2026-12-27): body's overflow-x: hidden below did
+/* Backstop only (2026-12-27): body's overflow-x rule below did
    not stop sideways panning on Android Chrome when the top bar
    overflowed (see the narrow-phone top bar fix). overflow-x: clip
    on html clips any stray wide element at the viewport edge without
    creating a scroll container, so the sticky top bar keeps working
    (overflow: hidden here could break it). The real fix is sizing
    content to fit; this just keeps a future wide element from ever
-   making the page pan again. */
+   making the page pan again. (2026-12-28: body's rule is clip too,
+   for the same sticky reason; see the body rule.) */
 html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--black);
   color: var(--text);
   font-size: 15px;
-  overflow-x: hidden;
+  /* clip, not hidden (2026-12-28): overflow-x: hidden makes body a
+     scroll container, which silently disables position: sticky for
+     everything inside it in spec-compliant browsers — the top bar,
+     the chips row, and the lesson reading-progress bar all scrolled
+     away instead of sticking. clip keeps the same no-sideways-pan
+     backstop (verified: a wider-than-viewport element still cannot
+     be panned to) without creating a scroll container, matching the
+     html rule above. */
+  overflow-x: clip;
   /* clearance for the floating tab bar */
   padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
@@ -274,10 +283,27 @@ img { -webkit-user-drag: none; user-select: none; }
   display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
   font-size: 11.5px; color: var(--muted); margin-top: 2px; min-height: 18px;
 }
-/* Quiet tier note under the title (Prime Video style), no pills on posters */
+/* Quiet tier note: still used by the course header meta line inside
+   CoursePage and the CourseDetail kicker. Cards no longer render it
+   (Elias, 2026-12-28); see .card-lock. */
 .tier-note { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
 .tier-note svg { width: 11px; height: 11px; flex: 0 0 auto; }
 .tier-note.tier-free { color: rgba(185, 198, 245, 0.85); }
+
+/* Locked course or lesson: one small yellow lock at the top right
+   of the poster container, and no tier word anywhere on the card
+   (Elias, 2026-12-28). Free courses carry no mark at all, and
+   Premium members never see the lock. */
+.card-lock {
+  position: absolute; top: 6px; right: 6px; z-index: 2;
+  width: 24px; height: 24px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72); color: var(--yellow);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.card-lock svg { width: 13px; height: 13px; }
+/* My List cards put their bookmark toggle in the same corner;
+   there the lock steps left to sit beside it. */
+.card-lock--offset { right: 42px; }
 
 /* Continue learning: thin progress bar along the poster bottom */
 .progress-track { height: 4px; background: rgba(255,255,255,.25); border-radius: 2px; margin-top: 7px; }
@@ -384,6 +410,14 @@ img { -webkit-user-drag: none; user-select: none; }
 .tabbar a svg { width: 24px; height: 24px; }
 .tabbar a.active { background: rgba(255, 255, 255, 0.14); color: #fff; }
 .tabbar a.active svg { color: var(--yellow); }
+
+/* In-flow variant: the same pill sitting in the document at the
+   bottom of a lesson, under the Prev / Mark complete / Next action
+   bar (Elias, 2026-12-28). Not fixed, not floating. */
+.tabbar--inflow {
+  position: static; left: auto; right: auto; bottom: auto;
+  margin-top: 14px;
+}
 
 /* ---------- Search / catalog / my pages ---------- */
 .page { padding: 8px var(--pad) 20px; }
@@ -831,9 +865,20 @@ img { -webkit-user-drag: none; user-select: none; }
    Reading-first lesson player, curriculum with states, one-question quiz,
    fixed thumb action bar on mobile (replaces the tab bar), sticky
    curriculum sidebar on desktop. */
+/* Reading progress rides in the sticky header stack instead of
+   floating over the page (Elias bug, 2026-12-28). It used to be
+   position:fixed with a translucent track, so it sat on top of the
+   scrolling text the whole time, the purple fill crossing the words
+   as they passed. Now it is in flow as the first element of the
+   lesson, sticks directly under the top bar, and carries the top
+   bar's own opaque background: text passes behind the header stack
+   and is never visible through the bar. */
 .reading-progress {
-  position: fixed; top: var(--topbar-h); left: 0; right: 0; height: 3px;
-  z-index: 39; background: rgba(255,255,255,.08); pointer-events: none;
+  position: sticky; top: var(--topbar-h); z-index: 39; height: 3px;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none;
 }
 .reading-progress-fill {
   height: 100%; background: rgba(139,92,246,.75);
