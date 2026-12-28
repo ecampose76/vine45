@@ -35,7 +35,15 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Backstop only (2026-12-27): body's overflow-x: hidden below did
+   not stop sideways panning on Android Chrome when the top bar
+   overflowed (see the narrow-phone top bar fix). overflow-x: clip
+   on html clips any stray wide element at the viewport edge without
+   creating a scroll container, so the sticky top bar keeps working
+   (overflow: hidden here could break it). The real fix is sizing
+   content to fit; this just keeps a future wide element from ever
+   making the page pan again. */
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--black);
@@ -119,6 +127,32 @@ img { -webkit-user-drag: none; user-select: none; }
   min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px;
 }
 .topbar--overlay .nav-signin { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65); }
+
+/* Narrow phones (2026-12-27): the top bar's fixed pieces did not fit
+   small viewports. At 360px the signed-out bar needed ~368px inside a
+   332px content box (wordmark 143 + Sign in 52 + Premium pill 89 +
+   search 44 + gaps 40), so the search button hung ~22px past the
+   right edge and the whole page could pan sideways (body's
+   overflow-x: hidden alone does not stop this on Android Chrome:
+   the value propagates to the viewport and in-flow overflow still
+   widens the scrollable area). The pieces shrink a step at phone
+   widths so the bar fits with the spacer breathing again; the
+   layout, order, and targets are unchanged, and desktop is
+   untouched. Doubled .topbar specificity outranks the equal-height
+   header overrides in home-hero.css. */
+@media (max-width: 430px) {
+  .topbar { gap: 8px; }
+  .topbar.topbar .wordmark img { height: 26px; }
+  .topbar .nav-signin { font-size: 14px; padding: 0; }
+  .topbar .nav-premium { padding: 0 11px; }
+}
+@media (max-width: 359px) {
+  .topbar { gap: 6px; }
+  .topbar.topbar .wordmark img { height: 22px; }
+  .topbar.topbar .icon-btn { width: 40px; height: 40px; }
+  .topbar.topbar .avatar { width: 38px; height: 38px; }
+  .topbar .nav-premium { padding: 0 9px; }
+}
 
 /* ---------- Category chips ---------- */
 .chips {
