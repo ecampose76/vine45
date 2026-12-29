@@ -1316,9 +1316,18 @@ img { -webkit-user-drag: none; user-select: none; }
 .continue-bookmark svg { width: 23px; height: 23px; }
 .continue-bookmark.saved { color: var(--yellow); border-color: rgba(247,243,195,.6); }
 
-/* Room for the sticky bar so the last rows/footer never hide under it */
-.detail-page { padding-bottom: 158px; }
-.course-body[data-view="lessons"] .curriculum { padding-bottom: 96px; }
+/* Room for the sticky bar so the last rows/footer never hide under it.
+   The totals pair with the body's own bottom padding (84px + safe-area
+   for the floating tab bar): the detail Continue bar floats above the
+   tab bar, its top edge 142px + safe-area off the bottom, so detail
+   needs 158 total and the body's 84 already covers most of it; the
+   lessons-view Continue bar floats at the very bottom (top edge 66px
+   + safe-area), which the body's 84 covers on its own. The old values
+   (158 / 96) were written as if the body added nothing, so both views
+   carried a full extra bar-height of dead space (Elias, 2026-12-29,
+   same fix as the lesson view on 2026-12-28). */
+.detail-page { padding-bottom: 74px; }
+.course-body[data-view="lessons"] .curriculum { padding-bottom: 12px; }
 
 @media (min-width: 900px) {
   /* Sidebar widens so thumbnails + titles breathe; lesson pane keeps room. */
