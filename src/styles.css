@@ -284,6 +284,35 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .row-scroll::-webkit-scrollbar { display: none; }
 
+/* Desktop row controls (Elias, 2026-12-30): hover arrows + mouse
+   drag on rows that overflow. Arrows never show on touch or small
+   screens; phone swipe is unchanged. */
+.row-wrap { position: relative; }
+.row-arrow { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .row-arrow {
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; top: 40%; transform: translateY(-50%);
+    width: 42px; height: 42px; border-radius: 999px;
+    background: rgba(18, 18, 22, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #eeebe3; cursor: pointer; z-index: 6;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.15s ease, background 0.15s ease;
+  }
+  .row-wrap:hover .row-arrow,
+  .row-wrap:focus-within .row-arrow { opacity: 1; pointer-events: auto; }
+  .row-arrow:hover { background: rgba(18, 18, 22, 1); }
+  .row-wrap:hover .row-arrow:disabled,
+  .row-wrap:focus-within .row-arrow:disabled,
+  .row-arrow:disabled { opacity: 0; pointer-events: none; }
+  .row-arrow svg { width: 20px; height: 20px; }
+  .row-arrow-left { left: 10px; }
+  .row-arrow-right { right: 10px; }
+  .row-wrap.has-overflow .row-scroll { cursor: grab; }
+  .row-scroll.dragging { cursor: grabbing; }
+}
+
 /* Portrait poster cards everywhere (rows, grids, continue learning):
    ~3 visible + peek on phones. Poster + title + one muted meta line. */
 .card { flex: 0 0 31.5vw; max-width: 150px; min-width: 104px; }
