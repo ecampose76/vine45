@@ -7,10 +7,14 @@ import { collections } from './collections.js';
 import {
   addedOn,
   courseTiers,
+  freeRowOrder,
+  grapeOfMonth,
   learnNext,
   learningPaths,
   merchCollections,
 } from './merchandising.js';
+
+export { grapeOfMonth };
 import { supabase } from '../lib/supabase.js';
 
 // Catalog source: the bundled catalog is public metadata only (titles,
@@ -68,6 +72,17 @@ function warnOnOrphanRows() {
       orphans.map((c) => `${c.id} (row: ${c.row})`).join(', '),
     );
   }
+}
+
+// Free courses row (Elias, 2026-12-31): the grape-of-the-month slot
+// first, then the rest of the free set in its editorial order. Only
+// courses whose tier is actually 'free' are returned, so the row can
+// never show a course the tiers do not back up.
+export function getFreeCoursesSync() {
+  const byId = new Map(courses.map((c) => [c.id, c]));
+  return [grapeOfMonth.courseId, ...freeRowOrder]
+    .map((id) => byId.get(id))
+    .filter((c) => c && c.tier === 'free');
 }
 
 export function getRowsSync() {

@@ -747,6 +747,25 @@ export const learnNext = {
   ],
 };
 
+// ---- Free courses row (Elias, 2026-12-31) ---------------------------
+// The free set lives together in one row on Home and Courses. One slot
+// is a grape variety course that rotates monthly; in the free row only,
+// that course's card title reads "Grape Of The Month" instead of the
+// grape's name (the poster still names the grape). To rotate: change
+// courseId here and flip the two courses' tiers in catalog.js and in
+// Supabase courses.tier in the same deploy.
+export const grapeOfMonth = {
+  courseId: 'cabernet-sauvignon',
+  title: 'Grape Of The Month',
+};
+// The rest of the free row, in display order after the grape slot.
+export const freeRowOrder = [
+  'white-wine',
+  'red-wine',
+  'sparkling-wines',
+  'burgundy',
+];
+
 // ---- Add dates -------------------------------------------------------
 // Real deploy dates, so the Just added row is a dated fact and not a
 // ranking. Only batches with a recorded date are listed; the row
