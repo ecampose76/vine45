@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import CourseCard from '../components/CourseCard.jsx';
 import PathsRow from '../components/PathsRow.jsx';
-import { getPathsSync, getRowsSync } from '../data/service.js';
+import { getFreeCoursesSync, getPathsSync, getRowsSync, grapeOfMonth } from '../data/service.js';
+import { useAuth } from '../state/auth.js';
 
 // Full catalog, grouped by category, poster grid, mobile-first.
 // Rows come from the bundled catalog only: the async refresh this
@@ -12,6 +13,8 @@ const rowId = (name) => `row-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 export default function Courses() {
   const [rows] = useState(() => getRowsSync());
   const [paths] = useState(() => getPathsSync());
+  const [freeCourses] = useState(() => getFreeCoursesSync());
+  const { isPremium } = useAuth();
 
   // Jump to a category instead of scrolling the whole catalog
   // (finding 31). Buttons, not hash links: the HashRouter owns the
@@ -45,6 +48,27 @@ export default function Courses() {
               </button>
             ))}
           </div>
+          {/* Free courses (Elias, 2026-12-31): the free set together
+              at the top of the library, same as Home. Hidden for
+              Premium members. The grape-of-the-month slot reads
+              "Grape Of The Month" here too, and nowhere else. */}
+          {!isPremium && freeCourses.length > 0 && (
+            <section className="row-section" aria-label="Free courses">
+              <h2 className="row-title">Free courses</h2>
+              <div className="page" style={{ paddingTop: 0 }}>
+                <div className="poster-grid">
+                  {freeCourses.map((c) => (
+                    <CourseCard
+                      key={c.id}
+                      course={c}
+                      showTitle
+                      titleOverride={c.id === grapeOfMonth.courseId ? grapeOfMonth.title : undefined}
+                    />
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
           {/* Paths sit in the library index too (merchandising plan,
               Decision 3): the guided way through sits above the
               category shelves it draws from. */}

@@ -7,13 +7,16 @@ import { IconPlus, IconCheck } from '../components/icons.jsx';
 import {
   courseLessons,
   getFirstFiveSync,
+  getFreeCoursesSync,
   getHeroCoursesSync,
   getHomeCollectionsSync,
   getJustAddedSync,
   getLearnNextSync,
   getPathsSync,
   getRowsSync,
+  grapeOfMonth,
 } from '../data/service.js';
+import { useAuth } from '../state/auth.js';
 import PathsRow from '../components/PathsRow.jsx';
 import CollectionRow from '../components/CollectionRow.jsx';
 import LearnNextItem from '../components/LearnNextItem.jsx';
@@ -461,6 +464,8 @@ export default function Home() {
   // the row is a fixed recommended order, so nothing resolves later.
   const [heroCourses] = useState(getHeroCoursesSync);
   const [rows] = useState(getRowsSync);
+  const [freeCourses] = useState(getFreeCoursesSync);
+  const { isPremium } = useAuth();
   const [firstFive] = useState(getFirstFiveSync);
   const [paths] = useState(getPathsSync);
   const [justAdded] = useState(getJustAddedSync);
@@ -504,6 +509,28 @@ export default function Home() {
   return (
     <main className="hh-home">
       <Hero courses={heroCourses} />
+
+      {/* Free courses (Elias, 2026-12-31): the whole free set in one
+          row, first shelf under the hero, so it stops being scattered
+          through the category rows. Hidden for Premium members, who
+          already have every course. Cards here print their title
+          under the poster; the grape-of-the-month slot reads "Grape
+          Of The Month" instead of the grape's name, in this row only. */}
+      {!isPremium && freeCourses.length > 0 && (
+        <section className="row-section">
+          <RowTitle name="Free courses" />
+          <ScrollRow>
+            {freeCourses.map((c) => (
+              <CourseCard
+                key={c.id}
+                course={c}
+                showTitle
+                titleOverride={c.id === grapeOfMonth.courseId ? grapeOfMonth.title : undefined}
+              />
+            ))}
+          </ScrollRow>
+        </section>
+      )}
 
       {inProgress.length > 0 && (
         <section className="row-section">
