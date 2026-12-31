@@ -107,8 +107,8 @@ export default function Landing() {
             <div className="step-title">Premium opens all of it</div>
             <p>
               Every grape, every region, every pairing, every course in the library.{' '}
-              {PREMIUM_PRICE_MONTHLY} a month, or {PREMIUM_PRICE_YEARLY} a year and
-              save about $35. Try it free for 7 days. Cancel anytime.
+              {PREMIUM_PRICE_MONTHLY} a month, or {PREMIUM_PRICE_YEARLY} a year:
+              two months free. Try it free for 7 days. Cancel anytime.
             </p>
           </div>
           <Link to="/premium" className="btn btn-ghost">Start free trial</Link>
