@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 // Full site footer. Compact on mobile (above tab-bar clearance), columns on
 // desktop. Hidden on focused flows (auth, onboarding, checkout) and in the
 // lesson player, where the fixed action bar owns the bottom of the screen.
-const HIDDEN = ['/signin', '/signup', '/onboarding', '/checkout', '/forgot-password', '/reset-password'];
+const HIDDEN = ['/signin', '/signup', '/onboarding', '/checkout', '/forgot-password', '/reset-password', '/welcome'];
 const LEARNING_ROUTE = /^\/course\/[^/]+(\/lesson\/[^/]+)?$/;
 
 const COLUMNS = [

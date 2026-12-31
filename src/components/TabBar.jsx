@@ -23,7 +23,7 @@ export default function TabBar({ inFlow = false }) {
     // Course and lesson pages hide the floating pill: the lesson's own
     // action bar owns the thumb zone, and the in-flow pill at the
     // bottom of the lesson (rendered by CoursePage) covers leaving.
-    if (['/signin', '/signup', '/onboarding', '/checkout', '/forgot-password', '/reset-password'].some((p) => pathname.startsWith(p))) {
+    if (['/signin', '/signup', '/onboarding', '/checkout', '/forgot-password', '/reset-password', '/welcome'].some((p) => pathname.startsWith(p))) {
       return null;
     }
     if (/^\/course\/[^/]+(\/lesson\/[^/]+)?$/.test(pathname)) return null;

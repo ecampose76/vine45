@@ -60,6 +60,11 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHome]);
 
+  // The welcome page carries its own minimal bar (logo plus one call
+  // to action) and no app chrome at all (Elias, 2026-12-31): the
+  // global header steps aside there, same as Footer and TabBar do.
+  if (pathname === '/welcome') return null;
+
   return (
     <header className={`topbar${isHome ? ' topbar--overlay' : ''}${isHome && scrolled ? ' is-solid' : ''}`}>
       <Link to="/" className="wordmark" aria-label="Vine45 home"><img src="assets/brand/vine45-wordmark-cream.png" alt="" width="560" height="125" /></Link>
