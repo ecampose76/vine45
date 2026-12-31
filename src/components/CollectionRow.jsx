@@ -1,4 +1,5 @@
 import CourseCard from './CourseCard.jsx';
+import ScrollRow from './ScrollRow.jsx';
 
 // One curated collection as a Home shelf: the shelf title, its
 // one-line point of view, then the standard course cards. The
@@ -12,11 +13,11 @@ export default function CollectionRow({ collection, featured = false }) {
     >
       <h2 className="row-title">{collection.title}</h2>
       {collection.blurb && <p className="collection-blurb">{collection.blurb}</p>}
-      <div className="row-scroll">
+      <ScrollRow>
         {collection.courses.map((c) => (
           <CourseCard key={c.id} course={c} />
         ))}
-      </div>
+      </ScrollRow>
     </section>
   );
 }
