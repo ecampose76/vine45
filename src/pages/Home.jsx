@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import ScrollRow from '../components/ScrollRow.jsx';
 import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
 import SafeImage from '../components/SafeImage.jsx';
@@ -507,11 +508,11 @@ export default function Home() {
       {inProgress.length > 0 && (
         <section className="row-section">
           <RowTitle name="Continue learning" />
-          <div className="row-scroll">
+          <ScrollRow>
             {inProgress.map((c) => (
               <CourseCard key={c.id} course={c} showProgress to={`/course/${c.id}`} />
             ))}
-          </div>
+          </ScrollRow>
         </section>
       )}
 
@@ -526,7 +527,7 @@ export default function Home() {
       {showBeginners && firstFive.length > 0 && (
         <section className="row-section">
           <RowTitle name="Recommended for beginners" />
-          <div className="row-scroll">
+          <ScrollRow>
             {firstFive.map((c, i) => (
               <div className="first-five-item" key={c.id}>
                 <svg className="top5-num" viewBox="0 0 60 92" aria-hidden="true">
@@ -535,7 +536,7 @@ export default function Home() {
                 <CourseCard course={c} />
               </div>
             ))}
-          </div>
+          </ScrollRow>
         </section>
       )}
 
@@ -544,11 +545,11 @@ export default function Home() {
       {justAdded.length > 0 && (
         <section className="row-section">
           <RowTitle name="Just added" />
-          <div className="row-scroll">
+          <ScrollRow>
             {justAdded.map((c) => (
               <CourseCard key={c.id} course={c} />
             ))}
-          </div>
+          </ScrollRow>
         </section>
       )}
 
@@ -557,11 +558,11 @@ export default function Home() {
       {because && (
         <section className="row-section" aria-label={`Because you finished ${because.course.title}`}>
           <RowTitle name={`Because you finished ${because.course.title}`} />
-          <div className="row-scroll">
+          <ScrollRow>
             {because.steps.map((s) => (
               <LearnNextItem key={s.course.id} course={s.course} reason={s.reason} />
             ))}
-          </div>
+          </ScrollRow>
         </section>
       )}
 
@@ -578,11 +579,11 @@ export default function Home() {
       {rows.map((row) => (
         <section className="row-section" key={row.name} id={rowId(row.name)}>
           <RowTitle name={row.name} />
-          <div className="row-scroll">
+          <ScrollRow>
             {row.courses.map((c) => (
               <CourseCard key={c.id} course={c} />
             ))}
-          </div>
+          </ScrollRow>
         </section>
       ))}
     </main>

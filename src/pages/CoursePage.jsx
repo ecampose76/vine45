@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import ScrollRow from '../components/ScrollRow.jsx';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import TabBar from '../components/TabBar.jsx';
@@ -1441,11 +1442,11 @@ export default function CoursePage() {
       {seriesComplete && related.length > 0 && (
         <section className="row-section">
           <h2 className="row-title">More like this</h2>
-          <div className="row-scroll">
+          <ScrollRow>
             {related.map((c) => (
               <CourseCard key={c.id} course={c} />
             ))}
-          </div>
+          </ScrollRow>
         </section>
       )}
     </main>

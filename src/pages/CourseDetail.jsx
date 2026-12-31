@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ScrollRow from '../components/ScrollRow.jsx';
 import { Link, useParams } from 'react-router-dom';
 import CourseCard, { TierNote } from '../components/CourseCard.jsx';
 import { ContinueBar, LessonList, SeriesTabs } from '../components/LessonList.jsx';
@@ -111,11 +112,11 @@ function LearnNextRail({ courseId }) {
   return (
     <section className="row-section" aria-label="Learn next">
       <h2 className="row-title">Learn next</h2>
-      <div className="row-scroll">
+      <ScrollRow>
         {steps.map((s) => (
           <LearnNextItem key={s.course.id} course={s.course} reason={s.reason} />
         ))}
-      </div>
+      </ScrollRow>
     </section>
   );
 }
@@ -216,11 +217,11 @@ export default function CourseDetail() {
 
       {tab === 'more' && related.length > 0 ? (
         <section className="row-section">
-          <div className="row-scroll">
+          <ScrollRow>
             {related.map((c) => (
               <CourseCard key={c.id} course={c} />
             ))}
-          </div>
+          </ScrollRow>
         </section>
       ) : (
         <>

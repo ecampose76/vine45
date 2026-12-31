@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ScrollRow from '../components/ScrollRow.jsx';
 import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
 import SafeImage from '../components/SafeImage.jsx';
@@ -154,11 +155,11 @@ export default function MyVine45() {
           My List
         </h2>
         {saved.length > 0 ? (
-          <div className="row-scroll">
+          <ScrollRow>
             {saved.map((c) => (
               <CourseCard key={c.id} course={c} showProgress listToggle />
             ))}
-          </div>
+          </ScrollRow>
         ) : (
           <div className="page my-empty-wrap">
             <div className="empty-card">
@@ -175,11 +176,11 @@ export default function MyVine45() {
             Finished courses
             <span className="finished-check"><IconCheck /></span>
           </h2>
-          <div className="row-scroll">
+          <ScrollRow>
             {finished.map((c) => (
               <CourseCard key={c.id} course={c} showProgress listToggle />
             ))}
-          </div>
+          </ScrollRow>
         </section>
       )}
 
@@ -188,11 +189,11 @@ export default function MyVine45() {
           <h2 className="row-title">
             Not started yet
           </h2>
-          <div className="row-scroll">
+          <ScrollRow>
             {notStarted.slice(0, 8).map((c) => (
               <CourseCard key={c.id} course={c} />
             ))}
-          </div>
+          </ScrollRow>
         </section>
       )}
 

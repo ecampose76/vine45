@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ScrollRow from '../components/ScrollRow.jsx';
 import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
 import SafeImage from '../components/SafeImage.jsx';
@@ -52,11 +53,11 @@ export default function Landing() {
 
       <section className="row-section">
         <div className="row-title">Start here</div>
-        <div className="row-scroll">
+        <ScrollRow>
           {featured.map((c) => (
             <CourseCard key={c.id} course={c} />
           ))}
-        </div>
+        </ScrollRow>
       </section>
 
       <section className="page">
