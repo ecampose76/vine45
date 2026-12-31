@@ -29,7 +29,7 @@ export function TierNote({ tier }) {
 // locked course (Premium tier, viewer not on Premium) carries one
 // small yellow lock at the poster's top right and no text label;
 // free courses and Premium members see no tier mark (Elias, 2026-12-28).
-export default function CourseCard({ course, showProgress = false, to, listToggle = false }) {
+export default function CourseCard({ course, showProgress = false, to, listToggle = false, showTitle = false, titleOverride }) {
   const { completed, myList, toggleMyList } = useProgress();
   const { isPremium } = useAuth();
   const inList = myList.has(course.id);
@@ -37,10 +37,14 @@ export default function CourseCard({ course, showProgress = false, to, listToggl
   const pct = coursePercent(course, completed);
   const finished = pct >= 100;
   const started = pct > 0;
+  // The Free courses row prints a title line under the poster (Elias,
+  // 2026-12-31); the grape-of-the-month slot passes titleOverride so
+  // its card reads "Grape Of The Month" there and nowhere else.
+  const displayTitle = titleOverride ?? course.title;
   // aria-label replaces the card contents for screen readers, so it must
   // carry everything the meta line shows: tier, finished, progress.
   const label = [
-    course.title,
+    titleOverride ? `${displayTitle}: ${course.title}` : course.title,
     course.tier === 'free' ? 'Free' : isPremium ? null : 'Premium',
     finished ? 'Finished' : started ? `${pct}% complete` : null,
   ].filter(Boolean).join(', ');
@@ -94,7 +98,10 @@ export default function CourseCard({ course, showProgress = false, to, listToggl
       {/* Title lives in the poster art; meta line only underneath.
           No tier text here anymore (Elias, 2026-12-28): the lock on
           the poster carries the locked state, and the aria-label
-          above still names the tier for screen readers. */}
+          above still names the tier for screen readers. The one
+          exception is the Free courses row, which passes showTitle
+          (Elias, 2026-12-31). */}
+      {showTitle && <div className="card-title">{displayTitle}</div>}
       <div className="card-meta">
         {finished ? (
           <span className="card-finished">Finished</span>
