@@ -28,14 +28,15 @@ export const FAQS = [
 // or "$9.99". Until Elias sets real prices, both fall back to clearly
 // marked placeholders and the pages say so.
 // Prices set by Elias 2026-12-15: $9.99 monthly, $84.99 yearly.
+// Raised by Elias 2026-12-31: $10 monthly, $100 yearly (existing subscribers keep their price).
 function displayPrice(raw, fallback) {
   const value = String(raw ?? '').trim();
   if (!value) return { label: fallback, isPlaceholder: false };
   return { label: /^[\d.,]+$/.test(value) ? `$${value}` : value, isPlaceholder: false };
 }
 
-const monthly = displayPrice(import.meta.env.VITE_PREMIUM_PRICE_MONTHLY, '$9.99');
-const yearly = displayPrice(import.meta.env.VITE_PREMIUM_PRICE_YEARLY, '$84.99');
+const monthly = displayPrice(import.meta.env.VITE_PREMIUM_PRICE_MONTHLY, '$10');
+const yearly = displayPrice(import.meta.env.VITE_PREMIUM_PRICE_YEARLY, '$100');
 
 export const PREMIUM_PRICE_MONTHLY = monthly.label;
 export const PREMIUM_PRICE_YEARLY = yearly.label;
