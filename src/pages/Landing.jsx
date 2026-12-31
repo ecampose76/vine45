@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import CourseCard from '../components/CourseCard.jsx';
 import SafeImage from '../components/SafeImage.jsx';
 import { IconChevronDown } from '../components/icons.jsx';
-import { getFreeCoursesSync } from '../data/service.js';
+import { getFreeCoursesSync, grapeOfMonth } from '../data/service.js';
 import { FAQS, PREMIUM_PRICE_MONTHLY, PREMIUM_PRICE_YEARLY } from '../data/content.js';
 
 // Logged-out front door (/welcome). Home stays the default route until
@@ -49,7 +49,12 @@ export default function Landing() {
         <div className="row-title">Free courses</div>
         <ScrollRow>
           {featured.map((c) => (
-            <CourseCard key={c.id} course={c} />
+            <CourseCard
+              key={c.id}
+              course={c}
+              showTitle
+              titleOverride={c.id === grapeOfMonth.courseId ? grapeOfMonth.title : undefined}
+            />
           ))}
         </ScrollRow>
       </section>
