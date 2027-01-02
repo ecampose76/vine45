@@ -20,50 +20,100 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does Pairing with Spicy Cuisines take?","acceptedAnswer":{"@type":"Answer","text":"8 short lessons, with narration and Follow along text on the reading lessons, so you can read or listen. Take them in order, or jump to the lesson you need before your next shift. Progress is saved either way."}},{"@type":"Question","name":"Where does Pairing with Spicy Cuisines start and end?","acceptedAnswer":{"@type":"Answer","text":"It opens with Heat Is an Ingredient and closes with Selling the Spicy Table, after a Series check. That closing lesson is the final selling lesson, where the course turns into words you can use at the table."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vine45.co/"},{"@type":"ListItem","position":2,"name":"Wine & Food Pairing","item":"https://vine45.co/categories/wine-food-pairing/"},{"@type":"ListItem","position":3,"name":"Pairing with Spicy Cuisines","item":"https://vine45.co/courses/pairing-with-spicy-cuisines/"}]}</script>
 <style>
-body{margin:0;background:#050505;color:#f5f5f2;font-family:Inter,system-ui,sans-serif;line-height:1.55}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/Inter-var.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700 900;font-display:swap;src:url('/fonts/InterTight-var.woff2') format('woff2')}
+:root{--black:#000;--violet:#8b5cf6;--yellow:#f7f3c3;--periwinkle:#b9c6f5;--text:#fff;--muted:rgba(255, 255, 255, 0.72);--line:rgba(255, 255, 255, 0.14);--pad:14px;--topbar-h:56px;--content-max:1360px;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Inter Tight','Inter',system-ui,sans-serif}
+.wordmark,.page-label{font-family:var(--font-display)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:var(--topbar-h);padding:0 var(--pad);background:rgba(0, 0, 0, 0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.topbar a{color:inherit;text-decoration:none}
+.topbar .wordmark{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0}
+.topbar .wordmark img{height:32px;width:auto;display:block}
+.topbar .page-label{font-size:17px;font-weight:800;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topbar .spacer{flex:1 1 auto;min-width:0}
+.topbar .desk-links{display:none}
+.topbar .nav-signin{font-size:14.5px;font-weight:600;opacity:.88;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
+.topbar .nav-premium{font-size:14px;font-weight:700;white-space:nowrap;background:#7c3aed;color:#fff;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;padding:0 14px}
+@media (max-width:430px){.topbar{gap:8px}.topbar.topbar .wordmark img{height:26px}.topbar .nav-signin{font-size:14px;padding:0}.topbar .nav-premium{padding:0 11px}}
+@media (max-width:359px){.topbar{gap:6px}.topbar.topbar .wordmark img{height:22px}.topbar .nav-premium{padding:0 9px}}
+.topbar .menu-btn{display:none}
+.topbar .menu-panel{display:none}
+@media (max-width:899px){.topbar .page-label,.topbar .nav-signin,.topbar .nav-premium{display:none}.topbar .menu-btn{width:44px;height:44px;border:0;background:transparent;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;color:#EEEBE3;padding:0;cursor:pointer}.topbar .menu-btn svg{width:28px;height:28px}.topbar .menu-btn .icon-close{display:none}.topbar .menu-btn[aria-expanded="true"] .icon-close{display:block}.topbar .menu-btn[aria-expanded="true"] .icon-menu{display:none}.topbar .menu-panel{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;background:#000;border-bottom:1px solid var(--line);padding:6px var(--pad) 12px}.topbar .menu-panel.open{display:flex}.topbar .menu-panel a{min-height:48px;display:flex;align-items:center;font-size:16px;font-weight:600;color:#EEEBE3;text-decoration:none}}
+.footer{padding:26px var(--pad) 10px;border-top:1px solid var(--line);margin-top:22px}
+.footer .wordmark img{width:140px;height:auto;display:block}
+.footer p{color:var(--muted);font-size:13.5px;line-height:1.5}
+@media (min-width:700px){:root{--pad:28px}}
+@media (min-width:900px){.topbar{gap:22px}.topbar .page-label{display:none}.topbar .desk-links{display:flex;gap:22px;font-size:14.5px;margin-left:12px}.topbar .desk-links a{opacity:.88;min-height:44px;display:inline-flex;align-items:center}.topbar .desk-links a.active{font-weight:700;opacity:1}}
+.footer{padding:28px var(--pad) 18px}
+.footer-brand p{margin:8px 0 0}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:24px}
+.footer-col{display:flex;flex-direction:column}
+.footer-col-title{font-size:11.5px;letter-spacing:1.5px;font-weight:800;color:var(--periwinkle);margin:0 0 6px}
+.footer-col a{color:var(--muted);font-size:14.5px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.footer-col a:active{color:#fff}
+.footer-legal{margin-top:22px;font-size:12.5px}
+@media (min-width:700px){.footer-cols{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1024px){:root{--pad:40px;--content-max:1360px}.footer{width:100%;max-width:var(--content-max);margin-inline:auto}.topbar{padding-inline:max(var(--pad),calc((100vw - var(--content-max)) / 2 + var(--pad)))}}
+
+body{margin:0;background:#0A0A0A;color:#EEEBE3;font-family:Inter,system-ui,sans-serif;line-height:1.55}
 .wrap{max-width:980px;margin:auto;padding:28px 20px 56px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
-.logo{font-weight:900;letter-spacing:.02em;font-size:24px;color:#f5f5f2;text-decoration:none}
-.logo b{color:#b9c6f5}
-.tag{color:#f7f3c3;font-size:14px}
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:start}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em}
-.lede{font-size:20px;color:#d8d8d2;max-width:620px}
-.meta{color:#aaa;margin:18px 0}
-.cta{display:inline-block;background:#7c3aed;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
-.small{color:#aaa;font-size:14px;margin-top:10px}
+.herotitle{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em;font-weight:700}
+.lede{font-size:20px;color:rgba(238,235,227,.75);max-width:620px}
+.meta{color:rgba(238,235,227,.65);margin:18px 0}
+.cta{display:inline-block;background:#8B5CF6;color:#FFFFFF;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
+.small{color:rgba(238,235,227,.65);font-size:14px;margin-top:10px}
 img.poster{width:100%;border-radius:18px;display:block}
 section{margin-top:44px}
 h2{font-size:30px;margin-bottom:12px}
 h3{color:#b9c6f5;margin:26px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:#141414;border:1px solid #262626;border-radius:16px;padding:18px}
+.card{background:#000000;border:1px solid #5B0F39;border-radius:16px;padding:18px}
 ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
-li{background:#111;border:1px solid #242424;border-radius:12px;padding:13px 15px}
+li{background:#000000;border:1px solid #5B0F39;border-radius:12px;padding:13px 15px}
 li span{color:#f7f3c3;font-weight:800;margin-right:12px}
-.note{background:#171321;border:1px solid #34265c;border-radius:16px;padding:18px;color:#ddd6fe}
+.note{background:#0A0A0A;border:1px solid #8B5CF6;border-radius:16px;padding:18px;color:#B9C6F5}
 a{color:#b9c6f5}
 .related{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.related a{display:block;text-decoration:none;color:#f5f5f2}
+.related a{display:block;text-decoration:none;color:#EEEBE3}
 .related img{width:100%;border-radius:14px;display:block;aspect-ratio:2/3;object-fit:cover}
 .related span{display:block;margin-top:8px;font-weight:700}
-.related small{color:#aaa}
-footer{color:#999;font-size:14px}
-.footwrap{padding-top:0}
-footer a{display:inline-flex;align-items:center;min-height:44px}
+.related small{color:rgba(238,235,227,.65)}
 :focus-visible{outline:2px solid #b9c6f5;outline-offset:2px}
-.skip{position:absolute;left:-9999px;top:12px;background:#f7f3c3;color:#000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
+.skip{position:absolute;left:-9999px;top:12px;background:#f7f3c3;color:#000000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
 .skip:focus{left:12px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-.crumbs{color:#999;font-size:14px;margin-bottom:22px}
+.crumbs{color:rgba(238,235,227,.55);font-size:14px;margin-bottom:22px}
 .crumbs a{color:#b9c6f5;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<a href="https://vine45.co/" class="wordmark" aria-label="Vine45 home"><img src="/assets/brand/vine45-wordmark-cream.png" alt="" width="560" height="125"></a>
+<span class="page-label">Course</span>
+<nav class="desk-links" aria-label="Primary">
+<a href="https://vine45.co/#/">Home</a>
+<a href="https://vine45.co/#/courses">Courses</a>
+<a href="https://vine45.co/#/search">Search</a>
+<a href="https://vine45.co/#/my">My Vine45</a>
+<a href="https://vine45.co/#/premium">Premium</a>
+</nav>
+<span class="spacer"></span>
+<a href="https://vine45.co/#/signin" class="nav-signin">Sign in</a>
+<a href="https://vine45.co/#/premium" class="nav-premium">Premium</a>
+<button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg class="icon-menu" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav id="site-menu" class="menu-panel" aria-label="Menu">
+<a href="https://vine45.co/#/">Home</a>
+<a href="https://vine45.co/#/courses">Courses</a>
+<a href="https://vine45.co/#/search">Search</a>
+<a href="https://vine45.co/#/my">My Vine45</a>
+<a href="https://vine45.co/#/premium">Premium</a>
+<a href="https://vine45.co/#/signin">Sign in</a>
+</nav>
+</header>
 <main class="wrap" id="main">
-<div class="top"><a class="logo" href="https://vine45.co/">VINE<b>45</b></a><div class="tag">Wine education. Simplified.</div></div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://vine45.co/">Home</a> &rsaquo; <a href="https://vine45.co/categories/wine-food-pairing/">Wine &amp; Food Pairing</a> &rsaquo; <span aria-current="page">Pairing with Spicy Cuisines</span></nav>
 <div class="hero">
 <div>
@@ -104,6 +154,58 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="note"><strong>One subscription, every course.</strong> Premium opens the full Vine45 library, not just Pairing with Spicy Cuisines. <a href="https://vine45.co/#/course/pairing-with-spicy-cuisines/detail">Open Pairing with Spicy Cuisines in Vine45</a>.</section>
 <section><h2>Keep exploring</h2><div class="related"><a href="https://vine45.co/courses/pairing-principles/"><img src="/assets/posters/pairing-principles.jpg" alt="" loading="lazy"><span>Pairing Principles</span><small>Wine &amp; Food Pairing &middot; 17 lessons</small></a><a href="https://vine45.co/courses/pairing-at-the-steakhouse/"><img src="/assets/posters/pairing-at-the-steakhouse.jpg" alt="" loading="lazy"><span>Pairing at the Steakhouse</span><small>Wine &amp; Food Pairing &middot; 15 lessons</small></a><a href="https://vine45.co/courses/pairing-with-italian-food/"><img src="/assets/posters/pairing-with-italian-food.jpg" alt="" loading="lazy"><span>Pairing with Italian Food</span><small>Wine &amp; Food Pairing &middot; 9 lessons</small></a></div></section>
 </main>
-<div class="wrap footwrap"><footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="https://vine45.co/">vine45.co</a></footer></div>
+<footer class="footer">
+<div class="footer-brand">
+<div class="wordmark"><img src="/assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125"></div>
+<p>Wine Education, Simplified.<br>Wine education for people who sell wine.</p>
+</div>
+<nav class="footer-cols" aria-label="Footer">
+<div class="footer-col">
+<h2 class="footer-col-title">Learn</h2>
+<a href="https://vine45.co/#/courses">All courses</a>
+<a href="https://vine45.co/#/course/structure-of-wine/detail">Start here</a>
+<a href="https://vine45.co/#/premium">Premium</a>
+<a href="https://vine45.co/#/search">Search</a>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Company</h2>
+<a href="https://vine45.co/#/about">About Vine45</a>
+<a href="https://vine45.co/#/welcome">Why Vine45</a>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Account</h2>
+<a href="https://vine45.co/#/signin">Sign in</a>
+<a href="https://vine45.co/#/my">My Vine45</a>
+<a href="https://vine45.co/#/settings">Settings</a>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Help and legal</h2>
+<a href="https://vine45.co/#/help">Help &amp; FAQ</a>
+<a href="https://vine45.co/#/terms">Terms</a>
+<a href="https://vine45.co/#/privacy">Privacy</a>
+</div>
+</nav>
+<p class="footer-legal">© 2027 Vine45. Please drink responsibly.</p>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var panel = document.getElementById('site-menu');
+  if (!btn || !panel) return;
+  function close() {
+    panel.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Open menu');
+  }
+  btn.addEventListener('click', function () {
+    var open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  panel.addEventListener('click', function (e) {
+    if (e.target.closest('a')) close();
+  });
+})();
+</script>
 </body>
 </html>
