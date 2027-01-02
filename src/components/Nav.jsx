@@ -74,8 +74,11 @@ export default function Nav() {
   // global header steps aside there, same as Footer and TabBar do.
   if (pathname === '/welcome') return null;
 
+  // An open menu also turns the bar solid (Elias, 2027-01-02): over
+  // the hero the transparent bar left the wordmark sitting on the
+  // hero title while the panel below it was solid black.
   return (
-    <header className={`topbar${isHome ? ' topbar--overlay' : ''}${isHome && scrolled ? ' is-solid' : ''}`}>
+    <header className={`topbar${isHome ? ' topbar--overlay' : ''}${isHome && (scrolled || menuOpen) ? ' is-solid' : ''}`}>
       <Link to="/" className="wordmark" aria-label="Vine45 home"><img src="assets/brand/vine45-wordmark-cream.png" alt="" width="560" height="125" /></Link>
       {label && <span className="page-label">{label}</span>}
       <nav className="desk-links" aria-label="Primary">
