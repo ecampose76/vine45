@@ -523,8 +523,6 @@ const GUIDES = {
       'Burgundy is a wine region in eastern France. Its red wines are mostly Pinot Noir and its whites mostly Chardonnay. The labels usually name a place rather than a grape, so learning Burgundy means learning where the wine comes from.',
     ctaLabel: 'Start the free course',
     bylineName: 'Elias Campos',
-    bylineText: '15 years in hospitality',
-    lastChecked: 'January 2, 2027',
     photo: '/assets/elias-campos.jpg',
     glanceHeading: 'Burgundy at a glance',
     glance: [
@@ -925,16 +923,15 @@ function guideHtml(course) {
 .guide h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:26px;color:#EEEBE3;margin:36px 0 10px}
 .guide h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;color:#EEEBE3;margin:20px 0 6px;font-size:20px}
 .guide p{max-width:720px;margin:0 0 14px}
-.guide a{color:#B9C6F5}
+.guide a{color:#EEEBE3;text-decoration:underline;text-underline-offset:3px}
 .g-quick{font-size:1.3em;line-height:1.45;font-weight:600}
 .g-byline{display:flex;align-items:center;gap:14px;margin:24px 0 4px}
 .g-byline img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;border:2px solid #5B0F39}
 .g-who{font-weight:700}
-.g-date{color:rgba(238,235,227,.6);font-size:15px}
 .g-glance{background:#000000;border:1px solid #5B0F39;border-radius:14px;padding:18px 20px;max-width:720px;margin-top:20px}
 .g-glance h2{margin:0 0 10px;font-size:20px;color:#EEEBE3}
 .g-glance dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
-.g-glance dt{font-weight:700;color:#B9C6F5}
+.g-glance dt{font-weight:700;color:#EEEBE3}
 .g-glance dd{margin:0}
 .g-map{margin:26px 0 6px}
 .g-map img{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;border-radius:14px}
@@ -957,12 +954,13 @@ function guideHtml(course) {
 .g-course p{color:rgba(238,235,227,.85)}
 .g-meta{font-size:15px}
 .g-btn{display:inline-block;background:#EEEBE3;color:#5B0F39;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px;margin-top:6px}
+.guide a.g-btn{color:#5B0F39;text-decoration:none}
 .g-sources{font-size:14px;color:rgba(238,235,227,.6);margin-top:22px}
 </style>
 <h1>${esc(guide.h1)}</h1>
 <p class="g-quick">${esc(guide.quickAnswer)}</p>
 <p><a href="${appUrl}">${esc(guide.ctaLabel)}</a></p>
-<div class="g-byline"><img src="${esc(guide.photo)}" alt="${esc(guide.bylineName)}" width="56" height="56"><div><div class="g-who">By ${esc(guide.bylineName)} · ${esc(guide.bylineText)}</div><div class="g-date">Last checked ${esc(guide.lastChecked)}</div></div></div>
+<div class="g-byline"><img src="${esc(guide.photo)}" alt="${esc(guide.bylineName)}" width="56" height="56"><div class="g-who">By ${esc(guide.bylineName)}</div></div>
 <div class="g-glance"><h2>${esc(guide.glanceHeading)}</h2>
 <dl>
 ${glanceRows}
@@ -1021,6 +1019,36 @@ function pageHtml(course) {
   const faqs = faqFor(course);
   const cat = categoryFor(course);
   const catUrl = `${SITE}/categories/${cat.slug}/`;
+
+  // Guide pages use a restricted palette (Elias's ruling, 2027-01-02):
+  // black, cream, and burgundy only, no violet, periwinkle, or pale
+  // yellow anywhere on the page. Non-guide pages keep the wider
+  // design-system palette, byte for byte.
+  const pal = guide
+    ? {
+        link: '#EEEBE3',
+        h3: '#EEEBE3',
+        logoB: '#EEEBE3',
+        tag: '#EEEBE3',
+        ctaBg: '#5B0F39',
+        num: '#EEEBE3',
+        noteBorder: '#5B0F39',
+        noteText: '#EEEBE3',
+        focus: '#EEEBE3',
+        skipBg: '#EEEBE3',
+      }
+    : {
+        link: '#b9c6f5',
+        h3: '#b9c6f5',
+        logoB: '#b9c6f5',
+        tag: '#f7f3c3',
+        ctaBg: '#8B5CF6',
+        num: '#f7f3c3',
+        noteBorder: '#8B5CF6',
+        noteText: '#B9C6F5',
+        focus: '#b9c6f5',
+        skipBg: '#f7f3c3',
+      };
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -1083,27 +1111,28 @@ body{margin:0;background:#0A0A0A;color:#EEEBE3;font-family:Inter,system-ui,sans-
 .wrap{max-width:980px;margin:auto;padding:28px 20px 56px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
 .logo{font-weight:900;letter-spacing:.02em;font-size:24px;color:#EEEBE3;text-decoration:none}
-.logo b{color:#b9c6f5}
-.tag{color:#f7f3c3;font-size:14px}
+.logo b{color:${pal.logoB}}
+.tag{color:${pal.tag};font-size:14px}${guide ? `
+.courseslink{color:#EEEBE3;text-decoration:none;font-weight:700;font-size:16px}` : ''}
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:start}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em}
 .herotitle{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em;font-weight:700}
 .lede{font-size:20px;color:rgba(238,235,227,.75);max-width:620px}
 .meta{color:rgba(238,235,227,.65);margin:18px 0}
-.cta{display:inline-block;background:#8B5CF6;color:#FFFFFF;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
+.cta{display:inline-block;background:${pal.ctaBg};color:#FFFFFF;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
 .small{color:rgba(238,235,227,.65);font-size:14px;margin-top:10px}
 img.poster{width:100%;border-radius:18px;display:block}
 section{margin-top:44px}
 h2{font-size:30px;margin-bottom:12px}
-h3{color:#b9c6f5;margin:26px 0 10px}
+h3{color:${pal.h3};margin:26px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .card{background:#000000;border:1px solid #5B0F39;border-radius:16px;padding:18px}
 ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 li{background:#000000;border:1px solid #5B0F39;border-radius:12px;padding:13px 15px}
-li span{color:#f7f3c3;font-weight:800;margin-right:12px}
-.note{background:#0A0A0A;border:1px solid #8B5CF6;border-radius:16px;padding:18px;color:#B9C6F5}
-a{color:#b9c6f5}
+li span{color:${pal.num};font-weight:800;margin-right:12px}
+.note{background:#0A0A0A;border:1px solid ${pal.noteBorder};border-radius:16px;padding:18px;color:${pal.noteText}}
+a{color:${pal.link}}
 .related{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .related a{display:block;text-decoration:none;color:#EEEBE3}
 .related img{width:100%;border-radius:14px;display:block;aspect-ratio:2/3;object-fit:cover}
@@ -1112,33 +1141,35 @@ a{color:#b9c6f5}
 footer{color:rgba(238,235,227,.55);font-size:14px}
 .footwrap{padding-top:0}
 footer a{display:inline-flex;align-items:center;min-height:44px}
-:focus-visible{outline:2px solid #b9c6f5;outline-offset:2px}
-.skip{position:absolute;left:-9999px;top:12px;background:#f7f3c3;color:#000000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
+:focus-visible{outline:2px solid ${pal.focus};outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:12px;background:${pal.skipBg};color:#000000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
 .skip:focus{left:12px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 .crumbs{color:rgba(238,235,227,.55);font-size:14px;margin-bottom:22px}
-.crumbs a{color:#b9c6f5;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.crumbs a{color:${pal.link};text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main class="wrap" id="main">
-<div class="top"><a class="logo" href="${SITE}/">VINE<b>45</b></a><div class="tag">Wine education. Simplified.</div></div>
+${guide
+  ? `<div class="top"><a class="logo" href="${SITE}/">VINE45</a><a class="courseslink" href="${SITE}/#/courses">Courses</a></div>`
+  : `<div class="top"><a class="logo" href="${SITE}/">VINE<b>45</b></a><div class="tag">Wine education. Simplified.</div></div>`}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="${SITE}/">Home</a> &rsaquo; <a href="${catUrl}">${esc(cat.name)}</a> &rsaquo; <span aria-current="page">${esc(course.title)}</span></nav>
-<div class="hero">
+${guide ? '' : `<div class="hero">
 <div>
-${guide ? `<div class="herotitle">${esc(seo.h1)}</div>` : `<h1>${esc(seo.h1)}</h1>`}
+<h1>${esc(seo.h1)}</h1>
 <p class="lede">${esc(course.synopsis || seo.description)}</p>
 <p class="meta">${esc(course.level || 'All levels')} &middot; ${n} lessons &middot; Audio narration &middot; Follow along text</p>
 ${isFree
-  ? `<a class="cta" href="${appUrl}">${guide ? esc(guide.ctaLabel) : 'Start learning free'}</a>
+  ? `<a class="cta" href="${appUrl}">Start learning free</a>
 <p class="small">This course is free, start to finish. No subscription needed.</p>`
   : `<a class="cta" href="${appUrl}">Start free for 7 days</a>
 <p class="small">Then $10 a month or $100 a year. Cancel anytime.</p>`}
 </div>
 <img class="poster" src="/assets/posters/${course.id}.jpg" alt="${esc(course.title)} course poster">
 </div>
-${guideHtml(course)}${
+`}${guideHtml(course)}${
   outcomes.length
     ? `<section><h2>What you will be able to do</h2><div class="grid">${outcomes
         .map((o) => `<div class="card">${esc(o)}</div>`)
