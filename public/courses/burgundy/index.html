@@ -21,13 +21,39 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vine45.co/"},{"@type":"ListItem","position":2,"name":"Wine Regions","item":"https://vine45.co/categories/wine-regions/"},{"@type":"ListItem","position":3,"name":"Burgundy","item":"https://vine45.co/courses/burgundy/"}]}</script>
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/Inter-var.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700 900;font-display:swap;src:url('/fonts/InterTight-var.woff2') format('woff2')}
+:root{--black:#000;--violet:#8b5cf6;--yellow:#f7f3c3;--periwinkle:#b9c6f5;--text:#fff;--muted:rgba(255, 255, 255, 0.72);--line:rgba(255, 255, 255, 0.14);--pad:14px;--topbar-h:56px;--content-max:1360px;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Inter Tight','Inter',system-ui,sans-serif}
+.wordmark,.page-label{font-family:var(--font-display)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:var(--topbar-h);padding:0 var(--pad);background:rgba(0, 0, 0, 0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.topbar a{color:inherit;text-decoration:none}
+.topbar .wordmark{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0}
+.topbar .wordmark img{height:32px;width:auto;display:block}
+.topbar .page-label{font-size:17px;font-weight:800;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topbar .spacer{flex:1 1 auto;min-width:0}
+.topbar .desk-links{display:none}
+.topbar .nav-signin{font-size:14.5px;font-weight:600;opacity:.88;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
+.topbar .nav-premium{font-size:14px;font-weight:700;white-space:nowrap;background:#7c3aed;color:#fff;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;padding:0 14px}
+@media (max-width:430px){.topbar{gap:8px}.topbar.topbar .wordmark img{height:26px}.topbar .nav-signin{font-size:14px;padding:0}.topbar .nav-premium{padding:0 11px}}
+@media (max-width:359px){.topbar{gap:6px}.topbar.topbar .wordmark img{height:22px}.topbar .nav-premium{padding:0 9px}}
+.footer{padding:26px var(--pad) 10px;border-top:1px solid var(--line);margin-top:22px}
+.footer .wordmark img{width:140px;height:auto;display:block}
+.footer p{color:var(--muted);font-size:13.5px;line-height:1.5}
+@media (min-width:700px){:root{--pad:28px}}
+@media (min-width:900px){.topbar{gap:22px}.topbar .page-label{display:none}.topbar .desk-links{display:flex;gap:22px;font-size:14.5px;margin-left:12px}.topbar .desk-links a{opacity:.88;min-height:44px;display:inline-flex;align-items:center}.topbar .desk-links a.active{font-weight:700;opacity:1}}
+.footer{padding:28px var(--pad) 18px}
+.footer-brand p{margin:8px 0 0}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:24px}
+.footer-col{display:flex;flex-direction:column}
+.footer-col-title{font-size:11.5px;letter-spacing:1.5px;font-weight:800;color:var(--periwinkle);margin:0 0 6px}
+.footer-col a{color:var(--muted);font-size:14.5px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.footer-col a:active{color:#fff}
+.footer-legal{margin-top:22px;font-size:12.5px}
+@media (min-width:700px){.footer-cols{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1024px){:root{--pad:40px;--content-max:1360px}.footer{width:100%;max-width:var(--content-max);margin-inline:auto}.topbar{padding-inline:max(var(--pad),calc((100vw - var(--content-max)) / 2 + var(--pad)))}}
+
 body{margin:0;background:#0A0A0A;color:#EEEBE3;font-family:Inter,system-ui,sans-serif;line-height:1.55}
 .wrap{max-width:980px;margin:auto;padding:28px 20px 56px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
-.logo{font-weight:900;letter-spacing:.02em;font-size:24px;color:#EEEBE3;text-decoration:none}
-.logo b{color:#EEEBE3}
-.tag{color:#EEEBE3;font-size:14px}
-.courseslink{color:#EEEBE3;text-decoration:none;font-weight:700;font-size:16px}
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:start}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em}
@@ -52,9 +78,6 @@ a{color:#EEEBE3}
 .related img{width:100%;border-radius:14px;display:block;aspect-ratio:2/3;object-fit:cover}
 .related span{display:block;margin-top:8px;font-weight:700}
 .related small{color:rgba(238,235,227,.65)}
-footer{color:rgba(238,235,227,.55);font-size:14px}
-.footwrap{padding-top:0}
-footer a{display:inline-flex;align-items:center;min-height:44px}
 :focus-visible{outline:2px solid #EEEBE3;outline-offset:2px}
 .skip{position:absolute;left:-9999px;top:12px;background:#EEEBE3;color:#000000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
 .skip:focus{left:12px}
@@ -65,8 +88,21 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<a href="https://vine45.co/" class="wordmark" aria-label="Vine45 home"><img src="/assets/brand/vine45-wordmark-cream.png" alt="" width="560" height="125"></a>
+<span class="page-label">Course</span>
+<nav class="desk-links" aria-label="Primary">
+<a href="https://vine45.co/#/">Home</a>
+<a href="https://vine45.co/#/courses">Courses</a>
+<a href="https://vine45.co/#/search">Search</a>
+<a href="https://vine45.co/#/my">My Vine45</a>
+<a href="https://vine45.co/#/premium">Premium</a>
+</nav>
+<span class="spacer"></span>
+<a href="https://vine45.co/#/signin" class="nav-signin">Sign in</a>
+<a href="https://vine45.co/#/premium" class="nav-premium">Premium</a>
+</header>
 <main class="wrap" id="main">
-<div class="top"><a class="logo" href="https://vine45.co/">VINE45</a><a class="courseslink" href="https://vine45.co/#/courses">Courses</a></div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://vine45.co/">Home</a> &rsaquo; <a href="https://vine45.co/categories/wine-regions/">Wine Regions</a> &rsaquo; <span aria-current="page">Burgundy</span></nav>
 <section class="guide">
 <style>
@@ -208,6 +244,38 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="note"><strong>This course is free.</strong> Every lesson, narration included, start to finish. Premium opens the rest of the Vine45 library when you are ready. <a href="https://vine45.co/#/course/burgundy/detail">Open Burgundy in Vine45</a>.</section>
 <section><h2>Keep exploring</h2><div class="related"><a href="https://vine45.co/courses/napa-valley/"><img src="/assets/posters/napa-valley.jpg" alt="" loading="lazy"><span>Napa Valley</span><small>Wine Regions &middot; 16 lessons</small></a><a href="https://vine45.co/courses/sonoma-county/"><img src="/assets/posters/sonoma-county.jpg" alt="" loading="lazy"><span>Sonoma County</span><small>Wine Regions &middot; 14 lessons</small></a><a href="https://vine45.co/courses/paso-robles/"><img src="/assets/posters/paso-robles.jpg" alt="" loading="lazy"><span>Paso Robles</span><small>Wine Regions &middot; 14 lessons</small></a></div></section>
 </main>
-<div class="wrap footwrap"><footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="https://vine45.co/">vine45.co</a></footer></div>
+<footer class="footer">
+<div class="footer-brand">
+<div class="wordmark"><img src="/assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125"></div>
+<p>Wine Education, Simplified.<br>Wine education for people who sell wine.</p>
+</div>
+<nav class="footer-cols" aria-label="Footer">
+<div class="footer-col">
+<h2 class="footer-col-title">Learn</h2>
+<a href="https://vine45.co/#/courses">All courses</a>
+<a href="https://vine45.co/#/course/structure-of-wine/detail">Start here</a>
+<a href="https://vine45.co/#/premium">Premium</a>
+<a href="https://vine45.co/#/search">Search</a>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Company</h2>
+<a href="https://vine45.co/#/about">About Vine45</a>
+<a href="https://vine45.co/#/welcome">Why Vine45</a>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Account</h2>
+<a href="https://vine45.co/#/signin">Sign in</a>
+<a href="https://vine45.co/#/my">My Vine45</a>
+<a href="https://vine45.co/#/settings">Settings</a>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Help and legal</h2>
+<a href="https://vine45.co/#/help">Help &amp; FAQ</a>
+<a href="https://vine45.co/#/terms">Terms</a>
+<a href="https://vine45.co/#/privacy">Privacy</a>
+</div>
+</nav>
+<p class="footer-legal">© 2027 Vine45. Please drink responsibly.</p>
+</footer>
 </body>
 </html>
