@@ -887,6 +887,115 @@ function articleJsonLd(course, guide, description, url, poster) {
 // without guide data, so their pages are unchanged. The style block
 // travels with the guide for the same reason: guide typography
 // belongs to the guide only, and no other page should pick it up.
+// ---------- Site chrome: the real header and footer ----------
+// Static reproductions of the app's own components, copied from
+// app/src/components/Nav.jsx and app/src/components/Footer.jsx with
+// their styles from app/src/styles.css (values copied exactly, in
+// source order). Public visitors are strangers, so the header is the
+// signed-out topbar: wordmark, page label, desktop links, Sign in,
+// Premium pill. No overlay variant, no search icon button, no avatar,
+// no mobile tab bar: those are app-only states. When the app
+// components change, re-copy from them; do not improvise here.
+const CHROME_CSS = `
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/Inter-var.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700 900;font-display:swap;src:url('/fonts/InterTight-var.woff2') format('woff2')}
+:root{--black:#000;--violet:#8b5cf6;--yellow:#f7f3c3;--periwinkle:#b9c6f5;--text:#fff;--muted:rgba(255, 255, 255, 0.72);--line:rgba(255, 255, 255, 0.14);--pad:14px;--topbar-h:56px;--content-max:1360px;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Inter Tight','Inter',system-ui,sans-serif}
+.wordmark,.page-label{font-family:var(--font-display)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:var(--topbar-h);padding:0 var(--pad);background:rgba(0, 0, 0, 0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.topbar a{color:inherit;text-decoration:none}
+.topbar .wordmark{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0}
+.topbar .wordmark img{height:32px;width:auto;display:block}
+.topbar .page-label{font-size:17px;font-weight:800;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topbar .spacer{flex:1 1 auto;min-width:0}
+.topbar .desk-links{display:none}
+.topbar .nav-signin{font-size:14.5px;font-weight:600;opacity:.88;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
+.topbar .nav-premium{font-size:14px;font-weight:700;white-space:nowrap;background:#7c3aed;color:#fff;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;padding:0 14px}
+@media (max-width:430px){.topbar{gap:8px}.topbar.topbar .wordmark img{height:26px}.topbar .nav-signin{font-size:14px;padding:0}.topbar .nav-premium{padding:0 11px}}
+@media (max-width:359px){.topbar{gap:6px}.topbar.topbar .wordmark img{height:22px}.topbar .nav-premium{padding:0 9px}}
+.footer{padding:26px var(--pad) 10px;border-top:1px solid var(--line);margin-top:22px}
+.footer .wordmark img{width:140px;height:auto;display:block}
+.footer p{color:var(--muted);font-size:13.5px;line-height:1.5}
+@media (min-width:700px){:root{--pad:28px}}
+@media (min-width:900px){.topbar{gap:22px}.topbar .page-label{display:none}.topbar .desk-links{display:flex;gap:22px;font-size:14.5px;margin-left:12px}.topbar .desk-links a{opacity:.88;min-height:44px;display:inline-flex;align-items:center}.topbar .desk-links a.active{font-weight:700;opacity:1}}
+.footer{padding:28px var(--pad) 18px}
+.footer-brand p{margin:8px 0 0}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:24px}
+.footer-col{display:flex;flex-direction:column}
+.footer-col-title{font-size:11.5px;letter-spacing:1.5px;font-weight:800;color:var(--periwinkle);margin:0 0 6px}
+.footer-col a{color:var(--muted);font-size:14.5px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.footer-col a:active{color:#fff}
+.footer-legal{margin-top:22px;font-size:12.5px}
+@media (min-width:700px){.footer-cols{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1024px){:root{--pad:40px;--content-max:1360px}.footer{width:100%;max-width:var(--content-max);margin-inline:auto}.topbar{padding-inline:max(var(--pad),calc((100vw - var(--content-max)) / 2 + var(--pad)))}}
+`;
+
+const headerHtml = (label) => `<header class="topbar">
+<a href="${SITE}/" class="wordmark" aria-label="Vine45 home"><img src="/assets/brand/vine45-wordmark-cream.png" alt="" width="560" height="125"></a>
+${label ? `<span class="page-label">${esc(label)}</span>\n` : ''}<nav class="desk-links" aria-label="Primary">
+<a href="${SITE}/#/">Home</a>
+<a href="${SITE}/#/courses">Courses</a>
+<a href="${SITE}/#/search">Search</a>
+<a href="${SITE}/#/my">My Vine45</a>
+<a href="${SITE}/#/premium">Premium</a>
+</nav>
+<span class="spacer"></span>
+<a href="${SITE}/#/signin" class="nav-signin">Sign in</a>
+<a href="${SITE}/#/premium" class="nav-premium">Premium</a>
+</header>`;
+
+// Same columns, titles, labels, and order as COLUMNS in Footer.jsx;
+// routes are the app hash routes those links point at.
+const FOOTER_COLUMNS = [
+  {
+    title: 'Learn',
+    links: [
+      ['All courses', '/courses'],
+      ['Start here', '/course/structure-of-wine/detail'],
+      ['Premium', '/premium'],
+      ['Search', '/search'],
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['About Vine45', '/about'],
+      ['Why Vine45', '/welcome'],
+    ],
+  },
+  {
+    title: 'Account',
+    links: [
+      ['Sign in', '/signin'],
+      ['My Vine45', '/my'],
+      ['Settings', '/settings'],
+    ],
+  },
+  {
+    title: 'Help and legal',
+    links: [
+      ['Help & FAQ', '/help'],
+      ['Terms', '/terms'],
+      ['Privacy', '/privacy'],
+    ],
+  },
+];
+
+const footerHtml = () => `<footer class="footer">
+<div class="footer-brand">
+<div class="wordmark"><img src="/assets/brand/vine45-wordmark-cream.png" alt="Vine45" width="560" height="125"></div>
+<p>Wine Education, Simplified.<br>Wine education for people who sell wine.</p>
+</div>
+<nav class="footer-cols" aria-label="Footer">
+${FOOTER_COLUMNS.map(
+  (col) => `<div class="footer-col">
+<h2 class="footer-col-title">${esc(col.title)}</h2>
+${col.links.map(([label, route]) => `<a href="${SITE}/#${route}">${esc(label)}</a>`).join('\n')}
+</div>`,
+).join('\n')}
+</nav>
+<p class="footer-legal">© ${new Date().getFullYear()} Vine45. Please drink responsibly.</p>
+</footer>`;
+
 function guideHtml(course) {
   const guide = GUIDES[course.id];
   if (!guide) return '';
@@ -1106,14 +1215,9 @@ function pageHtml(course) {
 <script type="application/ld+json">${JSON.stringify(articleJsonLd(course, guide, seo.description, url, poster))}</script>` : ''}
 ${guide ? '' : `<script type="application/ld+json">${JSON.stringify(faqJsonLd(faqs))}</script>`}
 <script type="application/ld+json">${JSON.stringify(breadcrumbJsonLd([[ 'Home', `${SITE}/` ], [ cat.name, catUrl ], [ course.title, url ]]))}</script>
-<style>
+<style>${CHROME_CSS}
 body{margin:0;background:#0A0A0A;color:#EEEBE3;font-family:Inter,system-ui,sans-serif;line-height:1.55}
 .wrap{max-width:980px;margin:auto;padding:28px 20px 56px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
-.logo{font-weight:900;letter-spacing:.02em;font-size:24px;color:#EEEBE3;text-decoration:none}
-.logo b{color:${pal.logoB}}
-.tag{color:${pal.tag};font-size:14px}${guide ? `
-.courseslink{color:#EEEBE3;text-decoration:none;font-weight:700;font-size:16px}` : ''}
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:start}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em}
@@ -1138,9 +1242,6 @@ a{color:${pal.link}}
 .related img{width:100%;border-radius:14px;display:block;aspect-ratio:2/3;object-fit:cover}
 .related span{display:block;margin-top:8px;font-weight:700}
 .related small{color:rgba(238,235,227,.65)}
-footer{color:rgba(238,235,227,.55);font-size:14px}
-.footwrap{padding-top:0}
-footer a{display:inline-flex;align-items:center;min-height:44px}
 :focus-visible{outline:2px solid ${pal.focus};outline-offset:2px}
 .skip{position:absolute;left:-9999px;top:12px;background:${pal.skipBg};color:#000000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
 .skip:focus{left:12px}
@@ -1151,10 +1252,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+${headerHtml('Course')}
 <main class="wrap" id="main">
-${guide
-  ? `<div class="top"><a class="logo" href="${SITE}/">VINE45</a><a class="courseslink" href="${SITE}/#/courses">Courses</a></div>`
-  : `<div class="top"><a class="logo" href="${SITE}/">VINE<b>45</b></a><div class="tag">Wine education. Simplified.</div></div>`}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="${SITE}/">Home</a> &rsaquo; <a href="${catUrl}">${esc(cat.name)}</a> &rsaquo; <span aria-current="page">${esc(course.title)}</span></nav>
 ${guide ? '' : `<div class="hero">
 <div>
@@ -1194,7 +1293,7 @@ ${isFree
   )
   .join('')}</div></section>
 </main>
-<div class="wrap footwrap"><footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="${SITE}/">vine45.co</a></footer></div>
+${footerHtml()}
 </body>
 </html>
 `;
@@ -1257,13 +1356,9 @@ function categoryPageHtml(cat) {
 <meta name="twitter:description" content="${esc(cat.description)}">
 <meta name="twitter:image" content="${poster}">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-<style>
+<style>${CHROME_CSS}
 body{margin:0;background:#0A0A0A;color:#EEEBE3;font-family:Inter,system-ui,sans-serif;line-height:1.55}
 .wrap{max-width:980px;margin:auto;padding:28px 20px 56px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
-.logo{font-weight:900;letter-spacing:.02em;font-size:24px;color:#EEEBE3;text-decoration:none}
-.logo b{color:#b9c6f5}
-.tag{color:#f7f3c3;font-size:14px}
 .crumbs{color:rgba(238,235,227,.55);font-size:14px;margin-bottom:22px}
 .crumbs a{color:#b9c6f5;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em}
@@ -1283,9 +1378,6 @@ a{color:#b9c6f5}
 .note{background:#0A0A0A;border:1px solid #8B5CF6;border-radius:16px;padding:18px;color:#B9C6F5}
 .cat-links{display:flex;flex-wrap:wrap;gap:8px 18px}
 .cat-links a{text-decoration:none}
-footer{color:rgba(238,235,227,.55);font-size:14px}
-.footwrap{padding-top:0}
-footer a{display:inline-flex;align-items:center;min-height:44px}
 :focus-visible{outline:2px solid #b9c6f5;outline-offset:2px}
 .skip{position:absolute;left:-9999px;top:12px;background:#f7f3c3;color:#000000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
 .skip:focus{left:12px}
@@ -1294,8 +1386,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+${headerHtml(cat.name)}
 <main class="wrap" id="main">
-<div class="top"><a class="logo" href="${SITE}/">VINE<b>45</b></a><div class="tag">Wine education. Simplified.</div></div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="${SITE}/">Home</a> &rsaquo; <span aria-current="page">${esc(cat.name)}</span></nav>
 <h1>${esc(cat.h1)}</h1>
 <p class="lede">${esc(cat.intro)}</p>
@@ -1312,7 +1404,7 @@ ${cards}
     .map((o) => `<a href="${SITE}/categories/${o.slug}/">${esc(o.name)}</a>`)
     .join('')}</div></section>
 </main>
-<div class="wrap footwrap"><footer>Vine45 &middot; Wine education. Simplified. &middot; <a href="${SITE}/">vine45.co</a></footer></div>
+${footerHtml()}
 </body>
 </html>
 `;
