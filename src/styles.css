@@ -180,6 +180,50 @@ img { -webkit-user-drag: none; user-select: none; }
   .topbar .nav-premium { padding: 0 9px; }
 }
 
+/* Mobile menu (Elias, 2027-01-02): even shrunk, the signed-out bar
+   still crammed wordmark, page label, Sign in and the Premium pill
+   into one phone-width row until the label truncated ("Cour...").
+   Below 900px the bar now holds only the wordmark and a hamburger
+   button; the label, Sign in, Premium pill, search button and
+   avatar move into a dropdown panel under the bar. At 900px and up
+   nothing changes: the button and panel stay display:none and the
+   bar keeps its current contents. The panel is solid black (not
+   the bar's translucent black): page text ghosting through a menu
+   reads as broken, and solid black stays clean over the home hero
+   too, where the overlay bar is transparent until scrolled. The
+   hide rules double .topbar for
+   the same reason as the narrow-phone fix above: home-hero.css
+   sets display:inline-flex on the label, search button and avatar
+   with element-plus-class specificity that a plain .topbar rule
+   would lose to. */
+.topbar .menu-btn { display: none; }
+.topbar .menu-panel { display: none; }
+@media (max-width: 899px) {
+  .topbar.topbar .page-label,
+  .topbar.topbar .nav-signin,
+  .topbar.topbar .nav-premium,
+  .topbar.topbar .icon-btn,
+  .topbar.topbar .avatar { display: none; }
+  .topbar .menu-btn {
+    width: 44px; height: 44px; border: 0; background: transparent; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 999px; color: #fff; padding: 0;
+  }
+  .topbar .menu-btn svg { width: 28px; height: 28px; }
+  .topbar--overlay .menu-btn svg { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.65)); }
+  .topbar .menu-panel {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: flex; flex-direction: column;
+    background: #000;
+    border-bottom: 1px solid var(--line);
+    padding: 6px var(--pad) 12px;
+  }
+  .topbar .menu-panel a {
+    min-height: 48px; display: flex; align-items: center;
+    font-size: 16px; font-weight: 600; color: #EEEBE3;
+  }
+}
+
 /* ---------- Category chips ---------- */
 .chips {
   min-height: 60px;
