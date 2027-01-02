@@ -893,9 +893,13 @@ function articleJsonLd(course, guide, description, url, poster) {
 // their styles from app/src/styles.css (values copied exactly, in
 // source order). Public visitors are strangers, so the header is the
 // signed-out topbar: wordmark, page label, desktop links, Sign in,
-// Premium pill. No overlay variant, no search icon button, no avatar,
-// no mobile tab bar: those are app-only states. When the app
-// components change, re-copy from them; do not improvise here.
+// Premium pill. Below 900px it collapses like the app's (Elias,
+// 2027-01-02): wordmark and a hamburger button only, with the links,
+// Premium and Sign in in a dropdown panel, toggled by the small
+// inline script at the end of the body. No overlay variant, no
+// search icon button, no avatar, no mobile tab bar: those are
+// app-only states. When the app components change, re-copy from
+// them; do not improvise here.
 const CHROME_CSS = `
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/Inter-var.woff2') format('woff2')}
 @font-face{font-family:'Inter Tight';font-style:normal;font-weight:700 900;font-display:swap;src:url('/fonts/InterTight-var.woff2') format('woff2')}
@@ -912,6 +916,9 @@ const CHROME_CSS = `
 .topbar .nav-premium{font-size:14px;font-weight:700;white-space:nowrap;background:#7c3aed;color:#fff;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;padding:0 14px}
 @media (max-width:430px){.topbar{gap:8px}.topbar.topbar .wordmark img{height:26px}.topbar .nav-signin{font-size:14px;padding:0}.topbar .nav-premium{padding:0 11px}}
 @media (max-width:359px){.topbar{gap:6px}.topbar.topbar .wordmark img{height:22px}.topbar .nav-premium{padding:0 9px}}
+.topbar .menu-btn{display:none}
+.topbar .menu-panel{display:none}
+@media (max-width:899px){.topbar .page-label,.topbar .nav-signin,.topbar .nav-premium{display:none}.topbar .menu-btn{width:44px;height:44px;border:0;background:transparent;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;color:#EEEBE3;padding:0;cursor:pointer}.topbar .menu-btn svg{width:28px;height:28px}.topbar .menu-btn .icon-close{display:none}.topbar .menu-btn[aria-expanded="true"] .icon-close{display:block}.topbar .menu-btn[aria-expanded="true"] .icon-menu{display:none}.topbar .menu-panel{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;background:#000;border-bottom:1px solid var(--line);padding:6px var(--pad) 12px}.topbar .menu-panel.open{display:flex}.topbar .menu-panel a{min-height:48px;display:flex;align-items:center;font-size:16px;font-weight:600;color:#EEEBE3;text-decoration:none}}
 .footer{padding:26px var(--pad) 10px;border-top:1px solid var(--line);margin-top:22px}
 .footer .wordmark img{width:140px;height:auto;display:block}
 .footer p{color:var(--muted);font-size:13.5px;line-height:1.5}
@@ -941,7 +948,41 @@ ${label ? `<span class="page-label">${esc(label)}</span>\n` : ''}<nav class="des
 <span class="spacer"></span>
 <a href="${SITE}/#/signin" class="nav-signin">Sign in</a>
 <a href="${SITE}/#/premium" class="nav-premium">Premium</a>
+<button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg class="icon-menu" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav id="site-menu" class="menu-panel" aria-label="Menu">
+<a href="${SITE}/#/">Home</a>
+<a href="${SITE}/#/courses">Courses</a>
+<a href="${SITE}/#/search">Search</a>
+<a href="${SITE}/#/my">My Vine45</a>
+<a href="${SITE}/#/premium">Premium</a>
+<a href="${SITE}/#/signin">Sign in</a>
+</nav>
 </header>`;
+
+// Mobile menu toggle for the public pages (the app uses React state
+// in Nav.jsx; here a vanilla script at the end of the body flips the
+// panel's .open class and the button's aria-expanded, and a tap on
+// any panel link closes it again).
+const MENU_SCRIPT = `<script>
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var panel = document.getElementById('site-menu');
+  if (!btn || !panel) return;
+  function close() {
+    panel.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Open menu');
+  }
+  btn.addEventListener('click', function () {
+    var open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  panel.addEventListener('click', function (e) {
+    if (e.target.closest('a')) close();
+  });
+})();
+</script>`;
 
 // Same columns, titles, labels, and order as COLUMNS in Footer.jsx;
 // routes are the app hash routes those links point at.
@@ -1294,6 +1335,7 @@ ${isFree
   .join('')}</div></section>
 </main>
 ${footerHtml()}
+${MENU_SCRIPT}
 </body>
 </html>
 `;
@@ -1405,6 +1447,7 @@ ${cards}
     .join('')}</div></section>
 </main>
 ${footerHtml()}
+${MENU_SCRIPT}
 </body>
 </html>
 `;
