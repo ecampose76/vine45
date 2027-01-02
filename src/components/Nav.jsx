@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../state/auth.js';
-import { IconSearch } from './icons.jsx';
+import { IconSearch, IconMenu, IconClose } from './icons.jsx';
 
 // Mobile-first top bar (Netflix pattern): wordmark + page label left,
 // search / avatar right. Text links appear on desktop, where the
-// floating tab bar is hidden.
+// floating tab bar is hidden. Below 900px the bar holds only the
+// wordmark and a hamburger button (Elias, 2027-01-02: the full row
+// truncated the page label to "Cour..."); the label, links, Sign in,
+// Premium, search and avatar move into the dropdown panel instead.
 const LABELS = [
   [/^\/$/, ''],
   [/^\/welcome/, 'Welcome'],
@@ -48,6 +51,12 @@ export default function Nav() {
   // solid once the hero has scrolled past, so it stays readable
   // over the rows below.
   const isHome = pathname === '/';
+  const [menuOpen, setMenuOpen] = useState(false);
+  // The panel never survives a navigation: tapping a link closes it
+  // (the links also close it directly), and so does any route change
+  // from elsewhere, like the tab bar.
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
+  const closeMenu = () => setMenuOpen(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     if (!isHome) {
@@ -101,6 +110,34 @@ export default function Nav() {
         <Link to="/my" className="avatar" title={user.name} aria-label="My Vine45">
           {loading ? '·' : user.initial}
         </Link>
+      )}
+      {/* Hamburger (below 900px only; CSS hides it on desktop). The
+          panel is the mobile home for everything the bar no longer
+          squeezes in: the nav links, Premium under the same rule as
+          the desktop links, and Sign in while signed out. */}
+      <button
+        type="button"
+        className="menu-btn"
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={menuOpen}
+        aria-controls="site-menu"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? <IconClose /> : <IconMenu />}
+      </button>
+      {menuOpen && (
+        <nav id="site-menu" className="menu-panel" aria-label="Menu">
+          <Link to="/" onClick={closeMenu}>Home</Link>
+          <Link to="/courses" onClick={closeMenu}>Courses</Link>
+          <Link to="/search" onClick={closeMenu}>Search</Link>
+          <Link to="/my" onClick={closeMenu}>My Vine45</Link>
+          {showPremiumLinks && (
+            <Link to="/premium" onClick={closeMenu}>Premium</Link>
+          )}
+          {signedOut && (
+            <Link to="/signin" state={{ from: pathname }} onClick={closeMenu}>Sign in</Link>
+          )}
+        </nav>
       )}
     </header>
   );
