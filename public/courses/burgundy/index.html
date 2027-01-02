@@ -25,27 +25,28 @@ body{margin:0;background:#0A0A0A;color:#EEEBE3;font-family:Inter,system-ui,sans-
 .wrap{max-width:980px;margin:auto;padding:28px 20px 56px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
 .logo{font-weight:900;letter-spacing:.02em;font-size:24px;color:#EEEBE3;text-decoration:none}
-.logo b{color:#b9c6f5}
-.tag{color:#f7f3c3;font-size:14px}
+.logo b{color:#EEEBE3}
+.tag{color:#EEEBE3;font-size:14px}
+.courseslink{color:#EEEBE3;text-decoration:none;font-weight:700;font-size:16px}
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:start}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em}
 .herotitle{font-size:clamp(42px,7vw,72px);line-height:.98;margin:10px 0 16px;letter-spacing:-.03em;font-weight:700}
 .lede{font-size:20px;color:rgba(238,235,227,.75);max-width:620px}
 .meta{color:rgba(238,235,227,.65);margin:18px 0}
-.cta{display:inline-block;background:#8B5CF6;color:#FFFFFF;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
+.cta{display:inline-block;background:#5B0F39;color:#FFFFFF;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
 .small{color:rgba(238,235,227,.65);font-size:14px;margin-top:10px}
 img.poster{width:100%;border-radius:18px;display:block}
 section{margin-top:44px}
 h2{font-size:30px;margin-bottom:12px}
-h3{color:#b9c6f5;margin:26px 0 10px}
+h3{color:#EEEBE3;margin:26px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .card{background:#000000;border:1px solid #5B0F39;border-radius:16px;padding:18px}
 ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 li{background:#000000;border:1px solid #5B0F39;border-radius:12px;padding:13px 15px}
-li span{color:#f7f3c3;font-weight:800;margin-right:12px}
-.note{background:#0A0A0A;border:1px solid #8B5CF6;border-radius:16px;padding:18px;color:#B9C6F5}
-a{color:#b9c6f5}
+li span{color:#EEEBE3;font-weight:800;margin-right:12px}
+.note{background:#0A0A0A;border:1px solid #5B0F39;border-radius:16px;padding:18px;color:#EEEBE3}
+a{color:#EEEBE3}
 .related{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .related a{display:block;text-decoration:none;color:#EEEBE3}
 .related img{width:100%;border-radius:14px;display:block;aspect-ratio:2/3;object-fit:cover}
@@ -54,29 +55,19 @@ a{color:#b9c6f5}
 footer{color:rgba(238,235,227,.55);font-size:14px}
 .footwrap{padding-top:0}
 footer a{display:inline-flex;align-items:center;min-height:44px}
-:focus-visible{outline:2px solid #b9c6f5;outline-offset:2px}
-.skip{position:absolute;left:-9999px;top:12px;background:#f7f3c3;color:#000000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
+:focus-visible{outline:2px solid #EEEBE3;outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:12px;background:#EEEBE3;color:#000000;padding:12px 18px;border-radius:8px;font-weight:800;z-index:10}
 .skip:focus{left:12px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 .crumbs{color:rgba(238,235,227,.55);font-size:14px;margin-bottom:22px}
-.crumbs a{color:#b9c6f5;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.crumbs a{color:#EEEBE3;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main class="wrap" id="main">
-<div class="top"><a class="logo" href="https://vine45.co/">VINE<b>45</b></a><div class="tag">Wine education. Simplified.</div></div>
+<div class="top"><a class="logo" href="https://vine45.co/">VINE45</a><a class="courseslink" href="https://vine45.co/#/courses">Courses</a></div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://vine45.co/">Home</a> &rsaquo; <a href="https://vine45.co/categories/wine-regions/">Wine Regions</a> &rsaquo; <span aria-current="page">Burgundy</span></nav>
-<div class="hero">
-<div>
-<div class="herotitle">Burgundy, place before grape.</div>
-<p class="lede">Pinot Noir and Chardonnay on one long limestone slope, from Chablis chalk to Beaujolais granite. Learn the ladder, the villages, and how to sell both with confidence.</p>
-<p class="meta">Intermediate &middot; 12 lessons &middot; Audio narration &middot; Follow along text</p>
-<a class="cta" href="https://vine45.co/#/course/burgundy/detail">Start the free course</a>
-<p class="small">This course is free, start to finish. No subscription needed.</p>
-</div>
-<img class="poster" src="/assets/posters/burgundy.jpg" alt="Burgundy course poster">
-</div>
 <section class="guide">
 <style>
 .guide{color:#EEEBE3;font-size:18px;line-height:1.62}
@@ -84,16 +75,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .guide h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:26px;color:#EEEBE3;margin:36px 0 10px}
 .guide h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;color:#EEEBE3;margin:20px 0 6px;font-size:20px}
 .guide p{max-width:720px;margin:0 0 14px}
-.guide a{color:#B9C6F5}
+.guide a{color:#EEEBE3;text-decoration:underline;text-underline-offset:3px}
 .g-quick{font-size:1.3em;line-height:1.45;font-weight:600}
 .g-byline{display:flex;align-items:center;gap:14px;margin:24px 0 4px}
 .g-byline img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;border:2px solid #5B0F39}
 .g-who{font-weight:700}
-.g-date{color:rgba(238,235,227,.6);font-size:15px}
 .g-glance{background:#000000;border:1px solid #5B0F39;border-radius:14px;padding:18px 20px;max-width:720px;margin-top:20px}
 .g-glance h2{margin:0 0 10px;font-size:20px;color:#EEEBE3}
 .g-glance dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
-.g-glance dt{font-weight:700;color:#B9C6F5}
+.g-glance dt{font-weight:700;color:#EEEBE3}
 .g-glance dd{margin:0}
 .g-map{margin:26px 0 6px}
 .g-map img{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;border-radius:14px}
@@ -116,12 +106,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .g-course p{color:rgba(238,235,227,.85)}
 .g-meta{font-size:15px}
 .g-btn{display:inline-block;background:#EEEBE3;color:#5B0F39;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px;margin-top:6px}
+.guide a.g-btn{color:#5B0F39;text-decoration:none}
 .g-sources{font-size:14px;color:rgba(238,235,227,.6);margin-top:22px}
 </style>
 <h1>Burgundy wine, explained simply</h1>
 <p class="g-quick">Burgundy is a wine region in eastern France. Its red wines are mostly Pinot Noir and its whites mostly Chardonnay. The labels usually name a place rather than a grape, so learning Burgundy means learning where the wine comes from.</p>
 <p><a href="https://vine45.co/#/course/burgundy/detail">Start the free course</a></p>
-<div class="g-byline"><img src="/assets/elias-campos.jpg" alt="Elias Campos" width="56" height="56"><div><div class="g-who">By Elias Campos · 15 years in hospitality</div><div class="g-date">Last checked January 2, 2027</div></div></div>
+<div class="g-byline"><img src="/assets/elias-campos.jpg" alt="Elias Campos" width="56" height="56"><div class="g-who">By Elias Campos</div></div>
 <div class="g-glance"><h2>Burgundy at a glance</h2>
 <dl>
 <dt>Location</dt><dd>Eastern France, south of Paris</dd>
